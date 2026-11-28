@@ -1,0 +1,195 @@
+# AmritBani: Spec
+
+**Status:** Draft for Nikhil's approval  
+**Date:** November 28, 2026  
+**Repo:** nikhilsi/amritbani · **Site:** amritbani.app · **Tracking:** CenterEye idea #513
+
+---
+
+## 1. What it is
+
+AmritBani is a free Gurbani app for iPhone. You read along while the paath plays. The line being recited lights up.
+
+It is made first for Nikhil's friend, a Sikh who listens to Nitnem every morning while getting ready. A small circle of 10 to 20 testers comes next, all on iPhone. It is a gift: no ads, no accounts, no tracking, no in-app purchases.
+
+It is derived from GitaVani (nikhilsi/gitavani, live on the App Store). GitaVani's reader, themes, settings, audio player and line-timing tools are the starting point. The new parts are the Gurbani data, continuous playback with text that follows the voice, and a library organized the way Sikh scripture is organized.
+
+## 2. How the scripture is organized
+
+The app follows three sources.
+
+- **Sri Guru Granth Sahib Ji.** 1,430 pages (angs), the same layout in every printed copy. An opening section (angs 1 to 13: Japji Sahib, the evening hymns, Kirtan Sohila), 31 raag sections (angs 14 to 1352) and a closing section (angs 1353 to 1430). Hymns are called shabads.
+- **The Dasam Granth.** Guru Gobind Singh Ji's writings. Jaap Sahib, Tav-Prasad Savaiye and Chaupai Sahib come from here.
+- **The gutka (prayer book).** The daily banis, each one a list of lines drawn from the two books. Some are one continuous piece (Japji Sahib). Others are gathered from across a book (Dukh Bhanjani Sahib: 34 shabads from angs 191 to 825). Rehras Sahib mixes both books.
+
+Because every bani is lines from the books, the app stores the books once. A bani is a list pointing into them. A set is a list of banis.
+
+## 3. What's in the first version
+
+Nikhil's call (Nov 28): the first cut is the full app. There is no cut-down version first.
+
+### 3.1 The library
+
+Four ways in, on the home screen:
+
+- **Sets.** Morning (Japji Sahib, Jaap Sahib, Tav-Prasad Savaiye, Chaupai Sahib, Anand Sahib), Evening (Rehras Sahib), Night (Kirtan Sohila), For hard times (Dukh Bhanjani Sahib), For peace (Sukhmani Sahib). The friend checks the list and names before launch.
+- **Banis.** Every bani BaniDB lists (104 today), grouped the way gutkas group them.
+- **Sri Guru Granth Sahib Ji.** Browse by raag, then by ang. Jump to an ang by number.
+- **Dasam Granth.** Browse by composition, then by page.
+
+Also on the home screen: today's Hukamnama from Sri Harmandir Sahib, a Continue banner for whatever was playing last, Search and Favorites.
+
+### 3.2 The reading screen
+
+- Gurmukhi first, large, in a font that renders ੴ and Gurbani spellings correctly.
+- Under each line, optional: Roman letters, Hindi letters, and one translation (English, Hindi or Punjabi, with a translator picker where BaniDB has more than one).
+- Pause marks (visraam) shown lightly. A setting hides them.
+- Font size, the four GitaVani themes (Sattva, Parchment, Dusk, Lotus) and Dynamic Type.
+- Pauri and shabad breaks get extra space, as in the Nov 28 trial page.
+
+### 3.3 Play at every level
+
+Whatever you tap Play on is what plays:
+
+- one line or one shabad,
+- one bani, start to end,
+- a set, every bani back to back,
+- a whole book, start to end. Play all on Sri Guru Granth Sahib Ji is a Sehaj Paath you can stretch over weeks.
+
+Play needs a recording. The banis and sets have recordings (4.3). Whole-book audio isn't found yet (open question 7). Until it is, the books are for reading, and Play shows on any shabad or bani inside them that has a recording.
+
+While it plays:
+
+- The line being recited lights up and the page scrolls with it. A Follow switch turns the scrolling off so you can read ahead.
+- Tap any line to play from there.
+- It keeps playing with the phone locked. The lock screen, Control Center and headphones show the bani's name and can pause, skip back and skip forward.
+- A phone call pauses it and it picks up after.
+
+### 3.4 Continue where you stopped
+
+Every set, bani and book remembers its place on its own. The home banner and each item's screen offer "Continue from ..." with the bani and line. The place is saved every few seconds while playing. A crash or a dead battery loses almost nothing.
+
+### 3.5 Speed
+
+0.25x, 0.5x, 1x, 1.25x, 1.5x and 2x (Nikhil's list from Nov 11; 0.75x is an open question). The voice keeps its natural pitch at every speed. The choice is remembered. The highlight stays in step because it follows the audio clock. The friend and Urmila both asked for this.
+
+### 3.6 Voice and tradition length
+
+- Where more than one reciter is available, you pick the voice. The choice is remembered per bani.
+- Four banis (Rehras, Chaupai, Kirtan Sohila, Aarti) come in different lengths by tradition. One setting picks the length, labelled by tradition. It changes both the text shown and the recording played.
+
+### 3.7 Carried over from GitaVani
+
+Favorites, sharing a line as a themed image card, first-launch onboarding, a Help screen, and an About screen with credits for BaniDB, Khalis Foundation and every reciter.
+
+## 4. Data
+
+### 4.1 Text: BaniDB
+
+BaniDB (Khalis Foundation) is the only text source. Checked Nov 28 through its public API. It needs no key or sign-in. It holds:
+
+- both books: source G (Sri Guru Granth Sahib Ji, angs 1 to 1430) and source D (Dasam Granth),
+- for each line: Gurmukhi, Roman and Hindi transliteration, visraam marks, writer, raag, ang and shabad,
+- translations: on Sri Guru Granth Sahib Ji lines, 3 English, 2 Hindi and 4 Punjabi, plus Punjabi word meanings on most lines. On Dasam Granth lines, 1 English on about two thirds of lines, Punjabi on all, no Hindi,
+- 104 banis, each as its list of lines. Each line carries flags for the four tradition lengths,
+- the daily Hukamnama.
+
+The text is used exactly as BaniDB has it. Nothing is ever hand-edited. Nikhil submitted the BaniDB partner form on Nov 28 and decided not to wait for the reply.
+
+Size, estimated from 16 sample pages:
+
+| Book | Lines | With every field |
+|---|---|---|
+| Sri Guru Granth Sahib Ji | about 54,000 | about 122 MB |
+| Dasam Granth | about 64,000 | about 45 MB |
+
+The banis and sets are small and ship inside the app. Each full book downloads once, the first time it is opened, then works offline. (Open question 2.)
+
+### 4.2 The pipeline
+
+Python scripts in `scripts/`, the way GitaVani builds its data:
+
+- `fetch_banidb.py` pulls both books page by page and every bani, under BaniDB's rate limit (about 2,900 page requests in all), into `data/raw/` (not committed).
+- `build_app_data.py` writes the app's files: the banis and sets for the bundle, and each book split by section so the app loads only what is on screen.
+- `validate_app_data.py` checks every page is present, line counts match BaniDB, every bani's lines resolve, every set's banis exist, and every timing file matches its bani's lines.
+
+### 4.3 Audio
+
+Khalis Foundation first, Nikhil's lean (Nov 28). Khalis's public audio lists, read Nov 28:
+
+| Bani | Khalis reciters | Line timings |
+|---|---|---|
+| Japji, Jaap, Tav-Prasad Savaiye, Anand | 4 each | Yes |
+| Chaupai | 4 (2 for the short and medium lengths, 2 for the long) | Yes |
+| Rehras, Kirtan Sohila | 3 each, split across lengths | Yes |
+| Sukhmani | 1 (Bhai Rajinderpal Singh, 87 min) | Yes |
+| Dukh Bhanjani | none | |
+
+The reciters are Bhai Jarnail Singh, Bibi Indermohan Kaur, Giani Gurdev Singh and Bhai Rajinderpal Singh. Their timing files key to BaniDB's line numbers.
+
+Gaps:
+
+- Dukh Bhanjani Sahib needs one recording from elsewhere, timed with our own tool (4.4).
+- Audio for the whole of each book is not found yet (open question 7). Until it is, the books are for reading. Play shows only where a recording exists (3.3).
+
+Recordings are downloaded the first time they play and kept on the phone. A Downloads screen lists what is stored and lets you remove it.
+
+### 4.4 Line timings
+
+- Khalis recordings come with timing files. We use them as they are and check them with the validator.
+- Any other recording gets timings from our own tool, proven on Nov 28. Apple's on-device recognizer transcribed Bhai Ranjeet Singh Chandan's 20-minute Japji Sahib (SikhNet) in 49 seconds. 98% of the words matched the text. 383 of 385 lines passed a per-line check: each line is cut out and recognized alone, and it must match its own text better than its neighbours'. The trial scripts are in `scripts/trials/2026-11-28-line-timing/`.
+
+## 5. How it's built
+
+- **Platform:** iPhone first, iOS 17 or later, SwiftUI with `@Observable` and UserDefaults, as GitaVani. iPad works as a larger iPhone. Android later.
+- **No external packages.** SwiftUI, Foundation, AVFoundation, MediaPlayer and UIKit only, as GitaVani.
+- **Starting point:** a new Xcode project that copies GitaVani's theme system, settings, share card, onboarding, help and about screens, then adapts them. The code is copied rather than shared. Each app stays simple on its own.
+- **Player:** one `PlaybackService` around `AVQueuePlayer`. A play request becomes a queue of tracks (a line range inside one bani, one bani, a set or a book). Background audio mode, Now Playing info and remote commands for the lock screen. `audioTimePitchAlgorithm` keeps the pitch at every speed. Interruptions (calls, Siri) pause and resume.
+- **Highlight:** a periodic time observer looks up the current line in the track's timing list (binary search on start times), the same way the trial page does.
+- **Places:** one saved place per set, bani and book (track, seconds, line), written every few seconds while playing.
+- **Storage:** bundled JSON for banis and sets. Downloaded books as per-section JSON files in Application Support. Downloaded audio in Caches. The Downloads screen manages it.
+- **Network:** only for the Hukamnama, the book downloads and audio. Downloads at run time are fine (Nikhil, Nov 28: the testers are iPhone users with unlimited data). Everything already downloaded works offline.
+- **Privacy:** no accounts, no analytics and no tracking in the app. The privacy label says no data collected.
+
+## 6. Build order
+
+Each step becomes a CenterEye task with what done means.
+
+1. **Data pipeline.** Fetch, build and validate (4.2). Done when the validator passes on both books and every bani.
+2. **App shell.** Xcode project from GitaVani's pieces: themes, settings, about, onboarding. Done when it runs on the iPhone with the library's four sections showing.
+3. **Reader.** Bani screen, set screen, book browsing by raag/composition and ang, scripts and translations. Done when every bani and any ang opens and reads correctly.
+4. **One bani end to end.** Japji Sahib plays with the highlight, lock screen controls, Continue and speed, on Nikhil's iPhone. This is the first milestone.
+5. **Play at every level.** Sets back to back, Play all on a book, tap a line to play from there.
+6. **Voices and tradition lengths.**
+7. **The rest of the library.** Search, Favorites, share card, Hukamnama, Downloads screen.
+8. **Gaps.** Dukh Bhanjani Sahib recording and its timings.
+9. **Website.** amritbani.app with a landing page, privacy and support, the way gitavani.app works.
+10. **Breaker pass, phone walk, TestFlight.** A separate agent attacks the finished app. Nikhil walks it on his phone. Then it goes to the friend and the testers through TestFlight. The App Store comes on Nikhil's go.
+
+## 7. Testing
+
+- The data validator (4.2) runs on every data build.
+- Unit tests for the parts that can go wrong quietly: building a play queue, finding the current line, saving and restoring a place, switching length or voice mid-bani.
+- Timing checks on every recording we time ourselves. They use the trial's per-line method.
+- A phone walk script in `docs/` for each release: the morning set with the screen locked, a call in the middle, speed changes, Continue after closing the app.
+
+## 8. Open questions
+
+Each has a lean. The leans are the defaults unless Nikhil decides otherwise.
+
+1. **A Learn-style chant coach in the first version?** Lean: the second version. It needs its own spec and trials, as GitaVani's did. The morning listening doesn't depend on it.
+2. **Full books: ship inside or download once?** Lean: banis and sets inside, each book downloads once on first open (4.1).
+3. **Where downloads come from.** Lean: the book files we build, hosted on Cloudflare under amritbani.app. Audio straight from Khalis's servers, kept on the phone after the first play.
+4. **Default tradition length.** Lean: the SGPC length, which is Sundar Gutka's default. The setting changes it.
+5. **Default voice for the morning set.** Lean: ask the friend which voice he likes. Until then, the first reciter in Khalis's list.
+6. **Add 0.75x speed?** Lean: yes.
+7. **Audio for whole books.** Lean: after the first version, once a source is found.
+8. **The Dukh Bhanjani Sahib recording.** Lean: pick one together with the friend.
+9. **Android.** Lean: after the iPhone version is in testers' hands.
+
+## 9. Not in the first version
+
+- Android.
+- A chant coach (open question 1).
+- Kirtan with instruments. Katha.
+- Accounts, sync between devices, or anything that needs a server of our own beyond hosting files.

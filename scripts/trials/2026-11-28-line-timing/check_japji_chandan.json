@@ -1,0 +1,3850 @@
+[
+{
+"line": 1,
+"banidb_verse_id": 12,
+"own": 0.96,
+"neighbours": [
+0.0
+],
+"pass": true
+},
+{
+"line": 2,
+"banidb_verse_id": 13,
+"own": 0.0,
+"neighbours": [
+0.3,
+0.35
+],
+"pass": false
+},
+{
+"line": 3,
+"banidb_verse_id": 14,
+"own": 0.62,
+"neighbours": [
+0.0,
+0.43
+],
+"pass": true
+},
+{
+"line": 4,
+"banidb_verse_id": 15,
+"own": 0.79,
+"neighbours": [
+0.09,
+0.51
+],
+"pass": true
+},
+{
+"line": 5,
+"banidb_verse_id": 16,
+"own": 0.96,
+"neighbours": [
+0.37,
+0.58
+],
+"pass": true
+},
+{
+"line": 6,
+"banidb_verse_id": 17,
+"own": 0.91,
+"neighbours": [
+0.5,
+0.41
+],
+"pass": true
+},
+{
+"line": 7,
+"banidb_verse_id": 18,
+"own": 0.93,
+"neighbours": [
+0.44,
+0.37
+],
+"pass": true
+},
+{
+"line": 8,
+"banidb_verse_id": 19,
+"own": 0.88,
+"neighbours": [
+0.31,
+0.4
+],
+"pass": true
+},
+{
+"line": 9,
+"banidb_verse_id": 20,
+"own": 0.86,
+"neighbours": [
+0.45,
+0.36
+],
+"pass": true
+},
+{
+"line": 10,
+"banidb_verse_id": 21,
+"own": 0.93,
+"neighbours": [
+0.39,
+0.54
+],
+"pass": true
+},
+{
+"line": 11,
+"banidb_verse_id": 22,
+"own": 0.95,
+"neighbours": [
+0.55,
+0.69
+],
+"pass": true
+},
+{
+"line": 12,
+"banidb_verse_id": 23,
+"own": 0.84,
+"neighbours": [
+0.64,
+0.53
+],
+"pass": true
+},
+{
+"line": 13,
+"banidb_verse_id": 24,
+"own": 0.93,
+"neighbours": [
+0.55,
+0.51
+],
+"pass": true
+},
+{
+"line": 14,
+"banidb_verse_id": 25,
+"own": 0.91,
+"neighbours": [
+0.46,
+0.41
+],
+"pass": true
+},
+{
+"line": 15,
+"banidb_verse_id": 26,
+"own": 0.97,
+"neighbours": [
+0.51,
+0.55
+],
+"pass": true
+},
+{
+"line": 16,
+"banidb_verse_id": 27,
+"own": 0.79,
+"neighbours": [
+0.41,
+0.13
+],
+"pass": true
+},
+{
+"line": 17,
+"banidb_verse_id": 28,
+"own": 0.91,
+"neighbours": [
+0.5,
+0.55
+],
+"pass": true
+},
+{
+"line": 18,
+"banidb_verse_id": 29,
+"own": 0.9,
+"neighbours": [
+0.58,
+0.52
+],
+"pass": true
+},
+{
+"line": 19,
+"banidb_verse_id": 30,
+"own": 0.9,
+"neighbours": [
+0.49,
+0.59
+],
+"pass": true
+},
+{
+"line": 20,
+"banidb_verse_id": 31,
+"own": 0.79,
+"neighbours": [
+0.55,
+0.41
+],
+"pass": true
+},
+{
+"line": 21,
+"banidb_verse_id": 32,
+"own": 0.88,
+"neighbours": [
+0.47,
+0.47
+],
+"pass": true
+},
+{
+"line": 22,
+"banidb_verse_id": 33,
+"own": 0.93,
+"neighbours": [
+0.55,
+0.65
+],
+"pass": true
+},
+{
+"line": 23,
+"banidb_verse_id": 34,
+"own": 0.74,
+"neighbours": [
+0.44,
+0.59
+],
+"pass": true
+},
+{
+"line": 24,
+"banidb_verse_id": 35,
+"own": 0.87,
+"neighbours": [
+0.57,
+0.33
+],
+"pass": true
+},
+{
+"line": 25,
+"banidb_verse_id": 36,
+"own": 0.92,
+"neighbours": [
+0.44,
+0.6
+],
+"pass": true
+},
+{
+"line": 26,
+"banidb_verse_id": 37,
+"own": 1.0,
+"neighbours": [
+0.57,
+0.26
+],
+"pass": true
+},
+{
+"line": 27,
+"banidb_verse_id": 38,
+"own": 0.86,
+"neighbours": [
+0.27,
+0.36
+],
+"pass": true
+},
+{
+"line": 28,
+"banidb_verse_id": 39,
+"own": 0.94,
+"neighbours": [
+0.33,
+0.48
+],
+"pass": true
+},
+{
+"line": 29,
+"banidb_verse_id": 40,
+"own": 0.94,
+"neighbours": [
+0.4,
+0.44
+],
+"pass": true
+},
+{
+"line": 30,
+"banidb_verse_id": 41,
+"own": 0.81,
+"neighbours": [
+0.43,
+0.43
+],
+"pass": true
+},
+{
+"line": 31,
+"banidb_verse_id": 42,
+"own": 0.98,
+"neighbours": [
+0.31,
+0.39
+],
+"pass": true
+},
+{
+"line": 32,
+"banidb_verse_id": 43,
+"own": 0.93,
+"neighbours": [
+0.37,
+0.42
+],
+"pass": true
+},
+{
+"line": 33,
+"banidb_verse_id": 44,
+"own": 0.85,
+"neighbours": [
+0.42,
+0.48
+],
+"pass": true
+},
+{
+"line": 34,
+"banidb_verse_id": 45,
+"own": 0.92,
+"neighbours": [
+0.46,
+0.3
+],
+"pass": true
+},
+{
+"line": 35,
+"banidb_verse_id": 46,
+"own": 0.9,
+"neighbours": [
+0.37,
+0.47
+],
+"pass": true
+},
+{
+"line": 36,
+"banidb_verse_id": 47,
+"own": 0.89,
+"neighbours": [
+0.47,
+0.42
+],
+"pass": true
+},
+{
+"line": 37,
+"banidb_verse_id": 48,
+"own": 0.88,
+"neighbours": [
+0.45,
+0.26
+],
+"pass": true
+},
+{
+"line": 38,
+"banidb_verse_id": 49,
+"own": 0.93,
+"neighbours": [
+0.42,
+0.38
+],
+"pass": true
+},
+{
+"line": 39,
+"banidb_verse_id": 50,
+"own": 0.9,
+"neighbours": [
+0.48,
+0.29
+],
+"pass": true
+},
+{
+"line": 40,
+"banidb_verse_id": 51,
+"own": 1.0,
+"neighbours": [
+0.25,
+0.52
+],
+"pass": true
+},
+{
+"line": 41,
+"banidb_verse_id": 52,
+"own": 0.85,
+"neighbours": [
+0.44,
+0.42
+],
+"pass": true
+},
+{
+"line": 42,
+"banidb_verse_id": 53,
+"own": 0.83,
+"neighbours": [
+0.31,
+0.27
+],
+"pass": true
+},
+{
+"line": 43,
+"banidb_verse_id": 54,
+"own": 0.95,
+"neighbours": [
+0.4,
+0.47
+],
+"pass": true
+},
+{
+"line": 44,
+"banidb_verse_id": 55,
+"own": 0.8,
+"neighbours": [
+0.05,
+0.52
+],
+"pass": true
+},
+{
+"line": 45,
+"banidb_verse_id": 56,
+"own": 0.86,
+"neighbours": [
+0.52,
+0.3
+],
+"pass": true
+},
+{
+"line": 46,
+"banidb_verse_id": 57,
+"own": 0.88,
+"neighbours": [
+0.39,
+0.0
+],
+"pass": true
+},
+{
+"line": 47,
+"banidb_verse_id": 58,
+"own": 0.71,
+"neighbours": [
+0.51,
+0.52
+],
+"pass": true
+},
+{
+"line": 48,
+"banidb_verse_id": 59,
+"own": 0.9,
+"neighbours": [
+0.0,
+0.36
+],
+"pass": true
+},
+{
+"line": 49,
+"banidb_verse_id": 60,
+"own": 0.75,
+"neighbours": [
+0.32,
+0.36
+],
+"pass": true
+},
+{
+"line": 50,
+"banidb_verse_id": 61,
+"own": 0.86,
+"neighbours": [
+0.33,
+0.4
+],
+"pass": true
+},
+{
+"line": 51,
+"banidb_verse_id": 62,
+"own": 0.98,
+"neighbours": [
+0.35,
+0.0
+],
+"pass": true
+},
+{
+"line": 52,
+"banidb_verse_id": 63,
+"own": 0.98,
+"neighbours": [
+0.37,
+0.48
+],
+"pass": true
+},
+{
+"line": 53,
+"banidb_verse_id": 64,
+"own": 0.9,
+"neighbours": [
+0.0,
+0.23
+],
+"pass": true
+},
+{
+"line": 54,
+"banidb_verse_id": 65,
+"own": 0.93,
+"neighbours": [
+0.38,
+0.34
+],
+"pass": true
+},
+{
+"line": 55,
+"banidb_verse_id": 66,
+"own": 0.86,
+"neighbours": [
+0.15,
+0.3
+],
+"pass": true
+},
+{
+"line": 56,
+"banidb_verse_id": 67,
+"own": 0.91,
+"neighbours": [
+0.38,
+0.35
+],
+"pass": true
+},
+{
+"line": 57,
+"banidb_verse_id": 68,
+"own": 0.77,
+"neighbours": [
+0.3,
+0.24
+],
+"pass": true
+},
+{
+"line": 58,
+"banidb_verse_id": 69,
+"own": 1.0,
+"neighbours": [
+0.46,
+0.38
+],
+"pass": true
+},
+{
+"line": 59,
+"banidb_verse_id": 70,
+"own": 0.95,
+"neighbours": [
+0.17,
+0.23
+],
+"pass": true
+},
+{
+"line": 60,
+"banidb_verse_id": 71,
+"own": 0.88,
+"neighbours": [
+0.41,
+0.0
+],
+"pass": true
+},
+{
+"line": 61,
+"banidb_verse_id": 72,
+"own": 0.77,
+"neighbours": [
+0.3,
+0.53
+],
+"pass": true
+},
+{
+"line": 62,
+"banidb_verse_id": 73,
+"own": 0.93,
+"neighbours": [
+0.41,
+0.49
+],
+"pass": true
+},
+{
+"line": 63,
+"banidb_verse_id": 74,
+"own": 0.92,
+"neighbours": [
+0.54,
+0.55
+],
+"pass": true
+},
+{
+"line": 64,
+"banidb_verse_id": 75,
+"own": 0.89,
+"neighbours": [
+0.49,
+0.46
+],
+"pass": true
+},
+{
+"line": 65,
+"banidb_verse_id": 76,
+"own": 0.98,
+"neighbours": [
+0.43,
+0.31
+],
+"pass": true
+},
+{
+"line": 66,
+"banidb_verse_id": 77,
+"own": 0.92,
+"neighbours": [
+0.43,
+0.49
+],
+"pass": true
+},
+{
+"line": 67,
+"banidb_verse_id": 78,
+"own": 0.79,
+"neighbours": [
+0.51,
+0.68
+],
+"pass": true
+},
+{
+"line": 68,
+"banidb_verse_id": 79,
+"own": 0.87,
+"neighbours": [
+0.62,
+0.45
+],
+"pass": true
+},
+{
+"line": 69,
+"banidb_verse_id": 80,
+"own": 0.89,
+"neighbours": [
+0.51,
+0.49
+],
+"pass": true
+},
+{
+"line": 70,
+"banidb_verse_id": 81,
+"own": 0.88,
+"neighbours": [
+0.47,
+0.44
+],
+"pass": true
+},
+{
+"line": 71,
+"banidb_verse_id": 82,
+"own": 0.98,
+"neighbours": [
+0.4,
+0.31
+],
+"pass": true
+},
+{
+"line": 72,
+"banidb_verse_id": 83,
+"own": 0.92,
+"neighbours": [
+0.43,
+0.43
+],
+"pass": true
+},
+{
+"line": 73,
+"banidb_verse_id": 84,
+"own": 0.93,
+"neighbours": [
+0.39,
+0.65
+],
+"pass": true
+},
+{
+"line": 74,
+"banidb_verse_id": 85,
+"own": 0.91,
+"neighbours": [
+0.58,
+0.53
+],
+"pass": true
+},
+{
+"line": 75,
+"banidb_verse_id": 86,
+"own": 0.83,
+"neighbours": [
+0.47,
+0.47
+],
+"pass": true
+},
+{
+"line": 76,
+"banidb_verse_id": 87,
+"own": 0.9,
+"neighbours": [
+0.51,
+0.46
+],
+"pass": true
+},
+{
+"line": 77,
+"banidb_verse_id": 88,
+"own": 0.98,
+"neighbours": [
+0.47,
+0.31
+],
+"pass": true
+},
+{
+"line": 78,
+"banidb_verse_id": 89,
+"own": 0.92,
+"neighbours": [
+0.43,
+0.52
+],
+"pass": true
+},
+{
+"line": 79,
+"banidb_verse_id": 90,
+"own": 0.9,
+"neighbours": [
+0.45,
+0.51
+],
+"pass": true
+},
+{
+"line": 80,
+"banidb_verse_id": 91,
+"own": 0.84,
+"neighbours": [
+0.51,
+0.48
+],
+"pass": true
+},
+{
+"line": 81,
+"banidb_verse_id": 92,
+"own": 0.82,
+"neighbours": [
+0.54,
+0.59
+],
+"pass": true
+},
+{
+"line": 82,
+"banidb_verse_id": 93,
+"own": 0.84,
+"neighbours": [
+0.55,
+0.47
+],
+"pass": true
+},
+{
+"line": 83,
+"banidb_verse_id": 94,
+"own": 0.97,
+"neighbours": [
+0.47,
+0.32
+],
+"pass": true
+},
+{
+"line": 84,
+"banidb_verse_id": 95,
+"own": 0.92,
+"neighbours": [
+0.43,
+0.46
+],
+"pass": true
+},
+{
+"line": 85,
+"banidb_verse_id": 96,
+"own": 0.96,
+"neighbours": [
+0.36,
+0.47
+],
+"pass": true
+},
+{
+"line": 86,
+"banidb_verse_id": 97,
+"own": 0.81,
+"neighbours": [
+0.36,
+0.34
+],
+"pass": true
+},
+{
+"line": 87,
+"banidb_verse_id": 98,
+"own": 0.94,
+"neighbours": [
+0.4,
+0.41
+],
+"pass": true
+},
+{
+"line": 88,
+"banidb_verse_id": 99,
+"own": 0.89,
+"neighbours": [
+0.44,
+0.37
+],
+"pass": true
+},
+{
+"line": 89,
+"banidb_verse_id": 100,
+"own": 0.97,
+"neighbours": [
+0.44,
+0.48
+],
+"pass": true
+},
+{
+"line": 90,
+"banidb_verse_id": 101,
+"own": 0.9,
+"neighbours": [
+0.51,
+0.43
+],
+"pass": true
+},
+{
+"line": 91,
+"banidb_verse_id": 102,
+"own": 0.8,
+"neighbours": [
+0.28,
+0.45
+],
+"pass": true
+},
+{
+"line": 92,
+"banidb_verse_id": 103,
+"own": 0.85,
+"neighbours": [
+0.47,
+0.4
+],
+"pass": true
+},
+{
+"line": 93,
+"banidb_verse_id": 104,
+"own": 0.85,
+"neighbours": [
+0.48,
+0.56
+],
+"pass": true
+},
+{
+"line": 94,
+"banidb_verse_id": 105,
+"own": 0.87,
+"neighbours": [
+0.58,
+0.43
+],
+"pass": true
+},
+{
+"line": 95,
+"banidb_verse_id": 106,
+"own": 0.92,
+"neighbours": [
+0.42,
+0.43
+],
+"pass": true
+},
+{
+"line": 96,
+"banidb_verse_id": 107,
+"own": 0.98,
+"neighbours": [
+0.49,
+0.41
+],
+"pass": true
+},
+{
+"line": 97,
+"banidb_verse_id": 108,
+"own": 0.91,
+"neighbours": [
+0.43,
+0.47
+],
+"pass": true
+},
+{
+"line": 98,
+"banidb_verse_id": 109,
+"own": 0.8,
+"neighbours": [
+0.44,
+0.45
+],
+"pass": true
+},
+{
+"line": 99,
+"banidb_verse_id": 110,
+"own": 0.94,
+"neighbours": [
+0.46,
+0.5
+],
+"pass": true
+},
+{
+"line": 100,
+"banidb_verse_id": 111,
+"own": 0.89,
+"neighbours": [
+0.47,
+0.38
+],
+"pass": true
+},
+{
+"line": 101,
+"banidb_verse_id": 112,
+"own": 0.83,
+"neighbours": [
+0.45,
+0.41
+],
+"pass": true
+},
+{
+"line": 102,
+"banidb_verse_id": 113,
+"own": 0.87,
+"neighbours": [
+0.52,
+0.33
+],
+"pass": true
+},
+{
+"line": 103,
+"banidb_verse_id": 114,
+"own": 0.86,
+"neighbours": [
+0.41,
+0.67
+],
+"pass": true
+},
+{
+"line": 104,
+"banidb_verse_id": 115,
+"own": 0.9,
+"neighbours": [
+0.64,
+0.52
+],
+"pass": true
+},
+{
+"line": 105,
+"banidb_verse_id": 116,
+"own": 0.91,
+"neighbours": [
+0.54,
+0.51
+],
+"pass": true
+},
+{
+"line": 106,
+"banidb_verse_id": 117,
+"own": 0.89,
+"neighbours": [
+0.48,
+0.44
+],
+"pass": true
+},
+{
+"line": 107,
+"banidb_verse_id": 118,
+"own": 0.92,
+"neighbours": [
+0.47,
+0.44
+],
+"pass": true
+},
+{
+"line": 108,
+"banidb_verse_id": 119,
+"own": 0.76,
+"neighbours": [
+0.52,
+0.36
+],
+"pass": true
+},
+{
+"line": 109,
+"banidb_verse_id": 120,
+"own": 0.97,
+"neighbours": [
+0.22,
+0.5
+],
+"pass": true
+},
+{
+"line": 110,
+"banidb_verse_id": 121,
+"own": 0.89,
+"neighbours": [
+0.55,
+0.68
+],
+"pass": true
+},
+{
+"line": 111,
+"banidb_verse_id": 122,
+"own": 0.93,
+"neighbours": [
+0.74,
+0.52
+],
+"pass": true
+},
+{
+"line": 112,
+"banidb_verse_id": 123,
+"own": 0.78,
+"neighbours": [
+0.45,
+0.43
+],
+"pass": true
+},
+{
+"line": 113,
+"banidb_verse_id": 124,
+"own": 0.73,
+"neighbours": [
+0.37,
+0.5
+],
+"pass": true
+},
+{
+"line": 114,
+"banidb_verse_id": 125,
+"own": 0.9,
+"neighbours": [
+0.47,
+0.31
+],
+"pass": true
+},
+{
+"line": 115,
+"banidb_verse_id": 126,
+"own": 0.92,
+"neighbours": [
+0.43,
+0.38
+],
+"pass": true
+},
+{
+"line": 116,
+"banidb_verse_id": 127,
+"own": 0.94,
+"neighbours": [
+0.36,
+0.24
+],
+"pass": true
+},
+{
+"line": 117,
+"banidb_verse_id": 128,
+"own": 0.87,
+"neighbours": [
+0.25,
+0.42
+],
+"pass": true
+},
+{
+"line": 118,
+"banidb_verse_id": 129,
+"own": 0.8,
+"neighbours": [
+0.41,
+0.51
+],
+"pass": true
+},
+{
+"line": 119,
+"banidb_verse_id": 130,
+"own": 0.85,
+"neighbours": [
+0.51,
+0.46
+],
+"pass": true
+},
+{
+"line": 120,
+"banidb_verse_id": 131,
+"own": 0.8,
+"neighbours": [
+0.38,
+0.14
+],
+"pass": true
+},
+{
+"line": 121,
+"banidb_verse_id": 132,
+"own": 0.98,
+"neighbours": [
+0.42,
+0.35
+],
+"pass": true
+},
+{
+"line": 122,
+"banidb_verse_id": 133,
+"own": 0.73,
+"neighbours": [
+0.18,
+0.38
+],
+"pass": true
+},
+{
+"line": 123,
+"banidb_verse_id": 134,
+"own": 0.89,
+"neighbours": [
+0.48,
+0.63
+],
+"pass": true
+},
+{
+"line": 124,
+"banidb_verse_id": 135,
+"own": 0.76,
+"neighbours": [
+0.65,
+0.23
+],
+"pass": true
+},
+{
+"line": 125,
+"banidb_verse_id": 136,
+"own": 0.83,
+"neighbours": [
+0.29,
+0.47
+],
+"pass": true
+},
+{
+"line": 126,
+"banidb_verse_id": 137,
+"own": 0.9,
+"neighbours": [
+0.39,
+0.51
+],
+"pass": true
+},
+{
+"line": 127,
+"banidb_verse_id": 138,
+"own": 0.78,
+"neighbours": [
+0.48,
+0.43
+],
+"pass": true
+},
+{
+"line": 128,
+"banidb_verse_id": 139,
+"own": 0.75,
+"neighbours": [
+0.36,
+0.41
+],
+"pass": true
+},
+{
+"line": 129,
+"banidb_verse_id": 140,
+"own": 0.88,
+"neighbours": [
+0.07,
+0.28
+],
+"pass": true
+},
+{
+"line": 130,
+"banidb_verse_id": 141,
+"own": 0.88,
+"neighbours": [
+0.57,
+0.41
+],
+"pass": true
+},
+{
+"line": 131,
+"banidb_verse_id": 142,
+"own": 0.96,
+"neighbours": [
+0.18,
+0.48
+],
+"pass": true
+},
+{
+"line": 132,
+"banidb_verse_id": 143,
+"own": 0.93,
+"neighbours": [
+0.4,
+0.27
+],
+"pass": true
+},
+{
+"line": 133,
+"banidb_verse_id": 144,
+"own": 1.0,
+"neighbours": [
+0.47,
+0.7
+],
+"pass": true
+},
+{
+"line": 134,
+"banidb_verse_id": 145,
+"own": 0.97,
+"neighbours": [
+0.59,
+0.49
+],
+"pass": true
+},
+{
+"line": 135,
+"banidb_verse_id": 146,
+"own": 0.98,
+"neighbours": [
+0.47,
+0.52
+],
+"pass": true
+},
+{
+"line": 136,
+"banidb_verse_id": 147,
+"own": 0.94,
+"neighbours": [
+0.55,
+0.52
+],
+"pass": true
+},
+{
+"line": 137,
+"banidb_verse_id": 148,
+"own": 1.0,
+"neighbours": [
+0.46,
+0.48
+],
+"pass": true
+},
+{
+"line": 138,
+"banidb_verse_id": 149,
+"own": 1.0,
+"neighbours": [
+0.55,
+0.58
+],
+"pass": true
+},
+{
+"line": 139,
+"banidb_verse_id": 150,
+"own": 0.94,
+"neighbours": [
+0.62,
+0.53
+],
+"pass": true
+},
+{
+"line": 140,
+"banidb_verse_id": 151,
+"own": 0.97,
+"neighbours": [
+0.53,
+0.45
+],
+"pass": true
+},
+{
+"line": 141,
+"banidb_verse_id": 152,
+"own": 0.94,
+"neighbours": [
+0.32,
+0.37
+],
+"pass": true
+},
+{
+"line": 142,
+"banidb_verse_id": 153,
+"own": 0.81,
+"neighbours": [
+0.5,
+0.38
+],
+"pass": true
+},
+{
+"line": 143,
+"banidb_verse_id": 154,
+"own": 0.94,
+"neighbours": [
+0.16,
+0.47
+],
+"pass": true
+},
+{
+"line": 144,
+"banidb_verse_id": 155,
+"own": 0.93,
+"neighbours": [
+0.4,
+0.24
+],
+"pass": true
+},
+{
+"line": 145,
+"banidb_verse_id": 156,
+"own": 0.98,
+"neighbours": [
+0.44,
+0.64
+],
+"pass": true
+},
+{
+"line": 146,
+"banidb_verse_id": 157,
+"own": 0.92,
+"neighbours": [
+0.57,
+0.63
+],
+"pass": true
+},
+{
+"line": 147,
+"banidb_verse_id": 158,
+"own": 0.92,
+"neighbours": [
+0.65,
+0.53
+],
+"pass": true
+},
+{
+"line": 148,
+"banidb_verse_id": 159,
+"own": 0.96,
+"neighbours": [
+0.44,
+0.5
+],
+"pass": true
+},
+{
+"line": 149,
+"banidb_verse_id": 160,
+"own": 0.93,
+"neighbours": [
+0.57,
+0.52
+],
+"pass": true
+},
+{
+"line": 150,
+"banidb_verse_id": 161,
+"own": 0.83,
+"neighbours": [
+0.46,
+0.44
+],
+"pass": true
+},
+{
+"line": 151,
+"banidb_verse_id": 162,
+"own": 0.87,
+"neighbours": [
+0.44,
+0.48
+],
+"pass": true
+},
+{
+"line": 152,
+"banidb_verse_id": 163,
+"own": 0.88,
+"neighbours": [
+0.35,
+0.35
+],
+"pass": true
+},
+{
+"line": 153,
+"banidb_verse_id": 164,
+"own": 0.87,
+"neighbours": [
+0.52,
+0.41
+],
+"pass": true
+},
+{
+"line": 154,
+"banidb_verse_id": 165,
+"own": 0.88,
+"neighbours": [
+0.47,
+0.39
+],
+"pass": true
+},
+{
+"line": 155,
+"banidb_verse_id": 166,
+"own": 0.96,
+"neighbours": [
+0.18,
+0.48
+],
+"pass": true
+},
+{
+"line": 156,
+"banidb_verse_id": 167,
+"own": 0.93,
+"neighbours": [
+0.4,
+0.27
+],
+"pass": true
+},
+{
+"line": 157,
+"banidb_verse_id": 168,
+"own": 1.0,
+"neighbours": [
+0.47,
+0.63
+],
+"pass": true
+},
+{
+"line": 158,
+"banidb_verse_id": 169,
+"own": 0.87,
+"neighbours": [
+0.54,
+0.45
+],
+"pass": true
+},
+{
+"line": 159,
+"banidb_verse_id": 170,
+"own": 0.93,
+"neighbours": [
+0.46,
+0.43
+],
+"pass": true
+},
+{
+"line": 160,
+"banidb_verse_id": 171,
+"own": 0.92,
+"neighbours": [
+0.42,
+0.43
+],
+"pass": true
+},
+{
+"line": 161,
+"banidb_verse_id": 172,
+"own": 0.94,
+"neighbours": [
+0.44,
+0.51
+],
+"pass": true
+},
+{
+"line": 162,
+"banidb_verse_id": 173,
+"own": 0.98,
+"neighbours": [
+0.52,
+0.57
+],
+"pass": true
+},
+{
+"line": 163,
+"banidb_verse_id": 174,
+"own": 0.91,
+"neighbours": [
+0.49,
+0.27
+],
+"pass": true
+},
+{
+"line": 164,
+"banidb_verse_id": 175,
+"own": 0.86,
+"neighbours": [
+0.24,
+0.46
+],
+"pass": true
+},
+{
+"line": 165,
+"banidb_verse_id": 176,
+"own": 0.73,
+"neighbours": [
+0.42,
+0.49
+],
+"pass": true
+},
+{
+"line": 166,
+"banidb_verse_id": 177,
+"own": 0.83,
+"neighbours": [
+0.43,
+0.37
+],
+"pass": true
+},
+{
+"line": 167,
+"banidb_verse_id": 178,
+"own": 0.89,
+"neighbours": [
+0.47,
+0.45
+],
+"pass": true
+},
+{
+"line": 168,
+"banidb_verse_id": 179,
+"own": 0.88,
+"neighbours": [
+0.31,
+0.28
+],
+"pass": true
+},
+{
+"line": 169,
+"banidb_verse_id": 180,
+"own": 0.81,
+"neighbours": [
+0.55,
+0.39
+],
+"pass": true
+},
+{
+"line": 170,
+"banidb_verse_id": 181,
+"own": 0.78,
+"neighbours": [
+0.11,
+0.36
+],
+"pass": true
+},
+{
+"line": 171,
+"banidb_verse_id": 182,
+"own": 0.93,
+"neighbours": [
+0.4,
+0.28
+],
+"pass": true
+},
+{
+"line": 172,
+"banidb_verse_id": 183,
+"own": 0.94,
+"neighbours": [
+0.46,
+0.47
+],
+"pass": true
+},
+{
+"line": 173,
+"banidb_verse_id": 184,
+"own": 0.72,
+"neighbours": [
+0.37,
+0.39
+],
+"pass": true
+},
+{
+"line": 174,
+"banidb_verse_id": 185,
+"own": 0.91,
+"neighbours": [
+0.38,
+0.39
+],
+"pass": true
+},
+{
+"line": 175,
+"banidb_verse_id": 186,
+"own": 0.91,
+"neighbours": [
+0.32,
+0.31
+],
+"pass": true
+},
+{
+"line": 176,
+"banidb_verse_id": 187,
+"own": 0.92,
+"neighbours": [
+0.22,
+0.49
+],
+"pass": true
+},
+{
+"line": 177,
+"banidb_verse_id": 188,
+"own": 0.89,
+"neighbours": [
+0.46,
+0.35
+],
+"pass": true
+},
+{
+"line": 178,
+"banidb_verse_id": 189,
+"own": 0.94,
+"neighbours": [
+0.43,
+0.4
+],
+"pass": true
+},
+{
+"line": 179,
+"banidb_verse_id": 190,
+"own": 0.96,
+"neighbours": [
+0.17,
+0.15
+],
+"pass": true
+},
+{
+"line": 180,
+"banidb_verse_id": 191,
+"own": 0.83,
+"neighbours": [
+0.41,
+0.52
+],
+"pass": true
+},
+{
+"line": 181,
+"banidb_verse_id": 192,
+"own": 0.87,
+"neighbours": [
+0.33,
+0.3
+],
+"pass": true
+},
+{
+"line": 182,
+"banidb_verse_id": 193,
+"own": 0.98,
+"neighbours": [
+0.39,
+0.36
+],
+"pass": true
+},
+{
+"line": 183,
+"banidb_verse_id": 194,
+"own": 0.94,
+"neighbours": [
+0.34,
+0.4
+],
+"pass": true
+},
+{
+"line": 184,
+"banidb_verse_id": 195,
+"own": 0.97,
+"neighbours": [
+0.28,
+0.43
+],
+"pass": true
+},
+{
+"line": 185,
+"banidb_verse_id": 196,
+"own": 0.93,
+"neighbours": [
+0.41,
+0.48
+],
+"pass": true
+},
+{
+"line": 186,
+"banidb_verse_id": 197,
+"own": 0.85,
+"neighbours": [
+0.33,
+0.41
+],
+"pass": true
+},
+{
+"line": 187,
+"banidb_verse_id": 198,
+"own": 0.86,
+"neighbours": [
+0.36,
+0.26
+],
+"pass": true
+},
+{
+"line": 188,
+"banidb_verse_id": 199,
+"own": 0.9,
+"neighbours": [
+0.34,
+0.47
+],
+"pass": true
+},
+{
+"line": 189,
+"banidb_verse_id": 200,
+"own": 0.97,
+"neighbours": [
+0.46,
+0.38
+],
+"pass": true
+},
+{
+"line": 190,
+"banidb_verse_id": 201,
+"own": 0.91,
+"neighbours": [
+0.0,
+0.39
+],
+"pass": true
+},
+{
+"line": 191,
+"banidb_verse_id": 202,
+"own": 0.96,
+"neighbours": [
+0.58,
+0.36
+],
+"pass": true
+},
+{
+"line": 192,
+"banidb_verse_id": 203,
+"own": 0.85,
+"neighbours": [
+0.32,
+0.59
+],
+"pass": true
+},
+{
+"line": 193,
+"banidb_verse_id": 204,
+"own": 0.96,
+"neighbours": [
+0.61,
+0.31
+],
+"pass": true
+},
+{
+"line": 194,
+"banidb_verse_id": 205,
+"own": 0.94,
+"neighbours": [
+0.36,
+0.44
+],
+"pass": true
+},
+{
+"line": 195,
+"banidb_verse_id": 206,
+"own": 0.92,
+"neighbours": [
+0.37,
+0.44
+],
+"pass": true
+},
+{
+"line": 196,
+"banidb_verse_id": 207,
+"own": 0.98,
+"neighbours": [
+0.43,
+0.43
+],
+"pass": true
+},
+{
+"line": 197,
+"banidb_verse_id": 208,
+"own": 0.93,
+"neighbours": [
+0.49,
+0.36
+],
+"pass": true
+},
+{
+"line": 198,
+"banidb_verse_id": 209,
+"own": 0.97,
+"neighbours": [
+0.37,
+0.45
+],
+"pass": true
+},
+{
+"line": 199,
+"banidb_verse_id": 210,
+"own": 0.81,
+"neighbours": [
+0.33,
+0.15
+],
+"pass": true
+},
+{
+"line": 200,
+"banidb_verse_id": 211,
+"own": 1.0,
+"neighbours": [
+0.47,
+0.4
+],
+"pass": true
+},
+{
+"line": 201,
+"banidb_verse_id": 212,
+"own": 0.91,
+"neighbours": [
+0.24,
+0.45
+],
+"pass": true
+},
+{
+"line": 202,
+"banidb_verse_id": 213,
+"own": 0.83,
+"neighbours": [
+0.42,
+0.35
+],
+"pass": true
+},
+{
+"line": 203,
+"banidb_verse_id": 214,
+"own": 0.85,
+"neighbours": [
+0.4,
+0.31
+],
+"pass": true
+},
+{
+"line": 204,
+"banidb_verse_id": 215,
+"own": 0.92,
+"neighbours": [
+0.42,
+0.42
+],
+"pass": true
+},
+{
+"line": 205,
+"banidb_verse_id": 216,
+"own": 0.96,
+"neighbours": [
+0.4,
+0.51
+],
+"pass": true
+},
+{
+"line": 206,
+"banidb_verse_id": 217,
+"own": 0.82,
+"neighbours": [
+0.36,
+0.35
+],
+"pass": true
+},
+{
+"line": 207,
+"banidb_verse_id": 218,
+"own": 0.81,
+"neighbours": [
+0.38,
+0.37
+],
+"pass": true
+},
+{
+"line": 208,
+"banidb_verse_id": 219,
+"own": 0.79,
+"neighbours": [
+0.36,
+0.25
+],
+"pass": true
+},
+{
+"line": 209,
+"banidb_verse_id": 220,
+"own": 0.83,
+"neighbours": [
+0.41,
+0.65
+],
+"pass": true
+},
+{
+"line": 210,
+"banidb_verse_id": 221,
+"own": 0.94,
+"neighbours": [
+0.7,
+0.71
+],
+"pass": true
+},
+{
+"line": 211,
+"banidb_verse_id": 222,
+"own": 0.89,
+"neighbours": [
+0.64,
+0.62
+],
+"pass": true
+},
+{
+"line": 212,
+"banidb_verse_id": 223,
+"own": 0.81,
+"neighbours": [
+0.43,
+0.66
+],
+"pass": true
+},
+{
+"line": 213,
+"banidb_verse_id": 224,
+"own": 1.0,
+"neighbours": [
+0.77,
+0.78
+],
+"pass": true
+},
+{
+"line": 214,
+"banidb_verse_id": 225,
+"own": 0.89,
+"neighbours": [
+0.74,
+0.52
+],
+"pass": true
+},
+{
+"line": 215,
+"banidb_verse_id": 226,
+"own": 0.88,
+"neighbours": [
+0.41,
+0.36
+],
+"pass": true
+},
+{
+"line": 216,
+"banidb_verse_id": 227,
+"own": 0.96,
+"neighbours": [
+0.47,
+0.49
+],
+"pass": true
+},
+{
+"line": 217,
+"banidb_verse_id": 228,
+"own": 0.85,
+"neighbours": [
+0.52,
+0.51
+],
+"pass": true
+},
+{
+"line": 218,
+"banidb_verse_id": 229,
+"own": 0.87,
+"neighbours": [
+0.27,
+0.28
+],
+"pass": true
+},
+{
+"line": 219,
+"banidb_verse_id": 230,
+"own": 0.95,
+"neighbours": [
+0.58,
+0.35
+],
+"pass": true
+},
+{
+"line": 220,
+"banidb_verse_id": 231,
+"own": 0.96,
+"neighbours": [
+0.46,
+0.39
+],
+"pass": true
+},
+{
+"line": 221,
+"banidb_verse_id": 232,
+"own": 0.74,
+"neighbours": [
+0.32,
+0.42
+],
+"pass": true
+},
+{
+"line": 222,
+"banidb_verse_id": 233,
+"own": 0.83,
+"neighbours": [
+0.41,
+0.39
+],
+"pass": true
+},
+{
+"line": 223,
+"banidb_verse_id": 234,
+"own": 0.89,
+"neighbours": [
+0.39,
+0.37
+],
+"pass": true
+},
+{
+"line": 224,
+"banidb_verse_id": 235,
+"own": 0.92,
+"neighbours": [
+0.32,
+0.47
+],
+"pass": true
+},
+{
+"line": 225,
+"banidb_verse_id": 236,
+"own": 0.92,
+"neighbours": [
+0.35,
+0.37
+],
+"pass": true
+},
+{
+"line": 226,
+"banidb_verse_id": 237,
+"own": 0.78,
+"neighbours": [
+0.41,
+0.17
+],
+"pass": true
+},
+{
+"line": 227,
+"banidb_verse_id": 238,
+"own": 0.81,
+"neighbours": [
+0.27,
+0.47
+],
+"pass": true
+},
+{
+"line": 228,
+"banidb_verse_id": 239,
+"own": 0.87,
+"neighbours": [
+0.45,
+0.48
+],
+"pass": true
+},
+{
+"line": 229,
+"banidb_verse_id": 240,
+"own": 0.8,
+"neighbours": [
+0.58,
+0.45
+],
+"pass": true
+},
+{
+"line": 230,
+"banidb_verse_id": 241,
+"own": 0.94,
+"neighbours": [
+0.42,
+0.51
+],
+"pass": true
+},
+{
+"line": 231,
+"banidb_verse_id": 242,
+"own": 0.89,
+"neighbours": [
+0.54,
+0.47
+],
+"pass": true
+},
+{
+"line": 232,
+"banidb_verse_id": 243,
+"own": 0.94,
+"neighbours": [
+0.48,
+0.34
+],
+"pass": true
+},
+{
+"line": 233,
+"banidb_verse_id": 244,
+"own": 0.82,
+"neighbours": [
+0.36,
+0.36
+],
+"pass": true
+},
+{
+"line": 234,
+"banidb_verse_id": 245,
+"own": 0.76,
+"neighbours": [
+0.08,
+0.28
+],
+"pass": true
+},
+{
+"line": 235,
+"banidb_verse_id": 246,
+"own": 0.95,
+"neighbours": [
+0.51,
+0.48
+],
+"pass": true
+},
+{
+"line": 236,
+"banidb_verse_id": 247,
+"own": 0.95,
+"neighbours": [
+0.41,
+0.39
+],
+"pass": true
+},
+{
+"line": 237,
+"banidb_verse_id": 248,
+"own": 0.81,
+"neighbours": [
+0.25,
+0.29
+],
+"pass": true
+},
+{
+"line": 238,
+"banidb_verse_id": 249,
+"own": 0.87,
+"neighbours": [
+0.47,
+0.39
+],
+"pass": true
+},
+{
+"line": 239,
+"banidb_verse_id": 250,
+"own": 0.6,
+"neighbours": [
+0.44,
+0.45
+],
+"pass": true
+},
+{
+"line": 240,
+"banidb_verse_id": 251,
+"own": 0.82,
+"neighbours": [
+0.0,
+0.41
+],
+"pass": true
+},
+{
+"line": 241,
+"banidb_verse_id": 252,
+"own": 0.86,
+"neighbours": [
+0.56,
+0.24
+],
+"pass": true
+},
+{
+"line": 242,
+"banidb_verse_id": 253,
+"own": 1.0,
+"neighbours": [
+0.37,
+0.65
+],
+"pass": true
+},
+{
+"line": 243,
+"banidb_verse_id": 254,
+"own": 0.97,
+"neighbours": [
+0.55,
+0.59
+],
+"pass": true
+},
+{
+"line": 244,
+"banidb_verse_id": 255,
+"own": 0.95,
+"neighbours": [
+0.62,
+0.68
+],
+"pass": true
+},
+{
+"line": 245,
+"banidb_verse_id": 256,
+"own": 0.87,
+"neighbours": [
+0.64,
+0.56
+],
+"pass": true
+},
+{
+"line": 246,
+"banidb_verse_id": 257,
+"own": 0.98,
+"neighbours": [
+0.64,
+0.64
+],
+"pass": true
+},
+{
+"line": 247,
+"banidb_verse_id": 258,
+"own": 0.98,
+"neighbours": [
+0.64,
+0.58
+],
+"pass": true
+},
+{
+"line": 248,
+"banidb_verse_id": 259,
+"own": 0.94,
+"neighbours": [
+0.48,
+0.59
+],
+"pass": true
+},
+{
+"line": 249,
+"banidb_verse_id": 260,
+"own": 0.96,
+"neighbours": [
+0.67,
+0.54
+],
+"pass": true
+},
+{
+"line": 250,
+"banidb_verse_id": 261,
+"own": 0.9,
+"neighbours": [
+0.54,
+0.35
+],
+"pass": true
+},
+{
+"line": 251,
+"banidb_verse_id": 262,
+"own": 0.94,
+"neighbours": [
+0.48,
+0.32
+],
+"pass": true
+},
+{
+"line": 252,
+"banidb_verse_id": 263,
+"own": 0.98,
+"neighbours": [
+0.29,
+0.5
+],
+"pass": true
+},
+{
+"line": 253,
+"banidb_verse_id": 264,
+"own": 0.92,
+"neighbours": [
+0.41,
+0.53
+],
+"pass": true
+},
+{
+"line": 254,
+"banidb_verse_id": 265,
+"own": 0.82,
+"neighbours": [
+0.57,
+0.46
+],
+"pass": true
+},
+{
+"line": 255,
+"banidb_verse_id": 266,
+"own": 0.85,
+"neighbours": [
+0.5,
+0.39
+],
+"pass": true
+},
+{
+"line": 256,
+"banidb_verse_id": 267,
+"own": 0.81,
+"neighbours": [
+0.42,
+0.41
+],
+"pass": true
+},
+{
+"line": 257,
+"banidb_verse_id": 268,
+"own": 0.95,
+"neighbours": [
+0.55,
+0.46
+],
+"pass": true
+},
+{
+"line": 258,
+"banidb_verse_id": 269,
+"own": 0.63,
+"neighbours": [
+0.25,
+0.34
+],
+"pass": true
+},
+{
+"line": 259,
+"banidb_verse_id": 270,
+"own": 0.81,
+"neighbours": [
+0.41,
+0.38
+],
+"pass": true
+},
+{
+"line": 260,
+"banidb_verse_id": 271,
+"own": 0.84,
+"neighbours": [
+0.41,
+0.54
+],
+"pass": true
+},
+{
+"line": 261,
+"banidb_verse_id": 272,
+"own": 0.78,
+"neighbours": [
+0.48,
+0.34
+],
+"pass": true
+},
+{
+"line": 262,
+"banidb_verse_id": 273,
+"own": 0.93,
+"neighbours": [
+0.52,
+0.45
+],
+"pass": true
+},
+{
+"line": 263,
+"banidb_verse_id": 274,
+"own": 0.69,
+"neighbours": [
+0.27,
+0.26
+],
+"pass": true
+},
+{
+"line": 264,
+"banidb_verse_id": 275,
+"own": 0.96,
+"neighbours": [
+0.28,
+0.41
+],
+"pass": true
+},
+{
+"line": 265,
+"banidb_verse_id": 276,
+"own": 0.92,
+"neighbours": [
+0.41,
+0.29
+],
+"pass": true
+},
+{
+"line": 266,
+"banidb_verse_id": 277,
+"own": 0.84,
+"neighbours": [
+0.31,
+0.43
+],
+"pass": true
+},
+{
+"line": 267,
+"banidb_verse_id": 278,
+"own": 0.95,
+"neighbours": [
+0.36,
+0.44
+],
+"pass": true
+},
+{
+"line": 268,
+"banidb_verse_id": 279,
+"own": 0.9,
+"neighbours": [
+0.07,
+0.39
+],
+"pass": true
+},
+{
+"line": 269,
+"banidb_verse_id": 280,
+"own": 0.93,
+"neighbours": [
+0.45,
+0.56
+],
+"pass": true
+},
+{
+"line": 270,
+"banidb_verse_id": 281,
+"own": 0.91,
+"neighbours": [
+0.57,
+0.47
+],
+"pass": true
+},
+{
+"line": 271,
+"banidb_verse_id": 282,
+"own": 0.92,
+"neighbours": [
+0.29,
+0.38
+],
+"pass": true
+},
+{
+"line": 272,
+"banidb_verse_id": 283,
+"own": 0.93,
+"neighbours": [
+0.5,
+0.37
+],
+"pass": true
+},
+{
+"line": 273,
+"banidb_verse_id": 284,
+"own": 0.95,
+"neighbours": [
+0.47,
+0.52
+],
+"pass": true
+},
+{
+"line": 274,
+"banidb_verse_id": 285,
+"own": 0.91,
+"neighbours": [
+0.5,
+0.48
+],
+"pass": true
+},
+{
+"line": 275,
+"banidb_verse_id": 286,
+"own": 0.96,
+"neighbours": [
+0.5,
+0.49
+],
+"pass": true
+},
+{
+"line": 276,
+"banidb_verse_id": 287,
+"own": 0.96,
+"neighbours": [
+0.48,
+0.47
+],
+"pass": true
+},
+{
+"line": 277,
+"banidb_verse_id": 288,
+"own": 0.97,
+"neighbours": [
+0.42,
+0.44
+],
+"pass": true
+},
+{
+"line": 278,
+"banidb_verse_id": 289,
+"own": 0.93,
+"neighbours": [
+0.44,
+0.44
+],
+"pass": true
+},
+{
+"line": 279,
+"banidb_verse_id": 290,
+"own": 0.98,
+"neighbours": [
+0.5,
+0.4
+],
+"pass": true
+},
+{
+"line": 280,
+"banidb_verse_id": 291,
+"own": 0.82,
+"neighbours": [
+0.42,
+0.53
+],
+"pass": true
+},
+{
+"line": 281,
+"banidb_verse_id": 292,
+"own": 0.87,
+"neighbours": [
+0.48,
+0.38
+],
+"pass": true
+},
+{
+"line": 282,
+"banidb_verse_id": 293,
+"own": 0.81,
+"neighbours": [
+0.28,
+0.32
+],
+"pass": true
+},
+{
+"line": 283,
+"banidb_verse_id": 294,
+"own": 0.92,
+"neighbours": [
+0.38,
+0.22
+],
+"pass": true
+},
+{
+"line": 284,
+"banidb_verse_id": 295,
+"own": 1.0,
+"neighbours": [
+0.39,
+0.52
+],
+"pass": true
+},
+{
+"line": 285,
+"banidb_verse_id": 296,
+"own": 0.89,
+"neighbours": [
+0.44,
+0.44
+],
+"pass": true
+},
+{
+"line": 286,
+"banidb_verse_id": 297,
+"own": 0.94,
+"neighbours": [
+0.38,
+0.36
+],
+"pass": true
+},
+{
+"line": 287,
+"banidb_verse_id": 298,
+"own": 0.84,
+"neighbours": [
+0.42,
+0.33
+],
+"pass": true
+},
+{
+"line": 288,
+"banidb_verse_id": 299,
+"own": 0.97,
+"neighbours": [
+0.36,
+0.63
+],
+"pass": true
+},
+{
+"line": 289,
+"banidb_verse_id": 300,
+"own": 0.88,
+"neighbours": [
+0.53,
+0.44
+],
+"pass": true
+},
+{
+"line": 290,
+"banidb_verse_id": 301,
+"own": 0.92,
+"neighbours": [
+0.43,
+0.37
+],
+"pass": true
+},
+{
+"line": 291,
+"banidb_verse_id": 302,
+"own": 0.96,
+"neighbours": [
+0.47,
+0.42
+],
+"pass": true
+},
+{
+"line": 292,
+"banidb_verse_id": 303,
+"own": 1.0,
+"neighbours": [
+0.43,
+0.0
+],
+"pass": true
+},
+{
+"line": 293,
+"banidb_verse_id": 304,
+"own": 0.68,
+"neighbours": [
+0.33,
+0.38
+],
+"pass": true
+},
+{
+"line": 294,
+"banidb_verse_id": 305,
+"own": 0.92,
+"neighbours": [
+0.0,
+0.4
+],
+"pass": true
+},
+{
+"line": 295,
+"banidb_verse_id": 306,
+"own": 0.96,
+"neighbours": [
+0.28,
+0.36
+],
+"pass": true
+},
+{
+"line": 296,
+"banidb_verse_id": 307,
+"own": 0.94,
+"neighbours": [
+0.44,
+0.34
+],
+"pass": true
+},
+{
+"line": 297,
+"banidb_verse_id": 308,
+"own": 0.82,
+"neighbours": [
+0.18,
+0.0
+],
+"pass": true
+},
+{
+"line": 298,
+"banidb_verse_id": 309,
+"own": 0.86,
+"neighbours": [
+0.3,
+0.43
+],
+"pass": true
+},
+{
+"line": 299,
+"banidb_verse_id": 310,
+"own": 0.89,
+"neighbours": [
+0.0,
+0.34
+],
+"pass": true
+},
+{
+"line": 300,
+"banidb_verse_id": 311,
+"own": 0.98,
+"neighbours": [
+0.37,
+0.32
+],
+"pass": true
+},
+{
+"line": 301,
+"banidb_verse_id": 312,
+"own": 0.96,
+"neighbours": [
+0.38,
+0.41
+],
+"pass": true
+},
+{
+"line": 302,
+"banidb_verse_id": 313,
+"own": 0.89,
+"neighbours": [
+0.18,
+0.4
+],
+"pass": true
+},
+{
+"line": 303,
+"banidb_verse_id": 314,
+"own": 0.87,
+"neighbours": [
+0.41,
+0.0
+],
+"pass": true
+},
+{
+"line": 304,
+"banidb_verse_id": 315,
+"own": 0.86,
+"neighbours": [
+0.41,
+0.41
+],
+"pass": true
+},
+{
+"line": 305,
+"banidb_verse_id": 316,
+"own": 0.95,
+"neighbours": [
+0.0,
+0.0
+],
+"pass": true
+},
+{
+"line": 306,
+"banidb_verse_id": 317,
+"own": 0.84,
+"neighbours": [
+0.37,
+0.35
+],
+"pass": true
+},
+{
+"line": 307,
+"banidb_verse_id": 318,
+"own": 0.86,
+"neighbours": [
+0.4,
+0.49
+],
+"pass": true
+},
+{
+"line": 308,
+"banidb_verse_id": 319,
+"own": 0.89,
+"neighbours": [
+0.38,
+0.47
+],
+"pass": true
+},
+{
+"line": 309,
+"banidb_verse_id": 320,
+"own": 0.94,
+"neighbours": [
+0.6,
+0.2
+],
+"pass": true
+},
+{
+"line": 310,
+"banidb_verse_id": 321,
+"own": 0.68,
+"neighbours": [
+0.39,
+0.38
+],
+"pass": true
+},
+{
+"line": 311,
+"banidb_verse_id": 322,
+"own": 0.92,
+"neighbours": [
+0.0,
+0.37
+],
+"pass": true
+},
+{
+"line": 312,
+"banidb_verse_id": 323,
+"own": 0.79,
+"neighbours": [
+0.36,
+0.34
+],
+"pass": true
+},
+{
+"line": 313,
+"banidb_verse_id": 324,
+"own": 0.87,
+"neighbours": [
+0.42,
+0.34
+],
+"pass": true
+},
+{
+"line": 314,
+"banidb_verse_id": 325,
+"own": 0.74,
+"neighbours": [
+0.36,
+0.23
+],
+"pass": true
+},
+{
+"line": 315,
+"banidb_verse_id": 326,
+"own": 0.95,
+"neighbours": [
+0.38,
+0.48
+],
+"pass": true
+},
+{
+"line": 316,
+"banidb_verse_id": 327,
+"own": 0.84,
+"neighbours": [
+0.3,
+0.05
+],
+"pass": true
+},
+{
+"line": 317,
+"banidb_verse_id": 328,
+"own": 0.77,
+"neighbours": [
+0.42,
+0.39
+],
+"pass": true
+},
+{
+"line": 318,
+"banidb_verse_id": 329,
+"own": 0.84,
+"neighbours": [
+0.37,
+0.59
+],
+"pass": true
+},
+{
+"line": 319,
+"banidb_verse_id": 330,
+"own": 0.89,
+"neighbours": [
+0.58,
+0.46
+],
+"pass": true
+},
+{
+"line": 320,
+"banidb_verse_id": 331,
+"own": 1.0,
+"neighbours": [
+0.6,
+0.58
+],
+"pass": true
+},
+{
+"line": 321,
+"banidb_verse_id": 332,
+"own": 0.94,
+"neighbours": [
+0.43,
+0.55
+],
+"pass": true
+},
+{
+"line": 322,
+"banidb_verse_id": 333,
+"own": 0.96,
+"neighbours": [
+0.52,
+0.3
+],
+"pass": true
+},
+{
+"line": 323,
+"banidb_verse_id": 334,
+"own": 0.87,
+"neighbours": [
+0.37,
+0.19
+],
+"pass": true
+},
+{
+"line": 324,
+"banidb_verse_id": 335,
+"own": 1.0,
+"neighbours": [
+0.34,
+0.22
+],
+"pass": true
+},
+{
+"line": 325,
+"banidb_verse_id": 336,
+"own": 0.93,
+"neighbours": [
+0.36,
+0.38
+],
+"pass": true
+},
+{
+"line": 326,
+"banidb_verse_id": 337,
+"own": 0.98,
+"neighbours": [
+0.19,
+0.44
+],
+"pass": true
+},
+{
+"line": 327,
+"banidb_verse_id": 338,
+"own": 0.94,
+"neighbours": [
+0.27,
+0.35
+],
+"pass": true
+},
+{
+"line": 328,
+"banidb_verse_id": 339,
+"own": 0.93,
+"neighbours": [
+0.52,
+0.23
+],
+"pass": true
+},
+{
+"line": 329,
+"banidb_verse_id": 340,
+"own": 1.0,
+"neighbours": [
+0.42,
+0.39
+],
+"pass": true
+},
+{
+"line": 330,
+"banidb_verse_id": 341,
+"own": 0.95,
+"neighbours": [
+0.26,
+0.34
+],
+"pass": true
+},
+{
+"line": 331,
+"banidb_verse_id": 342,
+"own": 0.98,
+"neighbours": [
+0.44,
+0.45
+],
+"pass": true
+},
+{
+"line": 332,
+"banidb_verse_id": 343,
+"own": 0.95,
+"neighbours": [
+0.36,
+0.41
+],
+"pass": true
+},
+{
+"line": 333,
+"banidb_verse_id": 344,
+"own": 0.94,
+"neighbours": [
+0.39,
+0.29
+],
+"pass": true
+},
+{
+"line": 334,
+"banidb_verse_id": 345,
+"own": 0.88,
+"neighbours": [
+0.47,
+0.46
+],
+"pass": true
+},
+{
+"line": 335,
+"banidb_verse_id": 346,
+"own": 0.92,
+"neighbours": [
+0.41,
+0.43
+],
+"pass": true
+},
+{
+"line": 336,
+"banidb_verse_id": 347,
+"own": 0.97,
+"neighbours": [
+0.34,
+0.68
+],
+"pass": true
+},
+{
+"line": 337,
+"banidb_verse_id": 348,
+"own": 0.82,
+"neighbours": [
+0.69,
+0.4
+],
+"pass": true
+},
+{
+"line": 338,
+"banidb_verse_id": 349,
+"own": 0.94,
+"neighbours": [
+0.1,
+0.42
+],
+"pass": true
+},
+{
+"line": 339,
+"banidb_verse_id": 350,
+"own": 0.8,
+"neighbours": [
+0.42,
+0.36
+],
+"pass": true
+},
+{
+"line": 340,
+"banidb_verse_id": 351,
+"own": 0.88,
+"neighbours": [
+0.38,
+0.53
+],
+"pass": true
+},
+{
+"line": 341,
+"banidb_verse_id": 352,
+"own": 0.92,
+"neighbours": [
+0.54,
+0.49
+],
+"pass": true
+},
+{
+"line": 342,
+"banidb_verse_id": 353,
+"own": 0.95,
+"neighbours": [
+0.57,
+0.51
+],
+"pass": true
+},
+{
+"line": 343,
+"banidb_verse_id": 354,
+"own": 0.91,
+"neighbours": [
+0.4,
+0.44
+],
+"pass": true
+},
+{
+"line": 344,
+"banidb_verse_id": 355,
+"own": 0.9,
+"neighbours": [
+0.51,
+0.49
+],
+"pass": true
+},
+{
+"line": 345,
+"banidb_verse_id": 356,
+"own": 0.88,
+"neighbours": [
+0.52,
+0.19
+],
+"pass": true
+},
+{
+"line": 346,
+"banidb_verse_id": 357,
+"own": 0.89,
+"neighbours": [
+0.36,
+0.35
+],
+"pass": true
+},
+{
+"line": 347,
+"banidb_verse_id": 358,
+"own": 0.89,
+"neighbours": [
+0.52,
+0.38
+],
+"pass": true
+},
+{
+"line": 348,
+"banidb_verse_id": 359,
+"own": 0.98,
+"neighbours": [
+0.4,
+0.43
+],
+"pass": true
+},
+{
+"line": 349,
+"banidb_verse_id": 360,
+"own": 0.88,
+"neighbours": [
+0.16,
+0.32
+],
+"pass": true
+},
+{
+"line": 350,
+"banidb_verse_id": 361,
+"own": 0.82,
+"neighbours": [
+0.44,
+0.37
+],
+"pass": true
+},
+{
+"line": 351,
+"banidb_verse_id": 362,
+"own": 0.81,
+"neighbours": [
+0.38,
+0.38
+],
+"pass": true
+},
+{
+"line": 352,
+"banidb_verse_id": 363,
+"own": 0.86,
+"neighbours": [
+0.37,
+0.59
+],
+"pass": true
+},
+{
+"line": 353,
+"banidb_verse_id": 364,
+"own": 0.87,
+"neighbours": [
+0.69,
+0.15
+],
+"pass": true
+},
+{
+"line": 354,
+"banidb_verse_id": 365,
+"own": 0.94,
+"neighbours": [
+0.34,
+0.35
+],
+"pass": true
+},
+{
+"line": 355,
+"banidb_verse_id": 366,
+"own": 0.91,
+"neighbours": [
+0.39,
+0.5
+],
+"pass": true
+},
+{
+"line": 356,
+"banidb_verse_id": 367,
+"own": 0.73,
+"neighbours": [
+0.35,
+0.47
+],
+"pass": true
+},
+{
+"line": 357,
+"banidb_verse_id": 368,
+"own": 0.86,
+"neighbours": [
+0.6,
+0.45
+],
+"pass": true
+},
+{
+"line": 358,
+"banidb_verse_id": 369,
+"own": 0.83,
+"neighbours": [
+0.4,
+0.48
+],
+"pass": true
+},
+{
+"line": 359,
+"banidb_verse_id": 370,
+"own": 0.95,
+"neighbours": [
+0.48,
+0.6
+],
+"pass": true
+},
+{
+"line": 360,
+"banidb_verse_id": 371,
+"own": 0.95,
+"neighbours": [
+0.61,
+0.48
+],
+"pass": true
+},
+{
+"line": 361,
+"banidb_verse_id": 372,
+"own": 0.88,
+"neighbours": [
+0.38,
+0.39
+],
+"pass": true
+},
+{
+"line": 362,
+"banidb_verse_id": 373,
+"own": 0.81,
+"neighbours": [
+0.44,
+0.32
+],
+"pass": true
+},
+{
+"line": 363,
+"banidb_verse_id": 374,
+"own": 0.89,
+"neighbours": [
+0.37,
+0.39
+],
+"pass": true
+},
+{
+"line": 364,
+"banidb_verse_id": 375,
+"own": 0.52,
+"neighbours": [
+0.5,
+0.44
+],
+"pass": false
+},
+{
+"line": 365,
+"banidb_verse_id": 376,
+"own": 0.66,
+"neighbours": [
+0.2,
+0.26
+],
+"pass": true
+},
+{
+"line": 366,
+"banidb_verse_id": 377,
+"own": 0.95,
+"neighbours": [
+0.3,
+0.32
+],
+"pass": true
+},
+{
+"line": 367,
+"banidb_verse_id": 378,
+"own": 0.84,
+"neighbours": [
+0.44,
+0.31
+],
+"pass": true
+},
+{
+"line": 368,
+"banidb_verse_id": 379,
+"own": 0.91,
+"neighbours": [
+0.38,
+0.42
+],
+"pass": true
+},
+{
+"line": 369,
+"banidb_verse_id": 380,
+"own": 0.87,
+"neighbours": [
+0.21,
+0.43
+],
+"pass": true
+},
+{
+"line": 370,
+"banidb_verse_id": 381,
+"own": 0.82,
+"neighbours": [
+0.43,
+0.47
+],
+"pass": true
+},
+{
+"line": 371,
+"banidb_verse_id": 382,
+"own": 0.92,
+"neighbours": [
+0.47,
+0.38
+],
+"pass": true
+},
+{
+"line": 372,
+"banidb_verse_id": 383,
+"own": 0.97,
+"neighbours": [
+0.4,
+0.37
+],
+"pass": true
+},
+{
+"line": 373,
+"banidb_verse_id": 384,
+"own": 0.97,
+"neighbours": [
+0.43,
+0.34
+],
+"pass": true
+},
+{
+"line": 374,
+"banidb_verse_id": 385,
+"own": 0.95,
+"neighbours": [
+0.41,
+0.48
+],
+"pass": true
+},
+{
+"line": 375,
+"banidb_verse_id": 386,
+"own": 0.85,
+"neighbours": [
+0.46,
+0.47
+],
+"pass": true
+},
+{
+"line": 376,
+"banidb_verse_id": 387,
+"own": 0.85,
+"neighbours": [
+0.38,
+0.4
+],
+"pass": true
+},
+{
+"line": 377,
+"banidb_verse_id": 388,
+"own": 0.96,
+"neighbours": [
+0.35,
+0.53
+],
+"pass": true
+},
+{
+"line": 378,
+"banidb_verse_id": 389,
+"own": 0.98,
+"neighbours": [
+0.55,
+0.0
+],
+"pass": true
+},
+{
+"line": 379,
+"banidb_verse_id": 390,
+"own": 0.94,
+"neighbours": [
+0.32,
+0.32
+],
+"pass": true
+},
+{
+"line": 380,
+"banidb_verse_id": 391,
+"own": 0.97,
+"neighbours": [
+0.0,
+0.43
+],
+"pass": true
+},
+{
+"line": 381,
+"banidb_verse_id": 392,
+"own": 0.91,
+"neighbours": [
+0.33,
+0.28
+],
+"pass": true
+},
+{
+"line": 382,
+"banidb_verse_id": 393,
+"own": 0.93,
+"neighbours": [
+0.38,
+0.39
+],
+"pass": true
+},
+{
+"line": 383,
+"banidb_verse_id": 394,
+"own": 0.84,
+"neighbours": [
+0.49,
+0.37
+],
+"pass": true
+},
+{
+"line": 384,
+"banidb_verse_id": 395,
+"own": 0.79,
+"neighbours": [
+0.38,
+0.41
+],
+"pass": true
+},
+{
+"line": 385,
+"banidb_verse_id": 396,
+"own": 0.99,
+"neighbours": [
+0.34
+],
+"pass": true
+}
+]
