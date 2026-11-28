@@ -10,12 +10,14 @@ Read Sri Guru Granth Sahib Ji, the Dasam Granth and the daily banis while the pa
 
 ## Status
 
-In design. The spec comes next, in `docs/`.
+The spec is approved and reviewed ([docs/spec.md](docs/spec.md)). The build is starting.
 
 ## Sources
 
 - Gurbani text, transliterations and translations: [BaniDB](https://www.banidb.com/), from the Khalis Foundation.
-- Recitations: to be settled in the spec.
+- Recitations of the daily banis: the Khalis Foundation's recordings, by Bhai Rajinderpal Singh, Bhai Jarnail Singh, Bibi Indermohan Kaur and Giani Gurdev Singh.
+- Recitations of the whole books: Master Darshan Singh Ji. Also Prof Satnam Singh Sethi for Sri Guru Granth Sahib Ji.
+- Dukh Bhanjani Sahib: Bhai Manjit Singh Bedi.
 
 ## Related
 

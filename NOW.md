@@ -2,9 +2,9 @@
 
 **Last Updated:** November 28, 2026
 
-## Phase: spec
+## Phase: spec done, build next
 
-The spec is drafted in [docs/spec.md](docs/spec.md). It waits for Nikhil's approval. An independent review follows, then the build steps become CenterEye tasks.
+The spec ([docs/spec.md](docs/spec.md)) is approved by Nikhil and was revised after an independent review. All 25 findings are answered in [docs/reviews/2026-11-28-spec-review.md](docs/reviews/2026-11-28-spec-review.md). Next, the build steps (spec section 6) become CenterEye tasks.
 
 ## Decided (Nov 28)
 
@@ -26,6 +26,5 @@ The spec is drafted in [docs/spec.md](docs/spec.md). It waits for Nikhil's appro
 
 ## Next
 
-1. Nikhil approves the short spec.
-2. Independent review of `docs/spec.md`. Every finding gets a written answer in `docs/reviews/`.
-3. Build steps become tasks (spec section 6).
+1. Build steps become CenterEye tasks, each saying what done means (spec section 6).
+2. Step 1: the text pipeline (fetch, line-ID mapping, build, validate).
