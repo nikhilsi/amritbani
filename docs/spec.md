@@ -78,7 +78,16 @@ Every set, bani and book remembers its place on its own. The home banner and eac
 - Where more than one reciter is available, you pick the voice. The choice is remembered per bani.
 - Four banis (Rehras, Chaupai, Kirtan Sohila, Aarti) come in different lengths by tradition. One setting picks the length, labelled by tradition. It changes both the text shown and the recording played.
 
-### 3.7 Carried over from GitaVani
+### 3.7 Learn (chant coach)
+
+Nikhil's call (Nov 28): Learn is in the first version. The friend liked GitaVani's Learn and may use it to teach his children and others.
+
+- The same idea as GitaVani's Learn (gitavani `docs/chant-coach-spec.md`): hear a line, recite it back, and the phone marks each word with one tip. Then all lines together, then from memory.
+- Listening stays on the device with Apple's recognizer, as in GitaVani. The Learn button shows on devices that support it (iOS 27 or later in GitaVani).
+- Lines and their audio come from the same text and timings as playback (4.1, 4.4).
+- It gets its own short spec section before its build step. That includes an iPhone trial: the Nov 28 trial ran on the Mac only.
+
+### 3.8 Carried over from GitaVani
 
 Favorites, sharing a line as a themed image card, first-launch onboarding, a Help screen, and an About screen with credits for BaniDB, Khalis Foundation and every reciter.
 
@@ -163,8 +172,9 @@ Each step becomes a CenterEye task with what done means.
 6. **Voices and tradition lengths.**
 7. **The rest of the library.** Search, Favorites, share card, Hukamnama, Downloads screen.
 8. **Gaps.** Dukh Bhanjani Sahib recording and its timings.
-9. **Website.** amritbani.app with a landing page, privacy and support, the way gitavani.app works.
-10. **Breaker pass, phone walk, TestFlight.** A separate agent attacks the finished app. Nikhil walks it on his phone. Then it goes to the friend and the testers through TestFlight. The App Store comes on Nikhil's go.
+9. **Learn.** Its spec section and iPhone trial first, then the lesson screens (3.7).
+10. **Website.** amritbani.app with a landing page, privacy and support, the way gitavani.app works.
+11. **Breaker pass, phone walk, TestFlight.** A separate agent attacks the finished app. Nikhil walks it on his phone. Then it goes to the friend and the testers through TestFlight. The App Store comes on Nikhil's go.
 
 ## 7. Testing
 
@@ -177,7 +187,7 @@ Each step becomes a CenterEye task with what done means.
 
 Each has a lean. The leans are the defaults unless Nikhil decides otherwise.
 
-1. **A Learn-style chant coach in the first version?** Lean: the second version. It needs its own spec and trials, as GitaVani's did. The morning listening doesn't depend on it.
+1. **A Learn-style chant coach in the first version?** Decided (Nikhil, Nov 28): yes, in the first version (3.7).
 2. **Full books: ship inside or download once?** Lean: banis and sets inside, each book downloads once on first open (4.1).
 3. **Where downloads come from.** Lean: the book files we build, hosted on Cloudflare under amritbani.app. Audio straight from Khalis's servers, kept on the phone after the first play.
 4. **Default tradition length.** Lean: the SGPC length, which is Sundar Gutka's default. The setting changes it.
@@ -190,6 +200,5 @@ Each has a lean. The leans are the defaults unless Nikhil decides otherwise.
 ## 9. Not in the first version
 
 - Android.
-- A chant coach (open question 1).
 - Kirtan with instruments. Katha.
 - Accounts, sync between devices, or anything that needs a server of our own beyond hosting files.
