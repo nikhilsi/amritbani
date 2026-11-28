@@ -71,7 +71,7 @@ Every set, bani and book remembers its place on its own. The home banner and eac
 
 ### 3.5 Speed
 
-0.25x, 0.5x, 1x, 1.25x, 1.5x and 2x (Nikhil's list from Nov 11; 0.75x is an open question). The voice keeps its natural pitch at every speed. The choice is remembered. The highlight stays in step because it follows the audio clock. The friend and Urmila both asked for this.
+0.25x, 0.5x, 0.75x, 1x, 1.25x, 1.5x and 2x (Nikhil's list from Nov 11, plus 0.75x added Nov 28). The voice keeps its natural pitch at every speed. The choice is remembered. The highlight stays in step because it follows the audio clock. The friend and Urmila both asked for this.
 
 ### 3.6 Choices: voices, explanations and tradition length
 
@@ -203,7 +203,7 @@ Each has a lean. The leans are the defaults unless Nikhil decides otherwise.
 3. **Where audio downloads come from.** Decided (Nikhil, Nov 28): our own copies on Cloudflare R2 under amritbani.app, kept on the phone after the first play (4.3).
 4. **Default tradition length.** Decided (Nikhil, Nov 28): SGPC, with the choices easy to find (3.6).
 5. **Default voice for the daily banis.** Decided (Nikhil, Nov 28): Bhai Rajinderpal Singh. At SGPC length he is the only Khalis reciter who covers every set bani (Japji, Jaap, Tav-Prasad Savaiye, Chaupai, Anand, Rehras, Kirtan Sohila, Sukhmani), so a set plays in one voice from start to end. The other three are a tap away.
-6. **Add 0.75x speed?** Lean: yes.
+6. **Add 0.75x speed?** Decided (Nikhil, Nov 28): yes (3.5).
 7. **Audio for whole books.** Nikhil wants everything to have audio. Complete recordings found Nov 28 (checked at the source):
    - Sri Guru Granth Sahib Ji: Prof Satnam Singh Sethi on SikhNet, 1,430 tracks (one per ang), 71 hours, 24 kbps, about 780 MB. Also Giani Mehnga Singh (143 tracks, 78 hours), Bhai Sarvan Singh (68 tracks, 77 hours) and Giani Jagtar Singh Jachak (one 91-hour santhia track) on SikhNet, and Master Darshan Singh Ji on archive.org (57 parts of about an hour, recorded 2007).
    - Dasam Granth: Master Darshan Singh Ji on archive.org, 58 parts. SikhNet has selections only.

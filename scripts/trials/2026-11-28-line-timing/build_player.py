@@ -140,7 +140,7 @@ if (saved > 5) {
 }
 a.addEventListener("play", () => { rb.style.display = "none"; });
 // Speed: the voice keeps its natural pitch at every speed. The choice is remembered.
-const RATES = [0.25, 0.5, 1, 1.25, 1.5, 2], SPEED_KEY = "gurbani-speed", sp = document.getElementById("sp");
+const RATES = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2], SPEED_KEY = "gurbani-speed", sp = document.getElementById("sp");
 a.preservesPitch = true;
 function setRate(r) {
   a.defaultPlaybackRate = r; a.playbackRate = r;
