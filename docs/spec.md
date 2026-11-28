@@ -202,7 +202,9 @@ Each has a lean. The leans are the defaults unless Nikhil decides otherwise.
 7. **Audio for whole books.** Nikhil wants everything to have audio. Complete recordings found Nov 28 (checked at the source):
    - Sri Guru Granth Sahib Ji: Prof Satnam Singh Sethi on SikhNet, 1,430 tracks (one per ang), 71 hours, 24 kbps, about 780 MB. Also Giani Mehnga Singh (143 tracks, 78 hours), Bhai Sarvan Singh (68 tracks, 77 hours) and Giani Jagtar Singh Jachak (one 91-hour santhia track) on SikhNet, and Master Darshan Singh Ji on archive.org (57 parts of about an hour, recorded 2007).
    - Dasam Granth: Master Darshan Singh Ji on archive.org, 58 parts. SikhNet has selections only.
-   - Lean: Prof Sethi for Sri Guru Granth Sahib Ji (one track per ang matches the app's pages) and Master Darshan Singh Ji for the Dasam Granth, after Nikhil listens to a sample of each.
+   - Decided (Nikhil, Nov 28): Master Darshan Singh Ji is the main whole-book voice for both books. He is the only reciter found with both, at 128 kbps. His Sri Guru Granth Sahib Ji series is an introduction (part 00) plus parts 01 to 56, numbered with no gaps, about 55.6 hours in all. The parts are not labelled by ang, so the pipeline finds each ang's start with the timing tool (4.4).
+   - Listeners can switch to another voice (3.6). Prof Sethi (one track per ang) is the first alternate for Sri Guru Granth Sahib Ji. The other complete recordings can join as voices later.
+   - Hosting: both books in Master Darshan Singh Ji's voice come to roughly 6 GB at their current quality, plus about 0.8 GB for Prof Sethi. That still fits R2's free 10 GB.
 8. **The Dukh Bhanjani Sahib recording.** Lean: pick one together with the friend.
 9. **Android.** Lean: after the iPhone version is in testers' hands.
 
