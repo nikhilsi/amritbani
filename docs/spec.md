@@ -80,7 +80,11 @@ Nikhil (Nov 28): like GitaVani's several translators and commentaries, AmritBani
 - **Voices.** Where more than one reciter is available, you pick the voice: four for most morning banis (4.3), and more than one for Sri Guru Granth Sahib Ji (open question 7). The choice is remembered per bani and per book.
 - **Explanations.** Under each line, a translation and optional explanations, each with a picker: English (3 translators on Sri Guru Granth Sahib Ji), Hindi (2), Punjabi (4), and Punjabi word meanings, the way GitaVani shows word-by-word meanings. The preferred one in each language is remembered.
 - **Downloads setting.** Every voice can play on demand. Settings lists the voices for each bani and book, with their size, so you can keep any of them on the phone for offline listening. A whole book's audio downloads in one go from there.
-- **Tradition length.** Four banis (Rehras, Chaupai, Kirtan Sohila, Aarti) come in different lengths by tradition. One setting picks the length, labelled by tradition. It changes both the text shown and the recording played.
+- **Tradition length.** Four banis (Rehras, Chaupai, Kirtan Sohila, Aarti) come in different lengths by tradition. One setting picks the length, labelled by tradition. It changes both the text shown and the recording played. The default is the SGPC (Akal Takht) length (Nikhil, Nov 28), as in Sundar Gutka.
+- **Finding the choices.** Nikhil (Nov 28): tell people the options exist, without nagging.
+  - The choices sit where they matter, not only in Settings. A bani's screen shows its voice and, for the four banis above, a small label such as "SGPC length · Change".
+  - The first time someone opens one of those four banis, a one-time note says which length is shown and that their tradition may recite more, with a button to change it. GitaVani shows its Learn note once the same way.
+  - One onboarding page introduces voices, translations and lengths. The Help screen explains each.
 
 ### 3.7 Learn (chant coach)
 
@@ -197,7 +201,7 @@ Each has a lean. The leans are the defaults unless Nikhil decides otherwise.
 1. **A Learn-style chant coach in the first version?** Decided (Nikhil, Nov 28): yes, in the first version (3.7).
 2. **Full books: ship inside or download once?** Decided (Nikhil, Nov 28): ship inside the app. It is well within Apple's limits (4.1).
 3. **Where audio downloads come from.** Decided (Nikhil, Nov 28): our own copies on Cloudflare R2 under amritbani.app, kept on the phone after the first play (4.3).
-4. **Default tradition length.** Lean: the SGPC length, which is Sundar Gutka's default. The setting changes it.
+4. **Default tradition length.** Decided (Nikhil, Nov 28): SGPC, with the choices easy to find (3.6).
 5. **Default voice for the morning set.** Lean: ask the friend which voice he likes. Until then, the first reciter in Khalis's list.
 6. **Add 0.75x speed?** Lean: yes.
 7. **Audio for whole books.** Nikhil wants everything to have audio. Complete recordings found Nov 28 (checked at the source):
