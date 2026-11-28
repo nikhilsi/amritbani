@@ -1,0 +1,19 @@
+{
+  "_about": "Hand-made library metadata for AmritBani (spec 4.2). No Gurbani text lives here. build_app_data.py merges it into data/app/library.json.",
+  "sets": [
+    {"key": "morning", "name": "Morning", "banis": [2, 4, 6, 9, 10]},
+    {"key": "evening", "name": "Evening", "banis": [21]},
+    {"key": "night", "name": "Night", "banis": [23]},
+    {"key": "hard-times", "name": "For hard times", "banis": [36]},
+    {"key": "peace", "name": "For peace", "banis": [31]}
+  ],
+  "_sets_note": "Bani IDs are BaniDB's: 2 Japji, 4 Jaap, 6 Tav-Prasad Savaiye, 9 Chaupai, 10 Anand, 21 Rehras, 23 Kirtan Sohila, 31 Sukhmani, 36 Dukh Bhanjani. The friend checks the names and lists before launch.",
+  "bani_groups": [],
+  "_bani_groups_note": "Filled in from the first build's bani list. Until then every bani shows in one list.",
+  "dasam_compositions": [],
+  "_dasam_compositions_note": "Composition start pages for browsing the Dasam Granth. Filled in before step 3 (the reader).",
+  "bani_only": {},
+  "_bani_only_note": "Bani lines with no book line, by bani ID: a list of BaniDB bani verse IDs. Every unmatched bani line must be listed here or the build stops. Filled from the first build's report after review.",
+  "drop_translations": {},
+  "_drop_translations_note": "Translator keys dropped as duplicates, by language, decided from the build's identity report. Example: {\"pu\": [\"bdb\"]}."
+}

@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""
+Check AmritBani's built data in data/app/ (spec 4.2). Exits 1 if any check fails.
+
+  1. Every page is present: Sri Guru Granth Sahib Ji angs 1 to 1430, Dasam Granth pages 1 to 1428.
+  2. Every bundled file decodes, line IDs are unique, and the index matches the pages.
+  3. Every bani line resolves to a book line or a declared bani-only line.
+  4. Every set's banis exist.
+  5. The search index has one entry per book line.
+  6. Timing files, when present, point only at known line IDs (from step 4 on).
+  7. Every character in the Gurmukhi text is listed in data/app/charset.json, for the font check.
+  8. Compared with the committed data version (data/manifest/lines.tsv at git HEAD): lines added,
+     removed and changed. A changed line that has timings fails the check.
+
+Usage:
+    python3 scripts/validate_app_data.py
+"""
+
+import glob
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import unicodedata
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+APP = os.path.join(ROOT, "data", "app")
+PAGES = {"G": 1430, "D": 1428}
+
+failures, notes = [], []
+
+
+def fail(msg):
+    failures.append(msg)
+    print("FAIL: " + msg)
+
+
+def note(msg):
+    notes.append(msg)
+    print("  " + msg)
+
+
+def load(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def main():
+    print("1-2. pages, decoding, line IDs")
+    book, page_of = {}, {}
+    decoded = 0
+    for src, last in PAGES.items():
+        missing = []
+        for page in range(1, last + 1):
+            path = os.path.join(APP, "pages", src, "%04d.json" % page)
+            if not os.path.exists(path):
+                missing.append(page)
+                continue
+            data = load(path)
+            decoded += 1
+            if not data.get("lines"):
+                fail("%s page %d has no lines" % (src, page))
+            for line in data.get("lines", []):
+                if line["id"] in book:
+                    fail("line ID %d appears twice (%s %d and %s %d)" % (line["id"], *page_of[line["id"]], src, page))
+                book[line["id"]] = line
+                page_of[line["id"]] = (src, page)
+        if missing:
+            fail("%s is missing %d pages, first %s" % (src, len(missing), missing[:5]))
+    g_ids = sorted(i for i, (s, _) in page_of.items() if s == "G")
+    gaps = [(a, b) for a, b in zip(g_ids, g_ids[1:]) if b != a + 1]
+    note("Sri Guru Granth Sahib Ji: %d lines, IDs %d to %d, %d gaps in the ID run"
+         % (len(g_ids), g_ids[0] if g_ids else 0, g_ids[-1] if g_ids else 0, len(gaps)))
+    note("Dasam Granth: %d lines" % sum(1 for s, _ in page_of.values() if s == "D"))
+    index = load(os.path.join(APP, "index.json"))
+    if len(index["ids"]) != len(book) or set(index["ids"]) != set(book):
+        fail("index.json doesn't match the pages (%d IDs in the index, %d on pages)" % (len(index["ids"]), len(book)))
+    other = 0
+    for path in glob.glob(os.path.join(APP, "*.json")) + glob.glob(os.path.join(APP, "banis", "*.json")):
+        load(path)
+        other += 1
+    note("decoded %d page files and %d other files" % (decoded, other))
+
+    print("3. banis")
+    bani_only = load(os.path.join(APP, "bani_only.json"))
+    bani_ids = set()
+    for path in sorted(glob.glob(os.path.join(APP, "banis", "*.json"))):
+        b = load(path)
+        bani_ids.add(b["id"])
+        bad = [i for i, l in enumerate(b["lines"]) if l["id"] is None or (l["id"] not in book and str(l["id"]) not in bani_only)]
+        if bad:
+            fail("bani %d has %d lines that resolve to nothing" % (b["id"], len(bad)))
+    note("%d banis, %d declared bani-only lines" % (len(bani_ids), len(bani_only)))
+
+    print("4. sets")
+    lib = load(os.path.join(APP, "library.json"))
+    for s in lib.get("sets", []):
+        missing = [b for b in s["banis"] if b not in bani_ids]
+        if missing:
+            fail("set %s lists banis that don't exist: %s" % (s["key"], missing))
+    note("%d sets" % len(lib.get("sets", [])))
+
+    print("5. search index")
+    search = load(os.path.join(APP, "search.json"))
+    lens = {k: len(v) for k, v in search.items()}
+    if len(set(lens.values())) != 1 or lens["ids"] != len(book):
+        fail("search.json lengths %s, book lines %d" % (lens, len(book)))
+    note("%d entries" % lens["ids"])
+
+    print("6. timings")
+    timing_files = glob.glob(os.path.join(APP, "timings", "**", "*.json"), recursive=True)
+    timed = set()
+    for path in timing_files:
+        for e in load(path).get("entries", []):
+            timed.add(e["id"])
+            if e["id"] not in book and str(e["id"]) not in bani_only:
+                fail("%s points at unknown line %d" % (os.path.relpath(path, APP), e["id"]))
+    note("%d timing files" % len(timing_files) if timing_files else "no timing files yet (they arrive in step 4)")
+
+    print("7. characters")
+    chars = {}
+    for line in list(book.values()) + list(bani_only.values()):
+        for ch in line["g"]:
+            if ord(ch) > 127:
+                chars[ch] = chars.get(ch, 0) + 1
+    listing = sorted(({"cp": "U+%04X" % ord(ch), "char": ch, "name": unicodedata.name(ch, "?"), "count": n}
+                      for ch, n in chars.items()), key=lambda x: x["cp"])
+    with open(os.path.join(APP, "charset.json"), "w", encoding="utf-8") as f:
+        json.dump(listing, f, ensure_ascii=False, indent=1)
+    rare = [x for x in listing if x["count"] < 50]
+    note("%d distinct characters; rare ones (fewer than 50 uses): %s"
+         % (len(listing), ", ".join("%s %s (%d)" % (x["cp"], x["name"], x["count"]) for x in rare) or "none"))
+
+    print("8. changes since the committed data version")
+    try:
+        old = subprocess.run(["git", "-C", ROOT, "show", "HEAD:data/manifest/lines.tsv"],
+                             capture_output=True, text=True, check=True).stdout
+    except subprocess.CalledProcessError:
+        old = None
+    if old is None:
+        note("no committed data version yet; this build becomes the first")
+    else:
+        before = {int(r.split("\t")[0]): r.split("\t")[3] for r in old.splitlines() if r}
+        now = {i: hashlib.sha1(l["g"].encode("utf-8")).hexdigest()[:12] for i, l in book.items()}
+        added = sorted(set(now) - set(before))
+        removed = sorted(set(before) - set(now))
+        changed = sorted(i for i in set(now) & set(before) if now[i] != before[i])
+        note("added %d, removed %d, changed %d" % (len(added), len(removed), len(changed)))
+        for i in changed[:5]:
+            note("  changed: line %d (%s %d)" % (i, *page_of[i]))
+        hit = [i for i in changed + removed if i in timed]
+        if hit:
+            fail("%d lines with timings changed or disappeared, first %s" % (len(hit), hit[:5]))
+
+    print()
+    if failures:
+        print("VALIDATION FAILED: %d problems" % len(failures))
+        sys.exit(1)
+    print("VALIDATION PASSED")
+
+
+if __name__ == "__main__":
+    main()
