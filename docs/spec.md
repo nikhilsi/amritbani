@@ -112,14 +112,14 @@ Size, estimated from 16 sample pages:
 | Sri Guru Granth Sahib Ji | about 54,000 | about 122 MB |
 | Dasam Granth | about 64,000 | about 45 MB |
 
-The banis and sets are small and ship inside the app. Each full book downloads once, the first time it is opened, then works offline. (Open question 2.)
+Both books ship inside the app (Nikhil, Nov 28). Apple's limit is 4 GB uncompressed. The text compressed about 5x in a sample (Sri Guru Granth Sahib Ji 4.7x, Dasam Granth 5.4x), so the App Store download grows by roughly 35 MB. Installed, the text takes about 167 MB. GitaVani's bundled resources are 163 MB today. Every page works offline from the first launch.
 
 ### 4.2 The pipeline
 
 Python scripts in `scripts/`, the way GitaVani builds its data:
 
 - `fetch_banidb.py` pulls both books page by page and every bani, under BaniDB's rate limit (about 2,900 page requests in all), into `data/raw/` (not committed).
-- `build_app_data.py` writes the app's files: the banis and sets for the bundle, and each book split by section so the app loads only what is on screen.
+- `build_app_data.py` writes the app's bundled files: the banis and sets, and each book split by section so the app loads only what is on screen.
 - `validate_app_data.py` checks every page is present, line counts match BaniDB, every bani's lines resolve, every set's banis exist, and every timing file matches its bani's lines.
 
 ### 4.3 Audio
@@ -156,8 +156,8 @@ Recordings are downloaded the first time they play and kept on the phone. A Down
 - **Player:** one `PlaybackService` around `AVQueuePlayer`. A play request becomes a queue of tracks (a line range inside one bani, one bani, a set or a book). Background audio mode, Now Playing info and remote commands for the lock screen. `audioTimePitchAlgorithm` keeps the pitch at every speed. Interruptions (calls, Siri) pause and resume.
 - **Highlight:** a periodic time observer looks up the current line in the track's timing list (binary search on start times), the same way the trial page does.
 - **Places:** one saved place per set, bani and book (track, seconds, line), written every few seconds while playing.
-- **Storage:** bundled JSON for banis and sets. Downloaded books as per-section JSON files in Application Support. Downloaded audio in Caches. The Downloads screen manages it.
-- **Network:** only for the Hukamnama, the book downloads and audio. Downloads at run time are fine (Nikhil, Nov 28: the testers are iPhone users with unlimited data). Everything already downloaded works offline.
+- **Storage:** bundled JSON for the banis, the sets and both books (the books split by section, loaded on demand). Downloaded audio in Caches. The Downloads screen manages it.
+- **Network:** only for the Hukamnama and audio. Downloads at run time are fine (Nikhil, Nov 28: the testers are iPhone users with unlimited data). Everything already downloaded works offline.
 - **Privacy:** no accounts, no analytics and no tracking in the app. The privacy label says no data collected.
 
 ## 6. Build order
@@ -188,8 +188,8 @@ Each step becomes a CenterEye task with what done means.
 Each has a lean. The leans are the defaults unless Nikhil decides otherwise.
 
 1. **A Learn-style chant coach in the first version?** Decided (Nikhil, Nov 28): yes, in the first version (3.7).
-2. **Full books: ship inside or download once?** Lean: banis and sets inside, each book downloads once on first open (4.1).
-3. **Where downloads come from.** Lean: the book files we build, hosted on Cloudflare under amritbani.app. Audio straight from Khalis's servers, kept on the phone after the first play.
+2. **Full books: ship inside or download once?** Decided (Nikhil, Nov 28): ship inside the app. It is well within Apple's limits (4.1).
+3. **Where audio downloads come from.** Lean: straight from Khalis's servers, kept on the phone after the first play.
 4. **Default tradition length.** Lean: the SGPC length, which is Sundar Gutka's default. The setting changes it.
 5. **Default voice for the morning set.** Lean: ask the friend which voice he likes. Until then, the first reciter in Khalis's list.
 6. **Add 0.75x speed?** Lean: yes.
