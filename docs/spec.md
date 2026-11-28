@@ -1,6 +1,6 @@
 # AmritBani: Spec
 
-**Status:** All nine open questions answered by Nikhil on Nov 28. Waiting for his approval, then an independent review  
+**Status:** Approved by Nikhil on Nov 28, with all nine open questions answered. Independent review next  
 **Date:** November 28, 2026  
 **Repo:** nikhilsi/amritbani · **Site:** amritbani.app · **Tracking:** CenterEye idea #513
 
