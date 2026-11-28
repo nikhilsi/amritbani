@@ -263,7 +263,7 @@ The reviewer's cautions on the trial check are taken as design inputs. A start o
 
 ## 5. How it's built
 
-- **Platform:** iPhone first, iOS 17 or later, SwiftUI with `@Observable` and UserDefaults, as GitaVani. iPad works as a larger iPhone. Android later.
+- **Platform:** iPhone first, iOS 17 or later, SwiftUI with `@Observable` and UserDefaults, as GitaVani. iPad works as a larger iPhone. Android later, in Kotlin and Compose. Native rather than React Native was researched and decided on Nov 28 ([decision record](decisions/2026-11-28-native-vs-react-native.md)), to be looked at again at the Android step.
 - **No external packages.** SwiftUI, Foundation, AVFoundation, MediaPlayer and UIKit only, as GitaVani. The Sant Lipi font ships as a resource, not a package.
 - **Starting point:** a new Xcode project that copies GitaVani's theme system, settings, onboarding, help and about screens, then adapts them. The player, the following reader, the share card and the timing pipeline are new (section 1). The code is copied rather than shared. Each app stays simple on its own.
 - **Player:**

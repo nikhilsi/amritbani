@@ -1,7 +1,7 @@
 # Native or React Native for AmritBani
 
 **Date:** November 28, 2026  
-**Status:** Recommendation, for Nikhil's call  
+**Status:** Decided (Nikhil, Nov 28): native "for now". Look again at the Android step  
 **Question:** a friend suggested React Native, saying it has come a long way and now feels almost like native. Should AmritBani be built with React Native (with Expo) for both platforms, instead of SwiftUI now and Kotlin later?
 
 ## How it was researched
