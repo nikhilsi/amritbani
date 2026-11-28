@@ -141,6 +141,8 @@ Gaps:
 - Dukh Bhanjani Sahib needs one recording from elsewhere, timed with our own tool (4.4).
 - Audio for the whole of each book is not found yet (open question 7). Until it is, the books are for reading. Play shows only where a recording exists (3.3).
 
+We serve our own copies of the recordings from Cloudflare R2 under amritbani.app (Nikhil, Nov 28). The app doesn't depend on anyone else's server. Setting it up is a one-time copy: Khalis's 27 tracks for the nine set banis come to about 400 MB, and the Dukh Bhanjani Sahib recording adds about 20 MB. R2's free tier (10 GB of storage, 10 million reads a month, no charge for data going out) covers this at $0. The download and creating the bucket each get Nikhil's go at that build step.
+
 Recordings are downloaded the first time they play and kept on the phone. A Downloads screen lists what is stored and lets you remove it.
 
 ### 4.4 Line timings
@@ -189,7 +191,7 @@ Each has a lean. The leans are the defaults unless Nikhil decides otherwise.
 
 1. **A Learn-style chant coach in the first version?** Decided (Nikhil, Nov 28): yes, in the first version (3.7).
 2. **Full books: ship inside or download once?** Decided (Nikhil, Nov 28): ship inside the app. It is well within Apple's limits (4.1).
-3. **Where audio downloads come from.** Lean: straight from Khalis's servers, kept on the phone after the first play.
+3. **Where audio downloads come from.** Decided (Nikhil, Nov 28): our own copies on Cloudflare R2 under amritbani.app, kept on the phone after the first play (4.3).
 4. **Default tradition length.** Lean: the SGPC length, which is Sundar Gutka's default. The setting changes it.
 5. **Default voice for the morning set.** Lean: ask the friend which voice he likes. Until then, the first reciter in Khalis's list.
 6. **Add 0.75x speed?** Lean: yes.
