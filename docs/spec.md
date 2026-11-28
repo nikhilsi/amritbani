@@ -153,6 +153,7 @@ Recordings are downloaded the first time they play and kept on the phone. A Down
 
 - Khalis recordings come with timing files. We use them as they are and check them with the validator.
 - Any other recording gets timings from our own tool, proven on Nov 28. Apple's on-device recognizer transcribed Bhai Ranjeet Singh Chandan's 20-minute Japji Sahib (SikhNet) in 49 seconds. 98% of the words matched the text. 383 of 385 lines passed a per-line check: each line is cut out and recognized alone, and it must match its own text better than its neighbours'. The trial scripts are in `scripts/trials/2026-11-28-line-timing/`.
+- Second trial, Nov 28, on the whole-book candidates. Prof Sethi, angs 1 to 13 (24 kbps): 513 of 587 lines passed (87%). Master Darshan Singh Ji, Jaap Sahib (128 kbps): 510 of 808 lines passed (63%). 276 of its 298 misses are lines of four words or fewer, about a second long, which the recognizer can't hear well on their own. The pipeline's check groups very short lines with their neighbour before judging them. Hour-long parts such as Master Darshan Singh Ji's are matched in windows, not in one pass.
 
 ## 5. How it's built
 
