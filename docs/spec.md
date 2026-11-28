@@ -195,7 +195,10 @@ Each has a lean. The leans are the defaults unless Nikhil decides otherwise.
 4. **Default tradition length.** Lean: the SGPC length, which is Sundar Gutka's default. The setting changes it.
 5. **Default voice for the morning set.** Lean: ask the friend which voice he likes. Until then, the first reciter in Khalis's list.
 6. **Add 0.75x speed?** Lean: yes.
-7. **Audio for whole books.** Lean: after the first version, once a source is found.
+7. **Audio for whole books.** Nikhil wants everything to have audio. Complete recordings found Nov 28 (checked at the source):
+   - Sri Guru Granth Sahib Ji: Prof Satnam Singh Sethi on SikhNet, 1,430 tracks (one per ang), 71 hours, 24 kbps, about 780 MB. Also Giani Mehnga Singh (143 tracks, 78 hours), Bhai Sarvan Singh (68 tracks, 77 hours) and Giani Jagtar Singh Jachak (one 91-hour santhia track) on SikhNet, and Master Darshan Singh Ji on archive.org (57 parts of about an hour, recorded 2007).
+   - Dasam Granth: Master Darshan Singh Ji on archive.org, 58 parts. SikhNet has selections only.
+   - Lean: Prof Sethi for Sri Guru Granth Sahib Ji (one track per ang matches the app's pages) and Master Darshan Singh Ji for the Dasam Granth, after Nikhil listens to a sample of each.
 8. **The Dukh Bhanjani Sahib recording.** Lean: pick one together with the friend.
 9. **Android.** Lean: after the iPhone version is in testers' hands.
 
