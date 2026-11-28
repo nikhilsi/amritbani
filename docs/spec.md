@@ -73,10 +73,14 @@ Every set, bani and book remembers its place on its own. The home banner and eac
 
 0.25x, 0.5x, 1x, 1.25x, 1.5x and 2x (Nikhil's list from Nov 11; 0.75x is an open question). The voice keeps its natural pitch at every speed. The choice is remembered. The highlight stays in step because it follows the audio clock. The friend and Urmila both asked for this.
 
-### 3.6 Voice and tradition length
+### 3.6 Choices: voices, explanations and tradition length
 
-- Where more than one reciter is available, you pick the voice. The choice is remembered per bani.
-- Four banis (Rehras, Chaupai, Kirtan Sohila, Aarti) come in different lengths by tradition. One setting picks the length, labelled by tradition. It changes both the text shown and the recording played.
+Nikhil (Nov 28): like GitaVani's several translators and commentaries, AmritBani offers several voices and several explanations. Extra ones are a download setting.
+
+- **Voices.** Where more than one reciter is available, you pick the voice: four for most morning banis (4.3), and more than one for Sri Guru Granth Sahib Ji (open question 7). The choice is remembered per bani and per book.
+- **Explanations.** Under each line, a translation and optional explanations, each with a picker: English (3 translators on Sri Guru Granth Sahib Ji), Hindi (2), Punjabi (4), and Punjabi word meanings, the way GitaVani shows word-by-word meanings. The preferred one in each language is remembered.
+- **Downloads setting.** Every voice can play on demand. Settings lists the voices for each bani and book, with their size, so you can keep any of them on the phone for offline listening. A whole book's audio downloads in one go from there.
+- **Tradition length.** Four banis (Rehras, Chaupai, Kirtan Sohila, Aarti) come in different lengths by tradition. One setting picks the length, labelled by tradition. It changes both the text shown and the recording played.
 
 ### 3.7 Learn (chant coach)
 
