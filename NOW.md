@@ -26,5 +26,7 @@ The spec ([docs/spec.md](docs/spec.md)) is approved by Nikhil and was revised af
 
 ## Next
 
-1. Build steps become CenterEye tasks, each saying what done means (spec section 6).
-2. Step 1: the text pipeline (fetch, line-ID mapping, build, validate).
+The build steps are CenterEye tasks in the amritbani area, #636 to #647, each saying what done means. Steps 1 to 5 (up to the first milestone) are P1.
+
+1. Step 1 (#636): the text pipeline (fetch, line-ID mapping, build, validate).
+2. Step 2 (#637): the app shell.

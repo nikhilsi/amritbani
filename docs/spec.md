@@ -2,7 +2,7 @@
 
 **Status:** Approved by Nikhil on Nov 28, with all nine open questions answered. Revised the same day after an independent review. Every finding has a written answer in [reviews/2026-11-28-spec-review.md](reviews/2026-11-28-spec-review.md)  
 **Date:** November 28, 2026  
-**Repo:** nikhilsi/amritbani · **Site:** amritbani.app · **Tracking:** CenterEye idea #513
+**Repo:** nikhilsi/amritbani · **Site:** amritbani.app · **Tracking:** CenterEye area amritbani, tasks #636 to #647 (one per build step in section 6), idea #513 for history
 
 ---
 
