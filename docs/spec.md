@@ -77,7 +77,7 @@ Every set, bani and book remembers its place on its own. The home banner and eac
 
 Nikhil (Nov 28): like GitaVani's several translators and commentaries, AmritBani offers several voices and several explanations. Extra ones are a download setting.
 
-- **Voices.** Where more than one reciter is available, you pick the voice: four for most morning banis (4.3), and more than one for Sri Guru Granth Sahib Ji (open question 7). The choice is remembered per bani and per book.
+- **Voices.** Where more than one reciter is available, you pick the voice: four for most morning banis (4.3), and more than one for Sri Guru Granth Sahib Ji (open question 7). The choice is remembered per bani and per book. Defaults: Bhai Rajinderpal Singh for the daily banis, Master Darshan Singh Ji for the whole books (open questions 5 and 7).
 - **Explanations.** Under each line, a translation and optional explanations, each with a picker: English (3 translators on Sri Guru Granth Sahib Ji), Hindi (2), Punjabi (4), and Punjabi word meanings, the way GitaVani shows word-by-word meanings. The preferred one in each language is remembered.
 - **Downloads setting.** Every voice can play on demand. Settings lists the voices for each bani and book, with their size, so you can keep any of them on the phone for offline listening. A whole book's audio downloads in one go from there.
 - **Tradition length.** Four banis (Rehras, Chaupai, Kirtan Sohila, Aarti) come in different lengths by tradition. One setting picks the length, labelled by tradition. It changes both the text shown and the recording played. The default is the SGPC (Akal Takht) length (Nikhil, Nov 28), as in Sundar Gutka.
@@ -202,7 +202,7 @@ Each has a lean. The leans are the defaults unless Nikhil decides otherwise.
 2. **Full books: ship inside or download once?** Decided (Nikhil, Nov 28): ship inside the app. It is well within Apple's limits (4.1).
 3. **Where audio downloads come from.** Decided (Nikhil, Nov 28): our own copies on Cloudflare R2 under amritbani.app, kept on the phone after the first play (4.3).
 4. **Default tradition length.** Decided (Nikhil, Nov 28): SGPC, with the choices easy to find (3.6).
-5. **Default voice for the morning set.** Lean: ask the friend which voice he likes. Until then, the first reciter in Khalis's list.
+5. **Default voice for the daily banis.** Decided (Nikhil, Nov 28): Bhai Rajinderpal Singh. At SGPC length he is the only Khalis reciter who covers every set bani (Japji, Jaap, Tav-Prasad Savaiye, Chaupai, Anand, Rehras, Kirtan Sohila, Sukhmani), so a set plays in one voice from start to end. The other three are a tap away.
 6. **Add 0.75x speed?** Lean: yes.
 7. **Audio for whole books.** Nikhil wants everything to have audio. Complete recordings found Nov 28 (checked at the source):
    - Sri Guru Granth Sahib Ji: Prof Satnam Singh Sethi on SikhNet, 1,430 tracks (one per ang), 71 hours, 24 kbps, about 780 MB. Also Giani Mehnga Singh (143 tracks, 78 hours), Bhai Sarvan Singh (68 tracks, 77 hours) and Giani Jagtar Singh Jachak (one 91-hour santhia track) on SikhNet, and Master Darshan Singh Ji on archive.org (57 parts of about an hour, recorded 2007).
