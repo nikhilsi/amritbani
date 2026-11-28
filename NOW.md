@@ -15,6 +15,13 @@ The spec is drafted in [docs/spec.md](docs/spec.md). It waits for Nikhil's appro
 - Text from BaniDB only. Audio from Khalis Foundation first. Licensing is Nikhil's call.
 - The BaniDB partner form went in on Nov 28. The build doesn't wait for the reply.
 
+## Approval line (Nikhil, Nov 28)
+
+"I approve and authorize claude code to do the comits, ushes, testing, etc for this new app we are building."
+
+- Covered: commits, pushes and testing in this repo, without stopping to ask.
+- Still needs Nikhil's go each time: TestFlight uploads, App Store submissions, website deploys, DNS changes and anything paid.
+
 ## Next
 
 1. Nikhil approves the short spec.
