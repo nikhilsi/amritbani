@@ -1,6 +1,6 @@
 # AmritBani: Spec
 
-**Status:** Draft for Nikhil's approval  
+**Status:** All nine open questions answered by Nikhil on Nov 28. Waiting for his approval, then an independent review  
 **Date:** November 28, 2026  
 **Repo:** nikhilsi/amritbani · **Site:** amritbani.app · **Tracking:** CenterEye idea #513
 
@@ -196,7 +196,7 @@ Each step becomes a CenterEye task with what done means.
 
 ## 8. Open questions
 
-Each has a lean. The leans are the defaults unless Nikhil decides otherwise.
+All nine were answered by Nikhil on Nov 28, one at a time. The answers are kept here with their reasons.
 
 1. **A Learn-style chant coach in the first version?** Decided (Nikhil, Nov 28): yes, in the first version (3.7).
 2. **Full books: ship inside or download once?** Decided (Nikhil, Nov 28): ship inside the app. It is well within Apple's limits (4.1).
@@ -211,7 +211,7 @@ Each has a lean. The leans are the defaults unless Nikhil decides otherwise.
    - Listeners can switch to another voice (3.6). Prof Sethi (one track per ang) is the first alternate for Sri Guru Granth Sahib Ji. The other complete recordings can join as voices later.
    - Hosting: both books in Master Darshan Singh Ji's voice come to roughly 6 GB at their current quality, plus about 0.8 GB for Prof Sethi. That still fits R2's free 10 GB.
 8. **The Dukh Bhanjani Sahib recording.** Tried Nov 28: Bhai Manjit Singh Bedi on SikhNet (44:19, 40 kbps), the only complete recording found (none on archive.org, none from Khalis). It opens with a spoken Punjabi introduction and is most likely sung. The recognizer heard 1,166 words against 2,136 in the text, 19% of words matched, and 10 of 301 lines passed the check, so it can't drive the highlight. Decided (Nikhil, Nov 28): the first version ships Bedi's recording with the text shown and no highlight. Nikhil asks the friend which recording he plays once a beta build is in his hands. A recited recording replaces Bedi's as the default when one is found, and Bedi's stays as a voice.
-9. **Android.** Lean: after the iPhone version is in testers' hands.
+9. **Android.** Decided (Nikhil, Nov 28): after the iPhone beta. The data, audio hosting and timing files carry over unchanged.
 
 ## 9. Not in the first version
 

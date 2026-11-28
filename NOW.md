@@ -14,6 +14,8 @@ The spec is drafted in [docs/spec.md](docs/spec.md). It waits for Nikhil's appro
 - The first cut is the full app. iPhone first. Downloads at run time are fine.
 - Text from BaniDB only. Audio from Khalis Foundation first. Licensing is Nikhil's call.
 - The BaniDB partner form went in on Nov 28. The build doesn't wait for the reply.
+- The spec's nine open questions are answered (spec section 8): Learn in version one; both books inside the app; audio from our own Cloudflare R2 copies; SGPC length by default with the choices easy to find; Bhai Rajinderpal Singh for the daily banis and Master Darshan Singh Ji for the whole books, with other voices a tap away; 0.75x added; Dukh Bhanjani Sahib plays without the highlight for now; Android after the iPhone beta.
+- Nikhil asks the friend about his recordings once a beta is in his hands.
 
 ## Approval line (Nikhil, Nov 28)
 
