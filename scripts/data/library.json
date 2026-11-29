@@ -1,19 +1,198 @@
 {
   "_about": "Hand-made library metadata for AmritBani (spec 4.2). No Gurbani text lives here. build_app_data.py merges it into data/app/library.json.",
   "sets": [
-    {"key": "morning", "name": "Morning", "banis": [2, 4, 6, 9, 10]},
-    {"key": "evening", "name": "Evening", "banis": [21]},
-    {"key": "night", "name": "Night", "banis": [23]},
-    {"key": "hard-times", "name": "For hard times", "banis": [36]},
-    {"key": "peace", "name": "For peace", "banis": [31]}
+    {
+      "key": "morning",
+      "name": "Morning",
+      "banis": [
+        2,
+        4,
+        6,
+        9,
+        10
+      ]
+    },
+    {
+      "key": "evening",
+      "name": "Evening",
+      "banis": [
+        21
+      ]
+    },
+    {
+      "key": "night",
+      "name": "Night",
+      "banis": [
+        23
+      ]
+    },
+    {
+      "key": "hard-times",
+      "name": "For hard times",
+      "banis": [
+        36
+      ]
+    },
+    {
+      "key": "peace",
+      "name": "For peace",
+      "banis": [
+        31
+      ]
+    }
   ],
   "_sets_note": "Bani IDs are BaniDB's: 2 Japji, 4 Jaap, 6 Tav-Prasad Savaiye, 9 Chaupai, 10 Anand, 21 Rehras, 23 Kirtan Sohila, 31 Sukhmani, 36 Dukh Bhanjani. The friend checks the names and lists before launch.",
   "bani_groups": [],
   "_bani_groups_note": "Filled in from the first build's bani list. Until then every bani shows in one list.",
   "dasam_compositions": [],
   "_dasam_compositions_note": "Composition start pages for browsing the Dasam Granth. Filled in before step 3 (the reader).",
-  "bani_only": {},
-  "_bani_only_note": "Bani lines with no book line, by bani ID: a list of BaniDB bani verse IDs. Every unmatched bani line must be listed here or the build stops. Filled from the first build's report after review.",
-  "drop_translations": {},
-  "_drop_translations_note": "Translator keys dropped as duplicates, by language, decided from the build's identity report. Example: {\"pu\": [\"bdb\"]}."
+  "bani_only": {
+    "1": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "3": [
+      397
+    ],
+    "4": [
+      505
+    ],
+    "5": [
+      1324,
+      1314
+    ],
+    "6": [
+      1403
+    ],
+    "7": [
+      1489
+    ],
+    "9": [
+      1623,
+      1624
+    ],
+    "11": [
+      1994
+    ],
+    "21": [
+      2628,
+      2803,
+      2841,
+      2879,
+      2880
+    ],
+    "22": [
+      3282,
+      3510,
+      3512,
+      3513,
+      3514,
+      3515,
+      3516,
+      3517,
+      3518,
+      3519,
+      3520,
+      3521,
+      3522,
+      3523,
+      3524,
+      3525,
+      3526,
+      3527,
+      3528,
+      3529,
+      3530,
+      3531,
+      3532,
+      3533,
+      3534,
+      3535,
+      3536,
+      3537,
+      3538,
+      3539,
+      3540,
+      3541,
+      3542,
+      3543,
+      3544,
+      3545
+    ],
+    "23": [
+      3550
+    ],
+    "24": [
+      3708,
+      3720,
+      3721,
+      3722,
+      3723,
+      3724,
+      3725,
+      3726,
+      3727,
+      3728,
+      3729,
+      3730,
+      3731,
+      3732,
+      3733,
+      3734,
+      3735,
+      3736,
+      3737
+    ],
+    "28": [
+      3963
+    ],
+    "36": [
+      25748
+    ],
+    "90": [
+      24926,
+      24980,
+      25032,
+      25068,
+      25125,
+      25169,
+      25211,
+      25239,
+      25293,
+      25340,
+      25387,
+      25416,
+      25449,
+      25486,
+      25530,
+      25569,
+      25591,
+      25619,
+      25649,
+      25675,
+      25695,
+      25727,
+      26087,
+      25747
+    ]
+  },
+  "_bani_only_note": "Bani lines with no book line, by bani ID: BaniDB bani verse IDs. Reviewed Nov 28, 2026 from the first build: bani titles, 'Sri Waheguru Ji Ki Fateh' and 'Patshahi 10' headings, Gur Mantar's lines (one quotes Bhai Gurdas's Vaaran), Aarti's verses from outside both books, most of Ardas, and Asa di Var's separators. All but the Bhai Gurdas line have no page number in BaniDB. Every unmatched bani line must be listed here or the build stops.",
+  "drop_translations": {
+    "pu": [
+      "bdb"
+    ],
+    "en": [
+      "ssk"
+    ]
+  },
+  "_drop_translations_note": "Decided Nov 28, 2026 from the first build's report. pu: BaniDB's Punjabi equals Prof. Sahib Singh's (ss) on 99.2% of 122,955 lines, so bdb is dropped and ss kept. en: BaniDB's English equals Dr. Sant Singh Khalsa's (ssk) on 92.7% of 60,173 lines; it is his translation with BaniDB's corrections, so bdb is kept (credited as based on his) and ssk dropped. Easy to reverse."
 }
