@@ -39,6 +39,7 @@ LIB = os.path.join(ROOT, "scripts", "data", "library.json")
 MANIFEST = os.path.join(ROOT, "data", "manifest", "lines.tsv")
 PAGES = {"G": 1430, "D": 1428}
 BANI_ONLY_BASE = 1_000_000
+AUDIO_BASE_URL = "https://audio.amritbani.app/"
 LANGS = ("en", "hi", "pu")
 WORD_MEANINGS = "pss"          # BaniDB's Punjabi word meanings: kept apart from the translations
 
@@ -243,6 +244,20 @@ def main():
                "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                "lines": counts, "banis": len(bani_list), "bani_only_lines": len(bani_only)}
     dump(os.path.join(OUT, "version.json"), version)
+
+    # Recordings and their line timings (spec 4.3, 4.4): import_timings.py writes data/timings/, which
+    # is committed; the app gets the tracks that passed the import and their timing files.
+    timings_dir = os.path.join(ROOT, "data", "timings")
+    catalog_path = os.path.join(timings_dir, "tracks.json")
+    if os.path.exists(catalog_path):
+        tracks = [t for t in load(catalog_path) if t.get("status") == "passed"]
+        keep = ("track", "bani", "voice", "voice_id", "lengths", "file", "duration", "bytes", "source", "pass_rate")
+        dump(os.path.join(OUT, "audio.json"), {"base_url": AUDIO_BASE_URL, "tracks": [{k: t[k] for k in keep} for t in tracks]})
+        os.makedirs(os.path.join(OUT, "timings"), exist_ok=True)
+        for t in tracks:
+            name = "%d.json" % t["track"]
+            shutil.copy(os.path.join(timings_dir, name), os.path.join(OUT, "timings", name))
+        print("audio: %d tracks with timings" % len(tracks))
 
     # Reports.
     print("banis: %d, lines matched to the books: %d of %d, declared bani-only: %d, unmatched: %d"

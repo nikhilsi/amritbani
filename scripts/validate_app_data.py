@@ -139,14 +139,32 @@ def main():
     note("%d entries" % lens["ids"])
 
     print("6. timings")
-    timing_files = glob.glob(os.path.join(APP, "timings", "**", "*.json"), recursive=True)
     timed = set()
-    for path in timing_files:
-        for e in load(path).get("entries", []):
-            timed.add(e["id"])
-            if e["id"] not in book and str(e["id"]) not in bani_only:
-                fail("%s points at unknown line %d" % (os.path.relpath(path, APP), e["id"]))
-    note("%d timing files" % len(timing_files) if timing_files else "no timing files yet (they arrive in step 4)")
+    audio_path = os.path.join(APP, "audio.json")
+    tracks = load(audio_path)["tracks"] if os.path.exists(audio_path) else []
+    for t in tracks:
+        path = os.path.join(APP, "timings", "%d.json" % t["track"])
+        if not os.path.exists(path):
+            fail("track %d has no timing file" % t["track"])
+            continue
+        bani_ids_here = {l["id"] for l in load(os.path.join(APP, "banis", "%03d.json" % t["bani"]))["lines"]}
+        rows = load(path)["lines"]
+        last_start = -1.0
+        for line_id, start, end, flag in rows:
+            timed.add(line_id)
+            if line_id not in book and str(line_id) not in bani_only:
+                fail("track %d points at unknown line %d" % (t["track"], line_id))
+            elif line_id not in bani_ids_here:
+                fail("track %d points at line %d, which isn't in bani %d" % (t["track"], line_id, t["bani"]))
+            if start < last_start or end < start or end > (t["duration"] or 0) + 2 or flag not in (0, 1):
+                fail("track %d has a bad entry for line %d: %s to %s, flag %s" % (t["track"], line_id, start, end, flag))
+            last_start = start
+        if not rows:
+            fail("track %d has an empty timing file" % t["track"])
+    if tracks:
+        note("%d tracks, %d timed lines, lowest pass rate %.1f%%" % (len(tracks), len(timed), 100 * min(t["pass_rate"] for t in tracks)))
+    else:
+        note("no recordings yet")
 
     print("7. characters")
     chars, example = {}, {}
