@@ -55,3 +55,12 @@ The launch clean-up worked on the phone: after this build's first launch, the fi
 ## Round 7, Nov 29: the home screen and the Dasam Granth
 
 All three passed: the new home screen feels right (T31), a Dasam Granth page plays in Master Darshan Singh Ji's voice at 128 kbps, lights and turns (T32), and the Dasam Granth's Play all and Continue work (T33). After this, the Dasam Granth's old 64 kbps copies were deleted from R2 and the Mac.
+
+## Round 8, Nov 29: downloads
+
+Passed: downloading a voice (T34), listening with no internet, and the right message for an ang that isn't on the phone (T35), and removing a voice (T37).
+
+- **T36, a whole book:** with Wi-Fi turned off at about 530 MB, the row never said Waiting for Wi-Fi, and Prof Sethi's book carried on to the end (all 1,430 files on the phone by 2:51 PM, listed with devicectl).
+  - The likely cause: the app asks iOS to avoid costly networks, and with "Allow More Data on 5G" on (common on unlimited plans), iOS counts 5G as not costly, like Wi-Fi.
+  - Nikhil's call: not worth fixing, an edge case. Only phones whose own setting allows more 5G data download over it; on a capped plan the download waits for Wi-Fi.
+  - Stop wasn't confirmed on the phone. On the simulator it stopped every file after it, with the app in front and after a trip to the background (debug aid `-ABStopAfter`).

@@ -104,6 +104,15 @@ struct DownloadsView: View {
             if let i = args.firstIndex(of: "-ABDownload"), i + 1 < args.count,
                let g = (banis + books).first(where: { $0.id == args[i + 1] }) {
                 start(g, stored: downloads.bytesStored(g.tracks))
+                // And "-ABStopAfter <seconds>" to tap Stop that long after, writing the moment to
+                // Application Support/ab-stop.txt (phone test round 8).
+                if let j = args.firstIndex(of: "-ABStopAfter"), j + 1 < args.count, let secs = Double(args[j + 1]) {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + secs) {
+                        downloads.stopAll(g.tracks)
+                        let url = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("ab-stop.txt")
+                        try? "\(Date().timeIntervalSince1970)".write(to: url, atomically: true, encoding: .utf8)
+                    }
+                }
             }
             #endif
         }

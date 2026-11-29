@@ -52,6 +52,8 @@ The book screens have no "Start over"; "Play from Ang 1" plays from the top. Tha
 
 Decided (Nikhil, Nov 29): these downloads stay Wi-Fi only (a book is 0.8 to 3.2 GB); playing still streams and keeps recordings over any connection. Each daily-bani voice downloads as a whole (all its banis), not bani by bani, for now.
 
+After round 8: on a phone with "Allow More Data on 5G" on, iOS treats 5G like Wi-Fi, so these downloads run over 5G there and the row never says Waiting for Wi-Fi (Nikhil: fine, an edge case). The footer "Downloads here use Wi-Fi only" overstates it there. A softer wording for Nikhil's review: "Downloads here wait for Wi-Fi, unless your iPhone is set to use more data on 5G."
+
 ## Getting around (phone test round 4, built)
 
 | Where | Text |
