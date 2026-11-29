@@ -284,6 +284,27 @@ Prof Sethi (SikhNet) is the alternate voice for Sri Guru Granth Sahib Ji: 1,430 
 
 The reviewer's cautions on the trial check are taken as design inputs. A start one or two words late can still pass. The check uses the same recognizer as the alignment. Repeated refrains weaken the neighbor test. That is why the bar is calibrated against Khalis's timings and weak lines fail.
 
+**Step 7 results (Nov 29).** Done: every ang and every Dasam Granth page has an audio start in every voice, and each recording's pass rate is recorded in `data/timings/books/`. `validate_app_data.py` passes.
+
+| Book and voice | Recordings | Pages with a start | Lines lit | Not in any recording |
+|---|---|---|---|---|
+| Sri Guru Granth Sahib Ji, Prof Sethi | 1,430 (one per ang) | 1,430 of 1,430 (63 a line early) | 98.4% | none; every line is in exactly one recording |
+| Sri Guru Granth Sahib Ji, Master Darshan Singh Ji | 56 | 1,430 of 1,430 (25 a line early) | 59,408 of 60,402 (98.4%) | 1 line |
+| Dasam Granth, Master Darshan Singh Ji | 274 | 1,428 of 1,428 (64 a line early) | 65,535 of 67,998 (96.4%) | 98 lines |
+
+- "A line early": the page's first line is dark, so its start is the lit line before it, a little early rather than a guess that might cut the first words.
+- Dasam Granth:
+  - Asfotak Chhand is left out: its opening matches nowhere in the book (cost 0.56).
+  - Ugardanti is placed by its words at the end of the book, out of the order of its file names. It stops 94 lines short of the book's last line (page 1428). Those 94 lines, plus 4 single lines elsewhere, are the 98 in no recording.
+  - 6 of the 274 parts light under 80% of their lines (the lowest 70.1%).
+- Rules added while aligning the whole books:
+  - starts must rise strictly;
+  - a part whose start matches nowhere near the last part is searched for across the whole book;
+  - a part that runs long is trimmed;
+  - a part is left out when its start's match cost is over 0.5 or it lights under 20% of its lines.
+- Sound: Master Darshan Singh Ji is AAC at 128 kbps stereo (Nikhil's choice after phone round 3; the 64 kbps mono copies sounded thin and are deleted). The new copies line up with the old to 0 ms, so the timings stand. Prof Sethi stays at 24 kbps mono, as his originals are.
+- On Nikhil's iPhone: Ang 100 plays and turns to Ang 101 with the recitation, Prof Sethi plays, and Continue works (round 3). The 128 kbps sound passed (round 5). A Dasam Granth page plays, lights and turns, and its Play all and Continue work (round 7).
+
 ## 5. How it's built
 
 - **Platform:** iPhone first, iOS 17 or later, SwiftUI with `@Observable` and UserDefaults, as GitaVani. iPad works as a larger iPhone. Android later, in Kotlin and Compose. Native rather than React Native was researched and decided on Nov 28 ([decision record](decisions/2026-11-28-native-vs-react-native.md)), to be looked at again at the Android step.

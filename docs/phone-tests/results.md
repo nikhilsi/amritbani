@@ -51,3 +51,7 @@ Passed: home in one tap, the heart, the gear's Options on a reading screen (voic
 Passed: the search choices right above the bar (T28), Back keeping the search and the house clearing it (T29), and the Options panel staying open while a set moved on to its next bani (T30). T31, the new home screen, had no answer and carries into round 7.
 
 The launch clean-up worked on the phone: after this build's first launch, the five old 64 kbps Sri Guru Granth Sahib Ji copies (about 139 MB) were gone from the app's Audio folder, and all 14 recordings it still lists were untouched (listed with devicectl before and after).
+
+## Round 7, Nov 29: the home screen and the Dasam Granth
+
+All three passed: the new home screen feels right (T31), a Dasam Granth page plays in Master Darshan Singh Ji's voice at 128 kbps, lights and turns (T32), and the Dasam Granth's Play all and Continue work (T33). After this, the Dasam Granth's old 64 kbps copies were deleted from R2 and the Mac.
