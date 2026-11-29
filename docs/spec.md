@@ -172,7 +172,7 @@ BaniDB is still correcting text. Every line has an `updated` date, and ang 1's i
 
 ### 4.2 The pipeline
 
-Python scripts in `scripts/`, the way GitaVani builds its data. Pure Python, no packages beyond the standard library, plus ffmpeg and the Swift transcriber as GitaVani's tools already use.
+Python scripts in `scripts/`, the way GitaVani builds its data. Pure Python, no packages beyond the standard library, plus ffmpeg, the Swift transcriber copied from GitaVani, and whisper.cpp as a second recognizer (Homebrew, added Nov 28 with Nikhil's OK, because Apple's recognizer can't follow some of Bhai Rajinderpal Singh's recordings). None of these ship in the app.
 
 **Text:**
 
@@ -198,7 +198,8 @@ Python scripts in `scripts/`, the way GitaVani builds its data. Pure Python, no 
 
 - `fetch_khalis.py` reads Khalis's manifests and downloads their tracks and timing files into `data/raw/audio/` (not committed).
 - `prepare_book_audio.py` downloads the whole-book parts (Master Darshan Singh Ji, Prof Sethi), converts every non-Khalis file to AAC `.m4a` at a constant bitrate so seeking lands exactly, finds where each part starts in the book and where each ang starts, and makes line timings (4.4).
-- `import_timings.py` turns Khalis's timing files and our own into the app's timing format, keyed by line ID (4.4).
+- `import_timings.py` turns Khalis's timing files and our own into the app's timing format, keyed by line ID (4.4). Its results are committed in `data/timings/` (each track's timings, `tracks.json` with pass rates and measured lengths, `agreement.json`).
+- `calibrate_timing.py` measures our own tool against Khalis's timings and records the pass rule (`data/timings/calibration.json`).
 - `upload_audio.py` copies the tracks to the R2 bucket. Creating the bucket and each upload batch get Nikhil's go.
 
 ### 4.3 Audio
@@ -207,11 +208,13 @@ Python scripts in `scripts/`, the way GitaVani builds its data. Pure Python, no 
 
 Khalis names its lengths short, medium, long and xlong. Short matches BaniDB's SGPC lines, medium matches Medium, long matches Taksal and xlong matches Buddha Dal. The four banis whose length varies:
 
+Measured from the lines each recording times (step 4, Nov 28), which corrected two of Khalis's labels:
+
 | Bani | SGPC (short) | Medium | Taksal (long) | Buddha Dal (xlong) |
 |---|---|---|---|---|
-| Rehras | Bhai Rajinderpal Singh | none | Bhai Jarnail Singh, Bibi Indermohan Kaur | none |
+| Rehras | Bhai Rajinderpal Singh | Bibi Indermohan Kaur (Khalis lists it as long, but it recites the Medium lines) | Bhai Jarnail Singh | none |
 | Chaupai | Bibi Indermohan Kaur, Bhai Rajinderpal Singh | the same two | Bhai Jarnail Singh, Giani Gurdev Singh | none |
-| Kirtan Sohila | Bibi Indermohan Kaur, Bhai Rajinderpal Singh | Bibi Indermohan Kaur (her SGPC recording: the 7 Medium-only lines have no timing) | Bhai Jarnail Singh | none |
+| Kirtan Sohila | Bibi Indermohan Kaur, Bhai Rajinderpal Singh | none (her recording skips the 7 Medium-only lines) | Bhai Jarnail Singh (92% of the Taksal lines; 6 aren't recited) | none |
 | Aarti | not in our sets; not checked | | | |
 
 The other set banis have the same text at every length. Japji, Jaap, Tav-Prasad Savaiye and Anand have four voices each. Sukhmani has one (Bhai Rajinderpal Singh, 87 minutes). Dukh Bhanjani has none.
@@ -248,9 +251,13 @@ Prof Sethi (SikhNet) is the alternate voice for Sri Guru Granth Sahib Ji: 1,430 
 - So the import treats positions as positions. It proves each track's mapping by content: our tool aligns every Khalis track (all 27) to the text, and the import uses the alignment wherever the positions disagree. For Rehras, the map comes from our alignment.
 - A track fails the import when its pass rate falls below the calibrated bar. Lines that end up with no timing must be headings.
 
+**Step 4 results (Nov 28).** All 27 tracks pass the import, every one proved by its own audio. The offset between Khalis's position and BaniDB's line is chosen for the whole track at once (a cheapest path where changing the offset must be backed by several lines), so the short, alike lines of Jaap Sahib don't drift. Entries are proved when the words either recognizer heard in their time window match the line and beat its neighbors. Where two or more recordings of the same Khalis copy prove a position, all 2,016 such positions agree; Khalis's SGPC copy of Rehras is numbered differently from its long copy. Each track's lengths are measured from what it times (the table in 4.3).
+
 **Our tool, for every other recording.** Apple's on-device recognizer gives word times. A word-level alignment matches them to the text, and a per-line check confirms each line.
 
 - *Calibrate first.* Khalis's timings are ground truth we already have. Run our tool on the 4 Khalis Japji and 4 Khalis Jaap recordings and compare its line starts with Khalis's. The spread of that error sets the pass bar.
+  - Done Nov 28 (`data/timings/calibration.json`). Apple's recognizer: median start error 0.23 s, 94% of lines within a second, but it hears almost nothing in Bhai Rajinderpal Singh's Jaap. whisper.cpp: median 0.32 s with a long tail (5% of lines 9.5 s or more off), but it hears that recording.
+  - The rule: a line passes when at least half its words match and its words match the line better than either neighbor at cost 0.45 or less; use Apple's start when it passes, else whisper's. On the 8 tracks, 91.3% of lines pass and 95.2% of those start within a second of Khalis's.
 - *Fail weak lines.* Any line with fewer than half its words matched fails, whatever the per-line check says.
 - *Short lines.* Lines of four words or fewer are checked together with a neighbor. The boundary inside the pair is judged by the calibrated start error.
 - *Hour-long parts.* For each of Master Darshan Singh Ji's parts, the first minute's transcript is searched against the book to find where the part starts. Then the part is aligned in 10-minute windows that overlap by a minute. The alignment keeps one row of numbers at a time, not the whole grid, so an hour of audio fits in memory.

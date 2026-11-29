@@ -42,3 +42,9 @@ Dasam Granth line 75028 (page 11) and line 105805 (page 709) have empty Gurmukhi
 ## Word positions as strings (found Nov 28, 2026)
 
 395 `sttm` pause marks give the word position as a string ("0") instead of a number: 111 on angs, 284 on Dasam Granth pages. The build converts them.
+
+## Khalis timing files (found Nov 28, 2026)
+
+- The timing file for Bhai Jarnail Singh's Jaap Sahib (track 1004) has one entry written backwards: position 373 runs from 481.335 to 480.951 seconds. The import orders the two times.
+- Bibi Indermohan Kaur's Rehras Sahib is listed under "long" (Taksal), but it recites BaniDB's Medium length: it times every Medium line and 79.5% of the Taksal lines. Her Kirtan Sohila is listed under short and medium but skips the 7 Medium-only lines. The import measures each track's lengths from the lines it times (`data/timings/tracks.json`, `lengths` and `khalis_lengths`).
+- Khalis numbers its SGPC copy of Rehras Sahib differently from its long copy: positions 487 to 490 are Anand Sahib lines in one and the Savaiya in the other. Within one copy, every voice agrees (2,016 of 2,016 shared positions).

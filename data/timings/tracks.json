@@ -1,0 +1,1189 @@
+[
+ {
+  "track": 1002,
+  "bani": 2,
+  "voice": "Bhai Jarnail Singh",
+  "voice_id": 4,
+  "lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "file": "daily/1002.m4a",
+  "duration": 985.547,
+  "bytes": 16136011,
+  "sha1": "2c15e966a14fd540469f8d86a59159c558402e7d",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 2438,
+   "whisper": 2157
+  },
+  "entries": 385,
+  "proved": 381,
+  "by_path": 4,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 385,
+  "proof_rate": 0.99,
+  "pass_rate": 1.0,
+  "lines_at_length": 385,
+  "untimed_lines": 0,
+  "untimed_headings": 0,
+  "repeats_or_jumps_back": 0,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 1.0,
+   "buddhaDal": 1.0
+  },
+  "khalis_lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 1004,
+  "bani": 4,
+  "voice": "Bhai Jarnail Singh",
+  "voice_id": 4,
+  "lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "file": "daily/1004.m4a",
+  "duration": 987,
+  "bytes": 16105417,
+  "sha1": "0c8dce7172cfa17a4b9f76405007939456a9bce5",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 2459,
+   "whisper": 1823
+  },
+  "entries": 808,
+  "proved": 689,
+  "by_path": 119,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 808,
+  "proof_rate": 0.853,
+  "pass_rate": 1.0,
+  "lines_at_length": 808,
+  "untimed_lines": 0,
+  "untimed_headings": 0,
+  "repeats_or_jumps_back": 0,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 1.0,
+   "buddhaDal": 1.0
+  },
+  "khalis_lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 1006,
+  "bani": 6,
+  "voice": "Bhai Jarnail Singh",
+  "voice_id": 4,
+  "lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "file": "daily/1006.m4a",
+  "duration": 207,
+  "bytes": 3388196,
+  "sha1": "f3dc9851d91689cfbcd56394b035c2dae6bb24a8",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 503,
+   "whisper": 458
+  },
+  "entries": 43,
+  "proved": 40,
+  "by_path": 3,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 43,
+  "proof_rate": 0.93,
+  "pass_rate": 1.0,
+  "lines_at_length": 43,
+  "untimed_lines": 0,
+  "untimed_headings": 0,
+  "repeats_or_jumps_back": 0,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 1.0,
+   "buddhaDal": 1.0
+  },
+  "khalis_lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 1009,
+  "bani": 9,
+  "voice": "Bhai Jarnail Singh",
+  "voice_id": 4,
+  "lengths": [
+   "taksal"
+  ],
+  "file": "daily/1009.m4a",
+  "duration": 317,
+  "bytes": 5175067,
+  "sha1": "4b4ead0e8ccc84e81d7c9e41ebeb6bcaadd4d1ef",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 739,
+   "whisper": 654
+  },
+  "entries": 130,
+  "proved": 97,
+  "by_path": 33,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 130,
+  "proof_rate": 0.746,
+  "pass_rate": 1.0,
+  "lines_at_length": 130,
+  "untimed_lines": 0,
+  "untimed_headings": 0,
+  "repeats_or_jumps_back": 0,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 1.0,
+   "buddhaDal": 0.748
+  },
+  "khalis_lengths": [
+   "taksal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 1010,
+  "bani": 10,
+  "voice": "Bhai Jarnail Singh",
+  "voice_id": 4,
+  "lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "file": "daily/1010.m4a",
+  "duration": 784,
+  "bytes": 12770835,
+  "sha1": "82efda4f2839854a3633c0b15c23bc9ef25ad8f1",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 2026,
+   "whisper": 1994
+  },
+  "entries": 211,
+  "proved": 209,
+  "by_path": 2,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 211,
+  "proof_rate": 0.991,
+  "pass_rate": 1.0,
+  "lines_at_length": 211,
+  "untimed_lines": 0,
+  "untimed_headings": 0,
+  "repeats_or_jumps_back": 0,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 1.0,
+   "buddhaDal": 1.0
+  },
+  "khalis_lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 1021,
+  "bani": 21,
+  "voice": "Bhai Jarnail Singh",
+  "voice_id": 4,
+  "lengths": [
+   "taksal"
+  ],
+  "file": "daily/1021.m4a",
+  "duration": 1328.845,
+  "bytes": 21524174,
+  "sha1": "f1af18a8e5c789bdda9c30487982042ca9b240d5",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 3177,
+   "whisper": 2990
+  },
+  "entries": 435,
+  "proved": 423,
+  "by_path": 12,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 435,
+  "proof_rate": 0.972,
+  "pass_rate": 1.0,
+  "lines_at_length": 442,
+  "untimed_lines": 9,
+  "untimed_headings": 8,
+  "repeats_or_jumps_back": 1,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 0.997,
+   "buddhaDal": 0.84
+  },
+  "khalis_lengths": [
+   "taksal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 1023,
+  "bani": 23,
+  "voice": "Bhai Jarnail Singh",
+  "voice_id": 4,
+  "lengths": [
+   "taksal"
+  ],
+  "file": "daily/1023.m4a",
+  "duration": 325.858,
+  "bytes": 5277457,
+  "sha1": "58cb8e83f74c5435fcae9da37f2d3aae61ba4468",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 637,
+   "whisper": 611
+  },
+  "entries": 78,
+  "proved": 77,
+  "by_path": 1,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 78,
+  "proof_rate": 0.987,
+  "pass_rate": 1.0,
+  "lines_at_length": 87,
+  "untimed_lines": 9,
+  "untimed_headings": 3,
+  "repeats_or_jumps_back": 0,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 0.889,
+   "taksal": 0.919,
+   "buddhaDal": 0.553
+  },
+  "khalis_lengths": [
+   "taksal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 2002,
+  "bani": 2,
+  "voice": "Bibi Indermohan Kaur",
+  "voice_id": 8,
+  "lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "file": "daily/2002.m4a",
+  "duration": 1156,
+  "bytes": 18813548,
+  "sha1": "82eeb9d08a5d54e4148d94c2decdc4f361fdb264",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 2264,
+   "whisper": 2081
+  },
+  "entries": 385,
+  "proved": 371,
+  "by_path": 14,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 385,
+  "proof_rate": 0.964,
+  "pass_rate": 1.0,
+  "lines_at_length": 385,
+  "untimed_lines": 0,
+  "untimed_headings": 0,
+  "repeats_or_jumps_back": 0,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 1.0,
+   "buddhaDal": 1.0
+  },
+  "khalis_lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 2004,
+  "bani": 4,
+  "voice": "Bibi Indermohan Kaur",
+  "voice_id": 8,
+  "lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "file": "daily/2004.m4a",
+  "duration": 1170,
+  "bytes": 19059699,
+  "sha1": "47c515cbc916eacab432c4d0d258939e12c72ed0",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 2354,
+   "whisper": 1788
+  },
+  "entries": 808,
+  "proved": 717,
+  "by_path": 91,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 808,
+  "proof_rate": 0.887,
+  "pass_rate": 1.0,
+  "lines_at_length": 808,
+  "untimed_lines": 0,
+  "untimed_headings": 0,
+  "repeats_or_jumps_back": 0,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 1.0,
+   "buddhaDal": 1.0
+  },
+  "khalis_lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 2006,
+  "bani": 6,
+  "voice": "Bibi Indermohan Kaur",
+  "voice_id": 8,
+  "lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "file": "daily/2006.m4a",
+  "duration": 227,
+  "bytes": 3694256,
+  "sha1": "911f37d24f650bb8904250c850996f1874d9458d",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 469,
+   "whisper": 461
+  },
+  "entries": 43,
+  "proved": 41,
+  "by_path": 2,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 43,
+  "proof_rate": 0.953,
+  "pass_rate": 1.0,
+  "lines_at_length": 43,
+  "untimed_lines": 0,
+  "untimed_headings": 0,
+  "repeats_or_jumps_back": 0,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 1.0,
+   "buddhaDal": 1.0
+  },
+  "khalis_lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 2009,
+  "bani": 9,
+  "voice": "Bibi Indermohan Kaur",
+  "voice_id": 8,
+  "lengths": [
+   "sgpc",
+   "medium"
+  ],
+  "file": "daily/2009.m4a",
+  "duration": 268,
+  "bytes": 4359504,
+  "sha1": "89515bf844b232a401444d1359e1face9abdd637",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 547,
+   "whisper": 517
+  },
+  "entries": 104,
+  "proved": 103,
+  "by_path": 1,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 104,
+  "proof_rate": 0.99,
+  "pass_rate": 1.0,
+  "lines_at_length": 104,
+  "untimed_lines": 0,
+  "untimed_headings": 0,
+  "repeats_or_jumps_back": 0,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 0.82,
+   "buddhaDal": 0.613
+  },
+  "khalis_lengths": [
+   "sgpc",
+   "medium"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 2010,
+  "bani": 10,
+  "voice": "Bibi Indermohan Kaur",
+  "voice_id": 8,
+  "lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "file": "daily/2010.m4a",
+  "duration": 869,
+  "bytes": 14138860,
+  "sha1": "8cb2c7ad5cc62a52bea9fcbf496195eac59c1704",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 1887,
+   "whisper": 1692
+  },
+  "entries": 210,
+  "proved": 209,
+  "by_path": 1,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 210,
+  "proof_rate": 0.995,
+  "pass_rate": 1.0,
+  "lines_at_length": 211,
+  "untimed_lines": 1,
+  "untimed_headings": 1,
+  "repeats_or_jumps_back": 0,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 1.0,
+   "buddhaDal": 1.0
+  },
+  "khalis_lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 2021,
+  "bani": 21,
+  "voice": "Bibi Indermohan Kaur",
+  "voice_id": 8,
+  "lengths": [
+   "medium"
+  ],
+  "file": "daily/2021.m4a",
+  "duration": 1145,
+  "bytes": 18636462,
+  "sha1": "c248ba08676ef9a87a72370c083feba9257a7905",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 2348,
+   "whisper": 2040
+  },
+  "entries": 340,
+  "proved": 335,
+  "by_path": 5,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 340,
+  "proof_rate": 0.985,
+  "pass_rate": 1.0,
+  "lines_at_length": 442,
+  "untimed_lines": 102,
+  "untimed_headings": 21,
+  "repeats_or_jumps_back": 0,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 0.795,
+   "buddhaDal": 0.673
+  },
+  "khalis_lengths": [
+   "taksal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 2023,
+  "bani": 23,
+  "voice": "Bibi Indermohan Kaur",
+  "voice_id": 8,
+  "lengths": [
+   "sgpc"
+  ],
+  "file": "daily/2023.m4a",
+  "duration": 239,
+  "bytes": 3882113,
+  "sha1": "fc3b005f6425de93e168c3e3fdcda61514eb2a19",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 478,
+   "whisper": 408
+  },
+  "entries": 54,
+  "proved": 53,
+  "by_path": 1,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 54,
+  "proof_rate": 0.981,
+  "pass_rate": 1.0,
+  "lines_at_length": 62,
+  "untimed_lines": 8,
+  "untimed_headings": 2,
+  "repeats_or_jumps_back": 0,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 0.889,
+   "taksal": 0.649,
+   "buddhaDal": 0.39
+  },
+  "khalis_lengths": [
+   "sgpc",
+   "medium"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 3002,
+  "bani": 2,
+  "voice": "Giani Gurdev Singh",
+  "voice_id": 9,
+  "lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "file": "daily/3002.m4a",
+  "duration": 1257,
+  "bytes": 20650938,
+  "sha1": "4e85eeaada88e2fb2a2a525573429963bbed5e85",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 2124,
+   "whisper": 2134
+  },
+  "entries": 385,
+  "proved": 384,
+  "by_path": 1,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 385,
+  "proof_rate": 0.997,
+  "pass_rate": 1.0,
+  "lines_at_length": 385,
+  "untimed_lines": 0,
+  "untimed_headings": 0,
+  "repeats_or_jumps_back": 0,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 1.0,
+   "buddhaDal": 1.0
+  },
+  "khalis_lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 3004,
+  "bani": 4,
+  "voice": "Giani Gurdev Singh",
+  "voice_id": 9,
+  "lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "file": "daily/3004.m4a",
+  "duration": 1281,
+  "bytes": 21031404,
+  "sha1": "8f0fd6e36db3094eb99816e69d1d1354b6179a00",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 2281,
+   "whisper": 2171
+  },
+  "entries": 808,
+  "proved": 723,
+  "by_path": 85,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 808,
+  "proof_rate": 0.895,
+  "pass_rate": 1.0,
+  "lines_at_length": 808,
+  "untimed_lines": 0,
+  "untimed_headings": 0,
+  "repeats_or_jumps_back": 0,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 1.0,
+   "buddhaDal": 1.0
+  },
+  "khalis_lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 3006,
+  "bani": 6,
+  "voice": "Giani Gurdev Singh",
+  "voice_id": 9,
+  "lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "file": "daily/3006.m4a",
+  "duration": 237,
+  "bytes": 3885730,
+  "sha1": "f47fd9ea1a83774b5e67ff4b9d265cf2f7c7c391",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 477,
+   "whisper": 463
+  },
+  "entries": 43,
+  "proved": 42,
+  "by_path": 1,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 43,
+  "proof_rate": 0.977,
+  "pass_rate": 1.0,
+  "lines_at_length": 43,
+  "untimed_lines": 0,
+  "untimed_headings": 0,
+  "repeats_or_jumps_back": 0,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 1.0,
+   "buddhaDal": 1.0
+  },
+  "khalis_lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 3009,
+  "bani": 9,
+  "voice": "Giani Gurdev Singh",
+  "voice_id": 9,
+  "lengths": [
+   "taksal"
+  ],
+  "file": "daily/3009.m4a",
+  "duration": 378,
+  "bytes": 6140244,
+  "sha1": "088d9613202c73756df85cfcf15a41f1bbcf39f8",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 720,
+   "whisper": 700
+  },
+  "entries": 130,
+  "proved": 126,
+  "by_path": 4,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 130,
+  "proof_rate": 0.969,
+  "pass_rate": 1.0,
+  "lines_at_length": 130,
+  "untimed_lines": 0,
+  "untimed_headings": 0,
+  "repeats_or_jumps_back": 0,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 1.0,
+   "buddhaDal": 0.748
+  },
+  "khalis_lengths": [
+   "taksal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 3010,
+  "bani": 10,
+  "voice": "Giani Gurdev Singh",
+  "voice_id": 9,
+  "lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "file": "daily/3010.m4a",
+  "duration": 994,
+  "bytes": 16277557,
+  "sha1": "68a10d2239fb54ced2716d4b8d420fb8dbf866f1",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 1985,
+   "whisper": 1863
+  },
+  "entries": 210,
+  "proved": 209,
+  "by_path": 1,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 210,
+  "proof_rate": 0.995,
+  "pass_rate": 1.0,
+  "lines_at_length": 211,
+  "untimed_lines": 1,
+  "untimed_headings": 1,
+  "repeats_or_jumps_back": 0,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 1.0,
+   "buddhaDal": 1.0
+  },
+  "khalis_lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 4002,
+  "bani": 2,
+  "voice": "Bhai Rajinderpal Singh",
+  "voice_id": 10,
+  "lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "file": "daily/4002.m4a",
+  "duration": 1197.505,
+  "bytes": 19630031,
+  "sha1": "21443474c85f8a02771caea707c5a3beb432a434",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 2210,
+   "whisper": 2029
+  },
+  "entries": 387,
+  "proved": 379,
+  "by_path": 8,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 387,
+  "proof_rate": 0.979,
+  "pass_rate": 1.0,
+  "lines_at_length": 385,
+  "untimed_lines": 0,
+  "untimed_headings": 0,
+  "repeats_or_jumps_back": 1,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 1.0,
+   "buddhaDal": 1.0
+  },
+  "khalis_lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 4004,
+  "bani": 4,
+  "voice": "Bhai Rajinderpal Singh",
+  "voice_id": 10,
+  "lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "file": "daily/4004.m4a",
+  "duration": 1555.827,
+  "bytes": 25802028,
+  "sha1": "5d8bc98e6ae608dcc8118947f44456c3bfdba3eb",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 47,
+   "whisper": 2077
+  },
+  "entries": 807,
+  "proved": 551,
+  "by_path": 256,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 807,
+  "proof_rate": 0.683,
+  "pass_rate": 1.0,
+  "lines_at_length": 808,
+  "untimed_lines": 1,
+  "untimed_headings": 1,
+  "repeats_or_jumps_back": 0,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 1.0,
+   "buddhaDal": 1.0
+  },
+  "khalis_lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 4006,
+  "bani": 6,
+  "voice": "Bhai Rajinderpal Singh",
+  "voice_id": 10,
+  "lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "file": "daily/4006.m4a",
+  "duration": 306.625,
+  "bytes": 5078588,
+  "sha1": "55b9038f13f768fd07c2b3f4e6065f3d74d07bf0",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 14,
+   "whisper": 440
+  },
+  "entries": 43,
+  "proved": 41,
+  "by_path": 2,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 43,
+  "proof_rate": 0.953,
+  "pass_rate": 1.0,
+  "lines_at_length": 43,
+  "untimed_lines": 0,
+  "untimed_headings": 0,
+  "repeats_or_jumps_back": 1,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 1.0,
+   "buddhaDal": 1.0
+  },
+  "khalis_lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 4009,
+  "bani": 9,
+  "voice": "Bhai Rajinderpal Singh",
+  "voice_id": 10,
+  "lengths": [
+   "sgpc",
+   "medium"
+  ],
+  "file": "daily/4009.m4a",
+  "duration": 272.448,
+  "bytes": 4475596,
+  "sha1": "7554dc00a8185d4e26bb768920c756ef3a46ae67",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 0,
+   "whisper": 475
+  },
+  "entries": 104,
+  "proved": 91,
+  "by_path": 13,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 104,
+  "proof_rate": 0.875,
+  "pass_rate": 1.0,
+  "lines_at_length": 104,
+  "untimed_lines": 2,
+  "untimed_headings": 2,
+  "repeats_or_jumps_back": 1,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 0.82,
+   "buddhaDal": 0.613
+  },
+  "khalis_lengths": [
+   "sgpc",
+   "medium"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 4010,
+  "bani": 10,
+  "voice": "Bhai Rajinderpal Singh",
+  "voice_id": 10,
+  "lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "file": "daily/4010.m4a",
+  "duration": 943.765,
+  "bytes": 15632497,
+  "sha1": "1d6740fdaca49c1c7dab78df869671b86cf10e55",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 15,
+   "whisper": 1652
+  },
+  "entries": 210,
+  "proved": 186,
+  "by_path": 24,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 210,
+  "proof_rate": 0.886,
+  "pass_rate": 1.0,
+  "lines_at_length": 211,
+  "untimed_lines": 1,
+  "untimed_headings": 1,
+  "repeats_or_jumps_back": 0,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 1.0,
+   "buddhaDal": 1.0
+  },
+  "khalis_lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 4021,
+  "bani": 21,
+  "voice": "Bhai Rajinderpal Singh",
+  "voice_id": 10,
+  "lengths": [
+   "sgpc"
+  ],
+  "file": "daily/4021.m4a",
+  "duration": 1636,
+  "bytes": 26840001,
+  "sha1": "2eb34c4d8032cb94f004d36b5cfbb973e68f887a",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 1812,
+   "whisper": 2041
+  },
+  "entries": 307,
+  "proved": 305,
+  "by_path": 2,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 307,
+  "proof_rate": 0.993,
+  "pass_rate": 1.0,
+  "lines_at_length": 309,
+  "untimed_lines": 4,
+  "untimed_headings": 4,
+  "repeats_or_jumps_back": 2,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 0.913,
+   "taksal": 0.717,
+   "buddhaDal": 0.607
+  },
+  "khalis_lengths": [
+   "sgpc"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 4023,
+  "bani": 23,
+  "voice": "Bhai Rajinderpal Singh",
+  "voice_id": 10,
+  "lengths": [
+   "sgpc"
+  ],
+  "file": "daily/4023.m4a",
+  "duration": 378,
+  "bytes": 6190313,
+  "sha1": "3e874c8cb7f211b92e46ae0bbee77bf42188fb45",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 423,
+   "whisper": 456
+  },
+  "entries": 56,
+  "proved": 56,
+  "by_path": 0,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 56,
+  "proof_rate": 1.0,
+  "pass_rate": 1.0,
+  "lines_at_length": 55,
+  "untimed_lines": 1,
+  "untimed_headings": 1,
+  "repeats_or_jumps_back": 1,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 0.889,
+   "taksal": 0.649,
+   "buddhaDal": 0.39
+  },
+  "khalis_lengths": [
+   "sgpc"
+  ],
+  "status": "passed"
+ },
+ {
+  "track": 4031,
+  "bani": 31,
+  "voice": "Bhai Rajinderpal Singh",
+  "voice_id": 10,
+  "lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "file": "daily/4031.m4a",
+  "duration": 5223,
+  "bytes": 84671121,
+  "sha1": "b1b5d8568f798251a1daef321d5d64cf79b1a6e6",
+  "source": "Khalis Foundation",
+  "heard_words": {
+   "apple": 9993,
+   "whisper": 8760
+  },
+  "entries": 2020,
+  "proved": 2003,
+  "by_path": 17,
+  "by_sibling": 0,
+  "overruled": 0,
+  "passed": 2020,
+  "proof_rate": 0.992,
+  "pass_rate": 1.0,
+  "lines_at_length": 2019,
+  "untimed_lines": 1,
+  "untimed_headings": 1,
+  "repeats_or_jumps_back": 1,
+  "length_coverage": {
+   "sgpc": 1.0,
+   "medium": 1.0,
+   "taksal": 1.0,
+   "buddhaDal": 1.0
+  },
+  "khalis_lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "status": "passed"
+ }
+]

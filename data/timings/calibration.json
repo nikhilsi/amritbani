@@ -1,0 +1,231 @@
+{
+ "what": "Our tool's line starts against Khalis's on Japji Sahib and Jaap Sahib, per recognizer (spec 4.4).",
+ "close_seconds": 1.0,
+ "recognizers": {
+  "apple": {
+   "lines": 3903,
+   "median_error": 0.23,
+   "p90_error": 0.77,
+   "p95_error": 1.09,
+   "within_1s": 0.94,
+   "rules": {
+    "half_words_matched": {
+     "lines": 3903,
+     "passed": 3788,
+     "pass_share": 0.971,
+     "close_share_of_passed": 0.951
+    },
+    "half_words_and_content_check": {
+     "lines": 3903,
+     "passed": 3417,
+     "pass_share": 0.875,
+     "close_share_of_passed": 0.965
+    }
+   }
+  },
+  "whisper": {
+   "lines": 3864,
+   "median_error": 0.32,
+   "p90_error": 4.01,
+   "p95_error": 9.52,
+   "within_1s": 0.8,
+   "rules": {
+    "half_words_matched": {
+     "lines": 3864,
+     "passed": 3592,
+     "pass_share": 0.93,
+     "close_share_of_passed": 0.847
+    },
+    "half_words_and_content_check": {
+     "lines": 3864,
+     "passed": 3085,
+     "pass_share": 0.798,
+     "close_share_of_passed": 0.92
+    }
+   }
+  },
+  "apple_then_whisper": {
+   "lines": 4599,
+   "median_error": 0.23,
+   "p90_error": 0.83,
+   "p95_error": 1.26,
+   "within_1s": 0.93,
+   "rules": {
+    "half_words_matched": {
+     "lines": 4599,
+     "passed": 4512,
+     "pass_share": 0.981,
+     "close_share_of_passed": 0.936
+    },
+    "half_words_and_content_check": {
+     "lines": 4599,
+     "passed": 4197,
+     "pass_share": 0.913,
+     "close_share_of_passed": 0.952
+    }
+   }
+  }
+ },
+ "tracks": [
+  {
+   "track": 1002,
+   "bani": 2,
+   "voice": "Bhai Jarnail Singh",
+   "recognizer": "apple",
+   "lines": 385,
+   "median_error": 0.15,
+   "within_1s": 0.974,
+   "checked_pass_share": 0.974
+  },
+  {
+   "track": 1004,
+   "bani": 4,
+   "voice": "Bhai Jarnail Singh",
+   "recognizer": "apple",
+   "lines": 770,
+   "median_error": 0.2,
+   "within_1s": 0.951,
+   "checked_pass_share": 0.826
+  },
+  {
+   "track": 2002,
+   "bani": 2,
+   "voice": "Bibi Indermohan Kaur",
+   "recognizer": "apple",
+   "lines": 384,
+   "median_error": 0.33,
+   "within_1s": 0.956,
+   "checked_pass_share": 0.984
+  },
+  {
+   "track": 2004,
+   "bani": 4,
+   "voice": "Bibi Indermohan Kaur",
+   "recognizer": "apple",
+   "lines": 784,
+   "median_error": 0.22,
+   "within_1s": 0.959,
+   "checked_pass_share": 0.876
+  },
+  {
+   "track": 3002,
+   "bani": 2,
+   "voice": "Giani Gurdev Singh",
+   "recognizer": "apple",
+   "lines": 384,
+   "median_error": 0.17,
+   "within_1s": 0.958,
+   "checked_pass_share": 0.927
+  },
+  {
+   "track": 3004,
+   "bani": 4,
+   "voice": "Giani Gurdev Singh",
+   "recognizer": "apple",
+   "lines": 765,
+   "median_error": 0.22,
+   "within_1s": 0.94,
+   "checked_pass_share": 0.809
+  },
+  {
+   "track": 4002,
+   "bani": 2,
+   "voice": "Bhai Rajinderpal Singh",
+   "recognizer": "apple",
+   "lines": 380,
+   "median_error": 0.33,
+   "within_1s": 0.934,
+   "checked_pass_share": 0.942
+  },
+  {
+   "track": 4004,
+   "bani": 4,
+   "voice": "Bhai Rajinderpal Singh",
+   "recognizer": "apple",
+   "lines": 51,
+   "median_error": 796.14,
+   "within_1s": 0.0,
+   "checked_pass_share": 0.157
+  },
+  {
+   "track": 1002,
+   "bani": 2,
+   "voice": "Bhai Jarnail Singh",
+   "recognizer": "whisper",
+   "lines": 357,
+   "median_error": 0.18,
+   "within_1s": 0.885,
+   "checked_pass_share": 0.899
+  },
+  {
+   "track": 1004,
+   "bani": 4,
+   "voice": "Bhai Jarnail Singh",
+   "recognizer": "whisper",
+   "lines": 490,
+   "median_error": 0.82,
+   "within_1s": 0.533,
+   "checked_pass_share": 0.531
+  },
+  {
+   "track": 2002,
+   "bani": 2,
+   "voice": "Bibi Indermohan Kaur",
+   "recognizer": "whisper",
+   "lines": 375,
+   "median_error": 0.41,
+   "within_1s": 0.904,
+   "checked_pass_share": 0.936
+  },
+  {
+   "track": 2004,
+   "bani": 4,
+   "voice": "Bibi Indermohan Kaur",
+   "recognizer": "whisper",
+   "lines": 580,
+   "median_error": 0.48,
+   "within_1s": 0.734,
+   "checked_pass_share": 0.738
+  },
+  {
+   "track": 3002,
+   "bani": 2,
+   "voice": "Giani Gurdev Singh",
+   "recognizer": "whisper",
+   "lines": 381,
+   "median_error": 0.17,
+   "within_1s": 0.948,
+   "checked_pass_share": 0.958
+  },
+  {
+   "track": 3004,
+   "bani": 4,
+   "voice": "Giani Gurdev Singh",
+   "recognizer": "whisper",
+   "lines": 658,
+   "median_error": 0.34,
+   "within_1s": 0.761,
+   "checked_pass_share": 0.783
+  },
+  {
+   "track": 4002,
+   "bani": 2,
+   "voice": "Bhai Rajinderpal Singh",
+   "recognizer": "whisper",
+   "lines": 363,
+   "median_error": 0.33,
+   "within_1s": 0.931,
+   "checked_pass_share": 0.931
+  },
+  {
+   "track": 4004,
+   "bani": 4,
+   "voice": "Bhai Rajinderpal Singh",
+   "recognizer": "whisper",
+   "lines": 660,
+   "median_error": 0.25,
+   "within_1s": 0.835,
+   "checked_pass_share": 0.768
+  }
+ ]
+}
