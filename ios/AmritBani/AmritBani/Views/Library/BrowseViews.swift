@@ -191,6 +191,9 @@ struct BaniRow: View {
 /// Sri Guru Granth Sahib Ji by raag section, with a way to jump to any ang (spec 3.1).
 struct RaagListView: View {
     let library: LibraryData
+    let dataService: DataService
+    let settings: AppSettings
+    let playback: PlaybackService
     let theme: AppTheme
     let navigate: (Route) -> Void
 
@@ -199,6 +202,7 @@ struct RaagListView: View {
 
     var body: some View {
         List {
+            BookPlaySection(source: "G", dataService: dataService, settings: settings, playback: playback, theme: theme, navigate: navigate)
             Section {
                 Button {
                     showGoTo = true
@@ -339,6 +343,8 @@ struct PageGrid: View {
 struct DasamView: View {
     let library: LibraryData
     let dataService: DataService
+    let settings: AppSettings
+    let playback: PlaybackService
     let theme: AppTheme
     let navigate: (Route) -> Void
 
@@ -349,6 +355,7 @@ struct DasamView: View {
 
     var body: some View {
         List {
+            BookPlaySection(source: "D", dataService: dataService, settings: settings, playback: playback, theme: theme, navigate: navigate)
             Section {
                 Button {
                     showGoTo = true
@@ -440,5 +447,60 @@ private struct GoToPageAlert: ViewModifier {
 extension View {
     func goToPageAlert(isPresented: Binding<Bool>, source: String, navigate: @escaping (Route) -> Void) -> some View {
         modifier(GoToPageAlert(isPresented: isPresented, source: source, navigate: navigate))
+    }
+}
+
+/// Play all and Continue for a whole book (spec 3.3, 3.4): a Sehaj Paath stretched over weeks. There's no
+/// Start over here: "Play from Ang 1" plays from the top, and the saved place moves only as that plays.
+struct BookPlaySection: View {
+    let source: String
+    let dataService: DataService
+    let settings: AppSettings
+    let playback: PlaybackService
+    let theme: AppTheme
+    let navigate: (Route) -> Void
+
+    private var key: String { PlaybackLogic.bookKey(source: source) }
+    private var book: BookAudio? { dataService.bookAudio(source: source, voiceId: settings.preferredVoices[key]) }
+    private var place: Place? { playback.places.place(forSet: key)?.place }
+    private func page(ofLine id: Int?) -> Int? { id.flatMap { dataService.index?.locate($0)?.page } }
+    private func pageName(_ n: Int) -> String { source == "G" ? "Ang \(n)" : "page \(n)" }
+    private var bookName: String { source == "G" ? "Sri Guru Granth Sahib Ji" : "Dasam Granth" }
+
+    var body: some View {
+        if book != nil {
+            Section {
+                if playback.setKey == key, playback.isPlaying, let n = page(ofLine: playback.playingLineId) {
+                    Button { navigate(.page(source, n)) } label: {
+                        Label("Playing: \(pageName(n))", systemImage: "speaker.wave.2.fill")
+                    }
+                } else if let n = page(ofLine: place?.lineId) {
+                    Button { play(fromPlace: true, page: n) } label: {
+                        Label("Continue: \(pageName(n))", systemImage: "play.circle.fill")
+                    }
+                    Button { play(fromPlace: false, page: 1) } label: {
+                        Label("Play from \(pageName(1))", systemImage: "arrow.counterclockwise")
+                    }
+                } else {
+                    Button { play(fromPlace: false, page: 1) } label: {
+                        Label("Play all", systemImage: "play.circle.fill")
+                    }
+                }
+            }
+            .font(.headline)
+            .foregroundStyle(theme.accentColor)
+            .listRowBackground(theme.cardBackgroundColor)
+        }
+    }
+
+    /// Load the whole book at its saved place or its first page, and open that page.
+    private func play(fromPlace: Bool, page: Int) {
+        guard let book, let audio = dataService.audio else { return }
+        let loader: (Int) -> [TimingEntry] = { [dataService] in dataService.timing(track: $0) }
+        let resumed = fromPlace ? place.flatMap { PlaybackLogic.resume(place: $0, in: book, entries: loader) } : nil
+        guard let at = resumed ?? PlaybackLogic.start(ofPage: page, in: book) else { return }
+        playback.load(items: dataService.bookPlaylist(book), at: at.index, setKey: key, setName: bookName,
+                      baseURL: audio.baseUrl, startAt: at.seconds, autoplay: true, timing: loader)
+        navigate(.page(source, page))
     }
 }

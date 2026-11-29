@@ -22,6 +22,18 @@ Drafted Nov 28, 2026 (steps 5 and 6). The first two sections are already in the 
 | Home, top row | Continue (or Continue *Morning*) · *the bani's name* · *the saved line* |
 | Set screen, top row | Play all, or Continue: *Jaap Sahib* · Start over, or Playing: *Jaap Sahib* |
 
+## The whole books (step 8, built)
+
+| Where | Text |
+|---|---|
+| Sri Guru Granth Sahib Ji and Dasam Granth screens, top row | Play all, or Continue: *Ang 123* · Play from *Ang 1*, or Playing: *Ang 123* (the Dasam Granth says *page 45*) |
+| Home, top row, after a book | Continue · *Sri Guru Granth Sahib Ji, Ang 123* (or *Dasam Granth, page 45*) · *the saved line* |
+| Under a page's player | *Sri Guru Granth Sahib Ji* · *the reciter's name* (a menu: Master Darshan Singh Ji, Prof Satnam Singh Sethi) |
+| Lock screen, while a book plays | *Ang 123* (or *Dasam Granth, page 45*), with the reciter and the book's name |
+| A line playing whose timing didn't pass | No words: a thin muted bar in the margin instead of the highlight |
+
+There's no "Start over" for a book, so one tap can't lose a Sehaj Paath's place; "Play from Ang 1" plays from the top.
+
 ## Help entries (not built yet)
 
 - **Reading options.** The Aa button in any reader holds the letters, the translation and translator, word meanings and text size. The same choices are in Settings.
@@ -32,3 +44,4 @@ Drafted Nov 28, 2026 (steps 5 and 6). The first two sections are already in the 
 - **Voices.** Tap the reciter's name to choose another voice, where there is one. AmritBani remembers your choice for each bani.
 - **Continue.** AmritBani remembers where you stopped in each bani and set. The home screen offers the last one.
 - **Offline.** A recording stays on your phone after it first plays, so it works without the internet after that.
+- **The whole books.** Play all on Sri Guru Granth Sahib Ji or the Dasam Granth plays the book from the top; Continue picks up where you stopped, ang by ang. On any ang, Play plays from there, and the page turns with the recitation. Prof Satnam Singh Sethi is a second voice for Sri Guru Granth Sahib Ji.

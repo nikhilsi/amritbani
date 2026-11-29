@@ -90,7 +90,8 @@ struct PageReaderView: View {
 
                     ForEach(items) { item in
                         GurbaniLineView(item: item, library: library, settings: settings, theme: theme,
-                                        lit: isLoaded && playback.litLineId == item.line.id)
+                                        lit: isLoaded && playback.litLineId == item.line.id,
+                                        marked: isLoaded && playback.litLineId == nil && playback.playingLineId == item.line.id)
                             .padding(.top, item.shabadBreak ? size * 1.3 : size * 0.7)
                             .id(lineAnchor(item.line.id))
                             .contentShape(Rectangle())
@@ -112,13 +113,14 @@ struct PageReaderView: View {
             }
             .onChange(of: number) { _, _ in
                 // A new page: show the recited line when the page turned with the recitation, else the top.
-                if follow, isLoaded, let id = playback.litLineId, items.contains(where: { $0.line.id == id }) {
+                if follow, isLoaded, let id = playback.playingLineId, items.contains(where: { $0.line.id == id }) {
                     proxy.scrollTo(lineAnchor(id), anchor: .center)
                 } else {
                     proxy.scrollTo("top", anchor: .top)
                 }
             }
-            .onChange(of: playback.litLineId) { _, id in
+            .onChange(of: playback.playingLineId) { _, id in
+                // The line playing, lit or not: a dark line keeps the shabad in view (spec 3.3).
                 guard follow, isLoaded, let id else { return }
                 if let place = dataService.index?.locate(id), place.source == source, place.page != number {
                     number = place.page         // turn the page with the recitation

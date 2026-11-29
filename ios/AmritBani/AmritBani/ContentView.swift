@@ -154,7 +154,7 @@ struct ContentView: View {
         case .allBanis:
             BaniListView(library: library, dataService: dataService, theme: theme)
         case .raags:
-            RaagListView(library: library, theme: theme, navigate: navigate)
+            RaagListView(library: library, dataService: dataService, settings: settings, playback: playback, theme: theme, navigate: navigate)
         case .raag(let id):
             if let raag = library.raags.first(where: { $0.id == id }) {
                 RaagView(raag: raag, theme: theme)
@@ -163,7 +163,7 @@ struct ContentView: View {
             PageReaderView(source: source, start: number, library: library, dataService: dataService, theme: theme,
                            settings: settings, playback: playback)
         case .dasam:
-            DasamView(library: library, dataService: dataService, theme: theme, navigate: navigate)
+            DasamView(library: library, dataService: dataService, settings: settings, playback: playback, theme: theme, navigate: navigate)
         case .dasamComposition(let start):
             if let composition = library.dasamCompositions.first(where: { $0.page == start }) {
                 DasamCompositionView(composition: composition,

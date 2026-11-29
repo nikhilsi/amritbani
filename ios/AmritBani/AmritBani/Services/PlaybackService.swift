@@ -54,6 +54,10 @@ final class PlaybackService {
     private(set) var litRow: Int?
     /// The line lit now, by ID: how a page of a whole book finds it (step 8).
     private(set) var litLineId: Int?
+    /// The entry playing now, lit or not, by bani row and by line ID: the screen keeps it in view, and
+    /// marks it when it isn't lit (spec 3.3).
+    private(set) var playingRow: Int?
+    private(set) var playingLineId: Int?
     /// A whole book is playing: its key is "book.G" or "book.D" (PlaybackLogic.bookKey).
     var isBook: Bool { setKey?.hasPrefix("book.") == true }
     /// A line's place for the lock screen ("Ang 123"), set by the app; used while a book plays.
@@ -253,6 +257,8 @@ final class PlaybackService {
         problem = nil
         litRow = nil
         litLineId = nil
+        playingRow = nil
+        playingLineId = nil
         bookTitle = nil
         timingLoader = nil
         updateRemoteCommands()
@@ -364,6 +370,9 @@ final class PlaybackService {
         if row != litRow { litRow = row }
         let line = currentEntry.flatMap { entries[$0].passed ? entries[$0].lineId : nil }
         if line != litLineId { litLineId = line }
+        let playing = currentEntry.map { entries[$0] }
+        if playing?.row != playingRow { playingRow = playing?.row }
+        if playing?.lineId != playingLineId { playingLineId = playing?.lineId }
         if isBook {
             let title = currentEntry.flatMap { lineTitle?(entries[$0].lineId) }
             if let title, title != bookTitle {

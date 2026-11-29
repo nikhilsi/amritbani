@@ -10,6 +10,9 @@ struct GurbaniLineView: View {
     /// The line being recited: the theme's highlight with a bar in the margin, so it doesn't rely on
     /// color alone (spec 3.2).
     var lit = false
+    /// The line playing when its timing didn't pass the check (spec 3.3): no highlight, only a muted bar
+    /// in the margin, so the place stays in view without claiming more than the timing knows.
+    var marked = false
 
     private var size: CGFloat { CGFloat(settings.scaledFontSize) }
     private var line: Line { item.line }
@@ -50,10 +53,10 @@ struct GurbaniLineView: View {
         .padding(.vertical, 6)
         .background(RoundedRectangle(cornerRadius: 8).fill(lit ? theme.highlightColor : Color.clear))
         .overlay(alignment: .leading) {
-            if lit {
+            if lit || marked {
                 RoundedRectangle(cornerRadius: 2)
-                    .fill(theme.highlightBarColor)
-                    .frame(width: 4)
+                    .fill(lit ? theme.highlightBarColor : theme.secondaryTextColor)
+                    .frame(width: lit ? 4 : 2)
                     .padding(.vertical, 6)
             }
         }

@@ -70,7 +70,8 @@ struct BaniReaderView: View {
                 }
                 ForEach(items) { item in
                     GurbaniLineView(item: item, library: library, settings: settings, theme: theme,
-                                    lit: isLoaded && item.baniRow != nil && playback.litRow == item.baniRow)
+                                    lit: isLoaded && item.baniRow != nil && playback.litRow == item.baniRow,
+                                    marked: isLoaded && item.baniRow != nil && playback.litRow == nil && playback.playingRow == item.baniRow)
                         .padding(.top, item.shabadBreak ? size * 1.3 : size * 0.7)
                         .id(item.id)
                         .contentShape(Rectangle())
@@ -87,7 +88,8 @@ struct BaniReaderView: View {
             .frame(maxWidth: 720)
             .frame(maxWidth: .infinity)
         }
-        .onChange(of: playback.litRow) { _, row in
+        .onChange(of: playback.playingRow) { _, row in
+            // The line playing, lit or not: a line whose timing failed keeps the shabad in view (spec 3.3).
             guard follow, isLoaded, let row, let item = itemOfRow[row] else { return }
             // Reduce Motion: jump instead of gliding (spec 3.2).
             withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.35)) { proxy.scrollTo(item, anchor: .center) }
