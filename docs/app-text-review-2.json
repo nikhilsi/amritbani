@@ -1,0 +1,183 @@
+{
+  "id": "amritbani-app-text-review-2",
+  "title": "AmritBani app text, rewritten",
+  "meta": "Every sentence and phrase in the app, rewritten under your writing rules. Single words and short labels stay as they are. Words in [brackets] fill in when the app runs. Mark each card OK or Change, then Copy my answers and paste them to me.",
+  "sections": [
+    {
+      "kind": "cards",
+      "title": "App text",
+      "items": [
+        {
+          "id": "B1",
+          "title": "Welcome screens",
+          "short": "Welcome",
+          "lines": [
+            "Screen 1 (approved, unchanged), AmritBani: Read Gurbani while the paath plays. The line being recited is highlighted. Sri Guru Granth Sahib Ji and the Dasam Granth are both on your phone and work without internet. It's free. There are no ads and no sign-in.",
+            "Screen 2, Nitnem: Tap Morning and then Play all. It plays from Japji Sahib through Anand Sahib. You can lock your phone while it plays. Next time it starts where you stopped.",
+            "Screen 3, Settings: The gear at the top right of a bani holds your choices. Pick a reciter and a translation in English, Hindi or Punjabi. Set your tradition's length for Rehras Sahib and other banis. Text size and themes are in Settings on the home screen."
+          ],
+          "options": [
+            "OK",
+            "Change",
+            "Something else"
+          ],
+          "notePrompt": "What should change? Quote the words and give yours."
+        },
+        {
+          "id": "B2",
+          "title": "Reading and playing",
+          "short": "Reading",
+          "lines": [
+            "When a recording fails: The recording couldn't play. Check your internet connection. Then tap Play to try again.",
+            "When a recording's file is missing from the app: This recording is missing from the app.",
+            "When a bani can't open: This bani couldn't be read.",
+            "Under the player, when no reciter has this length: No recording at this length",
+            "Under the player, when the reciter changed for the length: [Bhai Jarnail Singh] at [Taksal] length",
+            "The length choice, explained: Traditions recite Rehras Sahib, Chaupai Sahib, Kirtan Sohila and Aarti at different lengths. Your choice changes both the text and the recording.",
+            "First time on a shortened bani: This is the [SGPC] length. Your tradition may recite more of [Rehras Sahib].",
+            "The four lengths: The Akal Takht (SGPC) standard. / Often read by the Akhand Kirtani Jatha and others. / Often read by Damdami Taksal and others. / Longest. Most common in the Buddha Dal.",
+            "A shared line ends with: Shared from AmritBani"
+          ],
+          "options": [
+            "OK",
+            "Change",
+            "Something else"
+          ],
+          "notePrompt": "What should change? Quote the words and give yours."
+        },
+        {
+          "id": "B3",
+          "title": "Settings rows",
+          "short": "Settings",
+          "lines": [
+            "Roman letters: Gurbani in Roman letters",
+            "Hindi letters: Gurbani in Hindi letters",
+            "Word meanings: Punjabi meanings of each word",
+            "Pause marks: Marks that show where to pause",
+            "Downloads: Keep reciters and whole books on this iPhone",
+            "About: Credits, sources and privacy",
+            "Help: How each part of the app works"
+          ],
+          "options": [
+            "OK",
+            "Change",
+            "Something else"
+          ],
+          "notePrompt": "What should change? Quote the words and give yours."
+        },
+        {
+          "id": "B4",
+          "title": "Downloads",
+          "short": "Downloads",
+          "lines": [
+            "At the bottom: Downloads wait for Wi-Fi. They keep going when the phone is locked. Free space on this iPhone: [12.3 GB].",
+            "Before removing: Remove [Bhai Jarnail Singh] ([7 banis]) from this iPhone? It will play from the internet again. You can download it here again.",
+            "Not enough space: [Sri Guru Granth Sahib Ji] ([Master Darshan Singh Ji]) needs [3.2 GB]. There's room for [1.2 GB]. That counts what's already downloading. It also leaves 300 MB free for the iPhone.",
+            "Row states (unchanged): Waiting for Wi-Fi: [x] of [y] / Downloading: [x] of [y] / On this iPhone / [x] of [y] on this iPhone"
+          ],
+          "options": [
+            "OK",
+            "Change",
+            "Something else"
+          ],
+          "notePrompt": "What should change? Quote the words and give yours."
+        },
+        {
+          "id": "B5",
+          "title": "Favorites, Hukamnama and search",
+          "short": "Favorites etc.",
+          "lines": [
+            "Favorites, empty: No favorites yet. Touch and hold any line. Then tap Add to Favorites.",
+            "Hukamnama, when it's an older one and the phone is offline: This is the newest one AmritBani has. A new one comes when the iPhone is online.",
+            "Hukamnama, when today's isn't posted yet: Today's hasn't been posted in Amritsar yet. This is the one before.",
+            "Search examples (unchanged): ssnh finds sochai soch na hoviee / Words as they sound, like waheguru or sat naam / Words from the translation, like true name",
+            "Search, when its index is missing: Search isn't available in this build."
+          ],
+          "options": [
+            "OK",
+            "Change",
+            "Something else"
+          ],
+          "notePrompt": "What should change? Quote the words and give yours."
+        },
+        {
+          "id": "B6",
+          "title": "About",
+          "short": "About",
+          "lines": [
+            "AmritBani is a free app for reading Gurbani while the paath plays. It has Sri Guru Granth Sahib Ji, the Dasam Granth and the daily banis. The line being recited is highlighted. There are no ads and no sign-in. The app doesn't track you.",
+            "Gurbani text: The Gurbani text comes from BaniDB. So do the Roman and Hindi letters, the translations and the pause marks. BaniDB is the Khalis Foundation's Gurbani database. AmritBani keeps the text exactly as BaniDB has it. Some lines in BaniDB type a vowel mark in an older order. The app draws those marks where the font needs them. The text itself doesn't change.",
+            "Recitations: Bhai Rajinderpal Singh, Bhai Jarnail Singh, Bibi Indermohan Kaur and Giani Gurdev Singh recite the daily banis. Their recordings come from the Khalis Foundation. Master Darshan Singh Ji recites both books. His recordings come from archive.org. Prof Satnam Singh Sethi also recites Sri Guru Granth Sahib Ji. Bhai Manjit Singh Bedi sings Dukh Bhanjani Sahib. Their recordings come from SikhNet.",
+            "Font (unchanged): Gurbani is set in Sant Lipi. Shabad OS made this font for Gurbani and shares it under the SIL Open Font License.",
+            "Privacy: AmritBani does not collect anything about you. Your settings and your place in each bani stay on your phone. The app uses the internet for two things only: recordings and today's Hukamnama. (The Learn sentence is gone. Learn isn't in this version.)",
+            "Write to us: support@amritbani.app"
+          ],
+          "options": [
+            "OK",
+            "Change",
+            "Something else"
+          ],
+          "notePrompt": "What should change? Quote the words and give yours."
+        },
+        {
+          "id": "B7",
+          "title": "Help screen",
+          "short": "Help",
+          "lines": [
+            "Following along: Open a bani or an ang and tap Play. The line being recited is highlighted. The page moves with it. Tap any line to play from there. Turn off Follow to read ahead.",
+            "Sets (unchanged): Morning plays Japji Sahib, Jaap Sahib, Tav-Prasad Savaiye, Chaupai Sahib and Anand Sahib one after another. Evening is Rehras Sahib. Night is Kirtan Sohila. For hard times has Dukh Bhanjani Sahib. For peace has Sukhmani Sahib.",
+            "The whole books: Play all on Sri Guru Granth Sahib Ji or the Dasam Granth starts a Sehaj Paath. Continue picks up at your ang and line. On any ang, Play starts from there. The page turns with the paath.",
+            "Reciters: Tap Voice under the player to choose another reciter. The gear at the top right has the same choice. AmritBani remembers it for each bani.",
+            "Speed: Tap 1x in the player. Choose any speed from 0.25x to 2x. The voice keeps its pitch.",
+            "Letters and translations: The gear on any bani or ang turns on Roman letters, Hindi letters and Punjabi word meanings. It also picks the translation. The choices are English, Hindi, Punjabi or none.",
+            "Pause marks: Small marks in the Gurmukhi show where to pause when reading aloud. You can hide them with the gear.",
+            "Your tradition's length: Traditions recite Rehras Sahib, Chaupai Sahib, Kirtan Sohila and Aarti at different lengths. AmritBani starts with the SGPC length. Change it with the gear on the bani or in Settings.",
+            "Turning pages: On an ang or a Dasam Granth page, swipe sideways. You can also use the buttons at the bottom.",
+            "Search: Tap the search bar on the home screen. Type the first letter of each word, like ssnh. You can also search Roman words or English. Search works without the internet.",
+            "Favorites and sharing: Touch and hold any line. Add it to Favorites or share it as a picture. The heart at the top right opens your Favorites.",
+            "Today's Hukamnama: The home screen shows today's Hukamnama from Sri Harmandir Sahib. It follows the date in Amritsar. AmritBani keeps the last one. It shows without the internet too.",
+            "Without the internet: A recording is kept on your phone after it first plays. It then plays without the internet. Downloads in Settings keeps a reciter or a whole book.",
+            "Continue: AmritBani remembers your place in each bani, set and book. The home screen shows the last one under Continue.",
+            "Going home: Tap the house at the top left of any screen.",
+            "Themes and text size: There are four themes. They are Sattva (light), Parchment (warm), Dusk (dark) and Lotus (saffron). Set the text size in Settings or with the gear. AmritBani also follows your phone's text size.",
+            "Questions: Write to support@amritbani.app."
+          ],
+          "options": [
+            "OK",
+            "Change",
+            "Something else"
+          ],
+          "notePrompt": "What should change? Quote the words and give yours."
+        },
+        {
+          "id": "B8",
+          "title": "TestFlight: what testers see",
+          "short": "TestFlight",
+          "lines": [
+            "Beta description: Read Gurbani while the paath plays. The line being recited is highlighted. AmritBani has Sri Guru Granth Sahib Ji, the Dasam Granth and the daily banis. It's free. There are no ads and no sign-in.",
+            "What to Test: Thank you for testing AmritBani. Please use it the way you would every day. Tell us about anything that feels wrong. That can be a wrong word, a line highlighted out of step or a missing bani.",
+            "Things to try:",
+            "Tap Morning on the home screen and then Play all. The next bani starts by itself.",
+            "Open Rehras Sahib and tap the gear. Choose your tradition's length.",
+            "Open Sri Guru Granth Sahib Ji and tap Play all. Come back another day and tap Continue.",
+            "Tap the search bar and type the first letter of each word, like ssnh.",
+            "Touch and hold any line to save it or share it.",
+            "The English names of the banis are new. Tell us if one reads wrong.",
+            "To send feedback, take a screenshot and share it with TestFlight. You can also write to support@amritbani.app."
+          ],
+          "options": [
+            "OK",
+            "Change",
+            "Something else"
+          ],
+          "notePrompt": "What should change? Quote the words and give yours."
+        }
+      ]
+    },
+    {
+      "kind": "missed",
+      "title": "Anything else",
+      "prompt": "Words elsewhere in the app that bother you."
+    }
+  ]
+}
