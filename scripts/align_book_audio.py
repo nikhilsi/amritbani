@@ -203,22 +203,61 @@ def span_end(lines, lo, duration):
     return hi
 
 
-def footing(lines, gots, guess, before=60, after=900):
+def footing(lines, gots, guess, before=300, after=900):
     """Where a part starts in the book: its first heard words searched against the lines from `before`
     lines ahead of the guess to `after` lines past it. Returns a line index."""
     return footing_and_cost(lines, gots, guess, before, after)[0]
 
 
-def footing_and_cost(lines, gots, guess, before=60, after=900):
-    """footing(), with how well the first 60 heard words match the text there (0 is exact)."""
+def footing_and_cost(lines, gots, guess, before=300, after=900, head=100):
+    """Where a part starts in the book, and how well its first `head` heard words match the text there
+    (0 is exact). Searches from `before` lines ahead of the guess to `after` past it. The Dasam Granth's
+    Charitropakhyan repeats its closing lines at every charitar, so 100 words are matched, reaching into
+    the next story, and of starts that match about as well, the one nearest the guess wins. 300 lines
+    back finds a part whose start the part before ran past (the Dasam trial, Nov 29)."""
     lo = max(0, guess - before)
     stretch = [(l["i"], k) for l in lines[lo:guess + after] for k in at.line_keys(l["roman"])]
     heard = max(gots, key=len)
     if not stretch or not heard:
         return guess, 1.0
-    at_word = at.find_footing(stretch, heard[:200], head=60)
-    text = "".join(k for _, k in stretch[at_word:at_word + 60])
-    return stretch[at_word][0], at.cost("".join(w[0] for w in heard[:60]), text)
+    said = "".join(w[0] for w in heard[:head])
+    pairs = {said[i:i + 2] for i in range(len(said) - 1)}
+    rough = []
+    for p in range(0, max(1, len(stretch) - head + 1), 3):
+        text = "".join(k for _, k in stretch[p:p + head])
+        g = {text[i:i + 2] for i in range(len(text) - 1)}
+        rough.append((len(pairs & g) / max(1, len(pairs | g)), p))
+    scored = []
+    for _, p in sorted(rough, reverse=True)[:12]:
+        text = "".join(k for _, k in stretch[p:p + head])
+        scored.append((at.cost(said, text), abs(stretch[p][0] - guess), p))
+    best = min(c for c, _, _ in scored)
+    cost, _, p = min((x for x in scored if x[0] <= best + 0.02), key=lambda x: x[1])
+    return stretch[p][0], cost
+
+
+def global_footing(lines, gots):
+    """The best start for a part anywhere in the book: for a part out of the book's order, like Master
+    Darshan Singh Ji's Ugardanti, which his edition puts at page 711 and BaniDB at the end (page 1428)."""
+    return min((footing_and_cost(lines, gots, g, before=0, after=1100) for g in range(0, len(lines), 1000)),
+               key=lambda x: x[1])
+
+
+def trim(record, rows, lo, lines, timing_dir):
+    """The part before ran past where this one starts: drop its rows from `lo` on (lines it lit that are
+    recited in this part) and update its record and file."""
+    kept = [r for r in rows if r[4] < lo]
+    if not kept or len(kept) == len(rows):
+        return rows
+    kept[-1][2] = round(min(kept[-1][1] + 120, record["duration"]), 2)
+    record["last_line"] = max(r[4] for r in kept)
+    record["lines"] = len(kept)
+    record["lit"] = sum(1 for r in kept if r[3] == 0)
+    record["pass_rate"] = round(record["lit"] / max(1, record["lines"]), 3)
+    record["pages"] = [record["pages"][0], lines[record["last_line"]]["page"]]
+    with open(os.path.join(timing_dir, "%d.json" % record["track"]), "w", encoding="utf-8") as fh:
+        json.dump({"track": record["track"], "lines": kept}, fh, separators=(",", ":"))
+    return kept
 
 
 def align(book, first=None, last=None):
@@ -229,6 +268,7 @@ def align(book, first=None, last=None):
     for l in lines:
         first_of_page.setdefault(l["page"], l["i"])
     recordings, timings, cur = [], {}, 0
+    last_in_order = None        # the part before, for trimming a seam (an out-of-order part isn't one)
     if book == "sggs-sethi" and first and first > 1:
         # A partial run picks up where the previous ang's saved file ends, so a spill into this ang
         # isn't timed twice (downloads review, finding 9).
@@ -249,6 +289,7 @@ def align(book, first=None, last=None):
             own_last = first_of_page.get(f["ang"] + 1, len(lines)) - 1
             lo = max(cur, own_first)
             hi = min(len(lines), own_last + 16)
+            out_of_order = False
         else:
             # Search where the last part ended, and at the page the file name gives (the Dasam Granth's
             # files), and keep the better match.
@@ -259,12 +300,29 @@ def align(book, first=None, last=None):
                 lo2, cost2 = footing_and_cost(lines, gots, named)
                 if cost2 < cost:
                     lo, cost = lo2, cost2
+            out_of_order = False
+            if cost > 0.4:
+                # Nothing near matches: look through the whole book (a part in another order than BaniDB's).
+                glo, gcost = global_footing(lines, gots)
+                if gcost < 0.3:
+                    print("  note: %s is out of order: it matches line %d, page %d (cost %.2f), not near the last part" % (
+                        f["name"], glo, lines[glo]["page"], gcost))
+                    lo, cost, out_of_order = glo, gcost, True
             if named is not None and abs(lines[lo]["page"] - int(hint.group(1))) > 2:
                 print("  note: %s starts on page %d by its words, page %s by its name (match cost %.2f)" % (
                     f["name"], lines[lo]["page"], hint.group(1), cost))
-            if lo > cur + 5:
+            if last_in_order is not None and lo < cur and not out_of_order:
+                prev = last_in_order
+                if lo <= (prev["first_line"] or 0) + 10:
+                    lo = cur                        # never back past the part before's own start
+                else:
+                    before = len(timings[prev["track"]])
+                    timings[prev["track"]] = trim(prev, timings[prev["track"]], lo, lines, os.path.join(OUT, book))
+                    print("  note: %s starts %d lines before the part before ended; that part trimmed by %d rows" % (
+                        f["name"], cur - lo, before - len(timings[prev["track"]])))
+            if lo > cur + 5 and not out_of_order:
                 print("  note: %d lines between the last part and %s aren't in any recording" % (lo - cur, f["name"]))
-            elif lo > cur:
+            elif lo > cur and not out_of_order:
                 # A line or few the last part left unlit before this one's first match: recited at the seam,
                 # so they become this part's dark head lines rather than lines in no recording.
                 lo = cur
@@ -305,6 +363,11 @@ def align(book, first=None, last=None):
         tail_to = max(own_last - lo, last_lit) if book == "sggs-sethi" else None
         timed = entries(span, starts, duration, head=True, tail_to=tail_to)
         rows = [[span[k]["id"], round(s, 2), round(e, 2), flag, span[k]["i"]] for k, s, e, flag in timed]
+        if not rows:
+            # No text found for it in the book (Master Darshan Singh Ji's Asfotak Chhand, Nov 29): left out of
+            # the book's playlist, so playing the book never runs into audio the reader can't show.
+            print("  note: %s: no lines of the book found in it; left out of the book's recordings" % f["name"])
+            continue
         lit = sum(1 for r in rows if r[3] == 0)
         placed_last = max((span[k]["i"] for k, _, _, _ in timed), default=lo - 1)
         expected = len(rows)
@@ -319,9 +382,14 @@ def align(book, first=None, last=None):
         with open(os.path.join(timing_dir, "%d.json" % track), "w", encoding="utf-8") as fh:
             json.dump({"track": track, "lines": rows}, fh, separators=(",", ":"))
         timings[track] = rows
-        cur = placed_last + 1
+        if not out_of_order:
+            cur = placed_last + 1
+            last_in_order = recordings[-1]
         print("%s %-42s lines %5d to %5d (pages %s), %4d of %4d lit = %5.1f%%" % (
             book, f["name"][:42], lo, placed_last, recordings[-1]["pages"], lit, expected, 100 * lit / max(1, expected)), flush=True)
+    # The book's playlist follows the text: recordings in the order of where they start in the book, so a
+    # part out of order (Ugardanti) plays where BaniDB has its text, not where the reciter's edition does.
+    recordings.sort(key=lambda r: (r["first_line"] if r["first_line"] is not None else 10 ** 9, r["track"]))
     # Each page's start, from the first recording that has the page's first entry: that line's start
     # when it's lit, [track, seconds, 0]; when it's dark, the start of the last lit line before it, a
     # checked point a little early rather than a guess that might cut the first words, [track, seconds, 1].
