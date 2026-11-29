@@ -1,18 +1,18 @@
 import SwiftUI
 
-/// The home screen: four ways in (spec 3.1). Search, Favorites, the Hukamnama and Continue arrive in later steps.
+/// The home screen: four ways in (spec 3.1). Names and menus are English first, with the Gurmukhi
+/// under them. Search, Favorites, the Hukamnama and Continue arrive in later steps.
 struct LibraryView: View {
     let library: LibraryData
     let dataService: DataService
     let themeManager: ThemeManager
     let settings: AppSettings
+    let navigate: (Route) -> Void
+
+    @State private var showGoToAng = false
+    @State private var showGoToPage = false
 
     var theme: AppTheme { themeManager.currentTheme }
-
-    /// Raag sections in book order, without BaniDB's "No Raag" row.
-    private var raags: [Raag] {
-        library.raags.filter { $0.angs != nil && $0.raagID != 0 }.sorted { ($0.angs?.lowerBound ?? 0) < ($1.angs?.lowerBound ?? 0) }
-    }
 
     var body: some View {
         List {
@@ -29,8 +29,8 @@ struct LibraryView: View {
                             Text(set.name)
                                 .font(.headline)
                                 .foregroundStyle(theme.primaryTextColor)
-                            Text(set.banis.compactMap { dataService.baniSummary(id: $0)?.g }.joined(separator: " · "))
-                                .font(GurmukhiFont.font(size: 15))
+                            Text(set.banis.compactMap { dataService.baniSummary(id: $0)?.englishName }.joined(separator: " · "))
+                                .font(.subheadline)
                                 .foregroundStyle(theme.secondaryTextColor)
                                 .lineLimit(2)
                         }
@@ -44,7 +44,7 @@ struct LibraryView: View {
 
             Section {
                 NavigationLink(value: Route.allBanis) {
-                    labelRow(title: "All banis", detail: "\(library.banis.count) banis")
+                    labelRow(title: "All banis", detail: "\(library.banis.count)")
                 }
             } header: {
                 sectionHeader("Banis", system: "book")
@@ -52,26 +52,11 @@ struct LibraryView: View {
             .listRowBackground(theme.cardBackgroundColor)
 
             Section {
-                ForEach(raags) { raag in
-                    NavigationLink(value: Route.raag(raag.raagID)) {
-                        HStack {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(raag.unicode ?? "")
-                                    .font(GurmukhiFont.font(size: 19))
-                                    .foregroundStyle(theme.primaryTextColor)
-                                Text(raag.english ?? "")
-                                    .font(.subheadline)
-                                    .foregroundStyle(theme.secondaryTextColor)
-                            }
-                            Spacer()
-                            if let angs = raag.angs {
-                                Text("Angs \(angs.lowerBound) to \(angs.upperBound)")
-                                    .font(.caption)
-                                    .foregroundStyle(theme.secondaryTextColor)
-                            }
-                        }
-                    }
+                NavigationLink(value: Route.raags) {
+                    labelRow(title: "Browse by raag", detail: "1430 angs")
                 }
+                goToButton("Go to an ang") { showGoToAng = true }
+                    .goToPageAlert(isPresented: $showGoToAng, source: "G", navigate: navigate)
             } header: {
                 sectionHeader("Sri Guru Granth Sahib Ji", system: "books.vertical")
             }
@@ -79,8 +64,10 @@ struct LibraryView: View {
 
             Section {
                 NavigationLink(value: Route.dasam) {
-                    labelRow(title: "Dasam Granth", detail: "\(dataService.version?.lines["D"] ?? 0) lines")
+                    labelRow(title: "Browse by composition", detail: "1428 pages")
                 }
+                goToButton("Go to a page") { showGoToPage = true }
+                    .goToPageAlert(isPresented: $showGoToPage, source: "D", navigate: navigate)
             } header: {
                 sectionHeader("Dasam Granth", system: "book.closed")
             }
@@ -88,7 +75,6 @@ struct LibraryView: View {
         }
         .scrollContentBackground(.hidden)
         .background(theme.backgroundColor)
-        .navigationTitle("AmritBani")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(theme.backgroundColor, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
@@ -109,13 +95,18 @@ struct LibraryView: View {
     }
 
     private var header: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 4) {
             Text("ਅੰਮ੍ਰਿਤ ਬਾਣੀ")
                 .font(GurmukhiFont.font(size: 34, weight: 500))
                 .foregroundStyle(theme.primaryTextColor)
+            Text("AmritBani")
+                .font(.headline)
+                .foregroundStyle(theme.secondaryTextColor)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 18)
+        .padding(.vertical, 14)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("AmritBani")
     }
 
     private func sectionHeader(_ title: String, system: String) -> some View {
@@ -136,54 +127,12 @@ struct LibraryView: View {
                 .foregroundStyle(theme.secondaryTextColor)
         }
     }
-}
 
-/// Every bani BaniDB lists. Groups come from the library file once they are filled in (spec 3.1).
-struct BaniListView: View {
-    let library: LibraryData?
-    let theme: AppTheme
-
-    var body: some View {
-        List(library?.banis ?? []) { bani in
-            NavigationLink(value: Route.bani(bani.id)) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(bani.g ?? "")
-                        .font(GurmukhiFont.font(size: 19))
-                        .foregroundStyle(theme.primaryTextColor)
-                    Text(bani.r ?? "")
-                        .font(.subheadline)
-                        .foregroundStyle(theme.secondaryTextColor)
-                }
-            }
-            .listRowBackground(theme.cardBackgroundColor)
-        }
-        .scrollContentBackground(.hidden)
-        .background(theme.backgroundColor)
-        .navigationTitle("Banis")
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
-/// Stands in for screens that arrive in a later build step.
-struct ComingSoonView: View {
-    let theme: AppTheme
-    let title: String
-    let note: String
-
-    var body: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "hammer")
-                .font(.system(size: 36))
+    private func goToButton(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Label(title, systemImage: "number")
+                .font(.headline)
                 .foregroundStyle(theme.accentColor)
-            Text(note)
-                .font(.subheadline)
-                .foregroundStyle(theme.secondaryTextColor)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, 32)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(theme.backgroundColor)
-        .navigationTitle(title)
-        .navigationBarTitleDisplayMode(.inline)
     }
 }

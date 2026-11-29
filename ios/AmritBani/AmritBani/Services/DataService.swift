@@ -6,6 +6,8 @@ import Foundation
 class DataService {
     private(set) var library: LibraryData?
     private(set) var version: DataVersion?
+    /// Where every book line lives. Loads at launch with the library.
+    private(set) var index: LineIndex?
     private(set) var loadError: String?
 
     var isLoaded: Bool { library != nil }
@@ -26,21 +28,21 @@ class DataService {
             return
         }
         do {
-            let (lib, ver) = try await Task.detached(priority: .userInitiated) {
+            let (lib, ver, idx) = try await Task.detached(priority: .userInitiated) {
                 (try DataService.decode(LibraryData.self, at: dir.appendingPathComponent("library.json")),
-                 try DataService.decode(DataVersion.self, at: dir.appendingPathComponent("version.json")))
+                 try DataService.decode(DataVersion.self, at: dir.appendingPathComponent("version.json")),
+                 try DataService.decode(LineIndex.self, at: dir.appendingPathComponent("index.json")))
             }.value
-            library = lib
+            index = idx
             version = ver
+            library = lib
         } catch {
             loadError = "The Gurbani data couldn't be read: \(error.localizedDescription)"
         }
     }
 
     nonisolated static func decode<T: Decodable>(_ type: T.Type, at url: URL) throws -> T {
-        let decoder = JSONDecoder()
-        decoder.keyDecodingStrategy = .convertFromSnakeCase
-        return try decoder.decode(T.self, from: Data(contentsOf: url))
+        try DataFile.decode(type, at: url)
     }
 
     /// One ang of Sri Guru Granth Sahib Ji ("G") or one page of the Dasam Granth ("D").
@@ -61,6 +63,35 @@ class DataService {
         guard let bani = try? Self.decode(Bani.self, at: url) else { return nil }
         baniCache[id] = bani
         return bani
+    }
+
+    /// A bani's rows at a tradition length (a `TraditionLength.flagIndex`), read off the main thread,
+    /// and whether its text varies by length.
+    func readerItems(baniId: Int, lengthIndex: Int) async -> (items: [ReaderItem], lengthVaries: Bool)? {
+        guard let dir = dataURL, let index else { return nil }
+        return await Task.detached(priority: .userInitiated) { () -> ([ReaderItem], Bool)? in
+            let baniURL = dir.appendingPathComponent("banis/\(String(format: "%03d", baniId)).json")
+            guard let bani = try? DataService.decode(Bani.self, at: baniURL) else { return nil }
+            var pages: [String: Page] = [:]
+            var baniOnly: [String: Line]?
+            func resolve(_ id: Int) -> Line? {
+                if id >= ReaderLogic.baniOnlyBase {
+                    if baniOnly == nil {
+                        baniOnly = try? DataService.decode([String: Line].self, at: dir.appendingPathComponent("bani_only.json"))
+                    }
+                    return baniOnly?[String(id)]
+                }
+                guard let place = index.locate(id) else { return nil }
+                let key = "\(place.source)\(place.page)"
+                if pages[key] == nil {
+                    let url = dir.appendingPathComponent("pages/\(place.source)/\(String(format: "%04d", place.page)).json")
+                    pages[key] = try? DataService.decode(Page.self, at: url)
+                }
+                return pages[key]?.lines.first { $0.id == id }
+            }
+            let shown = ReaderLogic.lines(bani.lines, atLength: lengthIndex)
+            return (ReaderLogic.items(shown, resolve: resolve), ReaderLogic.lengthVaries(bani.lines))
+        }.value
     }
 
     func baniSummary(id: Int) -> BaniSummary? {

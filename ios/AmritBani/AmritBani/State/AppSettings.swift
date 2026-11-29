@@ -27,6 +27,11 @@ class AppSettings {
         didSet { UserDefaults.standard.set(preferredTranslators, forKey: "preferredTranslators") }
     }
 
+    /// Prof. Sahib Singh's Punjabi word meanings under each line, where BaniDB has them.
+    var showWordMeanings: Bool {
+        didSet { UserDefaults.standard.set(showWordMeanings, forKey: "showWordMeanings") }
+    }
+
     /// Pause marks (visraam), shown lightly.
     var showVisraam: Bool {
         didSet { UserDefaults.standard.set(showVisraam, forKey: "showVisraam") }
@@ -43,6 +48,12 @@ class AppSettings {
     /// Font size adjusted for the system Dynamic Type setting.
     var scaledFontSize: Double { fontSize * dynamicTypeScale }
 
+    static let fontSizeRange: ClosedRange<Double> = 16...34
+
+    func changeFontSize(by step: Double) {
+        fontSize = min(max(fontSize + step, Self.fontSizeRange.lowerBound), Self.fontSizeRange.upperBound)
+    }
+
     init() {
         let defaults = UserDefaults.standard
         let defaultFontSize: Double = UIDevice.current.userInterfaceIdiom == .pad ? 24.0 : 20.0
@@ -52,6 +63,7 @@ class AppSettings {
         translationLanguage = defaults.string(forKey: "translationLanguage") ?? "en"
         preferredTranslators = defaults.dictionary(forKey: "preferredTranslators") as? [String: String] ?? [:]
         showVisraam = defaults.object(forKey: "showVisraam") as? Bool ?? true
+        showWordMeanings = defaults.object(forKey: "showWordMeanings") as? Bool ?? false
         traditionLength = TraditionLength(rawValue: defaults.string(forKey: "traditionLength") ?? "") ?? .sgpc
     }
 }
@@ -83,7 +95,7 @@ enum TraditionLength: String, CaseIterable, Identifiable {
 
     var detail: String {
         switch self {
-        case .sgpc: "Shortest. The Akal Takht (SGPC) standard."
+        case .sgpc: "The Akal Takht (SGPC) standard."
         case .medium: "Often read by the Akhand Kirtani Jatha and others."
         case .taksal: "Often read by Damdami Taksal and others."
         case .buddhaDal: "Longest. Most common in the Buddha Dal."

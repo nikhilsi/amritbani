@@ -1,0 +1,101 @@
+import XCTest
+@testable import AmritBaniCore
+
+/// The reader's rules on small, hand-made examples.
+final class ReaderLogicTests: XCTestCase {
+
+    private func decode<T: Decodable>(_ type: T.Type, _ json: String) throws -> T {
+        try JSONDecoder().decode(T.self, from: Data(json.utf8))
+    }
+
+    private func line(id: Int = 1, g: String = "ਆਦਿ ਸਚੁ ਜੁਗਾਦਿ ਸਚੁ ॥", v: String = "null", s: String = "null", t: String = "null") throws -> Line {
+        try decode(Line.self, #"{"id":\#(id),"g":"\#(g)","r":"r","h":"h","v":\#(v),"s":\#(s),"t":\#(t)}"#)
+    }
+
+    // MARK: Pause marks
+
+    func testWordsCarryTheirPauses() throws {
+        let l = try line(v: #"[[1,"v"],[2,"y"]]"#)
+        let words = ReaderLogic.words(l.g, visraam: l.v)
+        XCTAssertEqual(words.map(\.text), ["ਆਦਿ", "ਸਚੁ", "ਜੁਗਾਦਿ", "ਸਚੁ", "॥"])
+        XCTAssertEqual(words.map(\.pause), [nil, .main, .light, nil, nil])
+    }
+
+    func testWordsWithoutPauseMarks() throws {
+        let l = try line()
+        XCTAssertTrue(ReaderLogic.words(l.g, visraam: l.v).allSatisfy { $0.pause == nil })
+    }
+
+    // MARK: Translations
+
+    func testTranslationPrefersTheChosenTranslator() throws {
+        let l = try line(t: #"{"en":{"bdb":"A","ms":"B"}}"#)
+        XCTAssertEqual(ReaderLogic.translation(in: l, language: "en", preferred: "ms", order: ["bdb", "ms"])?.text, "B")
+    }
+
+    func testTranslationFallsBackInTheLibraryOrder() throws {
+        let l = try line(t: #"{"pu":{"ms":"M","ss":"S"}}"#)
+        // The chosen translator (ft) has nothing on this line: the first in order that it has wins.
+        XCTAssertEqual(ReaderLogic.translation(in: l, language: "pu", preferred: "ft", order: ["ss", "ft", "ms"])?.key, "ss")
+    }
+
+    func testTranslationSkipsEmptyTextAndMissingLanguages() throws {
+        let l = try line(t: #"{"en":{"bdb":"","ms":"B"}}"#)
+        XCTAssertEqual(ReaderLogic.translation(in: l, language: "en", preferred: "bdb", order: ["bdb", "ms"])?.key, "ms")
+        XCTAssertNil(ReaderLogic.translation(in: l, language: "hi", preferred: nil, order: []))
+    }
+
+    // MARK: Tradition length
+
+    func testLengthFilterKeepsLinesFlaggedForThatLength() throws {
+        let lines = try decode([BaniLine].self, #"[{"id":1,"len":[1,1,1,1]},{"id":2,"len":[0,0,1,1]},{"id":null,"len":[1,1,1,1]},{"id":3,"len":[0,0,0,1]}]"#)
+        XCTAssertEqual(ReaderLogic.lines(lines, atLength: 0).compactMap(\.id), [1])
+        XCTAssertEqual(ReaderLogic.lines(lines, atLength: 2).compactMap(\.id), [1, 2])
+        XCTAssertEqual(ReaderLogic.lines(lines, atLength: 3).compactMap(\.id), [1, 2, 3])
+        XCTAssertTrue(ReaderLogic.lengthVaries(lines))
+    }
+
+    func testLengthDoesNotVaryWhenEveryLineIsTheSame() throws {
+        let lines = try decode([BaniLine].self, #"[{"id":1,"len":[1,1,1,1]},{"id":2,"len":[1,1,1,1]}]"#)
+        XCTAssertFalse(ReaderLogic.lengthVaries(lines))
+    }
+
+    // MARK: Rows
+
+    func testPageRowsBreakWhereAShabadStarts() throws {
+        let lines = [try line(id: 1, s: "7"), try line(id: 2, s: "7"), try line(id: 3, s: "8")]
+        XCTAssertEqual(ReaderLogic.items(lines).map(\.shabadBreak), [false, false, true])
+    }
+
+    func testBaniRowsMarkHeadingsAndSkipWhatDoesNotResolve() throws {
+        let baniLines = try decode([BaniLine].self, #"[{"id":1,"len":[1,1,1,1],"hd":1},{"id":2,"len":[1,1,1,1],"hd":0},{"id":99,"len":[1,1,1,1]}]"#)
+        let known = [1: try line(id: 1, s: "5"), 2: try line(id: 2, s: "5")]
+        let items = ReaderLogic.items(baniLines) { known[$0] }
+        XCTAssertEqual(items.map(\.line.id), [1, 2])
+        XCTAssertEqual(items.map(\.heading), [true, false])
+        XCTAssertEqual(items.map(\.id), [0, 1])
+    }
+
+    // MARK: Finding things
+
+    func testLineIndexFindsLinesByBinarySearch() throws {
+        let index = try decode(LineIndex.self, #"{"ids":[1,2,5,74212],"src":["G","G","G","D"],"page":[1,1,2,1]}"#)
+        XCTAssertEqual(index.locate(5)?.page, 2)
+        XCTAssertEqual(index.locate(74212)?.source, "D")
+        XCTAssertNil(index.locate(3))
+        XCTAssertNil(index.locate(0))
+    }
+
+    func testDasamPageBelongsToTheLastCompositionStartingOnOrBeforeIt() throws {
+        let list = try decode([DasamComposition].self, #"[{"name":"Jaap Sahib","page":1},{"name":"Akal Ustat","page":11},{"name":"Bachitar Natak","page":39}]"#)
+        XCTAssertEqual(ReaderLogic.composition(forPage: 10, in: list)?.name, "Jaap Sahib")
+        XCTAssertEqual(ReaderLogic.composition(forPage: 11, in: list)?.name, "Akal Ustat")
+        XCTAssertEqual(ReaderLogic.composition(forPage: 400, in: list)?.name, "Bachitar Natak")
+    }
+
+    func testAnAngWhereOneRaagEndsHasBoth() throws {
+        let raags = try decode([Raag].self, #"[{"id":1,"g":"ਜਪ","e":"Japji Sahib","angs":[1,8]},{"id":2,"g":"ਸੋ ਦਰ","e":"So Dar","angs":[8,10]}]"#)
+        XCTAssertEqual(ReaderLogic.raags(forAng: 8, in: raags).map(\.id), [1, 2])
+        XCTAssertEqual(ReaderLogic.raags(forAng: 9, in: raags).map(\.id), [2])
+    }
+}

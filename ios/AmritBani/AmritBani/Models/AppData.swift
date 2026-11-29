@@ -3,6 +3,15 @@ import Foundation
 // The bundled data written by scripts/build_app_data.py into data/app/ and copied into the app as "Data".
 // Short JSON keys keep the bundle small. The coding keys spell them out.
 
+/// Reads one bundled file. The app and the test package (ios/AmritBaniTests) both decode through here.
+nonisolated enum DataFile {
+    static func decode<T: Decodable>(_ type: T.Type, at url: URL) throws -> T {
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+        return try decoder.decode(T.self, from: Data(contentsOf: url))
+    }
+}
+
 /// data/app/version.json
 nonisolated struct DataVersion: Decodable {
     let dataVersion: String
@@ -19,6 +28,13 @@ nonisolated struct LibraryData: Decodable {
     let banis: [BaniSummary]
     let raags: [Raag]
     let dasamCompositions: [DasamComposition]
+    /// Translator names by language, in picker order: [[key, name], ...]. The first is the default.
+    let translators: [String: [[String]]]
+
+    /// The translator keys and names for one language, in picker order.
+    func translatorOptions(_ language: String) -> [(key: String, name: String)] {
+        (translators[language] ?? []).compactMap { $0.count == 2 ? ($0[0], $0[1]) : nil }
+    }
 }
 
 nonisolated struct BaniSet: Decodable, Hashable, Identifiable {
@@ -28,43 +44,65 @@ nonisolated struct BaniSet: Decodable, Hashable, Identifiable {
     var id: String { key }
 }
 
-nonisolated struct BaniGroup: Decodable, Hashable {
+nonisolated struct BaniGroup: Decodable, Hashable, Identifiable {
+    let key: String
     let name: String
     let banis: [Int]
+    var id: String { key }
 }
 
 nonisolated struct BaniSummary: Decodable, Hashable, Identifiable {
     let id: Int
     /// Gurmukhi name
     let g: String?
-    /// Roman name
+    /// BaniDB's Roman spelling ("japujee saahib")
     let r: String?
+    /// Hindi letters
+    let h: String?
+    /// English name from the library file ("Japji Sahib")
+    let e: String?
+
+    var englishName: String { e ?? r ?? "" }
 }
 
-nonisolated struct DasamComposition: Decodable, Hashable {
+nonisolated struct DasamComposition: Decodable, Hashable, Identifiable {
     let name: String
-    let startPage: Int
+    /// The Dasam Granth page where it starts. Most start mid-page.
+    let page: Int
+    var id: Int { page }
 }
 
-/// A raag section of Sri Guru Granth Sahib Ji, from BaniDB's raag list.
+/// A raag section of Sri Guru Granth Sahib Ji. The build takes the ang range from the lines themselves.
 nonisolated struct Raag: Decodable, Hashable, Identifiable {
-    let raagID: Int
-    let unicode: String?
-    let english: String?
-    /// For example "Jap (1-8)".
-    let withPage: String?
+    let id: Int
+    /// Gurmukhi name
+    let g: String?
+    /// English name ("Raag Gauri")
+    let e: String?
+    /// First and last ang
+    let angs: [Int]
 
-    var id: Int { raagID }
-
-    enum CodingKeys: String, CodingKey {
-        case raagID = "RaagID", unicode = "RaagUnicode", english = "RaagEnglish", withPage = "RaagWithPage"
+    var angRange: ClosedRange<Int> {
+        let first = angs.first ?? 1
+        return first...max(first, angs.last ?? first)
     }
+}
 
-    /// The first and last ang, read from `withPage`.
-    var angs: ClosedRange<Int>? {
-        guard let text = withPage, let match = text.firstMatch(of: /\((\d+)-(\d+)\)/),
-              let first = Int(match.1), let last = Int(match.2), first <= last else { return nil }
-        return first...last
+/// data/app/index.json: every line ID with its source ("G" or "D") and page, sorted by ID.
+nonisolated struct LineIndex: Decodable {
+    let ids: [Int]
+    let src: [String]
+    let page: [Int]
+
+    /// Where a book line lives. Binary search on the sorted IDs.
+    func locate(_ id: Int) -> (source: String, page: Int)? {
+        var low = 0, high = ids.count - 1
+        while low <= high {
+            let mid = (low + high) / 2
+            if ids[mid] == id { return (src[mid], page[mid]) }
+            if ids[mid] < id { low = mid + 1 } else { high = mid - 1 }
+        }
+        return nil
     }
 }
 
@@ -130,7 +168,7 @@ nonisolated struct BaniLine: Decodable {
     let id: Int?
     /// SGPC, Medium, Taksal, Buddha Dal flags (1 when the line is recited at that length).
     let len: [Int]
-    /// 1 for a heading line.
+    /// BaniDB's header flag: 1 or 2 for heading lines (two levels), 0 for a line of Gurbani.
     let hd: Int?
 }
 

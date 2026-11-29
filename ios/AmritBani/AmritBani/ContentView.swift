@@ -6,7 +6,10 @@ enum Route: Hashable {
     case set(String)
     case bani(Int)
     case allBanis
+    case raags
     case raag(Int)
+    /// A book page: "G" with an ang, or "D" with a Dasam Granth page.
+    case page(String, Int)
     case dasam
 }
 
@@ -26,7 +29,8 @@ struct ContentView: View {
         NavigationStack(path: $navigationPath) {
             Group {
                 if let library = dataService.library {
-                    LibraryView(library: library, dataService: dataService, themeManager: themeManager, settings: settings)
+                    LibraryView(library: library, dataService: dataService, themeManager: themeManager, settings: settings,
+                                navigate: navigate)
                 } else if let error = dataService.loadError {
                     VStack(spacing: 16) {
                         Image(systemName: "exclamationmark.triangle")
@@ -69,40 +73,76 @@ struct ContentView: View {
         }
         #if DEBUG
         .onChange(of: dataService.isLoaded) { _, loaded in
-            // Test aid for debug builds: launch with "-ABOpen character-check" to open the font check.
+            // Test aid for debug builds: launch with "-ABOpen <screen>" to open a screen, for screenshots.
+            // Screens: character-check, settings, help, about, all-banis, raags, dasam, set:<key>, bani:<id>,
+            // raag:<id>, page:<G|D>:<number>.
             let args = ProcessInfo.processInfo.arguments
-            if loaded, let i = args.firstIndex(of: "-ABOpen"), i + 1 < args.count, args[i + 1] == "character-check" {
-                navigationPath.append(Route.characterCheck)
+            guard loaded, let i = args.firstIndex(of: "-ABOpen"), i + 1 < args.count else { return }
+            let parts = args[i + 1].split(separator: ":").map(String.init)
+            let route: Route? = switch parts.first {
+            case "character-check": .characterCheck
+            case "settings": .settings
+            case "help": .help
+            case "about": .about
+            case "all-banis": .allBanis
+            case "raags": .raags
+            case "dasam": .dasam
+            case "set" where parts.count == 2: .set(parts[1])
+            case "bani" where parts.count == 2: Int(parts[1]).map { .bani($0) }
+            case "raag" where parts.count == 2: Int(parts[1]).map { .raag($0) }
+            case "page" where parts.count == 3: Int(parts[2]).map { .page(parts[1], $0) }
+            default: nil
             }
+            if let route { navigationPath.append(route) }
         }
         #endif
+    }
+
+    private func navigate(_ route: Route) {
+        navigationPath.append(route)
     }
 
     @ViewBuilder
     private func destination(_ route: Route) -> some View {
         switch route {
         case .settings:
-            SettingsView(themeManager: themeManager, settings: settings)
+            SettingsView(themeManager: themeManager, settings: settings, library: dataService.library)
         case .help:
             HelpView(theme: theme)
         case .about:
             AboutView(theme: theme, version: dataService.version)
         case .characterCheck:
             CharacterCheckView(dataService: dataService, theme: theme)
+        default:
+            if let library = dataService.library {
+                readingDestination(route, library: library)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func readingDestination(_ route: Route, library: LibraryData) -> some View {
+        switch route {
         case .set(let key):
-            ComingSoonView(theme: theme, title: dataService.library?.sets.first { $0.key == key }?.name ?? "Set",
-                           note: "Coming in the next build.")
+            if let set = library.sets.first(where: { $0.key == key }) {
+                SetView(set: set, dataService: dataService, theme: theme)
+            }
         case .bani(let id):
-            ComingSoonView(theme: theme, title: dataService.baniSummary(id: id)?.r?.capitalized ?? "Bani",
-                           note: "Coming in the next build.")
+            BaniReaderView(baniId: id, library: library, dataService: dataService, theme: theme, settings: settings)
         case .allBanis:
-            BaniListView(library: dataService.library, theme: theme)
+            BaniListView(library: library, dataService: dataService, theme: theme)
+        case .raags:
+            RaagListView(library: library, theme: theme, navigate: navigate)
         case .raag(let id):
-            ComingSoonView(theme: theme, title: dataService.library?.raags.first { $0.raagID == id }?.english ?? "Raag",
-                           note: "Coming in the next build.")
+            if let raag = library.raags.first(where: { $0.id == id }) {
+                RaagView(raag: raag, theme: theme)
+            }
+        case .page(let source, let number):
+            PageReaderView(source: source, start: number, library: library, dataService: dataService, theme: theme, settings: settings)
         case .dasam:
-            ComingSoonView(theme: theme, title: "Dasam Granth",
-                           note: "Coming in the next build.")
+            DasamView(library: library, theme: theme, navigate: navigate)
+        default:
+            EmptyView()
         }
     }
 }

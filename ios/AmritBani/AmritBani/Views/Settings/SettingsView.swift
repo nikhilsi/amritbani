@@ -3,6 +3,7 @@ import SwiftUI
 struct SettingsView: View {
     let themeManager: ThemeManager
     @Bindable var settings: AppSettings
+    let library: LibraryData?
 
     var theme: AppTheme { themeManager.currentTheme }
 
@@ -20,6 +21,7 @@ struct SettingsView: View {
                         .foregroundStyle(theme.primaryTextColor)
                     toggleRow("Roman letters", detail: "Read aloud without knowing Gurmukhi", isOn: $settings.showRoman)
                     toggleRow("Hindi letters", detail: "The same, in Devanagari", isOn: $settings.showHindi)
+                    toggleRow("Word meanings", detail: "Prof. Sahib Singh's Punjabi meanings, word by word", isOn: $settings.showWordMeanings)
                     toggleRow("Pause marks", detail: "Where to breathe when reading aloud", isOn: $settings.showVisraam)
                 }
                 divider
@@ -36,6 +38,7 @@ struct SettingsView: View {
                     }
                     .background(theme.cardBackgroundColor)
                     .cornerRadius(8)
+                    translatorChoice
                 }
                 divider
 
@@ -46,27 +49,7 @@ struct SettingsView: View {
                     Text("Rehras Sahib, Chaupai Sahib, Kirtan Sohila and Aarti are read at different lengths in different traditions. This sets both the text and the recording.")
                         .font(.caption)
                         .foregroundStyle(theme.secondaryTextColor)
-                    ForEach(TraditionLength.allCases) { length in
-                        Button {
-                            settings.traditionLength = length
-                        } label: {
-                            HStack(alignment: .top) {
-                                Image(systemName: settings.traditionLength == length ? "largecircle.fill.circle" : "circle")
-                                    .foregroundStyle(settings.traditionLength == length ? theme.accentColor : theme.secondaryTextColor)
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(length.label)
-                                        .font(.subheadline.weight(.semibold))
-                                        .foregroundStyle(theme.primaryTextColor)
-                                    Text(length.detail)
-                                        .font(.caption)
-                                        .foregroundStyle(theme.secondaryTextColor)
-                                }
-                                Spacer()
-                            }
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityAddTraits(settings.traditionLength == length ? .isSelected : [])
-                    }
+                    TraditionLengthPicker(settings: settings, theme: theme)
                 }
                 divider
 
@@ -83,6 +66,29 @@ struct SettingsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(theme.backgroundColor, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
+    }
+
+    /// The translator for the chosen language, when there's more than one (spec 3.6).
+    @ViewBuilder
+    private var translatorChoice: some View {
+        let language = settings.translationLanguage
+        let options = library?.translatorOptions(language) ?? []
+        if options.count > 1 {
+            HStack {
+                Text("Translator")
+                    .font(.subheadline)
+                    .foregroundStyle(theme.primaryTextColor)
+                Spacer()
+                Picker("Translator", selection: Binding(
+                    get: { settings.preferredTranslators[language] ?? options.first?.key ?? "" },
+                    set: { settings.preferredTranslators[language] = $0 }
+                )) {
+                    ForEach(options, id: \.key) { Text($0.name).tag($0.key) }
+                }
+                .pickerStyle(.menu)
+                .tint(theme.accentColor)
+            }
+        }
     }
 
     private var divider: some View {

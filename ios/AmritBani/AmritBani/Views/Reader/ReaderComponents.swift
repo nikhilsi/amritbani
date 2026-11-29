@@ -1,0 +1,156 @@
+import SwiftUI
+
+/// One line of Gurbani as the reader draws it (spec 3.2): the Gurmukhi first, in Sant Lipi, then the
+/// letters and translation chosen in Settings. Headings are centered.
+struct GurbaniLineView: View {
+    let item: ReaderItem
+    let library: LibraryData
+    let settings: AppSettings
+    let theme: AppTheme
+
+    private var size: CGFloat { CGFloat(settings.scaledFontSize) }
+    private var line: Line { item.line }
+    private var alignment: HorizontalAlignment { item.heading ? .center : .leading }
+    private var textAlignment: TextAlignment { item.heading ? .center : .leading }
+
+    var body: some View {
+        VStack(alignment: alignment, spacing: size * 0.22) {
+            Text(gurmukhi)
+                .font(GurmukhiFont.font(size: item.heading ? size * 0.9 : size, weight: item.heading ? 500 : GurmukhiFont.regular))
+                .foregroundStyle(theme.primaryTextColor)
+                .lineSpacing(size * 0.15)
+            if settings.showRoman, !line.r.isEmpty {
+                Text(line.r)
+                    .font(.system(size: size * 0.7))
+                    .foregroundStyle(theme.secondaryTextColor)
+            }
+            if settings.showHindi, !line.h.isEmpty {
+                Text(line.h)
+                    .font(.system(size: size * 0.72))
+                    .foregroundStyle(theme.secondaryTextColor)
+            }
+            if let translation {
+                Text(translation)
+                    .font(.system(size: size * 0.74))
+                    .foregroundStyle(theme.primaryTextColor)
+                    .lineSpacing(2)
+            }
+            if settings.showWordMeanings, let meanings = line.pm, !meanings.isEmpty {
+                Text(meanings)
+                    .font(GurmukhiFont.font(size: size * 0.66))
+                    .foregroundStyle(theme.secondaryTextColor)
+            }
+        }
+        .multilineTextAlignment(textAlignment)
+        .frame(maxWidth: .infinity, alignment: Alignment(horizontal: alignment, vertical: .center))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel([line.r, translation ?? ""].filter { !$0.isEmpty }.joined(separator: ". "))
+    }
+
+    /// The Gurmukhi with pause marks: the word before a main pause in the darker accent, before a light
+    /// pause in the accent.
+    private var gurmukhi: AttributedString {
+        guard settings.showVisraam, line.v != nil else { return AttributedString(line.g) }
+        let words = ReaderLogic.words(line.g, visraam: line.v)
+        var text = AttributedString()
+        for (i, word) in words.enumerated() {
+            var piece = AttributedString(word.text)
+            switch word.pause {
+            case .main: piece.foregroundColor = theme.highlightBarColor
+            case .light: piece.foregroundColor = theme.accentColor
+            case nil: break
+            }
+            text += piece
+            if i < words.count - 1 { text += AttributedString(" ") }
+        }
+        return text
+    }
+
+    private var translation: String? {
+        let language = settings.translationLanguage
+        guard !language.isEmpty else { return nil }
+        return ReaderLogic.translation(in: line, language: language,
+                                       preferred: settings.preferredTranslators[language],
+                                       order: library.translatorOptions(language).map(\.key))?.text
+    }
+}
+
+/// The reading options, in the reader's toolbar: letters, pause marks, translation and translator,
+/// and text size. The same choices are in Settings.
+struct ReaderOptionsMenu: View {
+    let library: LibraryData
+    @Bindable var settings: AppSettings
+
+    var body: some View {
+        Menu {
+            Section("Under each line") {
+                Toggle("Roman letters", isOn: $settings.showRoman)
+                Toggle("Hindi letters", isOn: $settings.showHindi)
+                Toggle("Word meanings (Punjabi)", isOn: $settings.showWordMeanings)
+            }
+            Toggle("Pause marks", isOn: $settings.showVisraam)
+            Picker("Translation", selection: $settings.translationLanguage) {
+                Text("English").tag("en")
+                Text("Hindi").tag("hi")
+                Text("Punjabi").tag("pu")
+                Text("None").tag("")
+            }
+            let options = library.translatorOptions(settings.translationLanguage)
+            if options.count > 1 {
+                Picker("Translator", selection: translatorBinding(options)) {
+                    ForEach(options, id: \.key) { Text($0.name).tag($0.key) }
+                }
+            }
+            Section("Text size") {
+                Button("Larger", systemImage: "plus") { settings.changeFontSize(by: 2) }
+                    .disabled(settings.fontSize >= AppSettings.fontSizeRange.upperBound)
+                Button("Smaller", systemImage: "minus") { settings.changeFontSize(by: -2) }
+                    .disabled(settings.fontSize <= AppSettings.fontSizeRange.lowerBound)
+            }
+        } label: {
+            Image(systemName: "textformat.size")
+        }
+        .accessibilityLabel("Reading options")
+    }
+
+    private func translatorBinding(_ options: [(key: String, name: String)]) -> Binding<String> {
+        let language = settings.translationLanguage
+        return Binding(
+            get: { settings.preferredTranslators[language] ?? options.first?.key ?? "" },
+            set: { settings.preferredTranslators[language] = $0 }
+        )
+    }
+}
+
+/// The four tradition lengths with what each means (spec 3.6). Used in Settings and from a bani.
+struct TraditionLengthPicker: View {
+    @Bindable var settings: AppSettings
+    let theme: AppTheme
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            ForEach(TraditionLength.allCases) { length in
+                Button {
+                    settings.traditionLength = length
+                } label: {
+                    HStack(alignment: .top) {
+                        Image(systemName: settings.traditionLength == length ? "largecircle.fill.circle" : "circle")
+                            .foregroundStyle(settings.traditionLength == length ? theme.accentColor : theme.secondaryTextColor)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(length.label)
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(theme.primaryTextColor)
+                            Text(length.detail)
+                                .font(.caption)
+                                .foregroundStyle(theme.secondaryTextColor)
+                        }
+                        Spacer()
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(settings.traditionLength == length ? .isSelected : [])
+            }
+        }
+    }
+}
