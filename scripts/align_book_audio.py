@@ -75,15 +75,26 @@ def passes(lines, k, o, got):
     return c <= imp.BAR and c <= rival
 
 
-def time_lines(lines, gots, duration):
-    """Each lit line's (index in `lines`, start, end): Apple's start when the line passes the rule for
-    Apple, else whisper's when it passes for whisper. A recognizer that heard under MIN_HEARD of the
-    expected words isn't used. Ends are back to back: the next lit line's start."""
+# Recordings up to this long, whose lines are known exactly, use the whole-recording aligner
+# (audio_tools.line_starts), the one the rule was calibrated with. On Khalis's Japji and Jaap it lit
+# 88.1% of lines, 95.3% of those within a second, against 83.1% and 93.7% for the windowed aligner.
+EXACT_MAX = 1500
+
+
+def time_lines(lines, gots, duration, exact=False):
+    """Timing entries (index in `lines`, start, end, flag) from the first lit line to the last, back
+    to back, in the daily banis' form: flag 0 lights; flag 1 is a dark line between lit ones, timed by
+    spreading the gap by word count, so the highlight goes off there instead of the line before staying
+    lit, and a tap there plays from the next lit line. A line lights when it passes the calibrated rule:
+    Apple's start when it passes for Apple, else whisper's. A recognizer that heard under MIN_HEARD of
+    the expected words isn't used. `exact`: `lines` are exactly what the recording recites, so a
+    recording up to EXACT_MAX seconds uses the whole-recording aligner."""
     expected = sum(len(at.line_keys(l["roman"])) for l in lines)
+    aligner = at.line_starts if exact and duration <= EXACT_MAX else at.long_line_starts
     results = []
     for got in gots:
         deaf = len(got) < cal.MIN_HEARD * expected
-        results.append(None if deaf else at.long_line_starts([l["roman"] for l in lines], got))
+        results.append(None if deaf else aligner([l["roman"] for l in lines], got))
     starts = []
     for k in range(len(lines)):
         pick = None
@@ -93,12 +104,25 @@ def time_lines(lines, gots, duration):
                 break
         starts.append(pick)
     starts = in_order(starts)
-    out = []
-    for k, s in enumerate(starts):
-        if s is None:
+    lit = [k for k, s in enumerate(starts) if s is not None]
+    if not lit:
+        return []
+    timed = []
+    for a, b in zip(lit, lit[1:] + [None]):
+        timed.append((a, starts[a], 0))
+        if b is None or b == a + 1:
             continue
-        nxt = next((starts[j] for j in range(k + 1, len(starts)) if starts[j] is not None), duration)
-        out.append((k, s, min(nxt, s + 120)))
+        # Dark lines a+1 .. b-1: share the time from a's start to b's start by words, a included.
+        weights = [max(1, len(at.line_keys(lines[j]["roman"]))) for j in range(a, b)]
+        span, total, t = starts[b] - starts[a], sum(weights), starts[a]
+        for j, w in zip(range(a, b), weights):
+            if j > a:
+                timed.append((j, round(t, 2), 1))
+            t += span * w / total
+    out = []
+    for n, (k, start, flag) in enumerate(timed):
+        nxt = timed[n + 1][1] if n + 1 < len(timed) else duration
+        out.append((k, start, min(nxt, start + 120), flag))
     return out
 
 
@@ -167,10 +191,17 @@ def align(book, first=None, last=None):
             per_line = 3.5                                   # seconds a line takes, before measuring
             hi = min(len(lines), lo + int(duration / per_line * 1.6) + 50)
         span = lines[lo:hi]
-        timed = time_lines(span, gots, duration)
-        rows = [[span[k]["id"], round(s, 2), round(e, 2), 0, span[k]["i"]] for k, s, e in timed]
-        lit = len(rows)
-        placed_last = max((span[k]["i"] for k, _, _ in timed), default=lo - 1)
+        if book == "sggs-sethi":
+            timed = time_lines(span, gots, duration, exact=True)
+        else:
+            timed = time_lines(span, gots, duration)
+            if duration <= EXACT_MAX and timed:
+                # A short part: the windowed pass found where it ends; time it again on exactly those lines.
+                span = span[:max(k for k, _, _, flag in timed if flag == 0) + 1]
+                timed = time_lines(span, gots, duration, exact=True)
+        rows = [[span[k]["id"], round(s, 2), round(e, 2), flag, span[k]["i"]] for k, s, e, flag in timed]
+        lit = sum(1 for r in rows if r[3] == 0)
+        placed_last = max((span[k]["i"] for k, _, _, _ in timed), default=lo - 1)
         expected = (hi - lo) if book == "sggs-sethi" else (placed_last - lo + 1)
         track = TRACK_BASE[book] + (f["ang"] if book == "sggs-sethi" else n + 1)
         name = os.path.splitext(os.path.basename(prep.m4a_path(f)))[0]
@@ -191,8 +222,9 @@ def align(book, first=None, last=None):
     # Each page's start: its first lit line in the text, in the first recording that has one.
     page_starts = {}
     for r in recordings:
-        for line_id, start, _e, _flag, i in timings[r["track"]]:
-            page_starts.setdefault(lines[i]["page"], (r["track"], start))
+        for line_id, start, _e, flag, i in timings[r["track"]]:
+            if flag == 0:
+                page_starts.setdefault(lines[i]["page"], (r["track"], start))
     os.makedirs(OUT, exist_ok=True)
     out = {"book": book, "source": SOURCE[book], "voice": files[0]["voice"] if files else None,
            "recordings": recordings, "page_starts": {str(p): list(v) for p, v in sorted(page_starts.items())}}

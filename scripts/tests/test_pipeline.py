@@ -257,8 +257,9 @@ class BookAlignmentTests(unittest.TestCase):
         self.assertEqual(lo, true_start)
         span = lines[lo:lo + int(t["duration"] / 3.5 * 1.6) + 50]
         timed = ab.time_lines(span, gots, t["duration"])
-        lit = [(span[k]["id"], start) for k, start, _ in timed]
-        self.assertTrue(all(a[1] < b[1] for a, b in zip(lit, lit[1:])), "starts rise with the text")
+        self.assertTrue(all(a[1] < b[1] for a, b in zip(timed, timed[1:])), "starts rise with the text")
+        self.assertTrue(all(a[2] == b[1] for a, b in zip(timed, timed[1:])), "entries back to back")
+        lit = [(span[k]["id"], start) for k, start, _, flag in timed if flag == 0]
         in_bani = [(i, start) for i, start in lit if i in truth]
         self.assertEqual(len(in_bani), len(lit), "nothing lit outside the bani")
         self.assertGreaterEqual(len(in_bani) / len(truth), 0.90)
