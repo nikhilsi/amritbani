@@ -23,7 +23,11 @@
   "proved": 381,
   "by_path": 4,
   "by_sibling": 0,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 385,
   "proof_rate": 0.99,
   "pass_rate": 1.0,
@@ -36,6 +40,24 @@
    "medium": 1.0,
    "taksal": 1.0,
    "buddhaDal": 1.0
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [],
+    "outside": []
+   },
+   "medium": {
+    "missing": [],
+    "outside": []
+   },
+   "taksal": {
+    "missing": [],
+    "outside": []
+   },
+   "buddhaDal": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc",
@@ -67,21 +89,63 @@
   },
   "entries": 808,
   "proved": 689,
-  "by_path": 119,
-  "by_sibling": 0,
+  "by_path": 107,
+  "by_sibling": 8,
+  "repaired": 0,
   "overruled": 0,
-  "passed": 808,
+  "unheard": 0,
+  "doubtful": 4,
+  "failed": 0,
+  "passed": 804,
   "proof_rate": 0.853,
-  "pass_rate": 1.0,
+  "pass_rate": 0.995,
   "lines_at_length": 808,
-  "untimed_lines": 0,
+  "untimed_lines": 4,
   "untimed_headings": 0,
   "repeats_or_jumps_back": 0,
   "length_coverage": {
-   "sgpc": 1.0,
-   "medium": 1.0,
-   "taksal": 1.0,
-   "buddhaDal": 1.0
+   "sgpc": 0.995,
+   "medium": 0.995,
+   "taksal": 0.995,
+   "buddhaDal": 0.995
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [
+     74612,
+     74978,
+     74985,
+     74993
+    ],
+    "outside": []
+   },
+   "medium": {
+    "missing": [
+     74612,
+     74978,
+     74985,
+     74993
+    ],
+    "outside": []
+   },
+   "taksal": {
+    "missing": [
+     74612,
+     74978,
+     74985,
+     74993
+    ],
+    "outside": []
+   },
+   "buddhaDal": {
+    "missing": [
+     74612,
+     74978,
+     74985,
+     74993
+    ],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc",
@@ -115,7 +179,11 @@
   "proved": 40,
   "by_path": 3,
   "by_sibling": 0,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 43,
   "proof_rate": 0.93,
   "pass_rate": 1.0,
@@ -128,6 +196,24 @@
    "medium": 1.0,
    "taksal": 1.0,
    "buddhaDal": 1.0
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [],
+    "outside": []
+   },
+   "medium": {
+    "missing": [],
+    "outside": []
+   },
+   "taksal": {
+    "missing": [],
+    "outside": []
+   },
+   "buddhaDal": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc",
@@ -156,9 +242,13 @@
   },
   "entries": 130,
   "proved": 97,
-  "by_path": 33,
-  "by_sibling": 0,
+  "by_path": 31,
+  "by_sibling": 2,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 130,
   "proof_rate": 0.746,
   "pass_rate": 1.0,
@@ -171,6 +261,12 @@
    "medium": 1.0,
    "taksal": 1.0,
    "buddhaDal": 0.748
+  },
+  "length_gaps": {
+   "taksal": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "taksal"
@@ -201,7 +297,11 @@
   "proved": 209,
   "by_path": 2,
   "by_sibling": 0,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 211,
   "proof_rate": 0.991,
   "pass_rate": 1.0,
@@ -214,6 +314,24 @@
    "medium": 1.0,
    "taksal": 1.0,
    "buddhaDal": 1.0
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [],
+    "outside": []
+   },
+   "medium": {
+    "missing": [],
+    "outside": []
+   },
+   "taksal": {
+    "missing": [],
+    "outside": []
+   },
+   "buddhaDal": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc",
@@ -241,22 +359,32 @@
    "whisper": 2990
   },
   "entries": 435,
-  "proved": 423,
-  "by_path": 12,
+  "proved": 426,
+  "by_path": 8,
   "by_sibling": 0,
+  "repaired": 3,
   "overruled": 0,
-  "passed": 435,
-  "proof_rate": 0.972,
-  "pass_rate": 1.0,
+  "unheard": 0,
+  "doubtful": 1,
+  "failed": 0,
+  "passed": 434,
+  "proof_rate": 0.979,
+  "pass_rate": 0.998,
   "lines_at_length": 442,
-  "untimed_lines": 9,
+  "untimed_lines": 8,
   "untimed_headings": 8,
-  "repeats_or_jumps_back": 1,
+  "repeats_or_jumps_back": 0,
   "length_coverage": {
    "sgpc": 1.0,
    "medium": 1.0,
-   "taksal": 0.997,
-   "buddhaDal": 0.84
+   "taksal": 1.0,
+   "buddhaDal": 0.842
+  },
+  "length_gaps": {
+   "taksal": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "taksal"
@@ -284,7 +412,11 @@
   "proved": 77,
   "by_path": 1,
   "by_sibling": 0,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 78,
   "proof_rate": 0.987,
   "pass_rate": 1.0,
@@ -297,6 +429,19 @@
    "medium": 0.889,
    "taksal": 0.919,
    "buddhaDal": 0.553
+  },
+  "length_gaps": {
+   "taksal": {
+    "missing": [
+     380,
+     381,
+     382,
+     383,
+     384,
+     385
+    ],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "taksal"
@@ -327,7 +472,11 @@
   "proved": 371,
   "by_path": 14,
   "by_sibling": 0,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 385,
   "proof_rate": 0.964,
   "pass_rate": 1.0,
@@ -340,6 +489,24 @@
    "medium": 1.0,
    "taksal": 1.0,
    "buddhaDal": 1.0
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [],
+    "outside": []
+   },
+   "medium": {
+    "missing": [],
+    "outside": []
+   },
+   "taksal": {
+    "missing": [],
+    "outside": []
+   },
+   "buddhaDal": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc",
@@ -371,21 +538,51 @@
   },
   "entries": 808,
   "proved": 717,
-  "by_path": 91,
-  "by_sibling": 0,
+  "by_path": 82,
+  "by_sibling": 8,
+  "repaired": 0,
   "overruled": 0,
-  "passed": 808,
+  "unheard": 0,
+  "doubtful": 1,
+  "failed": 0,
+  "passed": 807,
   "proof_rate": 0.887,
-  "pass_rate": 1.0,
+  "pass_rate": 0.999,
   "lines_at_length": 808,
-  "untimed_lines": 0,
+  "untimed_lines": 1,
   "untimed_headings": 0,
   "repeats_or_jumps_back": 0,
   "length_coverage": {
-   "sgpc": 1.0,
-   "medium": 1.0,
-   "taksal": 1.0,
-   "buddhaDal": 1.0
+   "sgpc": 0.999,
+   "medium": 0.999,
+   "taksal": 0.999,
+   "buddhaDal": 0.999
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [
+     74978
+    ],
+    "outside": []
+   },
+   "medium": {
+    "missing": [
+     74978
+    ],
+    "outside": []
+   },
+   "taksal": {
+    "missing": [
+     74978
+    ],
+    "outside": []
+   },
+   "buddhaDal": {
+    "missing": [
+     74978
+    ],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc",
@@ -419,7 +616,11 @@
   "proved": 41,
   "by_path": 2,
   "by_sibling": 0,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 43,
   "proof_rate": 0.953,
   "pass_rate": 1.0,
@@ -432,6 +633,24 @@
    "medium": 1.0,
    "taksal": 1.0,
    "buddhaDal": 1.0
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [],
+    "outside": []
+   },
+   "medium": {
+    "missing": [],
+    "outside": []
+   },
+   "taksal": {
+    "missing": [],
+    "outside": []
+   },
+   "buddhaDal": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc",
@@ -463,7 +682,11 @@
   "proved": 103,
   "by_path": 1,
   "by_sibling": 0,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 104,
   "proof_rate": 0.99,
   "pass_rate": 1.0,
@@ -476,6 +699,16 @@
    "medium": 1.0,
    "taksal": 0.82,
    "buddhaDal": 0.613
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [],
+    "outside": []
+   },
+   "medium": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc",
@@ -507,7 +740,11 @@
   "proved": 209,
   "by_path": 1,
   "by_sibling": 0,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 210,
   "proof_rate": 0.995,
   "pass_rate": 1.0,
@@ -520,6 +757,24 @@
    "medium": 1.0,
    "taksal": 1.0,
    "buddhaDal": 1.0
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [],
+    "outside": []
+   },
+   "medium": {
+    "missing": [],
+    "outside": []
+   },
+   "taksal": {
+    "missing": [],
+    "outside": []
+   },
+   "buddhaDal": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc",
@@ -550,7 +805,11 @@
   "proved": 335,
   "by_path": 5,
   "by_sibling": 0,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 340,
   "proof_rate": 0.985,
   "pass_rate": 1.0,
@@ -563,6 +822,17 @@
    "medium": 1.0,
    "taksal": 0.795,
    "buddhaDal": 0.673
+  },
+  "length_gaps": {
+   "medium": {
+    "missing": [],
+    "outside": [
+     20352,
+     20353,
+     20354,
+     20355
+    ]
+   }
   },
   "khalis_lengths": [
    "taksal"
@@ -590,7 +860,11 @@
   "proved": 53,
   "by_path": 1,
   "by_sibling": 0,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 54,
   "proof_rate": 0.981,
   "pass_rate": 1.0,
@@ -603,6 +877,12 @@
    "medium": 0.889,
    "taksal": 0.649,
    "buddhaDal": 0.39
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc",
@@ -634,7 +914,11 @@
   "proved": 384,
   "by_path": 1,
   "by_sibling": 0,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 385,
   "proof_rate": 0.997,
   "pass_rate": 1.0,
@@ -647,6 +931,24 @@
    "medium": 1.0,
    "taksal": 1.0,
    "buddhaDal": 1.0
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [],
+    "outside": []
+   },
+   "medium": {
+    "missing": [],
+    "outside": []
+   },
+   "taksal": {
+    "missing": [],
+    "outside": []
+   },
+   "buddhaDal": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc",
@@ -678,21 +980,55 @@
   },
   "entries": 808,
   "proved": 723,
-  "by_path": 85,
-  "by_sibling": 0,
+  "by_path": 74,
+  "by_sibling": 9,
+  "repaired": 0,
   "overruled": 0,
-  "passed": 808,
+  "unheard": 0,
+  "doubtful": 2,
+  "failed": 0,
+  "passed": 806,
   "proof_rate": 0.895,
-  "pass_rate": 1.0,
+  "pass_rate": 0.998,
   "lines_at_length": 808,
-  "untimed_lines": 0,
+  "untimed_lines": 2,
   "untimed_headings": 0,
   "repeats_or_jumps_back": 0,
   "length_coverage": {
-   "sgpc": 1.0,
-   "medium": 1.0,
-   "taksal": 1.0,
-   "buddhaDal": 1.0
+   "sgpc": 0.997,
+   "medium": 0.997,
+   "taksal": 0.997,
+   "buddhaDal": 0.997
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [
+     74978,
+     74993
+    ],
+    "outside": []
+   },
+   "medium": {
+    "missing": [
+     74978,
+     74993
+    ],
+    "outside": []
+   },
+   "taksal": {
+    "missing": [
+     74978,
+     74993
+    ],
+    "outside": []
+   },
+   "buddhaDal": {
+    "missing": [
+     74978,
+     74993
+    ],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc",
@@ -726,7 +1062,11 @@
   "proved": 42,
   "by_path": 1,
   "by_sibling": 0,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 43,
   "proof_rate": 0.977,
   "pass_rate": 1.0,
@@ -739,6 +1079,24 @@
    "medium": 1.0,
    "taksal": 1.0,
    "buddhaDal": 1.0
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [],
+    "outside": []
+   },
+   "medium": {
+    "missing": [],
+    "outside": []
+   },
+   "taksal": {
+    "missing": [],
+    "outside": []
+   },
+   "buddhaDal": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc",
@@ -769,7 +1127,11 @@
   "proved": 126,
   "by_path": 4,
   "by_sibling": 0,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 130,
   "proof_rate": 0.969,
   "pass_rate": 1.0,
@@ -782,6 +1144,12 @@
    "medium": 1.0,
    "taksal": 1.0,
    "buddhaDal": 0.748
+  },
+  "length_gaps": {
+   "taksal": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "taksal"
@@ -812,7 +1180,11 @@
   "proved": 209,
   "by_path": 1,
   "by_sibling": 0,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 210,
   "proof_rate": 0.995,
   "pass_rate": 1.0,
@@ -825,6 +1197,24 @@
    "medium": 1.0,
    "taksal": 1.0,
    "buddhaDal": 1.0
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [],
+    "outside": []
+   },
+   "medium": {
+    "missing": [],
+    "outside": []
+   },
+   "taksal": {
+    "missing": [],
+    "outside": []
+   },
+   "buddhaDal": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc",
@@ -858,7 +1248,11 @@
   "proved": 379,
   "by_path": 8,
   "by_sibling": 0,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 387,
   "proof_rate": 0.979,
   "pass_rate": 1.0,
@@ -871,6 +1265,24 @@
    "medium": 1.0,
    "taksal": 1.0,
    "buddhaDal": 1.0
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [],
+    "outside": []
+   },
+   "medium": {
+    "missing": [],
+    "outside": []
+   },
+   "taksal": {
+    "missing": [],
+    "outside": []
+   },
+   "buddhaDal": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc",
@@ -902,21 +1314,55 @@
   },
   "entries": 807,
   "proved": 551,
-  "by_path": 256,
-  "by_sibling": 0,
+  "by_path": 180,
+  "by_sibling": 74,
+  "repaired": 0,
   "overruled": 0,
-  "passed": 807,
+  "unheard": 0,
+  "doubtful": 2,
+  "failed": 0,
+  "passed": 805,
   "proof_rate": 0.683,
-  "pass_rate": 1.0,
+  "pass_rate": 0.998,
   "lines_at_length": 808,
-  "untimed_lines": 1,
+  "untimed_lines": 3,
   "untimed_headings": 1,
   "repeats_or_jumps_back": 0,
   "length_coverage": {
-   "sgpc": 1.0,
-   "medium": 1.0,
-   "taksal": 1.0,
-   "buddhaDal": 1.0
+   "sgpc": 0.997,
+   "medium": 0.997,
+   "taksal": 0.997,
+   "buddhaDal": 0.997
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [
+     74978,
+     74993
+    ],
+    "outside": []
+   },
+   "medium": {
+    "missing": [
+     74978,
+     74993
+    ],
+    "outside": []
+   },
+   "taksal": {
+    "missing": [
+     74978,
+     74993
+    ],
+    "outside": []
+   },
+   "buddhaDal": {
+    "missing": [
+     74978,
+     74993
+    ],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc",
@@ -950,7 +1396,11 @@
   "proved": 41,
   "by_path": 2,
   "by_sibling": 0,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 43,
   "proof_rate": 0.953,
   "pass_rate": 1.0,
@@ -963,6 +1413,24 @@
    "medium": 1.0,
    "taksal": 1.0,
    "buddhaDal": 1.0
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [],
+    "outside": []
+   },
+   "medium": {
+    "missing": [],
+    "outside": []
+   },
+   "taksal": {
+    "missing": [],
+    "outside": []
+   },
+   "buddhaDal": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc",
@@ -992,9 +1460,13 @@
   },
   "entries": 104,
   "proved": 91,
-  "by_path": 13,
-  "by_sibling": 0,
+  "by_path": 11,
+  "by_sibling": 2,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 104,
   "proof_rate": 0.875,
   "pass_rate": 1.0,
@@ -1007,6 +1479,16 @@
    "medium": 1.0,
    "taksal": 0.82,
    "buddhaDal": 0.613
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [],
+    "outside": []
+   },
+   "medium": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc",
@@ -1036,9 +1518,13 @@
   },
   "entries": 210,
   "proved": 186,
-  "by_path": 24,
-  "by_sibling": 0,
+  "by_path": 22,
+  "by_sibling": 2,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 210,
   "proof_rate": 0.886,
   "pass_rate": 1.0,
@@ -1051,6 +1537,24 @@
    "medium": 1.0,
    "taksal": 1.0,
    "buddhaDal": 1.0
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [],
+    "outside": []
+   },
+   "medium": {
+    "missing": [],
+    "outside": []
+   },
+   "taksal": {
+    "missing": [],
+    "outside": []
+   },
+   "buddhaDal": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc",
@@ -1081,7 +1585,11 @@
   "proved": 305,
   "by_path": 2,
   "by_sibling": 0,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 307,
   "proof_rate": 0.993,
   "pass_rate": 1.0,
@@ -1094,6 +1602,12 @@
    "medium": 0.913,
    "taksal": 0.717,
    "buddhaDal": 0.607
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc"
@@ -1121,7 +1635,11 @@
   "proved": 56,
   "by_path": 0,
   "by_sibling": 0,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 56,
   "proof_rate": 1.0,
   "pass_rate": 1.0,
@@ -1134,6 +1652,12 @@
    "medium": 0.889,
    "taksal": 0.649,
    "buddhaDal": 0.39
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc"
@@ -1164,7 +1688,11 @@
   "proved": 2003,
   "by_path": 17,
   "by_sibling": 0,
+  "repaired": 0,
   "overruled": 0,
+  "unheard": 0,
+  "doubtful": 0,
+  "failed": 0,
   "passed": 2020,
   "proof_rate": 0.992,
   "pass_rate": 1.0,
@@ -1177,6 +1705,24 @@
    "medium": 1.0,
    "taksal": 1.0,
    "buddhaDal": 1.0
+  },
+  "length_gaps": {
+   "sgpc": {
+    "missing": [],
+    "outside": []
+   },
+   "medium": {
+    "missing": [],
+    "outside": []
+   },
+   "taksal": {
+    "missing": [],
+    "outside": []
+   },
+   "buddhaDal": {
+    "missing": [],
+    "outside": []
+   }
   },
   "khalis_lengths": [
    "sgpc",

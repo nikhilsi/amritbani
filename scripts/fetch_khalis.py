@@ -36,11 +36,19 @@ def get(url, timeout=60):
         return r.read()
 
 
-def download(url, path, expected_mb=None):
-    """Download to path through a temporary file. Returns the size in bytes."""
-    if os.path.exists(path) and os.path.getsize(path) > 0:
-        if expected_mb is None or abs(os.path.getsize(path) / 1e6 - expected_mb) / max(expected_mb, 0.01) < 0.05:
-            return os.path.getsize(path)
+def remote_size(url):
+    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return int(r.headers.get("Content-Length") or 0) or None
+
+
+def download(url, path, keep_existing=True):
+    """Download to path through a temporary file, checked against the server's Content-Length (a
+    connection cut short doesn't raise in urllib). A file already on disk at the server's size is kept
+    when keep_existing. Returns the size in bytes."""
+    want = remote_size(url)
+    if keep_existing and os.path.exists(path) and want and os.path.getsize(path) == want:
+        return want
     tmp = path + ".part"
     for attempt in range(4):
         try:
@@ -51,8 +59,11 @@ def download(url, path, expected_mb=None):
                     if not chunk:
                         break
                     f.write(chunk)
+            got = os.path.getsize(tmp)
+            if want and got != want:
+                raise IOError("got %d bytes of %d" % (got, want))
             os.replace(tmp, path)
-            return os.path.getsize(path)
+            return got
         except Exception as e:  # network hiccups: wait and retry
             print("  retry %d for %s: %s" % (attempt + 1, url, e))
             time.sleep(3 * (attempt + 1))
@@ -98,11 +109,11 @@ def main():
     for i, t in enumerate(sorted(tracks.values(), key=lambda t: t["track"]), 1):
         audio = os.path.join(OUT, "%d.m4a" % t["track"])
         timing = os.path.join(OUT, "%d.json" % t["track"])
-        t["bytes"] = download(t["link"], audio, t.get("size_mb"))
+        t["bytes"] = download(t["link"], audio)
         t["sha1"] = sha1(audio)
         t["file"] = os.path.basename(audio)
         if t.get("timing_link"):
-            download(t["timing_link"], timing)
+            download(t["timing_link"], timing, keep_existing=False)   # small, and Khalis may correct them
             t["timing_file"] = os.path.basename(timing)
         total += t["bytes"]
         print("%2d/%d  %d  bani %3d  %-24s %-28s %6.1f MB" % (i, len(tracks), t["track"], t["bani"], t["voice"],

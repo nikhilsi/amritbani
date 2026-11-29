@@ -68,6 +68,62 @@ class MappingTests(unittest.TestCase):
         self.assertNotIn(2, [m["i"] for m in mapped])
 
 
+    def test_audio_of_other_words_proves_nothing(self):
+        # The recognizer heard a different text entirely: no entry may be proved, and none may light.
+        lines = [line(i, r) for i, r in enumerate(self.ROMANS)]
+        other = "tav prasaad savaiye sraavag sudh samooh sidhaan ke dhekh firio ghar jog jatee ke".split()
+        got = [(at.sound_key(w), 0.5 * k, 0.5 * k + 0.4, w) for k, w in enumerate(other * 3)]
+        entries = [{"text": str(p), "start": 4.0 * (p - 1), "end": 4.0 * p} for p in range(1, 6)]
+        _, mapped = imp.map_entries({"lengths": ["sgpc"]}, lines, entries, [got])
+        self.assertEqual([m["how"] for m in mapped if m["how"] in ("proved", "path")], [])
+
+    def test_a_skipped_position_mid_track_shifts_the_offset(self):
+        # Khalis's copy skips a position after the third line (as Rehras does near its Savaiya).
+        romans = self.ROMANS + ["sochai soch na hovee", "bhukhiaa bhukh na utaree je bannaa pureeaa bhaar",
+                                "sahas siaanapaa lakh hoh ta ik na chalai naal", "kiv sachiaaraa hoieeai kiv kooRai tuTai paal",
+                                "hukam rajaiee chalanaa naanak likhiaa naal"]
+        lines = [line(i, r) for i, r in enumerate(romans)]
+        order = list(range(10))
+        got, t, entries = [], 0.0, []
+        for i in order:
+            n = len(romans[i].split())
+            for w in romans[i].split():
+                got.append((at.sound_key(w), t, t + 0.4, w))
+                t += 0.5
+            entries.append({"text": str(i + 1 if i < 3 else i + 2), "start": t - 0.5 * n, "end": t + 0.5})
+            t += 0.5
+        _, mapped = imp.map_entries({"lengths": ["sgpc"]}, lines, entries, [got])
+        self.assertEqual([m["i"] for m in mapped], order)
+
+    def test_a_backwards_entry_keeps_its_end(self):
+        # Jaap Sahib, track 1004, position 373: start 481.335, end 480.951; the end is right.
+        lines = [line(i, r) for i, r in enumerate(self.ROMANS)]
+        entries = [{"text": "1", "start": 470.0, "end": 478.8}, {"text": "2", "start": 478.8, "end": 481.335},
+                   {"text": "3", "start": 481.335, "end": 480.951}, {"text": "4", "start": 480.951, "end": 485.0}]
+        _, mapped = imp.map_entries({"lengths": ["sgpc"]}, lines, entries, [[]])
+        self.assertAlmostEqual(mapped[2]["end"], 480.951)
+        self.assertLess(mapped[2]["start"], mapped[2]["end"])
+        self.assertAlmostEqual(mapped[1]["end"], mapped[2]["start"])
+
+
+class LengthTests(unittest.TestCase):
+
+    LINES = [{"i": 0, "id": 1, "len": [1, 1, 1, 1], "hd": 1}, {"i": 1, "id": 2, "len": [1, 1, 1, 1], "hd": 0},
+             {"i": 2, "id": 3, "len": [0, 1, 1, 1], "hd": 0}, {"i": 3, "id": 4, "len": [0, 0, 1, 1], "hd": 0},
+             {"i": 4, "id": 5, "len": [0, 0, 0, 1], "hd": 0}]
+
+    def test_a_recording_is_offered_at_the_lengths_it_recites(self):
+        lengths, _, gaps = imp.measured_lengths(self.LINES, {1, 2}, ["taksal"])
+        self.assertEqual(lengths, ["medium"], "lines 1 and 2 are the Medium body; Khalis's label is overruled")
+        self.assertEqual(gaps["medium"], {"missing": [], "outside": []})
+
+    def test_the_label_stands_only_above_the_floor(self):
+        # Lines 1 and 3 fit no length (3 is Taksal-only, and 2 is missing), and they are half of Buddha Dal.
+        lengths, cover, _ = imp.measured_lengths(self.LINES, {1, 3}, ["buddhaDal"])
+        self.assertEqual(cover["buddhaDal"], 0.5)
+        self.assertEqual(lengths, [], "half of Buddha Dal is under the floor, and no length fits")
+
+
 class SiblingTests(unittest.TestCase):
 
     def ctx(self, track, proved):
@@ -105,15 +161,64 @@ class ImportedDataTests(unittest.TestCase):
         for t in at.load_json(os.path.join(TIMINGS, "tracks.json")):
             if t["status"] != "passed":
                 continue
-            order = {l["id"]: l["i"] for l in imp.bani_lines(t["bani"])}
-            shown = [order[row[0]] for row in at.load_json(os.path.join(TIMINGS, "%d.json" % t["track"]))["lines"] if row[3] == 0]
+            shown = [row[4] for row in at.load_json(os.path.join(TIMINGS, "%d.json" % t["track"]))["lines"] if row[3] == 0]
             back = sum(1 for a, b in zip(shown, shown[1:]) if b < a)
             # A reciter may go back to repeat a line; anything more means the mapping broke.
             self.assertLessEqual(back, max(3, len(shown) // 50), "track %d goes back %d times" % (t["track"], back))
+            far = [(a, b) for a, b in zip(shown, shown[1:]) if b < a - 3]
+            self.assertEqual(far, [], "track %d jumps back more than three lines" % t["track"])
 
     def test_every_conflict_between_voices_was_settled(self):
         report = at.load_json(os.path.join(TIMINGS, "agreement.json"))
         self.assertEqual([c for c in report["conflicts"] if c["kept"] is None], [])
+
+
+@unittest.skipUnless(os.path.exists(os.path.join(imp.TRANSCRIPTS, "1021.txt")), "no transcripts in data/raw")
+class LiveMappingTests(unittest.TestCase):
+    """The mapping itself, rerun on the cached transcripts, so a change to its rules shows here before a
+    re-import is committed (pipeline review, Nov 28)."""
+
+    @classmethod
+    def setUpClass(cls):
+        tracks = {t["track"]: t for t in at.load_json(os.path.join(imp.KHALIS, "tracks.json"))}
+        cls.rehras = imp.prove_track(tracks[1021])
+        cls.jaap = imp.prove_track(tracks[1004])
+
+    def test_rehras_around_the_skipped_position(self):
+        # Khalis skips position 472; the audio at 951 to 959 s is "dohra, raam kathaa..., surag baas...".
+        by_pos = {}
+        for m in self.rehras["mapped"]:
+            by_pos.setdefault(m["pos"], m)
+        for pos, line_id in ((469, 87307), (470, 87308), (471, 87309), (488, 87326)):
+            self.assertEqual(by_pos[pos].get("id"), line_id, "Rehras position %d" % pos)
+
+    def test_a_wrong_line_is_rarely_proved(self):
+        # Score each lit Rehras entry's heard words against the line five further on: the proof rule must
+        # turn almost all of those down (the pipeline review measured 5 to 12% slipping through).
+        apple = at.read_transcript(os.path.join(imp.TRANSCRIPTS, "1021.txt"))
+        whisper = at.read_transcript(os.path.join(imp.WHISPER_TRANSCRIPTS, "1021.txt"))
+        allowed = self.rehras["allowed"]
+        order = {l["i"]: n for n, l in enumerate(allowed)}
+        tried = wrongly = 0
+        for m in self.rehras["mapped"]:
+            if not m["ok"] or m["i"] not in order or order[m["i"]] + 6 >= len(allowed):
+                continue
+            heard = [h for h in (at.heard_between(g, m["start"], m["end"]) for g in (apple, whisper)) if h]
+            if not heard:
+                continue
+            k = order[m["i"]] + 5
+            wrong, neighbors = allowed[k], (allowed[k - 1], allowed[k + 1])
+            scores = [(at.cost(h, wrong["keys"]), min(at.cost(h, n["keys"]) for n in neighbors)) for h in heard]
+            tried += 1
+            wrongly += any(c <= imp.BAR and c <= rival for c, rival in scores)
+        self.assertGreater(tried, 300)
+        self.assertLess(wrongly / tried, 0.15, "%d of %d wrong lines proved" % (wrongly, tried))
+
+    def test_jaap_numbering_matches_banidb(self):
+        # Khalis numbers Jaap Sahib as BaniDB does, so a lit entry at position p is line p - 1.
+        lit = [m for m in self.jaap["mapped"] if m["ok"]]
+        straight = sum(1 for m in lit if m["i"] == m["pos"] - 1)
+        self.assertGreaterEqual(straight / len(lit), 0.99)
 
 
 @unittest.skipUnless(os.path.exists(os.path.join(APP, "library.json")), "data/app isn't built")

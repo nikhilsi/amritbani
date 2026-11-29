@@ -54,6 +54,10 @@ WIDE = 90           # how far to look when nothing near matches (Rehras is 33 of
 SWITCH = 2.5        # changing the offset costs this: a shift must be backed by several lines
 TOP = 4             # offsets kept per entry from the quick wide scan
 SEGMENT_BAR = 0.5   # a stretch at one offset stands when this share of its entries is proved
+LOCAL = 40          # after the path: how far to look for a line the heard words match clearly better
+CLEAR = 0.30        # ... "clearly": at this cost or better
+CLEAR_GAIN = 0.20   # ... "better": by this much
+DOUBT = 0.15        # a stretch entry fails when a neighbor's text beats its own by this much
 
 
 def bani_lines(bid):
@@ -83,10 +87,17 @@ def map_entries(track, lines, entries, gots):
     allowed = [l for l in lines if any(l["len"][FLAG[x]] for x in track["lengths"])]
     by_i = {l["i"]: l for l in allowed}
     grams = {l["i"]: bigrams(l["keys"]) for l in allowed if l["keys"]}
+    raw = [[int(e["text"]), float(e["start"]), float(e["end"])] for e in entries]
+    for k, (pos, start, end) in enumerate(raw):
+        if end < start:
+            # Khalis wrote this entry backwards (Jaap, track 1004, position 373). Its end matches the audio
+            # (the next line starts there); the start is the typo. Split the time with the entry before.
+            begin = (raw[k - 1][1] + end) / 2 if k else max(0.0, end - 1.0)
+            raw[k][1] = begin
+            if k:
+                raw[k - 1][2] = begin
     rows = []
-    for e in entries:
-        pos, start, end = int(e["text"]), float(e["start"]), float(e["end"])
-        start, end = min(start, end), max(start, end)   # one Khalis entry (Jaap, track 1004) is written backwards
+    for pos, start, end in raw:
         rows.append({"pos": pos, "start": start, "end": end,
                      "heard": [h for h in (at.heard_between(g, start, end) for g in gots) if h]})
 
@@ -145,21 +156,91 @@ def map_entries(track, lines, entries, gots):
                 m.update({"ok": True, "how": "proved"})
         out.append(m)
 
-    # A stretch of the path at one offset stands when most of its entries are proved by content; then
-    # its other entries pass too ("path"). A stretch the recognizer couldn't prove waits for siblings.
+    repair_detours(out, rows, by_i)
+
+    # A stretch of the path at one offset stands when most of its entries are proved by content. Its
+    # other entries pass too ("path"), unless nothing was heard in them ("unheard") or a neighbor's text
+    # matches what was heard better than their own ("doubtful"). Those, and stretches that don't stand,
+    # wait for a sibling's proof.
     k = 0
     while k < len(out):
         j = k
         while j < len(out) and out[j]["offset"] == out[k]["offset"]:
             j += 1
-        run = out[k:j]
-        proved = sum(1 for m in run if m["how"] == "proved")
-        if proved and proved >= SEGMENT_BAR * len(run):
-            for m in run:
-                if m["how"] == "failed" and m.get("i") is not None:
-                    m.update({"ok": True, "how": "path"})
+        run = list(range(k, j))
+        proved = sum(1 for n in run if out[n]["how"] == "proved")
+        stands = proved and proved >= SEGMENT_BAR * len(run)
+        for n in run:
+            m = out[n]
+            if m["how"] != "failed" or m.get("i") is None:
+                continue
+            if not rows[n]["heard"]:
+                m["how"] = "unheard"
+            elif m["rival"] < m["cost"] - DOUBT:
+                m["how"] = "doubtful"
+            elif stands:
+                m.update({"ok": True, "how": "path"})
         k = j
     return allowed, out
+
+
+def repair_detours(out, rows, by_i):
+    """The path can't afford a detour of a few entries (a switch costs more than they save), so after it
+    is chosen, look near each entry for a line the heard words match clearly and much better. A run of
+    two or more entries that all point to the same new offset moves there, and so does a single entry
+    whose new offset is the stretch's next door. A lone look-alike (Jaap Sahib's short lines) stays put.
+    Bhai Jarnail Singh's Rehras, positions 469 to 471, is the case this was written for."""
+    alts = {}
+    for k, m in enumerate(out):
+        if m.get("i") is None or not rows[k]["heard"] or m["cost"] <= CLEAR_GAIN:
+            continue
+        base = m["i"]
+        grams_h = [bigrams(h) for h in rows[k]["heard"]]
+        near = []
+        for j in range(base - LOCAL, base + LOCAL + 1):
+            l = by_i.get(j)
+            if l is None or j == base or len(l["keys"]) < 6 or l["keys"] == by_i[base]["keys"]:
+                continue
+            g = bigrams(l["keys"])
+            near.append((max(len(hg & g) / len(hg | g) for hg in grams_h), j))
+        best = None
+        for _, j in sorted(near, reverse=True)[:6]:
+            c = min(at.cost(h, by_i[j]["keys"]) for h in rows[k]["heard"])
+            if best is None or c < best[0]:
+                best = (c, j)
+        if best and best[0] <= CLEAR and best[0] < m["cost"] - CLEAR_GAIN:
+            alts[k] = (best[1] - (m["pos"] - 1), best[1], best[0])
+    k = 0
+    while k < len(out):
+        if k not in alts:
+            k += 1
+            continue
+        j = k
+        while j + 1 in alts and alts[j + 1][0] == alts[k][0]:
+            j += 1
+        offset = alts[k][0]
+        next_door = (k > 0 and out[k - 1]["offset"] == offset) or (j + 1 < len(out) and out[j + 1]["offset"] == offset)
+        if j > k or next_door:
+            for n in range(k, j + 1):
+                _, i, c = alts[n]
+                out[n].update({"i": i, "id": by_i[i]["id"], "cost": round(c, 3), "offset": offset,
+                               "ok": True, "how": "proved", "repaired": True})
+            # The entries just outside the run often belong to it too, such as a short heading ("dohra",
+            # Rehras position 469) that matches less clearly. Bring up to three along on either side when
+            # their line at the new offset fits better than the one they have.
+            for step, edge in ((-1, k), (1, j)):
+                n = edge + step
+                while 0 <= n < len(out) and abs(n - edge) <= 3 and n not in alts and rows[n]["heard"]:
+                    i = out[n]["pos"] - 1 + offset
+                    if i not in by_i:
+                        break
+                    c = min(at.cost(h, by_i[i]["keys"]) for h in rows[n]["heard"])
+                    if c > BAR or c >= out[n]["cost"] - 0.1:
+                        break
+                    out[n].update({"i": i, "id": by_i[i]["id"], "cost": round(c, 3), "offset": offset,
+                                   "ok": True, "how": "proved", "repaired": True})
+                    n += step
+        k = j + 1
 
 
 def prove_track(track):
@@ -188,7 +269,7 @@ def sibling_proofs(ctxs):
     seen = {}
     for c in ctxs:
         for m in c["mapped"]:
-            if m.get("how") in ("proved", "path"):
+            if m.get("how") == "proved":                 # only content proofs lend; a stretch's guess doesn't
                 seen.setdefault(copy_key(c["track"]), {}).setdefault(m["pos"], {}).setdefault(m["i"], set()).add(c["track"]["track"])
     proofs, shared, agree, conflicts = {}, 0, 0, []
     for copy, positions in seen.items():
@@ -216,10 +297,15 @@ def sibling_proofs(ctxs):
     return proofs, {"positions_proved_in_two_or_more_tracks": shared, "of_those_agreeing": agree, "conflicts": conflicts}
 
 
+FALLBACK_FLOOR = 0.85   # Khalis's label stands, when no length fits, only if it covers this much
+
+
 def measured_lengths(lines, timed, labeled):
     """The tradition lengths a recording covers, from the lines it times: a length counts when the
     recording times at least 95% of that length's lines (headings aside) and almost nothing outside it.
-    Falls back to Khalis's label when no length fits."""
+    When no length fits, Khalis's label stands if it covers FALLBACK_FLOOR; otherwise none. Returns the
+    lengths, the coverage of each, and for each offered length the lines it misses and the lines timed
+    outside it (they don't show at that length, so the highlight goes dark while they're recited)."""
     coverage, fits = {}, []
     for name, flag in FLAG.items():
         at_length = {l["i"] for l in lines if l["len"][flag]}
@@ -229,7 +315,13 @@ def measured_lengths(lines, timed, labeled):
         coverage[name] = round(cover, 3)
         if cover >= 0.95 and outside <= 0.02:
             fits.append(name)
-    return (fits or labeled), coverage
+    offered = fits or [n for n in labeled if coverage[n] >= FALLBACK_FLOOR]
+    gaps = {}
+    for name in offered:
+        flag = FLAG[name]
+        gaps[name] = {"missing": sorted(l["id"] for l in lines if l["len"][flag] and not l["hd"] and l["i"] not in timed),
+                      "outside": sorted(l["id"] for l in lines if not l["len"][flag] and l["i"] in timed)}
+    return offered, coverage, gaps
 
 
 def finish_track(ctx, proofs, show_lines=False):
@@ -244,10 +336,15 @@ def finish_track(ctx, proofs, show_lines=False):
         i = known[m["pos"]]
         if m.get("how") in ("proved", "path") and m.get("i") == i:
             continue
+        if m.get("repaired"):
+            continue                                   # a repaired detour is the content's call, not the copy's
         if m.get("how") in ("proved", "path"):
             m["overruled"] = m.get("i")                # this track's mapping broke the order the voices agree on
         m.update({"i": i, "id": by_index[i]["id"], "ok": True, "how": "sibling"})
     timed = {m["i"] for m in mapped if m.get("i") is not None and m["ok"]}
+    by_how = {}
+    for m in mapped:
+        by_how[m.get("how", "failed")] = by_how.get(m.get("how", "failed"), 0) + 1
     untimed = [l for l in allowed if l["i"] not in timed]
     count = lambda how: sum(1 for m in mapped if m.get("how") == how)   # noqa: E731
     passed = sum(1 for m in mapped if m["ok"])
@@ -258,16 +355,19 @@ def finish_track(ctx, proofs, show_lines=False):
         "bytes": track["bytes"], "sha1": track["sha1"], "source": "Khalis Foundation",
         "heard_words": ctx["heard_words"], "entries": len(mapped),
         "proved": count("proved"), "by_path": count("path"), "by_sibling": count("sibling"),
-        "overruled": sum(1 for m in mapped if "overruled" in m), "passed": passed,
+        "repaired": sum(1 for m in mapped if m.get("repaired")), "overruled": sum(1 for m in mapped if "overruled" in m),
+        "unheard": count("unheard"), "doubtful": count("doubtful"), "failed": count("failed"), "passed": passed,
         "proof_rate": round(count("proved") / max(1, len(mapped)), 3), "pass_rate": round(passed / max(1, len(mapped)), 3),
         "lines_at_length": len(allowed), "untimed_lines": len(untimed),
         "untimed_headings": sum(1 for l in untimed if l["hd"]), "repeats_or_jumps_back": backwards,
     }
-    summary["lengths"], summary["length_coverage"] = measured_lengths(lines, timed, track["lengths"])
+    summary["lengths"], summary["length_coverage"], summary["length_gaps"] = measured_lengths(lines, timed, track["lengths"])
     summary["khalis_lengths"] = track["lengths"]
-    summary["status"] = "passed" if summary["pass_rate"] >= TRACK_BAR else "failed"
+    summary["status"] = "passed" if summary["pass_rate"] >= TRACK_BAR and summary["lengths"] else "failed"
     timing = {"track": track["track"], "bani": track["bani"],
-              "lines": [[m["id"], round(m["start"], 2), round(m["end"], 2), 0 if m["ok"] else 1]
+              # [line ID, start, end, flag, row]: flag 0 lights, 1 doesn't; row is the line's place in the
+              # bani (a bani can hold the same line twice: Anand Sahib, Rehras Sahib, Sukhmani Sahib).
+              "lines": [[m["id"], round(m["start"], 2), round(m["end"], 2), 0 if m["ok"] else 1, m["i"]]
                         for m in sorted(mapped, key=lambda m: m["start"]) if m.get("id") is not None]}
     if show_lines:
         for m in mapped:
@@ -299,9 +399,10 @@ def main():
         catalog[t["track"]] = summary
         with open(os.path.join(OUT, "%d.json" % t["track"]), "w", encoding="utf-8") as f:
             json.dump(timing, f, separators=(",", ":"))
-        print("%d bani %3d %-24s %4d entries: %4d proved, %3d by path, %3d by sibling, %5.1f%% passed, %3d untimed (%d headings), lengths %s%s, %s" % (
-            t["track"], t["bani"], t["voice"], summary["entries"], summary["proved"], summary["by_path"],
-            summary["by_sibling"], 100 * summary["pass_rate"], summary["untimed_lines"], summary["untimed_headings"],
+        print("%d bani %3d %-24s %4d: %4d proved (%2d repaired), %3d path, %3d sibling, %2d unheard, %2d doubtful, %2d failed = %5.1f%% lit; %3d untimed (%d hd); %s%s, %s" % (
+            t["track"], t["bani"], t["voice"], summary["entries"], summary["proved"], summary["repaired"], summary["by_path"],
+            summary["by_sibling"], summary["unheard"], summary["doubtful"], summary["failed"], 100 * summary["pass_rate"],
+            summary["untimed_lines"], summary["untimed_headings"],
             ",".join(summary["lengths"]), "" if summary["lengths"] == t["lengths"] else " (Khalis: %s)" % ",".join(t["lengths"]),
             summary["status"]))
     with open(catalog_path, "w", encoding="utf-8") as f:

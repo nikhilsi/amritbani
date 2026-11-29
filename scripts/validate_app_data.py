@@ -147,18 +147,20 @@ def main():
         if not os.path.exists(path):
             fail("track %d has no timing file" % t["track"])
             continue
-        bani_ids_here = {l["id"] for l in load(os.path.join(APP, "banis", "%03d.json" % t["bani"]))["lines"]}
+        bani_lines_here = [l["id"] for l in load(os.path.join(APP, "banis", "%03d.json" % t["bani"]))["lines"]]
         rows = load(path)["lines"]
-        last_start = -1.0
-        for line_id, start, end, flag in rows:
+        last_start, last_end = -1.0, -1.0
+        for line_id, start, end, flag, row in rows:
             timed.add(line_id)
             if line_id not in book and str(line_id) not in bani_only:
                 fail("track %d points at unknown line %d" % (t["track"], line_id))
-            elif line_id not in bani_ids_here:
-                fail("track %d points at line %d, which isn't in bani %d" % (t["track"], line_id, t["bani"]))
+            elif not 0 <= row < len(bani_lines_here) or bani_lines_here[row] != line_id:
+                fail("track %d: row %d of bani %d isn't line %d" % (t["track"], row, t["bani"], line_id))
             if start < last_start or end < start or end > (t["duration"] or 0) + 2 or flag not in (0, 1):
                 fail("track %d has a bad entry for line %d: %s to %s, flag %s" % (t["track"], line_id, start, end, flag))
-            last_start = start
+            if start < last_end - 0.05:
+                fail("track %d: line %d starts at %s, before the line before it ends at %s" % (t["track"], line_id, start, last_end))
+            last_start, last_end = start, end
         if not rows:
             fail("track %d has an empty timing file" % t["track"])
     if tracks:

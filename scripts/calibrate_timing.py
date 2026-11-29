@@ -23,6 +23,7 @@ import import_timings as imp  # noqa: E402
 
 BANIS = (2, 4)              # Japji Sahib and Jaap Sahib, four voices each
 CLOSE = 1.0                 # seconds: a start this close to Khalis's counts as right
+MIN_HEARD = 0.25            # a recognizer that heard under this share of a track's words isn't used on it
 
 
 def pct(values, q):
@@ -41,21 +42,28 @@ def track_rows(t, got, recognizer):
     lines = imp.bani_lines(t["bani"])
     allowed = [l for l in lines if any(l["len"][imp.FLAG[x]] for x in t["lengths"])]
     timing = at.load_json(os.path.join(imp.OUT, "%d.json" % t["track"]))
-    khalis_start = {}
-    for line_id, start, _end, flag in timing["lines"]:
+    khalis_start = {}                       # by bani row: a bani can hold the same line twice
+    for _line_id, start, _end, flag, row in timing["lines"]:
         if flag == 0:
-            khalis_start.setdefault(line_id, start)
+            khalis_start.setdefault(row, start)
     ours = at.line_starts([l["roman"] for l in allowed], got)
+    expected = sum(len(at.line_keys(l["roman"])) for l in allowed)
+    deaf = len(got) < MIN_HEARD * expected      # heard almost nothing: every line fails for this recognizer
     rows = []
     for k, (l, o) in enumerate(zip(allowed, ours)):
-        if l["id"] not in khalis_start or o["guessed"]:
+        if l["i"] not in khalis_start:
+            continue
+        if o["guessed"] or deaf:
+            # A line the tool couldn't place counts as a failure, not a line left out (reader review, Nov 28).
+            rows.append({"track": t["track"], "recognizer": recognizer, "line": l["i"], "error": float("inf"),
+                         "matched": 0, "words": o["words"], "cost": 1.0, "rival": 0.0, "guessed": True})
             continue
         heard = at.heard_between(got, o["start"], o["end"])
         c = at.cost(heard, l["keys"])
         neighbors = [allowed[j]["keys"] for j in (k - 1, k + 1) if 0 <= j < len(allowed) and allowed[j]["keys"] != l["keys"]]
         rival = min((at.cost(heard, n) for n in neighbors), default=1.0)
-        rows.append({"track": t["track"], "recognizer": recognizer, "line": l["id"],
-                     "error": round(o["start"] - khalis_start[l["id"]], 2),
+        rows.append({"track": t["track"], "recognizer": recognizer, "line": l["i"],
+                     "error": round(o["start"] - khalis_start[l["i"]], 2),
                      "matched": o["matched"], "words": o["words"], "cost": c, "rival": rival})
     return rows
 
@@ -63,9 +71,9 @@ def track_rows(t, got, recognizer):
 def summarize(rows):
     half = lambda r: r["matched"] * 2 >= r["words"]                                     # noqa: E731
     checked = lambda r: half(r) and r["cost"] <= imp.BAR and r["cost"] <= r["rival"]  # noqa: E731
-    errs = [abs(r["error"]) for r in rows]
-    return {"lines": len(rows), "median_error": pct(errs, 0.5), "p90_error": pct(errs, 0.9), "p95_error": pct(errs, 0.95),
-            "within_1s": round(sum(1 for e in errs if e <= CLOSE) / max(1, len(errs)), 3),
+    errs = [abs(r["error"]) for r in rows if r["error"] != float("inf")]
+    return {"lines": len(rows), "placed": len(errs), "median_error": pct(errs, 0.5), "p90_error": pct(errs, 0.9), "p95_error": pct(errs, 0.95),
+            "within_1s_of_placed": round(sum(1 for e in errs if e <= CLOSE) / max(1, len(errs)), 3),
             "rules": {"half_words_matched": rule_results(rows, half),
                       "half_words_and_content_check": rule_results(rows, checked)}}
 
@@ -84,10 +92,10 @@ def main():
             rows += r
             s = summarize(r)
             report["tracks"].append({"track": t["track"], "bani": t["bani"], "voice": t["voice"], "recognizer": name,
-                                     "lines": s["lines"], "median_error": s["median_error"], "within_1s": s["within_1s"],
+                                     "lines": s["lines"], "median_error": s["median_error"], "within_1s": s["within_1s_of_placed"],
                                      "checked_pass_share": s["rules"]["half_words_and_content_check"]["pass_share"]})
             print("%-7s %d bani %d %-24s %3d lines  median %.2f s  %.0f%% within 1 s  check passes %.0f%%" % (
-                name, t["track"], t["bani"], t["voice"], s["lines"], s["median_error"] or 0, 100 * s["within_1s"],
+                name, t["track"], t["bani"], t["voice"], s["lines"], s["median_error"] or 0, 100 * s["within_1s_of_placed"],
                 100 * s["rules"]["half_words_and_content_check"]["pass_share"]))
         report["recognizers"][name] = summarize(rows)
         all_rows[name] = rows

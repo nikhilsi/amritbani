@@ -3,15 +3,19 @@
 Copy the daily-bani recordings to AmritBani's Cloudflare R2 bucket (spec 4.2, 4.3), then check that
 each one answers at its public address, https://audio.amritbani.app/<file>.
 
-Uploads every track in data/timings/tracks.json whose import passed, from data/raw/audio/khalis/.
-A file already in the bucket at the same size is skipped. Uses the aws command-line tool with the
-"amritbani-r2" profile, which holds the bucket's access key (never in this repo). Nothing goes to
-Amazon: R2 speaks the same upload protocol, and the endpoint below is Cloudflare's.
+Uploads every track in data/timings/tracks.json whose import passed, from data/raw/audio/khalis/,
+after checking each file against the sha1 fetch_khalis.py recorded. The sha1 is stored on the object
+as metadata; a file already in the bucket at the same size and sha1 is skipped.
+
+Uses the aws command-line tool with the "amritbani-r2" profile, which holds the bucket's access key
+(never in this repo). Nothing goes to Amazon: R2 speaks the same upload protocol, and the endpoint
+below is Cloudflare's.
 
 Usage:
     python3 scripts/upload_audio.py            # upload and check
     python3 scripts/upload_audio.py --check    # only check the public addresses
 """
+import hashlib
 import json
 import os
 import subprocess
@@ -32,9 +36,21 @@ def aws(*args, check=True):
                           capture_output=True, text=True, check=check)
 
 
-def remote_size(key):
+def remote_object(key):
+    """(size, sha1 from our metadata) for an object in the bucket, or (None, None)."""
     r = aws("s3api", "head-object", "--bucket", BUCKET, "--key", key, check=False)
-    return json.loads(r.stdout).get("ContentLength") if r.returncode == 0 else None
+    if r.returncode != 0:
+        return None, None
+    head = json.loads(r.stdout)
+    return head.get("ContentLength"), (head.get("Metadata") or {}).get("sha1")
+
+
+def sha1(path):
+    h = hashlib.sha1()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def public_size(key):
@@ -52,13 +68,17 @@ def main():
     bad = 0
     for t in tracks:
         key, path = t["file"], os.path.join(LOCAL, "%d.m4a" % t["track"])
-        size = os.path.getsize(path)
+        size, digest = os.path.getsize(path), sha1(path)
+        if digest != t["sha1"]:
+            sys.exit("%s doesn't match the checksum fetch_khalis.py recorded; refetch before uploading" % path)
         if not only_check:
-            if remote_size(key) == size:
+            # Skip only when the bucket holds this exact file: same size and the sha1 we stored with it.
+            # A changed file under the same name would otherwise sit behind a year-long cache.
+            if remote_object(key) == (size, digest):
                 action = "already there"
             else:
                 aws("s3", "cp", path, "s3://%s/%s" % (BUCKET, key), "--content-type", "audio/mp4",
-                    "--cache-control", "public, max-age=31536000, immutable")
+                    "--cache-control", "public, max-age=31536000, immutable", "--metadata", "sha1=" + digest)
                 action = "uploaded"
         else:
             action = "checked"
