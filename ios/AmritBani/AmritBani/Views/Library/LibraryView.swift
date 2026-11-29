@@ -158,12 +158,15 @@ struct LibraryView: View {
         return .bani(bani)
     }
 
-    /// The whole book played last, with its saved line and that line's page (spec 3.4).
+    /// The whole book played last, with its line and that line's page (spec 3.4): the line playing while
+    /// it plays, so the row keeps up, else the saved line (step 8 review, findings 1 and 8).
     private var continueBook: (key: String, source: String, page: Int, line: Line)? {
-        guard let key = playback.lastSet, key.hasPrefix("book."),
-              let lineId = playback.places.place(forSet: key)?.place.lineId,
+        guard let key = playback.lastSet, key.hasPrefix("book.") else { return nil }
+        let source = String(key.dropFirst("book.".count))
+        let playingHere = playback.setKey == key ? playback.playingLineId : nil
+        guard let lineId = playingHere ?? playback.places.place(forSet: key)?.place.lineId,
               let place = dataService.index?.locate(lineId), let line = dataService.line(id: lineId) else { return nil }
-        return (key, place.source, place.page, line)
+        return (key, source, place.page, line)
     }
 
     private var header: some View {

@@ -15,10 +15,12 @@ class DataService {
     var isLoaded: Bool { library != nil }
 
     private let dataURL: URL?
-    private var pageCache: [String: Page] = [:]
+    @ObservationIgnored private var pageCache: [String: Page] = [:]
     private var baniCache: [Int: Bani] = [:]
     private var baniOnlyCache: [String: Line]?
     @ObservationIgnored private var bookCache: [String: BookAudio] = [:]
+    /// Book indexes that couldn't be read, so they aren't read again on every screen update.
+    @ObservationIgnored private var unreadableBooks: Set<String> = []
 
     init() {
         dataURL = Bundle.main.resourceURL?.appendingPathComponent("Data", isDirectory: true)
@@ -152,16 +154,20 @@ class DataService {
 
     /// A book in the chosen voice, or the default voice when that one isn't there (spec 3.6).
     func bookAudio(source: String, voiceId: Int?) -> BookAudio? {
+        // The chosen voice, else the first voice whose index can be read (step 8 review, finding 13).
         let voices = bookVoices(source: source)
-        guard let pick = voices.first(where: { $0.voiceId == voiceId }) ?? voices.first else { return nil }
-        return bookAudio(key: pick.key)
+        if let chosen = voices.first(where: { $0.voiceId == voiceId }), let book = bookAudio(key: chosen.key) { return book }
+        return voices.lazy.compactMap { self.bookAudio(key: $0.key) }.first
     }
 
     /// A book in one voice, by its key ("sggs-dgs").
     func bookAudio(key: String) -> BookAudio? {
         if let cached = bookCache[key] { return cached }
-        guard let dir = dataURL else { return nil }
-        let book = try? Self.decode(BookAudio.self, at: dir.appendingPathComponent("books/\(key).json"))
+        guard let dir = dataURL, !unreadableBooks.contains(key) else { return nil }
+        guard let book = try? Self.decode(BookAudio.self, at: dir.appendingPathComponent("books/\(key).json")) else {
+            unreadableBooks.insert(key)
+            return nil
+        }
         bookCache[key] = book
         return book
     }
@@ -170,6 +176,15 @@ class DataService {
     func bookPlaylist(_ book: BookAudio) -> [PlaybackService.Item] {
         let name = book.source == "G" ? "Sri Guru Granth Sahib Ji" : "Dasam Granth"
         return book.recordings.map { PlaybackService.Item(track: AudioTrack(book: book, recording: $0), baniId: 0, title: name, entries: []) }
+    }
+
+    /// The page a saved book place is on: its line's page, else the first page of its recording.
+    func page(of place: Place, source: String) -> Int? {
+        if let id = place.lineId, let p = index?.locate(id) { return p.page }
+        for voice in bookVoices(source: source) {
+            if let r = bookAudio(key: voice.key)?.recordings.first(where: { $0.track == place.track }) { return r.pages?.first }
+        }
+        return nil
     }
 
     /// "Ang 123" or "Dasam Granth, page 45" for a book line, for the lock screen.

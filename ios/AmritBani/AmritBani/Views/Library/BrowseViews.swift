@@ -470,11 +470,13 @@ struct BookPlaySection: View {
     var body: some View {
         if book != nil {
             Section {
-                if playback.setKey == key, playback.isPlaying, let n = page(ofLine: playback.playingLineId) {
+                if playback.setKey == key, playback.isPlaying {
+                    // The page playing; before a recording's first line, the saved place's (review, finding 1).
+                    let n = page(ofLine: playback.playingLineId) ?? place.flatMap { dataService.page(of: $0, source: source) } ?? 1
                     Button { navigate(.page(source, n)) } label: {
                         Label("Playing: \(pageName(n))", systemImage: "speaker.wave.2.fill")
                     }
-                } else if let n = page(ofLine: place?.lineId) {
+                } else if let place, let n = dataService.page(of: place, source: source) {
                     Button { play(fromPlace: true, page: n) } label: {
                         Label("Continue: \(pageName(n))", systemImage: "play.circle.fill")
                     }
@@ -497,6 +499,7 @@ struct BookPlaySection: View {
     private func play(fromPlace: Bool, page: Int) {
         guard let book, let audio = dataService.audio else { return }
         let loader: (Int) -> [TimingEntry] = { [dataService] in dataService.timing(track: $0) }
+        if fromPlace, playback.setKey == key { playback.saveNow() }
         let resumed = fromPlace ? place.flatMap { PlaybackLogic.resume(place: $0, in: book, entries: loader) } : nil
         guard let at = resumed ?? PlaybackLogic.start(ofPage: page, in: book) else { return }
         playback.load(items: dataService.bookPlaylist(book), at: at.index, setKey: key, setName: bookName,

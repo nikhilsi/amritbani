@@ -63,7 +63,7 @@ struct GurbaniLineView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel([line.r, translation ?? ""].filter { !$0.isEmpty }.joined(separator: ". "))
         .accessibilityAddTraits(item.heading ? .isHeader : [])
-        .accessibilityAddTraits(lit ? .isSelected : [])
+        .accessibilityAddTraits(lit || marked ? .isSelected : [])
     }
 
     /// The Gurmukhi with pause marks: the word before a main pause in the darker accent, the word before a

@@ -150,6 +150,7 @@ struct PageReaderView: View {
                               continueLine: isLoaded ? nil : savedLineHere.map { $0.r.isEmpty ? $0.g : $0.r },
                               onPlay: { start(savedLineHere != nil ? .resume : .page) },
                               onStartOver: { start(.page) },
+                              startOverLabel: isGranth ? "Top of the ang" : "Top of the page",
                               follow: $follow)
                 }
             }
@@ -160,7 +161,16 @@ struct PageReaderView: View {
             guard playback.setKey == bookKey, let book, playback.now?.track.voiceId != book.voiceId else { return }
             let wasPlaying = playback.isPlaying
             playback.saveNow()
-            if wasPlaying { start(.resume) } else { playback.stop() }
+            // If the new voice can't place it, stop rather than leave the old voice playing under a bar
+            // that names the new one (step 8 review, finding 6).
+            if !(wasPlaying && start(.resume)) { playback.stop() }
+        }
+        .onChange(of: playback.jumps) { _, _ in
+            // Next, Previous or the lock screen moved to another recording: follow it even with Follow off
+            // (as a set does, step 6 review, finding 5; step 8 review, finding 10).
+            guard isLoaded, let id = playback.playingLineId, let place = dataService.index?.locate(id),
+                  place.source == source, place.page != number else { return }
+            number = place.page
         }
         .onChange(of: keepAwake) { _, awake in ScreenAwake.set(awake, for: awakeHolder) }
         .onAppear { ScreenAwake.set(keepAwake, for: awakeHolder) }
@@ -201,9 +211,10 @@ struct PageReaderView: View {
         case line(Int)
     }
 
-    /// Load the whole book and play from a point in it.
-    private func start(_ point: StartPoint) {
-        guard let book, let audio = dataService.audio else { return }
+    /// Load the whole book and play from a point in it. False when the point can't be placed.
+    @discardableResult
+    private func start(_ point: StartPoint) -> Bool {
+        guard let book, let audio = dataService.audio else { return false }
         let loader: (Int) -> [TimingEntry] = { [dataService] in dataService.timing(track: $0) }
         var at: (index: Int, seconds: Double)?
         switch point {
@@ -215,9 +226,10 @@ struct PageReaderView: View {
         case .line(let id):
             at = lineStart(id, in: book, loader)
         }
-        guard let at = at ?? PlaybackLogic.start(ofPage: number, in: book) else { return }
+        guard let at = at ?? PlaybackLogic.start(ofPage: number, in: book) else { return false }
         playback.load(items: dataService.bookPlaylist(book), at: at.index, setKey: bookKey, setName: bookName,
                       baseURL: audio.baseUrl, startAt: at.seconds, autoplay: true, timing: loader)
+        return true
     }
 
     /// Where a line on this page starts: in the first recording covering the page that times it, at
@@ -236,11 +248,10 @@ struct PageReaderView: View {
     /// Tap-to-play (spec 3.3).
     private func playFrom(_ item: ReaderItem) {
         guard book != nil else { return }
-        if isLoaded, let entry = playback.entries.first(where: { $0.lineId == item.line.id }) {
-            playback.playRow(entry.row)
-        } else {
-            start(.line(item.line.id))
+        if isLoaded, let entry = playback.entries.first(where: { $0.lineId == item.line.id }), playback.playRow(entry.row) {
+            return
         }
+        start(.line(item.line.id))
     }
 
     // MARK: Turning pages

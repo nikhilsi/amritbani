@@ -32,7 +32,9 @@ Drafted Nov 28, 2026 (steps 5 and 6). The first two sections are already in the 
 | Lock screen, while a book plays | *Ang 123* (or *Dasam Granth, page 45*), with the reciter and the book's name |
 | A line playing whose timing didn't pass | No words: a thin muted bar in the margin instead of the highlight |
 
-There's no "Start over" for a book, so one tap can't lose a Sehaj Paath's place; "Play from Ang 1" plays from the top.
+| On an ang holding the book's saved line, before playing | Continue from: *the saved line* · Top of the ang (the Dasam Granth: Top of the page) |
+
+The book screens have no "Start over"; "Play from Ang 1" plays from the top. That doesn't fully protect a Sehaj Paath's place, though: the book keeps one place, and any Play or line tap anywhere in it moves the place once it plays (step 8 review, finding 5). Whether to keep a separate Sehaj Paath place is Nikhil's call.
 
 ## Settings, Downloads (step 8, built)
 

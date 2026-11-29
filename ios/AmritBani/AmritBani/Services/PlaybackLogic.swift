@@ -44,7 +44,9 @@ nonisolated enum PlaybackLogic {
                 best = (e.row, e.start)
             }
         }
-        return best?.start
+        // No lit row from here on (a recording's dark last lines): the row's own dark entry, a spread-out
+        // estimate, rather than nothing (step 8 review, finding 3).
+        return best?.start ?? entries.first { $0.row == row }?.start
     }
 
     // MARK: Previous and Next (spec 3.3)
@@ -126,9 +128,11 @@ nonisolated enum PlaybackLogic {
         }
     }
 
-    /// The recording that recites a row of the book (its place in the line order).
+    /// The recording that recites a row of the book (its place in the line order), or, for a row no
+    /// recording holds, the first one after it (spec 3.4: on to the next line that exists).
     static func recording(holdingRow row: Int, in book: BookAudio) -> Int? {
         book.recordings.firstIndex { r in (r.firstLine ?? Int.max) <= row && row <= r.lastLine }
+            ?? book.recordings.firstIndex { ($0.firstLine ?? -1) > row }
     }
 
     /// Where a saved book place picks up in this voice (spec 3.4): the same recording by time, else the

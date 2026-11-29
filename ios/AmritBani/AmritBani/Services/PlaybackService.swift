@@ -232,7 +232,7 @@ final class PlaybackService {
             }
         } else {
             let startAt = places.place(forBani: now.baniId).map {
-                PlaybackLogic.resumeTime(place: $0, track: newItems[i].track.track, entries: newItems[i].entries)
+                PlaybackLogic.resumeTime(place: $0, track: items[i].track.track, entries: items[i].entries)
             } ?? 0
             guard makeItems(at: startAt) else { return }
             if wasPlaying { play() }
@@ -266,14 +266,14 @@ final class PlaybackService {
     }
 
     /// Move to another bani in the playlist and start it from the top.
-    private func jump(to newIndex: Int) {
+    private func jump(to newIndex: Int, at seconds: Double = 0) {
         guard items.indices.contains(newIndex), newIndex != index else { return }
         saveNow()
         let wasPlaying = isPlaying
         index = newIndex
         finished = false
         jumps += 1
-        guard makeItems(at: 0) else { return }
+        guard makeItems(at: seconds) else { return }
         downloadAhead()
         updateRemoteCommands()
         updateNowPlaying()
@@ -322,7 +322,14 @@ final class PlaybackService {
         if let start = PlaybackLogic.previousLineStart(before: time, in: entries) {
             seek(to: start)
         } else if hasPreviousBani {
-            jump(to: index - 1)
+            // In a set, the bani before from its top. In a book, the line before: the previous
+            // recording's last lit line, not the start of what may be an hour-long part (review, finding 4).
+            if isBook {
+                fillEntries(index - 1)
+                jump(to: index - 1, at: items[index - 1].entries.last { $0.passed }?.start ?? 0)
+            } else {
+                jump(to: index - 1)
+            }
         } else {
             seek(to: 0)
         }
@@ -351,7 +358,9 @@ final class PlaybackService {
     /// Save the place now (the app calls this when it goes to the background).
     func saveNow() {
         guard let now, !finished else { return }
-        let entry = currentEntry.map { entries[$0] }
+        // Before a book recording's first line, keep its first line, so the place always says where in
+        // the book it is (step 8 review, finding 1).
+        let entry = currentEntry.map { entries[$0] } ?? (isBook ? entries.first : nil)
         let place = Place(track: now.track.track, seconds: time, lineId: entry?.lineId, row: entry?.row)
         if !isBook {
             places.save(place, forBani: now.baniId)
@@ -374,7 +383,7 @@ final class PlaybackService {
         if playing?.row != playingRow { playingRow = playing?.row }
         if playing?.lineId != playingLineId { playingLineId = playing?.lineId }
         if isBook {
-            let title = currentEntry.flatMap { lineTitle?(entries[$0].lineId) }
+            let title = (currentEntry.map { entries[$0] } ?? entries.first).flatMap { lineTitle?($0.lineId) }
             if let title, title != bookTitle {
                 bookTitle = title
                 updateNowPlaying()
@@ -550,8 +559,9 @@ final class PlaybackService {
 
     private func updateRemoteCommands() {
         let c = MPRemoteCommandCenter.shared()
-        c.nextTrackCommand.isEnabled = hasNextBani
-        c.previousTrackCommand.isEnabled = hasPreviousBani
+        // Not in a book: a headphone double press would skip a recording, up to an hour (review, finding 4).
+        c.nextTrackCommand.isEnabled = hasNextBani && !isBook
+        c.previousTrackCommand.isEnabled = hasPreviousBani && !isBook
     }
 
     /// The lock screen's title, voice, duration, position and rate. Set on every change of state, speed

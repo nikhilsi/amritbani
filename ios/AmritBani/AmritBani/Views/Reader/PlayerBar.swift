@@ -18,6 +18,8 @@ struct PlayerBar: View {
     let continueLine: String?
     let onPlay: () -> Void
     let onStartOver: () -> Void
+    /// A book's page says "Top of the ang": it plays the page from its top, not the book from the start.
+    var startOverLabel = "Start over"
     @Binding var follow: Bool
 
     @State private var scrubbing: Double?
@@ -39,7 +41,7 @@ struct PlayerBar: View {
                         .lineLimit(1)
                         .foregroundStyle(theme.secondaryTextColor)
                     Spacer(minLength: 4)
-                    Button("Start over", action: onStartOver)
+                    Button(startOverLabel, action: onStartOver)
                         .foregroundStyle(theme.accentColor)
                 }
                 .font(.footnote)

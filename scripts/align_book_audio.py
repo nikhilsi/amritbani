@@ -95,15 +95,12 @@ def passes(lines, k, o, got):
 EXACT_MAX = 1500
 
 
-def time_lines(lines, gots, duration, exact=False):
-    """Timing entries (index in `lines`, start, end, flag) from the first lit line to the last, back
-    to back, in the daily banis' form: flag 0 lights; flag 1 is a dark line between lit ones, timed by
-    spreading the gap by word count, so the highlight goes off there instead of the line before staying
-    lit, and a tap there plays from the next lit line. A line lights when it passes the calibrated rule:
-    Apple's start when it passes for Apple, else whisper's. A recognizer that heard under MIN_HEARD of
-    the expected words (counted up to the last line either one lights, since `lines` may run past
-    what a part recites) isn't used. `exact`: `lines` are exactly what the recording recites, so a
-    recording up to EXACT_MAX seconds uses the whole-recording aligner."""
+def lit_starts(lines, gots, duration, exact=False):
+    """Each line's start when it lights, else None, in the text's order. A line lights when it passes
+    the calibrated rule: Apple's start when it passes for Apple, else whisper's. A recognizer that heard
+    under MIN_HEARD of the expected words (counted up to the last line either one lights, since `lines`
+    may run past what a part recites) isn't used. `exact`: `lines` are exactly what the recording
+    recites, so a recording up to EXACT_MAX seconds uses the whole-recording aligner."""
     aligner = at.line_starts if exact and duration <= EXACT_MAX else at.long_line_starts
     results = [aligner([l["roman"] for l in lines], got) if got else None for got in gots]
     ok = [[res is not None and passes(lines, k, res[k], got) for k in range(len(lines))]
@@ -119,27 +116,51 @@ def time_lines(lines, gots, duration, exact=False):
                 pick = res[k]["start"]
                 break
         starts.append(pick)
-    starts = in_order(starts)
+    return in_order(starts)
+
+
+def entries(lines, starts, duration, head=False, tail_to=None):
+    """Timing entries (index in `lines`, start, end, flag), back to back, in the daily banis' form:
+    flag 0 lights; flag 1 is a dark line, timed by sharing the time around it by word count, so the
+    highlight goes off there instead of the line before staying lit, and a tap there has somewhere to
+    play. Dark lines between lit ones always get entries. `head`: so do the lines before the first lit
+    one, from 0:00, so Play on a page never skips its first lines. `tail_to`: so do the lines after the
+    last lit one up to that index, to the recording's end."""
+    words = lambda j: max(1, len(at.line_keys(lines[j]["roman"])))        # noqa: E731
     lit = [k for k, s in enumerate(starts) if s is not None]
-    if not lit:
-        return []
     timed = []
-    for a, b in zip(lit, lit[1:] + [None]):
-        timed.append((a, starts[a], 0))
-        if b is None or b == a + 1:
-            continue
-        # Dark lines a+1 .. b-1: share the time from a's start to b's start by words, a included.
-        weights = [max(1, len(at.line_keys(lines[j]["roman"]))) for j in range(a, b)]
-        span, total, t = starts[b] - starts[a], sum(weights), starts[a]
-        for j, w in zip(range(a, b), weights):
-            if j > a:
-                timed.append((j, round(t, 2), 1))
-            t += span * w / total
+
+    def spread(first, last, t0, t1, flag_first):
+        """Lines first..last share t0..t1 by words; the first keeps flag_first, the rest are dark."""
+        weights = [words(j) for j in range(first, last + 1)]
+        t, total = t0, sum(weights)
+        for j, w in zip(range(first, last + 1), weights):
+            timed.append((j, round(t, 2), flag_first if j == first else 1))
+            t += (t1 - t0) * w / total
+
+    if not lit:
+        if tail_to is not None and head:
+            spread(0, tail_to, 0.0, duration, 1)
+    else:
+        if head and lit[0] > 0:
+            spread(0, lit[0] - 1, 0.0, starts[lit[0]], 1)
+        for a, b in zip(lit, lit[1:]):
+            spread(a, b - 1, starts[a], starts[b], 0)
+        z = lit[-1]
+        if tail_to is not None and tail_to > z:
+            spread(z, tail_to, starts[z], duration, 0)
+        else:
+            timed.append((z, starts[z], 0))
     out = []
     for n, (k, start, flag) in enumerate(timed):
         nxt = timed[n + 1][1] if n + 1 < len(timed) else duration
         out.append((k, start, min(nxt, start + 120), flag))
     return out
+
+
+def time_lines(lines, gots, duration, exact=False):
+    """lit_starts and entries from the first lit line to the last (the checks on Khalis recordings)."""
+    return entries(lines, lit_starts(lines, gots, duration, exact), duration)
 
 
 def in_order(starts):
@@ -215,8 +236,13 @@ def align(book, first=None, last=None):
             continue
         duration = f["seconds"]
         if book == "sggs-sethi":
-            lo = first_of_page[f["ang"]]
-            hi = first_of_page.get(f["ang"] + 1, len(lines))
+            # Prof Sethi's files mostly hold one ang each, but some run into the next ang's opening lines
+            # (ang 14's file ends with ang 15's first six). Search from the first line no file has lit
+            # yet, through 15 lines of the next ang.
+            own_first = first_of_page[f["ang"]]
+            own_last = first_of_page.get(f["ang"] + 1, len(lines)) - 1
+            lo = max(cur, own_first)
+            hi = min(len(lines), own_last + 16)
         else:
             # Search where the last part ended, and at the page the file name gives (the Dasam Granth's
             # files), and keep the better match.
@@ -234,23 +260,37 @@ def align(book, first=None, last=None):
                 print("  note: %d lines between the last part and %s aren't in any recording" % (lo - cur, f["name"]))
             hi = span_end(lines, lo, duration)
         span = lines[lo:hi]
+        starts = lit_starts(span, gots, duration)
         if book == "sggs-sethi":
-            timed = time_lines(span, gots, duration, exact=True)
-        else:
-            timed = time_lines(span, gots, duration)
-            if duration <= EXACT_MAX and timed:
-                # A short part: the windowed pass found where it ends; time it again on exactly those
-                # lines, and keep that only when it lights at least as many.
-                exact_span = span[:max(k for k, _, _, flag in timed if flag == 0) + 1]
-                again = time_lines(exact_span, gots, duration, exact=True)
-                if sum(1 for x in again if x[3] == 0) >= sum(1 for x in timed if x[3] == 0):
-                    span, timed = exact_span, again
-            if timed and max(k for k, _, _, _ in timed) > 0.95 * len(span):
-                print("  note: %s lit lines up to the end of its search range; widen span_end" % f["name"])
+            # Keep lines lit past the ang's end only as a run that carries on from its last line (one
+            # dark line between allowed); a lone match further in is chance, and would cut lines out of
+            # the next file.
+            edge = own_last - lo
+            keep = edge
+            for k in range(edge + 1, len(starts)):
+                if starts[k] is None:
+                    continue
+                if k > keep + 2:
+                    break
+                keep = k
+            starts = [s if k <= keep else None for k, s in enumerate(starts)]
+        lit_k = [k for k, s in enumerate(starts) if s is not None]
+        if lit_k and duration <= EXACT_MAX:
+            # A short recording: the windowed pass found where it ends; time it again on exactly those
+            # lines with the calibrated aligner, and keep that only when it lights at least as many.
+            again = lit_starts(span[:lit_k[-1] + 1], gots, duration, exact=True)
+            if sum(1 for x in again if x is not None) >= len(lit_k):
+                starts = again + [None] * (len(span) - len(again))
+        if book != "sggs-sethi" and lit_k and lit_k[-1] > 0.95 * len(span):
+            print("  note: %s lit lines up to the end of its search range; widen span_end" % f["name"])
+        last_lit = max((k for k, s in enumerate(starts) if s is not None), default=-1)
+        # Sethi: the file's own unlit last lines are recited at its end. A part's are left to the next part.
+        tail_to = max(own_last - lo, last_lit) if book == "sggs-sethi" else None
+        timed = entries(span, starts, duration, head=True, tail_to=tail_to)
         rows = [[span[k]["id"], round(s, 2), round(e, 2), flag, span[k]["i"]] for k, s, e, flag in timed]
         lit = sum(1 for r in rows if r[3] == 0)
         placed_last = max((span[k]["i"] for k, _, _, _ in timed), default=lo - 1)
-        expected = (hi - lo) if book == "sggs-sethi" else (placed_last - lo + 1)
+        expected = len(rows)
         recordings.append({
             "track": track, "voice": f["voice"], "file": r2_key(book, track), "source": f["source"],
             "duration": duration, "bytes": os.path.getsize(prep.m4a_path(f)),
@@ -277,19 +317,32 @@ def align(book, first=None, last=None):
                 page_starts[p] = (r["track"], start, 0) if flag == 0 else (r["track"], last_lit, 1)
             if flag == 0:
                 last_lit = start
+    # A page no recording covers starts where the next page that has a start does: [track, seconds, 2].
+    pages = 1430 if SOURCE[book] == "G" else 1428
+    after = None
+    for p in range(pages, 0, -1):
+        if p in page_starts:
+            after = page_starts[p]
+        elif after is not None and first is None:
+            page_starts[p] = (after[0], after[1], 2)
+    covered = {row[4] for r in recordings for row in timings[r["track"]]}
+    if first is None:
+        uncovered = [l for l in lines if l["i"] not in covered]
+        print("%s: %d of %d lines are in no recording; pages with none of their own: %s" % (
+            book, len(uncovered), len(lines), sorted({p for p, v in page_starts.items() if v[2] == 2})[:40]))
     os.makedirs(OUT, exist_ok=True)
     out = {"book": book, "source": SOURCE[book], "voice": files[0]["voice"] if files else None,
            "recordings": recordings, "page_starts": {str(p): list(v) for p, v in sorted(page_starts.items())}}
     suffix = "" if first is None else "-%d-%d" % (first, last)
     with open(os.path.join(OUT, "%s%s.json" % (book, suffix)), "w", encoding="utf-8") as fh:
         json.dump(out, fh, separators=(",", ":"))
-    pages = 1430 if SOURCE[book] == "G" else 1428
     want = range(first or 1, (last or pages) + 1)
     have = [p for p in want if p in page_starts]
     est = [p for p in have if page_starts[p][2] == 1]
+    borrowed = [p for p in have if page_starts[p][2] == 2]
     missing = [p for p in want if p not in page_starts]
-    print("%s: %d recordings, %d of %d pages have a start (%d of them a line early: %s); no start: %s" % (
-        book, len(recordings), len(have), len(want), len(est), est[:20], missing[:40]))
+    print("%s: %d recordings, %d of %d pages have a start (%d a line early, %d at the next page's start); no start: %s" % (
+        book, len(recordings), len(have), len(want), len(est), len(borrowed), missing[:40]))
     lit_total = sum(r["lit"] for r in recordings)
     line_total = sum(r["lines"] for r in recordings)
     print("%s: %d of %d lines lit = %.1f%%" % (book, lit_total, line_total, 100 * lit_total / max(1, line_total)))
