@@ -168,8 +168,9 @@ struct PageReaderView: View {
         .onChange(of: playback.jumps) { _, _ in
             // Next, Previous or the lock screen moved to another recording: follow it even with Follow off
             // (as a set does, step 6 review, finding 5; step 8 review, finding 10).
-            guard isLoaded, let id = playback.playingLineId, let place = dataService.index?.locate(id),
-                  place.source == source, place.page != number else { return }
+            // Before the recording's first line, its first line's page (downloads review, finding 2).
+            guard isLoaded, let id = playback.playingLineId ?? playback.entries.first?.lineId,
+                  let place = dataService.index?.locate(id), place.source == source, place.page != number else { return }
             number = place.page
         }
         .onChange(of: keepAwake) { _, awake in ScreenAwake.set(awake, for: awakeHolder) }

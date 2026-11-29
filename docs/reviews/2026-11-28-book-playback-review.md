@@ -16,7 +16,7 @@
 ## Findings and answers
 
 1. **A book's place lost its line at every recording boundary (high).** In 198 of 200 Sethi recordings, second 0 comes before the first line. A place saved there had no line, so Continue vanished, "Play all" took its place, and the home row fell back to an old bani. *Fixed in two places:*
-   - The aligner now gives every recording entries from 0:00 (finding 2), so a place always has a line.
+   - The aligner gives a recording entries from 0:00 only when its first lines are dark (7 of 200 Sethi recordings; finding 2). *Corrected after the second review:* this first said every recording, which isn't so. The place fix below is what covers the rest.
    - A book place saved before the first entry keeps the recording's first line.
    - The book screens and the home row work from the place even without a line, with the page taken from the recording. The "Playing" row is shown whenever the book is playing.
 2. **Play on an ang skipped its untimed first lines, on 26 of 200 angs (high).** Lines before a recording's first lit line had no entries, and the page start was its first lit line. The reviewer also noticed that some files run long. *Checked:* ang 14's SikhNet file ends with ang 15's first lines; the heard words match them at cost 0.22, against 0.55 for ang 14's own last line. *Fixed in the aligner:*

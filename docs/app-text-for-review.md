@@ -43,13 +43,13 @@ The book screens have no "Start over"; "Play from Ang 1" plays from the top. Tha
 | Settings row | Downloads · Keep voices and whole books on this iPhone |
 | Sections | Daily banis · Whole books |
 | A row | *Bhai Rajinderpal Singh* · *8 banis* · *188.3 MB*, or *Sri Guru Granth Sahib Ji* · *Master Darshan Singh Ji* · *1.6 GB* |
-| Under a row | Downloading: *X* of *Y*, or On this iPhone, or *X* of *Y* on this iPhone |
+| Under a row | Downloading: *X* of *Y*, or Waiting for Wi-Fi: *X* of *Y*, or On this iPhone, or *X* of *Y* on this iPhone |
 | Buttons | Download · Stop · Remove |
-| Footer | Downloads here use Wi-Fi and carry on with the app closed. Free on this iPhone: *X*. |
-| Not enough room | Not enough space · *Sri Guru Granth Sahib Ji, Master Darshan Singh Ji,* needs *1.6 GB*, and this iPhone has *1.2 GB* free. |
+| Footer | Downloads here use Wi-Fi only, and carry on with the phone locked. Free on this iPhone: *X*. |
+| Not enough room | Not enough space · *Sri Guru Granth Sahib Ji, Master Darshan Singh Ji,* needs *1.6 GB*. After what's already downloading, and 300 MB kept free for the iPhone itself, there's room for *1.2 GB*. |
 | Before removing | Remove *Sri Guru Granth Sahib Ji, Master Darshan Singh Ji,* from this iPhone? · It plays from the internet again, and can be downloaded again here. · Remove |
 
-A choice for Nikhil: these downloads are Wi-Fi only (a book is 1.6 GB). Playing still streams and keeps recordings over any connection.
+A choice for Nikhil: these downloads are Wi-Fi only (a book is 1.6 GB). Playing still streams and keeps recordings over any connection. A second one: each daily-bani voice downloads as a whole (all its banis), not bani by bani; spec 3.6 says "the voices for each bani and book".
 
 ## Help entries (not built yet)
 

@@ -190,6 +190,26 @@ def main():
                 if last_end is not None and abs(start - last_end) > 0.05 and last_end - last_start < 119.9:
                     fail("%s recording %d: line %d starts at %s, not where the one before ends (%s)" % (entry["key"], r["track"], line_id, start, last_end))
                 last_start, last_end = start, end
+        # Coverage: every line in some recording, a recording's first and last lines matching its rows,
+        # and page starts inside their recording. For Prof Sethi, every line in exactly one recording;
+        # Master Darshan Singh Ji may repeat a line across a part's edge (downloads review, finding 9).
+        seen = []
+        durations = {r["track"]: r["duration"] for r in b["recordings"]}
+        for r in b["recordings"]:
+            path = os.path.join(APP, "timings", "%d.json" % r["track"])
+            rows = [row[4] for row in load(path)["lines"]] if os.path.exists(path) else []
+            if rows and (rows[0] != r["first_line"] or max(rows) != r["last_line"]):
+                fail("%s recording %d: first and last lines %s to %s, rows %s to %s" % (entry["key"], r["track"], r["first_line"], r["last_line"], rows[0], max(rows)))
+            seen += rows
+        gaps = sorted(set(range(len(ids))) - set(seen))
+        twice = len(seen) - len(set(seen))
+        if gaps:
+            (fail if entry["key"] == "sggs-sethi" else note)("%s: %d lines in no recording, first rows %s" % (entry["key"], len(gaps), gaps[:10]))
+        if twice:
+            (fail if entry["key"] == "sggs-sethi" else note)("%s: %d lines in two recordings" % (entry["key"], twice))
+        for p, v in b["page_starts"].items():
+            if int(v[0]) not in durations or not 0 <= v[1] <= durations[int(v[0])]:
+                fail("%s: page %s starts outside its recording: %s" % (entry["key"], p, v))
         no_start = [p for p in range(1, PAGES[b["source"]] + 1) if str(p) not in b["page_starts"]]
         early = sum(1 for v in b["page_starts"].values() if v[2] == 1)
         if no_start:

@@ -32,6 +32,11 @@ struct AmritBaniApp: App {
 final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, handleEventsForBackgroundURLSession identifier: String,
                      completionHandler: @escaping () -> Void) {
-        BackgroundDownloads.finishEvents = completionHandler
+        if BackgroundDownloads.eventsFinishedEarly {
+            BackgroundDownloads.eventsFinishedEarly = false
+            completionHandler()
+        } else {
+            BackgroundDownloads.finishEvents = completionHandler
+        }
     }
 }

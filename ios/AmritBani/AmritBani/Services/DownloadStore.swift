@@ -17,8 +17,18 @@ final class DownloadStore {
     private var active: Int?
     private var task: URLSessionDownloadTask?
 
-    /// Tracks queued in the background session (Settings, Downloads).
+    /// Tracks queued in the background session (Settings, Downloads), and their bytes.
     private(set) var queued: Set<Int> = []
+    private(set) var queuedBytes = 0
+    /// The background tasks running, by task identifier: (track, bytes). Keyed by task, not track, so a
+    /// late report from a stopped task can't clear a newer one (downloads review, findings 1 and 5).
+    @ObservationIgnored private var bulkTasks: [Int: (track: Int, bytes: Int)] = [:]
+    /// Tracks whose tasks are being made, shown as queued until they are.
+    @ObservationIgnored private var starting: [Int: Int] = [:]
+    /// Tasks that ended or were stopped this run: a stale listing or a late file can't bring them back.
+    @ObservationIgnored private var bulkDone: Set<Int> = []
+    /// Whether each track's file is whole on the phone, checked once (downloads review, finding 4).
+    @ObservationIgnored private var localKnown: [Int: Bool] = [:]
     @ObservationIgnored private var background: URLSession!
     @ObservationIgnored private var backgroundDelegate: BackgroundDownloads!
 
@@ -32,10 +42,30 @@ final class DownloadStore {
         config.sessionSendsLaunchEvents = true
         backgroundDelegate = BackgroundDownloads(store: self)
         background = URLSession(configuration: config, delegate: backgroundDelegate, delegateQueue: .main)
+        refreshQueued()
+    }
+
+    /// Rebuild the queued list from the session: only tasks still running or waiting, less any that
+    /// ended here. A task that finished while the app was closed is listed as completed before its report
+    /// arrives, and must not stay queued (downloads review, finding 1).
+    func refreshQueued() {
         background.getAllTasks { [weak self] tasks in
-            let ids = Set(tasks.compactMap { BackgroundDownloads.parse($0.taskDescription)?.track })
-            Task { @MainActor in self?.queued.formUnion(ids) }
+            let live = tasks.filter { $0.state == .running || $0.state == .suspended }.compactMap { t in
+                BackgroundDownloads.parse(t.taskDescription).map { (id: t.taskIdentifier, track: $0.track, bytes: $0.bytes) }
+            }
+            DispatchQueue.main.async {
+                guard let self else { return }
+                self.bulkTasks = [:]
+                for t in live where !self.bulkDone.contains(t.id) { self.bulkTasks[t.id] = (t.track, t.bytes) }
+                self.publishQueued()
+            }
         }
+    }
+
+    private func publishQueued() {
+        let tracks = Set(bulkTasks.values.map(\.track)).union(starting.keys)
+        if tracks != queued { queued = tracks }
+        queuedBytes = bulkTasks.values.reduce(0) { $0 + $1.bytes } + starting.values.reduce(0, +)
     }
 
     private func path(for track: AudioTrack) -> URL {
@@ -45,7 +75,9 @@ final class DownloadStore {
     /// The track's file on the phone, when it's fully downloaded.
     func localURL(for track: AudioTrack) -> URL? {
         let url = path(for: track)
+        if let known = localKnown[track.track] { return known ? url : nil }
         let size = (try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? Int) ?? nil
+        localKnown[track.track] = size == track.bytes
         return size == track.bytes ? url : nil
     }
 
@@ -54,7 +86,9 @@ final class DownloadStore {
     /// running now carries on only when it's still first; otherwise it stops, and goes back in line if
     /// it's still wanted.
     func download(_ tracks: [AudioTrack], baseURL: String) {
-        let wanted = tracks.filter { localURL(for: $0) == nil }.compactMap { t in t.url(base: baseURL).map { (track: t, url: $0) } }
+        // Tracks the background session is already fetching are left to it (downloads review, finding 5).
+        let wanted = tracks.filter { localURL(for: $0) == nil && !queued.contains($0.track) }
+            .compactMap { t in t.url(base: baseURL).map { (track: t, url: $0) } }
         if let active, wanted.first?.track.track != active {
             task?.cancel()          // its completion clears `active` and starts the next one
         }
@@ -95,7 +129,10 @@ final class DownloadStore {
                 self.active = nil
                 self.task = nil
                 self.downloading = Set(self.waiting.map(\.track.track))
-                if done { self.changes += 1 }
+                if done {
+                    self.localKnown[track.track] = true
+                    self.changes += 1
+                }
                 self.startNext()
             }
         }
@@ -105,30 +142,58 @@ final class DownloadStore {
 
     // MARK: Whole downloads (spec 3.6): a voice's banis or a whole book, from Settings
 
-    /// Queue every track not on the phone in the background session, which carries on with the app closed.
+    /// Queue every track not on the phone in the background session, which carries on with the phone
+    /// locked. The tasks are made off the main thread: a whole book is 1,430 of them, about 2 seconds
+    /// (downloads review, finding 3).
     func downloadAll(_ tracks: [AudioTrack], baseURL: String) {
-        for t in tracks where localURL(for: t) == nil && !queued.contains(t.track) {
-            guard let url = t.url(base: baseURL) else { continue }
-            let task = background.downloadTask(with: url)
-            task.taskDescription = BackgroundDownloads.describe(t)
-            task.resume()
-            queued.insert(t.track)
+        let todo = tracks.filter { localURL(for: $0) == nil && !queued.contains($0.track) && $0.track != active }
+            .compactMap { t in t.url(base: baseURL).map { (url: $0, description: BackgroundDownloads.describe(t), track: t.track, bytes: t.bytes) } }
+        guard !todo.isEmpty else { return }
+        todo.forEach { starting[$0.track] = $0.bytes }
+        publishQueued()
+        let session = background!
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            let made = todo.map { item -> (id: Int, track: Int, bytes: Int) in
+                let task = session.downloadTask(with: item.url)
+                task.taskDescription = item.description
+                task.resume()
+                return (task.taskIdentifier, item.track, item.bytes)
+            }
+            DispatchQueue.main.async {
+                guard let self else { return }
+                for m in made {
+                    self.starting[m.track] = nil
+                    if !self.bulkDone.contains(m.id) { self.bulkTasks[m.id] = (m.track, m.bytes) }
+                }
+                self.publishQueued()
+            }
         }
     }
 
-    /// Stop queued downloads of these tracks.
+    /// Stop queued downloads of these tracks. A file that lands afterward is dropped.
     func stopAll(_ tracks: [AudioTrack]) {
         let ids = Set(tracks.map(\.track))
-        background.getAllTasks { tasks in
-            tasks.filter { BackgroundDownloads.parse($0.taskDescription).map { ids.contains($0.track) } ?? false }.forEach { $0.cancel() }
+        for (task, info) in bulkTasks where ids.contains(info.track) {
+            bulkDone.insert(task)
+            bulkTasks[task] = nil
         }
-        queued.subtract(ids)
+        ids.forEach { starting[$0] = nil }
+        publishQueued()
+        background.getAllTasks { [weak self] tasks in
+            let stop = tasks.filter { BackgroundDownloads.parse($0.taskDescription).map { ids.contains($0.track) } ?? false }
+            stop.forEach { $0.cancel() }
+            let stopped = Set(stop.map(\.taskIdentifier))
+            DispatchQueue.main.async { self?.bulkDone.formUnion(stopped) }
+        }
     }
 
     /// Stop and delete these tracks' files.
     func removeAll(_ tracks: [AudioTrack]) {
         stopAll(tracks)
-        tracks.forEach { try? FileManager.default.removeItem(at: path(for: $0)) }
+        tracks.forEach {
+            try? FileManager.default.removeItem(at: path(for: $0))
+            localKnown[$0.track] = false
+        }
         changes += 1
     }
 
@@ -138,10 +203,13 @@ final class DownloadStore {
         return (try? home.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]))?.volumeAvailableCapacityForImportantUsage ?? 0
     }
 
-    /// A background download finished: put the file in place when it's whole. Runs on the main queue,
-    /// before the system deletes the temporary file.
-    fileprivate func landed(_ track: Int, bytes: Int, file: String, at location: URL, status: Int?) {
-        queued.remove(track)
+    /// A background download finished: put the file in place when it's whole and still wanted. Runs on
+    /// the main queue, before the system deletes the temporary file.
+    fileprivate func landed(task: Int, track: Int, bytes: Int, file: String, at location: URL, status: Int?) {
+        guard !bulkDone.contains(task) else { return }        // stopped or removed since
+        bulkDone.insert(task)
+        bulkTasks[task] = nil
+        publishQueued()
         let destination = root.appendingPathComponent(file)
         guard status == 200, let size = try? FileManager.default.attributesOfItem(atPath: location.path)[.size] as? Int, size == bytes else { return }
         do {
@@ -153,16 +221,19 @@ final class DownloadStore {
             values.isExcludedFromBackup = true
             var target = destination
             try target.setResourceValues(values)
+            localKnown[track] = true
             changes += 1
         } catch {}
     }
 
-    fileprivate func ended(_ track: Int) {
-        queued.remove(track)
+    fileprivate func ended(task: Int) {
+        bulkDone.insert(task)
+        if bulkTasks.removeValue(forKey: task) != nil { publishQueued() }
     }
 
     func remove(_ track: AudioTrack) {
         try? FileManager.default.removeItem(at: path(for: track))
+        localKnown[track.track] = false
         changes += 1
     }
 
@@ -178,6 +249,9 @@ final class DownloadStore {
 final class BackgroundDownloads: NSObject, URLSessionDownloadDelegate {
     /// iOS's completion for the session's events when it woke the app for them (AppDelegate).
     static var finishEvents: (() -> Void)?
+    /// The session reported its events before iOS handed over the completion: call it when it comes
+    /// (downloads review, finding 6).
+    static var eventsFinishedEarly = false
     private weak var store: DownloadStore?
 
     init(store: DownloadStore) {
@@ -194,16 +268,20 @@ final class BackgroundDownloads: NSObject, URLSessionDownloadDelegate {
 
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
         guard let d = Self.parse(downloadTask.taskDescription) else { return }
-        store?.landed(d.track, bytes: d.bytes, file: d.file, at: location,
+        store?.landed(task: downloadTask.taskIdentifier, track: d.track, bytes: d.bytes, file: d.file, at: location,
                       status: (downloadTask.response as? HTTPURLResponse)?.statusCode)
     }
 
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
-        if let d = Self.parse(task.taskDescription) { store?.ended(d.track) }
+        store?.ended(task: task.taskIdentifier)
     }
 
     func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {
-        Self.finishEvents?()
-        Self.finishEvents = nil
+        if let finish = Self.finishEvents {
+            finish()
+            Self.finishEvents = nil
+        } else {
+            Self.eventsFinishedEarly = true
+        }
     }
 }

@@ -1,3 +1,4 @@
+import Network
 import SwiftUI
 
 /// Settings, Downloads (spec 3.6): keep any voice on the phone for listening without the internet. Each
@@ -10,6 +11,14 @@ struct DownloadsView: View {
 
     @State private var shortOfSpace: String?
     @State private var removing: Group?
+    /// Built once when the screen opens: a whole book is 1,430 recordings (downloads review, finding 4).
+    @State private var banis: [Group] = []
+    @State private var books: [Group] = []
+    @State private var free: Int64 = 0
+    @State private var freeCheckedAt = Date.distantPast
+    /// On cellular or a hotspot, queued downloads wait for Wi-Fi (downloads review, finding 7).
+    @State private var onWiFi = true
+    @State private var monitor: NWPathMonitor?
 
     fileprivate struct Group: Identifiable {
         let id: String
@@ -43,11 +52,10 @@ struct DownloadsView: View {
     var body: some View {
         List {
             Section {
-                ForEach(baniGroups) { row($0) }
+                ForEach(banis) { row($0) }
             } header: {
                 Text("Daily banis")
             }
-            let books = bookGroups
             if !books.isEmpty {
                 Section {
                     ForEach(books) { row($0) }
@@ -57,7 +65,7 @@ struct DownloadsView: View {
             }
             Section {
             } footer: {
-                Text("Downloads here use Wi-Fi and carry on with the app closed. Free on this iPhone: \(size(DownloadStore.freeBytes)).")
+                Text("Downloads here use Wi-Fi only, and carry on with the phone locked. Free on this iPhone: \(size(free)).")
             }
         }
         .scrollContentBackground(.hidden)
@@ -78,16 +86,34 @@ struct DownloadsView: View {
         } message: {
             Text("It plays from the internet again, and can be downloaded again here.")
         }
-        #if DEBUG
         .task {
+            banis = baniGroups
+            books = bookGroups
+            free = DownloadStore.freeBytes
+            downloads.refreshQueued()
+            let m = NWPathMonitor()
+            m.pathUpdateHandler = { path in
+                let wifi = path.status == .satisfied && !path.isExpensive
+                DispatchQueue.main.async { onWiFi = wifi }
+            }
+            m.start(queue: .main)
+            monitor = m
+            #if DEBUG
             // Test aid: launch with "-ABDownload <row id>" (a book's key, or voice.<id>) to start that download.
             let args = ProcessInfo.processInfo.arguments
             if let i = args.firstIndex(of: "-ABDownload"), i + 1 < args.count,
-               let g = (baniGroups + bookGroups).first(where: { $0.id == args[i + 1] }) {
+               let g = (banis + books).first(where: { $0.id == args[i + 1] }) {
                 start(g, stored: downloads.bytesStored(g.tracks))
             }
+            #endif
         }
-        #endif
+        .onDisappear { monitor?.cancel() }
+        .onChange(of: downloads.changes) { _, _ in
+            // Free space, at most every few seconds while files land.
+            guard Date().timeIntervalSince(freeCheckedAt) > 5 else { return }
+            free = DownloadStore.freeBytes
+            freeCheckedAt = Date()
+        }
     }
 
     private func row(_ g: Group) -> some View {
@@ -102,7 +128,11 @@ struct DownloadsView: View {
                 Text("\(g.detail) · \(size(Int64(g.total)))")
                     .font(.caption)
                     .foregroundStyle(theme.secondaryTextColor)
-                if waiting {
+                if waiting && !onWiFi {
+                    Text("Waiting for Wi-Fi: \(size(Int64(stored))) of \(size(Int64(g.total)))")
+                        .font(.caption)
+                        .foregroundStyle(theme.secondaryTextColor)
+                } else if waiting {
                     Text("Downloading: \(size(Int64(stored))) of \(size(Int64(g.total)))")
                         .font(.caption)
                         .foregroundStyle(theme.accentColor)
@@ -137,12 +167,14 @@ struct DownloadsView: View {
         .listRowBackground(theme.cardBackgroundColor)
     }
 
-    /// The free-space check, then the download (spec 3.6). Leaves 300 MB spare for the phone.
+    /// The free-space check, then the download (spec 3.6). Counts what's already queued, and leaves
+    /// 300 MB spare for the phone (downloads review, finding 8).
     private func start(_ g: Group, stored: Int) {
         guard let audio = dataService.audio else { return }
-        let needed = Int64(g.total - stored), free = DownloadStore.freeBytes
-        guard free >= needed + 300_000_000 else {
-            shortOfSpace = "\(g.title), \(g.detail), needs \(size(needed)), and this iPhone has \(size(free)) free."
+        let needed = Int64(g.total - stored)
+        let room = DownloadStore.freeBytes - Int64(downloads.queuedBytes) - 300_000_000
+        guard room >= needed else {
+            shortOfSpace = "\(g.title), \(g.detail), needs \(size(needed)). After what's already downloading, and 300 MB kept free for the iPhone itself, there's room for \(size(max(0, room)))."
             return
         }
         downloads.downloadAll(g.tracks, baseURL: audio.baseUrl)

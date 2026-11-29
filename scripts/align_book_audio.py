@@ -229,6 +229,12 @@ def align(book, first=None, last=None):
     for l in lines:
         first_of_page.setdefault(l["page"], l["i"])
     recordings, timings, cur = [], {}, 0
+    if book == "sggs-sethi" and first and first > 1:
+        # A partial run picks up where the previous ang's saved file ends, so a spill into this ang
+        # isn't timed twice (downloads review, finding 9).
+        prev = os.path.join(OUT, book, "%d.json" % (TRACK_BASE[book] + first - 1))
+        if os.path.exists(prev):
+            cur = max(row[4] for row in at.load_json(prev)["lines"]) + 1
     for track, f in numbered:
         gots = transcripts(f)
         if not any(gots):
@@ -265,22 +271,29 @@ def align(book, first=None, last=None):
             # Keep lines lit past the ang's end only as a run that carries on from its last line (one
             # dark line between allowed); a lone match further in is chance, and would cut lines out of
             # the next file.
+            # (When an earlier file already ran through this whole ang, edge is negative: no trimming.)
             edge = own_last - lo
-            keep = edge
-            for k in range(edge + 1, len(starts)):
-                if starts[k] is None:
-                    continue
-                if k > keep + 2:
-                    break
-                keep = k
-            starts = [s if k <= keep else None for k, s in enumerate(starts)]
+            if edge >= 0:
+                keep = edge
+                for k in range(edge + 1, len(starts)):
+                    if starts[k] is None:
+                        continue
+                    if k > keep + 2:
+                        break
+                    keep = k
+                starts = [s if k <= keep else None for k, s in enumerate(starts)]
         lit_k = [k for k, s in enumerate(starts) if s is not None]
         if lit_k and duration <= EXACT_MAX:
             # A short recording: the windowed pass found where it ends; time it again on exactly those
             # lines with the calibrated aligner, and keep that only when it lights at least as many.
             again = lit_starts(span[:lit_k[-1] + 1], gots, duration, exact=True)
             if sum(1 for x in again if x is not None) >= len(lit_k):
-                starts = again + [None] * (len(span) - len(again))
+                again = again + [None] * (len(span) - len(again))
+                if book == "sggs-sethi" and edge >= 0:
+                    # Keep the first pass's lines past the ang's end where the second didn't light them,
+                    # so a spill found once isn't lost to the next file's head (downloads review, finding 9).
+                    again = in_order([a if a is not None or k <= edge else starts[k] for k, a in enumerate(again)])
+                starts = again
         if book != "sggs-sethi" and lit_k and lit_k[-1] > 0.95 * len(span):
             print("  note: %s lit lines up to the end of its search range; widen span_end" % f["name"])
         last_lit = max((k for k, s in enumerate(starts) if s is not None), default=-1)
