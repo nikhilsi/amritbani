@@ -133,6 +133,7 @@ def main():
     index, manifest, search = [], [], {"ids": [], "fl": [], "r": [], "en": []}
     pair_seen, pair_same = {}, {}
     counts = {}
+    raag_angs = {}                 # raag ID -> [first ang, last ang], from the lines themselves
     for src, last in PAGES.items():
         n_lines = 0
         for page in range(1, last + 1):
@@ -149,6 +150,9 @@ def main():
                             pair_same[k] = pair_same.get(k, 0) + (d[a] == d[b])
                 line = slim(v, drops)
                 lines.append(line)
+                if src == "G" and line.get("rg"):
+                    span = raag_angs.setdefault(line["rg"], [page, page])
+                    span[0], span[1] = min(span[0], page), max(span[1], page)
                 index.append([line["id"], src, page])
                 manifest.append("%d\t%s\t%d\t%s" % (line["id"], src, page,
                                                     hashlib.sha1(line["g"].encode("utf-8")).hexdigest()[:12]))
@@ -219,7 +223,13 @@ def main():
     dump(os.path.join(OUT, "bani_only.json"), bani_only)
 
     # Library and version.
-    raags = load(os.path.join(RAW, "raags.json")).get("rows") or []
+    # Raag sections: BaniDB's list, with ang ranges taken from the lines (its "RaagWithPage" text is
+    # malformed for one raag) and English names spelled to match the bani names.
+    raag_names = lib.get("raag_names_en") or {}
+    raags = sorted(({"id": r["RaagID"], "g": r.get("RaagUnicode"), "e": raag_names.get(str(r["RaagID"])) or r.get("RaagEnglish"),
+                     "angs": raag_angs[r["RaagID"]]}
+                    for r in load(os.path.join(RAW, "raags.json")).get("rows") or [] if r["RaagID"] in raag_angs),
+                   key=lambda r: (r["angs"][0], r["id"]))
     names_en = lib.get("bani_names_en") or {}
     dump(os.path.join(OUT, "library.json"), {
         "sets": lib.get("sets", []), "bani_groups": lib.get("bani_groups", []),
