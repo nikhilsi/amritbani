@@ -11,7 +11,7 @@ struct CharacterCheckView: View {
     var body: some View {
         List {
             Section {
-                Text("\(entries.count) characters in the text. Rarest first. Each line below the character is where it first appears.")
+                Text("\(entries.count) \(entries.count == 1 ? "character" : "characters") in the text. Rarest first. Each line below the character is where it first appears.")
                     .font(.footnote)
                     .foregroundStyle(theme.secondaryTextColor)
             }
@@ -20,7 +20,7 @@ struct CharacterCheckView: View {
             ForEach(entries) { entry in
                 VStack(alignment: .leading, spacing: 8) {
                     HStack(alignment: .center, spacing: 14) {
-                        Text(entry.char)
+                        Text(displayGlyph(entry.char))
                             .font(GurmukhiFont.font(size: 40))
                             .foregroundStyle(theme.primaryTextColor)
                             .frame(width: 64, height: 64)
@@ -52,6 +52,21 @@ struct CharacterCheckView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task {
             entries = dataService.charset().sorted { $0.count < $1.count }
+            // Test aid: launch with "-ABChar U+0A51" to show only that character.
+            let args = ProcessInfo.processInfo.arguments
+            if let i = args.firstIndex(of: "-ABChar"), i + 1 < args.count {
+                entries = entries.filter { $0.cp == args[i + 1] }
+            }
+        }
+    }
+
+    /// A combining mark (vowel sign, tippi, udaat) has no width of its own and can draw outside the box.
+    /// Show it on a dotted circle, as type specimens do.
+    private func displayGlyph(_ char: String) -> String {
+        guard let scalar = char.unicodeScalars.first else { return char }
+        switch scalar.properties.generalCategory {
+        case .nonspacingMark, .spacingMark, .enclosingMark: return "\u{25CC}" + char
+        default: return char
         }
     }
 
