@@ -248,8 +248,15 @@ struct PageReaderView: View {
             at = lineStart(id, in: book, loader)
         }
         guard let at = at ?? PlaybackLogic.start(ofPage: number, in: book) else { return false }
+        // Picking up where the Sehaj Paath stopped (from the home screen's Continue) carries it on; any other
+        // play here is looking something up and leaves the Sehaj Paath's place alone.
+        var sehaj = false
+        if case .resume = point, let s = playback.places.place(forSet: PlaybackLogic.sehajKey(source: source))?.place,
+           let r = savedPlace, s.track == r.track, abs(s.seconds - r.seconds) < 10 {
+            sehaj = true
+        }
         playback.load(items: dataService.bookPlaylist(book), at: at.index, setKey: bookKey, setName: bookName,
-                      baseURL: audio.baseUrl, startAt: at.seconds, autoplay: true, timing: loader)
+                      baseURL: audio.baseUrl, startAt: at.seconds, autoplay: true, timing: loader, sehaj: sehaj)
         return true
     }
 
@@ -270,6 +277,7 @@ struct PageReaderView: View {
     private func playFrom(_ item: ReaderItem) {
         guard book != nil else { return }
         holdFollow = false
+        playback.leaveSehaj()           // a tapped line is looking something up (Nikhil, Nov 29)
         if isLoaded, let entry = playback.entries.first(where: { $0.lineId == item.line.id }), playback.playRow(entry.row) {
             return
         }

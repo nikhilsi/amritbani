@@ -60,6 +60,9 @@ final class PlaybackService {
     private(set) var playingLineId: Int?
     /// A whole book is playing: its key is "book.G" or "book.D" (PlaybackLogic.bookKey).
     var isBook: Bool { setKey?.hasPrefix("book.") == true }
+    /// The book is playing as the Sehaj Paath, started from Play all or Continue on the book's screen: its
+    /// place is also kept apart, and looking up a shabad elsewhere doesn't move it (Nikhil, Nov 29).
+    private(set) var isSehaj = false
     /// A line's place for the lock screen ("Ang 123"), set by the app; used while a book plays.
     var lineTitle: ((Int) -> String?)?
     /// A plain sentence when the recording can't play. The next Play tries again.
@@ -124,8 +127,9 @@ final class PlaybackService {
 
     /// Load a playlist (a set, spec 3.3) at one of its items. Starting a set downloads the whole set (spec 4.3).
     func load(items newItems: [Item], at start: Int, setKey key: String?, setName name: String?, baseURL: String,
-              startAt: Double, autoplay: Bool, timing loader: ((Int) -> [TimingEntry])? = nil) {
-        saveNow()
+              startAt: Double, autoplay: Bool, timing loader: ((Int) -> [TimingEntry])? = nil, sehaj: Bool = false) {
+        saveNow()           // the session before, with its own Sehaj Paath state
+        isSehaj = sehaj
         self.baseURL = baseURL
         timingLoader = loader
         bookTitle = nil
@@ -242,6 +246,14 @@ final class PlaybackService {
         updateNowPlaying()
     }
 
+    /// Stop treating what plays as the Sehaj Paath, leaving its place where it is: a line tapped elsewhere
+    /// in the book is looking something up.
+    func leaveSehaj() {
+        guard isSehaj else { return }
+        saveNow()
+        isSehaj = false
+    }
+
     /// Unload what's playing, keeping its saved place: the bani playing has no recording at the length
     /// now chosen. Pausing alone would let the lock screen's Play resume the old recording under text at
     /// the new length (re-review, finding 5). Continue picks up from the saved place.
@@ -257,6 +269,7 @@ final class PlaybackService {
         problem = nil
         litRow = nil
         litLineId = nil
+        isSehaj = false
         playingRow = nil
         playingLineId = nil
         bookTitle = nil
@@ -366,7 +379,10 @@ final class PlaybackService {
             places.save(place, forBani: now.baniId)
             lastBani = now.baniId
         }
-        if let setKey { places.save(SetPlace(index: index, baniId: now.baniId, place: place), forSet: setKey) }
+        if let setKey {
+            places.save(SetPlace(index: index, baniId: now.baniId, place: place), forSet: setKey)
+            if isSehaj { places.save(SetPlace(index: index, baniId: now.baniId, place: place), forSet: PlaybackLogic.sehajKey(bookKey: setKey)) }
+        }
         places.markLastSet(setKey)
         lastSaved = Date()
         lastSet = setKey
@@ -493,7 +509,10 @@ final class PlaybackService {
         finished = true
         currentItem = nil
         queuedItem = nil
-        if let setKey { places.clear(forSet: setKey) }
+        if let setKey {
+            places.clear(forSet: setKey)
+            if isSehaj { places.clear(forSet: PlaybackLogic.sehajKey(bookKey: setKey)) }     // the whole book read
+        }
         lastBani = places.lastBani
         lastSet = places.lastSet
         setTime(0)

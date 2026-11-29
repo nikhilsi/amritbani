@@ -53,6 +53,8 @@ final class BookLogicTests: XCTestCase {
 
     func testABookPlaceIsKeptPerBookNotPerVoice() {
         XCTAssertEqual(PlaybackLogic.bookKey(source: "G"), "book.G")
+        XCTAssertEqual(PlaybackLogic.sehajKey(source: "G"), "sehaj.G")
+        XCTAssertEqual(PlaybackLogic.sehajKey(bookKey: "book.D"), "sehaj.D", "the Sehaj Paath keeps its own place")
     }
 
     func testADarkLastLineStillHasAStart() {

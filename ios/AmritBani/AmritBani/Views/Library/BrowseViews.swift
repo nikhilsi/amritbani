@@ -464,7 +464,8 @@ struct BookPlaySection: View {
 
     private var key: String { PlaybackLogic.bookKey(source: source) }
     private var book: BookAudio? { dataService.bookAudio(source: source, voiceId: settings.preferredVoices[key]) }
-    private var place: Place? { playback.places.place(forSet: key)?.place }
+    /// The Sehaj Paath's place, kept apart from the book's (Nikhil, Nov 29).
+    private var place: Place? { playback.places.place(forSet: PlaybackLogic.sehajKey(source: source))?.place }
     private func page(ofLine id: Int?) -> Int? { id.flatMap { dataService.index?.locate($0)?.page } }
     private func pageName(_ n: Int) -> String { source == "G" ? "Ang \(n)" : "page \(n)" }
     private var bookName: String { source == "G" ? "Sri Guru Granth Sahib Ji" : "Dasam Granth" }
@@ -480,7 +481,7 @@ struct BookPlaySection: View {
                     }
                 } else if let place, let n = dataService.page(of: place, source: source) {
                     Button { play(fromPlace: true, page: n) } label: {
-                        Label("Continue: \(pageName(n))", systemImage: "play.circle.fill")
+                        Label("Continue Sehaj Paath: \(pageName(n))", systemImage: "play.circle.fill")
                     }
                     Button { play(fromPlace: false, page: 1) } label: {
                         Label("Play from \(pageName(1))", systemImage: "arrow.counterclockwise")
@@ -501,11 +502,11 @@ struct BookPlaySection: View {
     private func play(fromPlace: Bool, page: Int) {
         guard let book, let audio = dataService.audio else { return }
         let loader: (Int) -> [TimingEntry] = { [dataService] in dataService.timing(track: $0) }
-        if fromPlace, playback.setKey == key { playback.saveNow() }
+        if fromPlace, playback.setKey == key, playback.isSehaj { playback.saveNow() }
         let resumed = fromPlace ? place.flatMap { PlaybackLogic.resume(place: $0, in: book, entries: loader) } : nil
         guard let at = resumed ?? PlaybackLogic.start(ofPage: page, in: book) else { return }
         playback.load(items: dataService.bookPlaylist(book), at: at.index, setKey: key, setName: bookName,
-                      baseURL: audio.baseUrl, startAt: at.seconds, autoplay: true, timing: loader)
+                      baseURL: audio.baseUrl, startAt: at.seconds, autoplay: true, timing: loader, sehaj: true)
         navigate(.page(source, page))
     }
 }

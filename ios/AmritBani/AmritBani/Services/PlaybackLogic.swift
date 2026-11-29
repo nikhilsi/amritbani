@@ -113,6 +113,11 @@ nonisolated enum PlaybackLogic {
     /// The place key for a book: one place per book, whatever the voice (spec 3.4).
     static func bookKey(source: String) -> String { "book.\(source)" }
 
+    /// The Sehaj Paath's own place in a book (Nikhil, Nov 29): kept apart from the book's place, so looking
+    /// up a shabad doesn't move it. From a book key ("book.G") or a source ("G").
+    static func sehajKey(source: String) -> String { "sehaj.\(source)" }
+    static func sehajKey(bookKey: String) -> String { sehajKey(source: String(bookKey.dropFirst("book.".count))) }
+
     /// Where a page starts: the recording (its place in the book's list) and the seconds into it.
     static func start(ofPage page: Int, in book: BookAudio) -> (index: Int, seconds: Double)? {
         guard let v = book.pageStarts[String(page)], v.count >= 2,

@@ -27,7 +27,7 @@ Drafted Nov 28, 2026 (steps 5 and 6). The first two sections are already in the 
 
 | Where | Text |
 |---|---|
-| Sri Guru Granth Sahib Ji and Dasam Granth screens, top row | Play all, or Continue: *Ang 123* · Play from *Ang 1*, or Playing: *Ang 123* (the Dasam Granth says *page 45*) |
+| Sri Guru Granth Sahib Ji and Dasam Granth screens, top row | Play all, or Continue Sehaj Paath: *Ang 123* · Play from *Ang 1*, or Playing: *Ang 123* (the Dasam Granth says *page 45*). Changed Nov 29 with the separate Sehaj Paath place. |
 | Home, top row, after a book | Continue · *Sri Guru Granth Sahib Ji, Ang 123* (or *Dasam Granth, page 45*) · *the saved line* |
 | Under a page's player | *Sri Guru Granth Sahib Ji* · *the reciter's name* (a menu: Master Darshan Singh Ji, Prof Satnam Singh Sethi) |
 | Lock screen, while a book plays | *Ang 123* (or *Dasam Granth, page 45*), with the reciter and the book's name |

@@ -22,6 +22,7 @@ Writes, committed:
 Usage:
     python3 scripts/align_book_audio.py sggs-sethi [first last]   # e.g. angs 1 to 13
     python3 scripts/align_book_audio.py sggs-dgs | dasam-dgs
+    python3 scripts/align_book_audio.py --refresh-files sggs-dgs    # after a re-encode: keys and sizes only
 """
 import json
 import os
@@ -54,7 +55,25 @@ def recording_files(book, first=None, last=None):
 
 
 def r2_key(book, track):
-    return "books/%s/%d.m4a" % (book, track)
+    """Master Darshan Singh Ji's 128 kbps copies (Nov 29) live under new keys, so no phone or cache keeps
+    a 64 kbps copy."""
+    folder = book + "-128k" if book in ("sggs-dgs", "dasam-dgs") else book
+    return "books/%s/%d.m4a" % (folder, track)
+
+
+def refresh_files(book):
+    """Point a book's index at its current copies, the R2 key and size, without aligning again: a
+    re-encode of the same audio keeps every timing (prepare_book_audio.py, Nov 29)."""
+    path = os.path.join(OUT, "%s.json" % book)
+    index = at.load_json(path)
+    files = {track: f for track, f in recording_files(book)}
+    for r in index["recordings"]:
+        f = files[r["track"]]
+        r["file"] = r2_key(book, r["track"])
+        r["bytes"] = os.path.getsize(prep.m4a_path(f))
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(index, fh, separators=(",", ":"))
+    print("%s: %d recordings now point at %s" % (book, len(index["recordings"]), index["recordings"][0]["file"]))
 
 
 def book_lines(source):
@@ -321,6 +340,13 @@ def align(book, first=None, last=None):
                     print("  note: %s is out of order: it matches line %d, page %d (cost %.2f), not near the last part" % (
                         f["name"], glo, lines[glo]["page"], gcost))
                     lo, cost, out_of_order = glo, gcost, True
+                elif cost > 0.5:
+                    # Its text isn't in the book (Master Darshan Singh Ji's Asfotak Chhand, cost 0.56, Nov 29).
+                    # Aligning it anyway let a few chance matches place it over the Zafarnama and push every part
+                    # after it off. Between 0.4 and 0.5 a real part can sit (his Avtar 24 at 0.42, 76% lit), so
+                    # there it's aligned, and the 20% rule below catches a misplacement.
+                    print("  note: %s: its start matches nowhere in the book (cost %.2f); left out of the book's recordings" % (f["name"], cost))
+                    continue
             if named is not None and abs(lines[lo]["page"] - int(hint.group(1))) > 2:
                 print("  note: %s starts on page %d by its words, page %s by its name (match cost %.2f)" % (
                     f["name"], lines[lo]["page"], hint.group(1), cost))
@@ -376,10 +402,11 @@ def align(book, first=None, last=None):
         tail_to = max(own_last - lo, last_lit) if book == "sggs-sethi" else None
         timed = entries(span, starts, duration, head=True, tail_to=tail_to)
         rows = [[span[k]["id"], round(s, 2), round(e, 2), flag, span[k]["i"]] for k, s, e, flag in timed]
-        if not rows:
-            # No text found for it in the book (Master Darshan Singh Ji's Asfotak Chhand, Nov 29): left out of
-            # the book's playlist, so playing the book never runs into audio the reader can't show.
-            print("  note: %s: no lines of the book found in it; left out of the book's recordings" % f["name"])
+        lit_now = sum(1 for r in rows if r[3] == 0)
+        if not rows or (book != "sggs-sethi" and lit_now < 0.2 * len(rows)):
+            # No text found for it, or so little that it's misplaced: left out of the book's playlist, so
+            # playing the book never runs into audio the reader can't show, and the running place stays put.
+            print("  note: %s: %d of %d lines lit where it was placed; left out of the book's recordings" % (f["name"], lit_now, len(rows)))
             continue
         lit = sum(1 for r in rows if r[3] == 0)
         placed_last = max((span[k]["i"] for k, _, _, _ in timed), default=lo - 1)
@@ -448,6 +475,9 @@ def align(book, first=None, last=None):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--refresh-files":
+        refresh_files(sys.argv[2])
+        sys.exit(0)
     book = sys.argv[1] if len(sys.argv) > 1 else sys.exit(__doc__)
     first, last = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (None, None)
     align(book, first, last)
