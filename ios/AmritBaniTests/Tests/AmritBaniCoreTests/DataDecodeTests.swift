@@ -100,6 +100,28 @@ final class DataDecodeTests: XCTestCase {
         }
     }
 
+    /// Step 4: the track list and every timing file decode with the app's models, and every timed line
+    /// is a line of its bani.
+    func testRecordingsAndTimingsDecode() throws {
+        let dir = try dataDir()
+        let catalog = try DataFile.decode(AudioCatalog.self, at: dir.appendingPathComponent("audio.json"))
+        XCTAssertEqual(catalog.baseUrl, "https://audio.amritbani.app/")
+        XCTAssertFalse(catalog.tracks.isEmpty)
+        for track in catalog.tracks {
+            XCTAssertNotNil(track.url(base: catalog.baseUrl))
+            let timing = try DataFile.decode(TrackTiming.self, at: dir.appendingPathComponent("timings/\(track.track).json"))
+            let entries = timing.entries
+            XCTAssertEqual(entries.count, timing.lines.count, "track \(track.track) has a malformed entry")
+            XCTAssertEqual(entries.map(\.start), entries.map(\.start).sorted(), "track \(track.track) is out of time order")
+            let bani = try DataFile.decode(Bani.self, at: dir.appendingPathComponent("banis/\(String(format: "%03d", track.bani)).json"))
+            let ids = Set(bani.lines.compactMap(\.id))
+            XCTAssertTrue(entries.allSatisfy { ids.contains($0.lineId) }, "track \(track.track) times a line outside bani \(track.bani)")
+        }
+        // Japji Sahib in the default voice, the first milestone (spec 6, step 5).
+        let japji = PlaybackLogic.track(forBani: 2, length: "sgpc", preferredVoice: nil, in: catalog.tracks)
+        XCTAssertEqual(japji?.track.voiceId, PlaybackLogic.defaultVoiceId)
+    }
+
     /// Spec 3.6: four banis vary by tradition length, and Buddha Dal is the longest in each.
     func testFourBanisVaryByLength() throws {
         let dir = try dataDir()

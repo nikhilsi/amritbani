@@ -193,3 +193,51 @@ nonisolated struct CharEntry: Decodable, Identifiable {
     let exampleText: String
     var id: String { cp }
 }
+
+// MARK: Recordings (spec 4.3, 4.4)
+
+/// data/app/audio.json: the recordings the app can play, written by build_app_data.py from data/timings.
+nonisolated struct AudioCatalog: Decodable {
+    /// "https://audio.amritbani.app/"; each track's file is relative to it.
+    let baseUrl: String
+    let tracks: [AudioTrack]
+}
+
+nonisolated struct AudioTrack: Decodable, Hashable, Identifiable {
+    let track: Int
+    let bani: Int
+    let voice: String
+    let voiceId: Int
+    /// The tradition lengths it recites, measured from the lines it times: "sgpc", "medium", "taksal", "buddhaDal".
+    let lengths: [String]
+    let file: String
+    let duration: Double?
+    let bytes: Int
+    let source: String
+    let passRate: Double
+    var id: Int { track }
+
+    func url(base: String) -> URL? { URL(string: base + file) }
+}
+
+/// data/app/timings/<track>.json: one entry per recited line, in time order.
+nonisolated struct TrackTiming: Decodable {
+    let track: Int
+    let bani: Int
+    /// [line ID, start seconds, end seconds, flag]: flag 0 passed the check, 1 failed and isn't lit.
+    let lines: [[Double]]
+
+    var entries: [TimingEntry] {
+        lines.compactMap { row in
+            guard row.count == 4 else { return nil }
+            return TimingEntry(lineId: Int(row[0]), start: row[1], end: row[2], passed: row[3] == 0)
+        }
+    }
+}
+
+nonisolated struct TimingEntry: Equatable {
+    let lineId: Int
+    let start: Double
+    let end: Double
+    let passed: Bool
+}
