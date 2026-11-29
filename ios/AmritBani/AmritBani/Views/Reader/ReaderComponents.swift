@@ -103,6 +103,11 @@ struct ReaderOptionsMenu: View {
     @Bindable var settings: AppSettings
     /// The lines on screen. The translator picker lists only translators these lines have.
     let lines: [Line]
+    /// The voices for what's on screen, so every choice is in one place too (Nikhil, Nov 29). Empty where
+    /// there's no recording or only one voice.
+    var voice: String = ""
+    var voices: [VoiceChoice] = []
+    var onChooseVoice: (Int) -> Void = { _ in }
 
     var body: some View {
         Menu {
@@ -123,6 +128,11 @@ struct ReaderOptionsMenu: View {
             if options.count > 1 {
                 Picker("Translator", selection: translatorBinding(options)) {
                     ForEach(options, id: \.key) { Text($0.name).tag($0.key) }
+                }
+            }
+            if voices.count > 1 {
+                Section("Voice") {
+                    VoiceChoices(voice: voice, voices: voices, onChoose: onChooseVoice)
                 }
             }
             Section("Text size") {

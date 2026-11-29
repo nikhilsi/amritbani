@@ -1,0 +1,73 @@
+{
+  "id": "amritbani-phone-test-round-2",
+  "title": "AmritBani phone test, round 2",
+  "meta": "The voice fix and the Morning set. New build installed Nov 29 at 12:40 PM: the voice is a button under the player, and also in the Aa menu. Do one card at a time, then Copy my answers and paste them to me.",
+  "sections": [
+    {
+      "kind": "cards",
+      "title": "Round 2: voices and the Morning set",
+      "items": [
+        {
+          "id": "T6",
+          "title": "Change the voice while it plays",
+          "short": "Voice while playing",
+          "lines": [
+            "Play Japji Sahib. While it plays, tap the Voice button under the player and pick Bibi Indermohan Kaur.",
+            "Her voice carries on from about the same line, without you pausing. The button now says her name."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened? Was the button easy to tap?"
+        },
+        {
+          "id": "T7",
+          "title": "Change the voice from the Aa menu",
+          "short": "Voice from Aa",
+          "lines": [
+            "While it plays, tap Aa at the top right. Under Voice, the one playing has a check. Pick another.",
+            "The new voice carries on from about the same line."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T8",
+          "title": "Change the translator while it plays",
+          "short": "Translator while playing",
+          "lines": [
+            "While it plays, tap Aa, then Translator, and pick another one.",
+            "The English under each line changes to that translator's words."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T9",
+          "title": "The Morning set plays back to back",
+          "short": "Morning set",
+          "lines": [
+            "Go home, tap Morning, then Play all. Drag the slider close to the end of Japji Sahib.",
+            "When Japji Sahib ends, Jaap Sahib starts by itself and the screen moves to it. Under the player it says Morning, 2 of 5."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T10",
+          "title": "The set moves on with the phone locked",
+          "short": "Set, locked",
+          "lines": [
+            "Drag the slider close to the end of Jaap Sahib, then lock the phone.",
+            "Tav-Prasad Savaiye starts by itself, and the lock screen shows its name. Unlock: the screen is on Tav-Prasad Savaiye."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        }
+      ]
+    },
+    {
+      "kind": "missed",
+      "title": "Anything else you noticed",
+      "prompt": "Looks, words, sounds, anything that felt off."
+    }
+  ]
+}

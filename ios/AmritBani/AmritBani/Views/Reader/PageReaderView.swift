@@ -200,7 +200,9 @@ struct PageReaderView: View {
         .toolbarBackground(.visible, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                ReaderOptionsMenu(library: library, settings: settings, lines: items.map(\.line))
+                ReaderOptionsMenu(library: library, settings: settings, lines: items.map(\.line),
+                                  voice: book?.voice ?? "", voices: voices,
+                                  onChooseVoice: { settings.preferredVoices[bookKey] = $0 })
             }
         }
         #if DEBUG

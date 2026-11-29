@@ -110,34 +110,18 @@ struct PlayerBar: View {
     /// name and place when a set is playing.
     @ViewBuilder
     private var voiceLine: some View {
-        HStack(spacing: 6) {
+        VStack(spacing: 4) {
             if isLoaded, let set = playback.setName {
                 // A set counts its banis; a whole book just names itself (its recordings aren't units a
                 // listener knows).
                 Text(playback.isBook ? set : "\(set) · \(playback.index + 1) of \(playback.items.count)")
-                Text("·")
+                    .font(.caption)
+                    .foregroundStyle(theme.secondaryTextColor)
+                    .lineLimit(1)
             }
-            if voices.count > 1 {
-                Menu {
-                    Picker("Voice", selection: Binding(get: { voices.first { $0.name == voice }?.id ?? 0 },
-                                                       set: { onChooseVoice($0) })) {
-                        ForEach(voices) { Text($0.name).tag($0.id) }
-                    }
-                } label: {
-                    HStack(spacing: 3) {
-                        Text(voice)
-                        Image(systemName: "chevron.up.chevron.down").font(.caption2)
-                    }
-                }
-                .accessibilityLabel("Voice")
-                .accessibilityValue(voice)
-            } else {
-                Text(voice)
-            }
+            VoiceButton(voice: voice, voices: voices, onChoose: onChooseVoice, theme: theme)
+                .equatable()
         }
-        .font(.caption)
-        .foregroundStyle(theme.secondaryTextColor)
-        .lineLimit(1)
     }
 
     private var position: some View {
@@ -192,5 +176,67 @@ struct PlayerBar: View {
     private func clock(_ seconds: Double) -> String {
         let s = Int(seconds.rounded(.down))
         return s >= 3600 ? String(format: "%d:%02d:%02d", s / 3600, s / 60 % 60, s % 60) : String(format: "%d:%02d", s / 60, s % 60)
+    }
+}
+
+/// The voice, as a button with room to tap (phone test round 1). Its own view, compared by voice and
+/// choices only, so it doesn't redraw with the clock while a menu is open: the old picker, rebuilt ten
+/// times a second during play, lost the choice (phone test round 1). Plain buttons, no picker binding.
+struct VoiceButton: View, Equatable {
+    let voice: String
+    let voices: [VoiceChoice]
+    let onChoose: (Int) -> Void
+    let theme: AppTheme
+
+    static func == (a: VoiceButton, b: VoiceButton) -> Bool {
+        a.voice == b.voice && a.voices == b.voices && a.theme.name == b.theme.name
+    }
+
+    var body: some View {
+        if voices.count > 1 {
+            Menu {
+                VoiceChoices(voice: voice, voices: voices, onChoose: onChoose)
+            } label: {
+                HStack(spacing: 6) {
+                    Text("Voice: \(voice)")
+                        .lineLimit(1)
+                    Image(systemName: "chevron.down")
+                        .font(.caption2.weight(.semibold))
+                }
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(theme.accentColor)
+                .padding(.horizontal, 16)
+                .frame(minHeight: 36)
+                .background(Capsule().strokeBorder(theme.accentColor.opacity(0.5), lineWidth: 1))
+                .contentShape(Capsule())
+                .padding(.vertical, 4)              // a 44-point tap area with the padding
+            }
+            .accessibilityLabel("Voice")
+            .accessibilityValue(voice)
+        } else {
+            Text(voice)
+                .font(.caption)
+                .foregroundStyle(theme.secondaryTextColor)
+                .lineLimit(1)
+        }
+    }
+}
+
+/// The voices as plain buttons with a check on the one playing, in the player's menu and the Aa menu.
+struct VoiceChoices: View {
+    let voice: String
+    let voices: [VoiceChoice]
+    let onChoose: (Int) -> Void
+
+    var body: some View {
+        ForEach(voices) { v in
+            Button { onChoose(v.id) } label: {
+                if v.name == voice {
+                    Label(v.name, systemImage: "checkmark")
+                } else {
+                    Text(v.name)
+                }
+            }
+        }
     }
 }

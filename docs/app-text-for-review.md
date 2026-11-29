@@ -8,7 +8,8 @@ Drafted Nov 28, 2026 (steps 5 and 6). The first two sections are already in the 
 |---|---|
 | Under the controls, before playing, when there's a saved place | Continue from: *the saved line's Roman letters* · Start over |
 | Right of the controls | Follow |
-| Under the controls | *the reciter's name* (a menu when the bani has more than one voice at this length) |
+| Under the controls | Voice: *the reciter's name*, a button with a menu when there's more than one voice (changed after phone test round 1); else just the name |
+| The Aa menu | a Voice section listing the voices, with a check on the one playing (Nikhil, Nov 29) |
 | Under that, when the chosen voice doesn't recite this length | *Bhai Jarnail Singh* at *Taksal* length |
 | Under the controls, in a set | *Morning* · *2* of *5* |
 | Instead of the player, when no recording has this length | No recording at this length |

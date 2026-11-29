@@ -161,7 +161,9 @@ struct BaniReaderView: View {
         .toolbarBackground(.visible, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                ReaderOptionsMenu(library: library, settings: settings, lines: items.map(\.line))
+                ReaderOptionsMenu(library: library, settings: settings, lines: items.map(\.line),
+                                  voice: recording?.voice ?? "", voices: voices.map { VoiceChoice(id: $0.voiceId, name: $0.voice) },
+                                  onChooseVoice: { settings.preferredVoices[String(baniId)] = $0 })
             }
         }
         .task(id: settings.traditionLength) {
