@@ -6,7 +6,7 @@ Reads ios/AmritBani/AmritBani/Theme/AppTheme.swift and prints, for each theme:
   - primary text on the background, and secondary text on the background,
   - primary text on the highlight (the line being recited),
   - the margin bar against the highlight (a non-text mark: WCAG asks 3:1).
-Exits 1 when any text pair falls below 4.5:1 or the bar below 3:1.
+Exits 1 when any text pair falls below 4.5:1, or the bar or a pause-mark color below 3:1.
 
 Usage:
     python3 scripts/check_theme_contrast.py
@@ -44,6 +44,9 @@ def main():
             ("secondary on background", ratio(col["secondaryTextColor"], col["backgroundColor"]), 4.5),
             ("primary on highlight", ratio(col["primaryTextColor"], col["highlightColor"]), 4.5),
             ("bar on highlight", ratio(col["highlightBarColor"], col["highlightColor"]), 3.0),
+            # Pause marks color Gurbani words, which are large text (20 points and up): 3:1. Light pauses use
+            # the secondary text color, checked above.
+            ("main pause on background", ratio(col["highlightBarColor"], col["backgroundColor"]), 3.0),
         ]
         line = ", ".join("%s %.1f:1%s" % (label, r, "" if r >= need else " (BELOW %.1f)" % need) for label, r, need in checks)
         print("%-9s %s" % (name, line))

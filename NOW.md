@@ -2,31 +2,44 @@
 
 **Last Updated:** November 28, 2026
 
-## Phase: spec done, build next
+## Phase: building, step 3 of 12 (the reader)
 
-The spec ([docs/spec.md](docs/spec.md)) is approved by Nikhil and was revised after an independent review. All 25 findings are answered in [docs/reviews/2026-11-28-spec-review.md](docs/reviews/2026-11-28-spec-review.md). Next, the build steps (spec section 6) become CenterEye tasks.
+The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an independent review ([answers](docs/reviews/2026-11-28-spec-review.md)). The build steps (spec section 6) are CenterEye tasks #636 to #647 in the amritbani area. There's no deadline: the app is ready when it's ready (Nikhil, Nov 28).
+
+| Step | What | State |
+|---|---|---|
+| 1 (#636) | Text pipeline: fetch, line IDs, build, validate | Done Nov 28 |
+| 2 (#637) | App shell: themes, settings, onboarding, Sant Lipi | Done Nov 28, checked on Nikhil's iPhone |
+| 3 (#638) | Reader: banis, sets, angs, Dasam Granth pages, letters, translations | Built; review, then Nikhil's reading list |
+| 4 to 12 | Audio, Japji end to end, play at every level, book audio, the rest, Learn, website, TestFlight | To do |
 
 ## Decided (Nov 28)
 
 - Name and site: AmritBani, amritbani.app (registered at Cloudflare).
 - A reader like GitaVani with Play at every level. The line being recited lights up. It remembers where you stopped. Speed control.
 - All books in: Sri Guru Granth Sahib Ji and the Dasam Granth, with the banis as lists pointing into them.
-- The first cut is the full app. iPhone first. Downloads at run time are fine.
+- The first cut is the full app. iPhone first, iOS 17 minimum with Learn on iOS 27, as in GitaVani. Downloads at run time are fine.
 - Text from BaniDB only. Audio from Khalis Foundation first. Licensing is Nikhil's call.
-- The BaniDB partner form went in on Nov 28. The build doesn't wait for the reply.
-- The spec's nine open questions are answered (spec section 8): Learn in version one; both books inside the app; audio from our own Cloudflare R2 copies; SGPC length by default with the choices easy to find; Bhai Rajinderpal Singh for the daily banis and Master Darshan Singh Ji for the whole books, with other voices a tap away; 0.75x added; Dukh Bhanjani Sahib plays without the highlight for now; Android after the iPhone beta.
+- Two kinds of text: Gurbani lines in Gurmukhi first; names and menus in English first, with the Gurmukhi beside them (spec 3.1).
+- App language in English, Punjabi and Hindi through iOS's per-app language. Names follow it. Translations come just before TestFlight, checked by native readers (spec 3.1).
+- The spec's nine open questions are answered (spec section 8).
 - Nikhil asks the friend about his recordings once a beta is in his hands.
 
-## Approval line (Nikhil, Nov 28)
+## Approvals (Nikhil, Nov 28)
 
-"I approve and authorize claude code to do the comits, ushes, testing, etc for this new app we are building."
+- Commits, pushes and testing in this repo, without stopping to ask.
+- The steps Claude can't take alone: downloads for the build, the R2 bucket and uploads, the website deploy and its DNS, and the TestFlight upload.
+- Still a check with Nikhil right before it: the App Store submission. Anything paid needs his go.
 
-- Covered: commits, pushes and testing in this repo, without stopping to ask.
-- Still needs Nikhil's go each time: TestFlight uploads, App Store submissions, website deploys, DNS changes and anything paid.
+## Notes for later steps
 
-## Next
+- The String Catalog (`Localizable.xcstrings`) is in the app but empty: command-line builds don't write extracted strings back into it. Fill it from Xcode (or `xcstringstool`) before the Punjabi and Hindi translations.
+- App text for new screens gets drafted for Nikhil's OK (CenterEye writing-rules, rule 28).
+- The library file's English names, groups and Dasam Granth start pages get checked by a Gurmukhi reader in the friend's family before launch.
+- `docs/data-notes.md` lists BaniDB text issues to report.
 
-The build steps are CenterEye tasks in the amritbani area, #636 to #647, each saying what done means. Steps 1 to 5 (up to the first milestone) are P1.
+## Tests
 
-1. Step 1 (#636): the text pipeline (fetch, line-ID mapping, build, validate).
-2. Step 2 (#637): the app shell.
+- `python3 scripts/validate_app_data.py` after every data build.
+- `cd ios/AmritBaniTests && swift test`: the app's models decode every bundled file, every bani resolves at every length, and the reader rules (15 tests).
+- `python3 scripts/check_theme_contrast.py`: text, highlight and pause-mark colors in all four themes.

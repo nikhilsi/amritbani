@@ -47,8 +47,9 @@ struct GurbaniLineView: View {
         .accessibilityLabel([line.r, translation ?? ""].filter { !$0.isEmpty }.joined(separator: ". "))
     }
 
-    /// The Gurmukhi with pause marks: the word before a main pause in the darker accent, before a light
-    /// pause in the accent.
+    /// The Gurmukhi with pause marks: the word before a main pause in the darker accent, the word before a
+    /// light pause in the secondary text color. Both pass contrast in every theme (check_theme_contrast.py),
+    /// and they stay distinct where a theme's bar color is its accent.
     private var gurmukhi: AttributedString {
         guard settings.showVisraam, line.v != nil else { return AttributedString(line.g) }
         let words = ReaderLogic.words(line.g, visraam: line.v)
@@ -57,7 +58,7 @@ struct GurbaniLineView: View {
             var piece = AttributedString(word.text)
             switch word.pause {
             case .main: piece.foregroundColor = theme.highlightBarColor
-            case .light: piece.foregroundColor = theme.accentColor
+            case .light: piece.foregroundColor = theme.secondaryTextColor
             case nil: break
             }
             text += piece
