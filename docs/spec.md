@@ -34,6 +34,8 @@ Nikhil's call (Nov 28): the first cut is the full app. There is no cut-down vers
 
 ### 3.1 The library
 
+Two kinds of text, each with its own rule (Nikhil, Nov 28). Gurbani lines show Gurmukhi first, with the chosen letters and translation under each line (3.2). Everything else (names, menus, labels) shows English first, with the Gurmukhi beside or under it where there's room. Most testers don't read Gurmukhi. The friend still sees the Gurmukhi names he knows. The home screen header is ਅੰਮ੍ਰਿਤ ਬਾਣੀ with "AmritBani" under it; set rows list their banis in English; raag rows read "Siree Raag  ਸਿਰੀ ਰਾਗੁ  Angs 14 to 93". English bani names come from a hand-made list in the library file for the banis people use most. BaniDB has only lowercase transliterations ("japujee saahib").
+
 Four ways in, on the home screen:
 
 - **Sets.** Morning (Japji Sahib, Jaap Sahib, Tav-Prasad Savaiye, Chaupai Sahib, Anand Sahib), Evening (Rehras Sahib), Night (Kirtan Sohila), For hard times (Dukh Bhanjani Sahib), For peace (Sukhmani Sahib). The friend checks the list and names before launch.
