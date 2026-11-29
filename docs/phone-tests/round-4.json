@@ -1,0 +1,85 @@
+{
+  "id": "amritbani-phone-test-round-4",
+  "title": "AmritBani phone test, round 4",
+  "meta": "Search, favorites, sharing, the Hukamnama, Dukh Bhanjani Sahib and the new Sehaj Paath place. New build installed Nov 29 at 1:25 PM. Master Darshan Singh Ji still plays the old smaller copies until the 128 kbps ones are up. Do one card at a time, then Copy my answers and paste them to me.",
+  "sections": [
+    {
+      "kind": "cards",
+      "title": "Round 4: the rest of the library",
+      "items": [
+        {
+          "id": "T16",
+          "title": "Search by first letters",
+          "short": "First letters",
+          "lines": [
+            "On the home screen, tap the magnifying glass at the top right. Choose First letters and type ssnh.",
+            "Japji Sahib's line sochai soch na hoviee is near the top. Tap it: Ang 1 opens at that line, with a thin bar beside it."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T17",
+          "title": "Search by Roman letters and English",
+          "short": "Roman and English",
+          "lines": [
+            "Choose Roman and type waheguru. Then choose English and type true name.",
+            "Each shows lines that match, with their ang. Try a line of your own too."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What did you search, and what came up?"
+        },
+        {
+          "id": "T18",
+          "title": "Favorites and sharing",
+          "short": "Favorites and share",
+          "lines": [
+            "In any bani or ang, touch and hold a line. Tap Add to Favorites. Back home, tap Favorites: it's there.",
+            "Touch and hold a line again and tap Share. A card with the line, its translation and its place appears in the share sheet. Try Save Image: the first time, iOS asks to add to your photos."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened? How did the card look?"
+        },
+        {
+          "id": "T19",
+          "title": "Today's Hukamnama",
+          "short": "Hukamnama",
+          "lines": [
+            "On the home screen, the Hukamnama row shows a date and the shabad's first line. Tap it.",
+            "The shabad shows, with Open Ang at the bottom. It's after midnight in Amritsar now, so if the date isn't today there, the screen should say today's hasn't been posted yet."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "Which date did it show? What did it say?"
+        },
+        {
+          "id": "T20",
+          "title": "Dukh Bhanjani Sahib",
+          "short": "Dukh Bhanjani",
+          "lines": [
+            "Home, tap For hard times, then Dukh Bhanjani Sahib, then Play.",
+            "Bhai Manjit Singh Bedi sings it. Nothing is highlighted, since it's sung. The two buttons beside Play skip 15 seconds, and there's no Follow."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T21",
+          "title": "The Sehaj Paath keeps its place",
+          "short": "Sehaj Paath place",
+          "lines": [
+            "Home, tap Browse by raag under Sri Guru Granth Sahib Ji. Tap Play all, let it play a little, then pause.",
+            "Now search for any shabad, open it and play a line of it.",
+            "Go back to the Sri Guru Granth Sahib Ji screen: it says Continue Sehaj Paath at the ang where you paused, not the shabad you looked up."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        }
+      ]
+    },
+    {
+      "kind": "missed",
+      "title": "Anything else you noticed",
+      "prompt": "Looks, words, sounds, anything that felt off."
+    }
+  ]
+}
