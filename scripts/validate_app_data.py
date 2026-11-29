@@ -96,6 +96,25 @@ def main():
             fail("bani %d has %d lines that resolve to nothing" % (b["id"], len(bad)))
     note("%d banis, %d declared bani-only lines" % (len(bani_ids), len(bani_only)))
 
+    lib = load(os.path.join(APP, "library.json"))
+    no_name = [b["id"] for b in lib["banis"] if not b.get("e") or not b.get("g")]
+    if no_name:
+        fail("banis without an English or Gurmukhi name: %s" % no_name)
+    grouped = [i for g in lib.get("bani_groups", []) for i in g["banis"]]
+    if sorted(grouped) != sorted(bani_ids):
+        fail("bani groups must hold every bani exactly once: missing %s, extra or repeated %s"
+             % (sorted(bani_ids - set(grouped)), sorted(i for i in set(grouped) if grouped.count(i) > 1 or i not in bani_ids)))
+    pages = [c["page"] for c in lib.get("dasam_compositions", [])]
+    if pages != sorted(pages) or not all(1 <= p <= 1428 for p in pages):
+        fail("Dasam Granth composition pages must rise from 1 to 1428: %s" % pages)
+    for lang, rows in (lib.get("translators") or {}).items():
+        seen = {k for f in glob.glob(os.path.join(APP, "pages", "G", "00[0-9]*.json")) for l in load(f)["lines"]
+                for k in (l.get("t") or {}).get(lang, {})}
+        unnamed = seen - {k for k, _ in rows}
+        if unnamed:
+            fail("%s translations with no name in library.json translators: %s" % (lang, sorted(unnamed)))
+    note("%d bani names, %d groups, %d Dasam Granth compositions" % (len(lib["banis"]), len(lib.get("bani_groups", [])), len(pages)))
+
     print("4. sets")
     lib = load(os.path.join(APP, "library.json"))
     for s in lib.get("sets", []):

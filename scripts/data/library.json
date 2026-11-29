@@ -42,10 +42,374 @@
     }
   ],
   "_sets_note": "Bani IDs are BaniDB's: 2 Japji, 4 Jaap, 6 Tav-Prasad Savaiye, 9 Chaupai, 10 Anand, 21 Rehras, 23 Kirtan Sohila, 31 Sukhmani, 36 Dukh Bhanjani. The friend checks the names and lists before launch.",
-  "bani_groups": [],
-  "_bani_groups_note": "Filled in from the first build's bani list. Until then every bani shows in one list.",
-  "dasam_compositions": [],
-  "_dasam_compositions_note": "Composition start pages for browsing the Dasam Granth. Filled in before step 3 (the reader).",
+  "bani_groups": [
+    {
+      "key": "nitnem",
+      "name": "Nitnem",
+      "banis": [
+        1,
+        2,
+        4,
+        6,
+        9,
+        10,
+        21,
+        23,
+        24
+      ]
+    },
+    {
+      "key": "often",
+      "name": "Often read",
+      "banis": [
+        31,
+        36,
+        90,
+        22,
+        11,
+        30,
+        3,
+        5,
+        7,
+        8,
+        27,
+        38,
+        32
+      ]
+    },
+    {
+      "key": "sggs",
+      "name": "From Sri Guru Granth Sahib Ji",
+      "banis": [
+        33,
+        34,
+        35,
+        14,
+        15,
+        16,
+        17,
+        18,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        52
+      ]
+    },
+    {
+      "key": "saloks",
+      "name": "Saloks and Savaiye",
+      "banis": [
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ]
+    },
+    {
+      "key": "vaars",
+      "name": "Vaars",
+      "banis": [
+        86,
+        87,
+        88,
+        89,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        50,
+        51
+      ]
+    },
+    {
+      "key": "bhagat",
+      "name": "Bhagat Bani by raag",
+      "banis": [
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ]
+    },
+    {
+      "key": "dasam",
+      "name": "From the Dasam Granth",
+      "banis": [
+        29,
+        12,
+        13,
+        19,
+        28,
+        25,
+        26,
+        53
+      ]
+    }
+  ],
+  "_bani_groups_note": "Gutka-style groups (spec 3.1), each bani in exactly one group; the validator checks that. Drafted Nov 28, 2026; the friend's family checks them before launch.",
+  "bani_names_en": {
+    "1": "Gur Mantar",
+    "2": "Japji Sahib",
+    "3": "Shabad Hazare",
+    "4": "Jaap Sahib",
+    "5": "Shabad Hazare Patshahi 10",
+    "6": "Tav-Prasad Savaiye (Sravag Sudh)",
+    "7": "Tav-Prasad Savaiye (Deenan Ki)",
+    "8": "Akal Ustat Chaupai",
+    "9": "Benti Chaupai Sahib",
+    "10": "Anand Sahib",
+    "11": "Laavan",
+    "12": "Ath Chandi Charitar",
+    "13": "Chandi di Var",
+    "14": "Kuchaji",
+    "15": "Suchaji",
+    "16": "Gunvanti",
+    "17": "Phunhe Mahala 5",
+    "18": "Chaubole",
+    "19": "Shastar Naam Mala",
+    "21": "Rehras Sahib",
+    "22": "Aarti",
+    "23": "Kirtan Sohila",
+    "24": "Ardas",
+    "25": "Sri Bhagauti Astotar (Panth Prakash)",
+    "26": "Sri Bhagauti Astotar (Sri Hazur Sahib)",
+    "27": "Barah Maha (Raag Maajh)",
+    "28": "Barah Maha Savaiya",
+    "29": "Akal Ustat",
+    "30": "Salok Mahala 9",
+    "31": "Sukhmani Sahib",
+    "32": "Sukhmana Sahib",
+    "33": "Baavan Akhari",
+    "34": "Sidh Gosht",
+    "35": "Dakhni Oankar",
+    "36": "Dukh Bhanjani Sahib",
+    "38": "Raag Mala",
+    "39": "Baavan Akhari (Kabir Ji)",
+    "40": "Ghoriaan",
+    "41": "Karhale",
+    "42": "Birharre",
+    "43": "Patti Likhi",
+    "44": "Patti Mahala 3",
+    "45": "Rutee Mahala 5",
+    "46": "Ramkali Sadd",
+    "47": "Thitee (Kabir Ji)",
+    "48": "Thitee Mahala 1",
+    "49": "Thitee Mahala 5",
+    "50": "Gauri Var (Kabir Ji)",
+    "51": "Bilaval Mahala 3 Var Sat",
+    "52": "Vanjara",
+    "53": "Ugardanti",
+    "55": "Sri Raag (Bhagat Bani)",
+    "56": "Raag Gauri (Bhagat Bani)",
+    "57": "Raag Asa (Bhagat Bani)",
+    "58": "Raag Gujri (Bhagat Bani)",
+    "59": "Raag Sorath (Bhagat Bani)",
+    "60": "Raag Dhanasari (Bhagat Bani)",
+    "61": "Raag Jaitsari (Bhagat Bani)",
+    "62": "Raag Todi (Bhagat Bani)",
+    "63": "Raag Tilang (Bhagat Bani)",
+    "64": "Raag Suhi (Bhagat Bani)",
+    "65": "Raag Bilaval (Bhagat Bani)",
+    "66": "Raag Gond (Bhagat Bani)",
+    "67": "Raag Ramkali (Bhagat Bani)",
+    "68": "Raag Mali Gaura (Bhagat Bani)",
+    "69": "Raag Maru (Bhagat Bani)",
+    "70": "Raag Kedara (Bhagat Bani)",
+    "71": "Raag Bhairo (Bhagat Bani)",
+    "72": "Raag Basant (Bhagat Bani)",
+    "73": "Raag Sarang (Bhagat Bani)",
+    "74": "Raag Malar (Bhagat Bani)",
+    "75": "Raag Kanra (Bhagat Bani)",
+    "76": "Raag Prabhati (Bhagat Bani)",
+    "77": "Salok Bhagat Kabir Ji",
+    "78": "Salok Sheikh Farid",
+    "79": "Savaiye Sri Mukhbak Mahala 5 (1)",
+    "80": "Savaiye Sri Mukhbak Mahala 5 (2)",
+    "81": "Savaiye Mahale Pahile Ke",
+    "82": "Savaiye Mahale Duje Ke",
+    "83": "Savaiye Mahale Teeje Ke",
+    "84": "Savaiye Mahale Chauthe Ke",
+    "85": "Savaiye Mahale Panjve Ke",
+    "86": "Sri Raag ki Var Mahala 4",
+    "87": "Var Maajh",
+    "88": "Gauri ki Var Mahala 4",
+    "89": "Gauri ki Var Mahala 5",
+    "90": "Asa di Var",
+    "91": "Gujri ki Var Mahala 3",
+    "92": "Gujri ki Var Mahala 5",
+    "93": "Bihagra ki Var Mahala 4",
+    "94": "Vadhans ki Var Mahala 4",
+    "95": "Sorath ki Var Mahala 4",
+    "96": "Jaitsari ki Var",
+    "97": "Suhi ki Var",
+    "98": "Bilaval ki Var Mahala 4",
+    "99": "Ramkali ki Var Mahala 3",
+    "100": "Ramkali ki Var Mahala 5",
+    "101": "Ramkali ki Var (Rai Balvand and Satta)",
+    "102": "Maru Var Mahala 3",
+    "103": "Maru Var Mahala 5 (Dakhne)",
+    "104": "Basant ki Var",
+    "105": "Sarang ki Var Mahala 4",
+    "106": "Malar ki Var Mahala 1",
+    "107": "Kanra ki Var Mahala 4"
+  },
+  "_bani_names_en_note": "English names for every bani (spec 3.1). BaniDB has only lowercase transliterations. Written Nov 28, 2026 from common gutka spellings; a Gurmukhi reader in the friend's family checks them before launch.",
+  "dasam_compositions": [
+    {
+      "name": "Jaap Sahib",
+      "page": 1
+    },
+    {
+      "name": "Akal Ustat",
+      "page": 11
+    },
+    {
+      "name": "Bachitar Natak",
+      "page": 39
+    },
+    {
+      "name": "Chandi Charitar Ukti Bilas",
+      "page": 74
+    },
+    {
+      "name": "Chandi Charitar",
+      "page": 100
+    },
+    {
+      "name": "Chandi di Var",
+      "page": 119
+    },
+    {
+      "name": "Gian Prabodh",
+      "page": 127
+    },
+    {
+      "name": "Chaubis Avtar",
+      "page": 155
+    },
+    {
+      "name": "Brahma Avtar",
+      "page": 611
+    },
+    {
+      "name": "Rudra Avtar",
+      "page": 635
+    },
+    {
+      "name": "Shabad Hazare Patshahi 10",
+      "page": 709
+    },
+    {
+      "name": "33 Savaiye",
+      "page": 712
+    },
+    {
+      "name": "Khalsa Mahima",
+      "page": 716
+    },
+    {
+      "name": "Shastar Naam Mala",
+      "page": 717
+    },
+    {
+      "name": "Charitropakhyan",
+      "page": 809
+    },
+    {
+      "name": "Zafarnama",
+      "page": 1389
+    },
+    {
+      "name": "Hikayats",
+      "page": 1394
+    },
+    {
+      "name": "Further compositions",
+      "page": 1428
+    }
+  ],
+  "_dasam_compositions_note": "Start pages found Nov 28, 2026 from each composition's title line in BaniDB's Dasam Granth text (for example 'ਅਥ ਬਚਿਤ੍ਰ ਨਾਟਕ ਗ੍ਰੰਥ ਲਿਖ੍ਯਤੇ ॥' on page 39). Most start mid-page; the app opens the page. Page 1428 holds the appended compositions (Ugardanti, Sri Bhagauti Astotar). Checked by a Gurmukhi reader before launch.",
+  "translators": {
+    "en": [
+      [
+        "bdb",
+        "BaniDB (based on Dr. Sant Singh Khalsa)"
+      ],
+      [
+        "ms",
+        "Bhai Manmohan Singh"
+      ]
+    ],
+    "hi": [
+      [
+        "ss",
+        "Prof. Sahib Singh"
+      ],
+      [
+        "sts",
+        "Sant Singh"
+      ]
+    ],
+    "pu": [
+      [
+        "ss",
+        "Prof. Sahib Singh"
+      ],
+      [
+        "ft",
+        "Faridkot Teeka"
+      ],
+      [
+        "ms",
+        "Bhai Manmohan Singh"
+      ]
+    ]
+  },
+  "_translators_note": "Names from BaniDB's source table (README) and SikhiToTheMax web's own labels (KhalisFoundation/sttm-web, src/js/util/api/shabad.ts), Nov 28, 2026. First in each list is the default. On Dasam Granth lines BaniDB's Punjabi key is also 'ss'; its source isn't confirmed, and those lines have no other Punjabi, so no picker shows.",
   "bani_only": {
     "1": [
       1,
@@ -188,11 +552,12 @@
   "_bani_only_note": "Bani lines with no book line, by bani ID: BaniDB bani verse IDs. Reviewed Nov 28, 2026 from the first build: bani titles, 'Sri Waheguru Ji Ki Fateh' and 'Patshahi 10' headings, Gur Mantar's lines (one quotes Bhai Gurdas's Vaaran), Aarti's verses from outside both books, most of Ardas, and Asa di Var's separators. All but the Bhai Gurdas line have no page number in BaniDB. Every unmatched bani line must be listed here or the build stops.",
   "drop_translations": {
     "pu": [
-      "bdb"
+      "bdb",
+      "legacy"
     ],
     "en": [
       "ssk"
     ]
   },
-  "_drop_translations_note": "Decided Nov 28, 2026 from the first build's report. pu: BaniDB's Punjabi equals Prof. Sahib Singh's (ss) on 99.2% of 122,955 lines, so bdb is dropped and ss kept. en: BaniDB's English equals Dr. Sant Singh Khalsa's (ssk) on 92.7% of 60,173 lines; it is his translation with BaniDB's corrections, so bdb is kept (credited as based on his) and ssk dropped. Easy to reverse."
+  "_drop_translations_note": "Decided Nov 28, 2026 from the first build's report. pu: BaniDB's Punjabi equals Prof. Sahib Singh's (ss) on 99.2% of 122,955 lines, so bdb is dropped and ss kept. en: BaniDB's English equals Dr. Sant Singh Khalsa's (ssk) on 92.7% of 60,173 lines; it is his translation with BaniDB's corrections, so bdb is kept (credited as based on his) and ssk dropped. Easy to reverse. Also dropped Nov 28: pu 'legacy', an unnamed older Punjabi text found only alongside other Punjabi translations on 2,276 Sri Guru Granth Sahib Ji lines and 929 Dasam Granth lines; a picker option missing on 96% of lines would confuse."
 }

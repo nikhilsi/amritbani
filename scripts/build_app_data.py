@@ -214,16 +214,18 @@ def main():
         dump(os.path.join(OUT, "banis", "%03d.json" % bid),
              {"id": bid, "name": {"g": info.get("unicode") or b.get("gurmukhiUni"), "r": info.get("english") or b.get("transliteration")},
               "lines": out_lines})
-        bani_summ.append({"id": bid, "g": b.get("gurmukhiUni"), "r": b.get("transliteration"), "lines": len(out_lines),
-                          "matched": matched})
+        bani_summ.append({"id": bid, "g": b.get("gurmukhiUni"), "r": b.get("transliteration"),
+                          "h": (b.get("transliterations") or {}).get("hindi"), "lines": len(out_lines), "matched": matched})
     dump(os.path.join(OUT, "bani_only.json"), bani_only)
 
     # Library and version.
     raags = load(os.path.join(RAW, "raags.json")).get("rows") or []
+    names_en = lib.get("bani_names_en") or {}
     dump(os.path.join(OUT, "library.json"), {
         "sets": lib.get("sets", []), "bani_groups": lib.get("bani_groups", []),
-        "banis": [{"id": s["id"], "g": s["g"], "r": s["r"]} for s in bani_summ],
-        "raags": raags, "dasam_compositions": lib.get("dasam_compositions", [])})
+        "banis": [{"id": s["id"], "g": s["g"], "r": s["r"], "h": s["h"], "e": names_en.get(str(s["id"]))} for s in bani_summ],
+        "raags": raags, "dasam_compositions": lib.get("dasam_compositions", []),
+        "translators": lib.get("translators", {})})
     version = {"data_version": fetch_info["fetched_at"][:10], "fetched_at": fetch_info["fetched_at"],
                "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                "lines": counts, "banis": len(bani_list), "bani_only_lines": len(bani_only)}
