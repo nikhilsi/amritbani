@@ -45,7 +45,7 @@ struct SearchView: View {
             Section {
                 ForEach(hits, id: \.self) { id in
                     NavigationLink(value: Route.line(id)) {
-                        SearchResultRow(lineId: id, dataService: dataService, settings: settings, theme: theme)
+                        LineRow(lineId: id, dataService: dataService, settings: settings, theme: theme)
                     }
                 }
             }
@@ -79,8 +79,8 @@ struct SearchView: View {
     }
 }
 
-/// One search result: the line in Gurmukhi, its Roman letters, and where it is.
-private struct SearchResultRow: View {
+/// A line in a list (search results, favorites): the line in Gurmukhi, its Roman letters, and where it is.
+struct LineRow: View {
     let lineId: Int
     let dataService: DataService
     let settings: AppSettings

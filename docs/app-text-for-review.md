@@ -62,6 +62,16 @@ A choice for Nikhil: these downloads are Wi-Fi only (a book is 1.6 GB). Playing 
 | A result | *the line in Gurmukhi* · *its Roman letters* · Ang *1* (or Dasam Granth, page *45*) |
 | Nothing found | No lines found |
 
+## Favorites and sharing (step 9, built)
+
+| Where | Text |
+|---|---|
+| Touch and hold a line, in any reader | Play from this line · Add to Favorites (or Remove from Favorites) · Share |
+| Home row | Favorites · *the count* |
+| Favorites, empty | No favorites yet · Touch and hold any line, then Add to Favorites. |
+| The share card | *Sri Guru Granth Sahib Ji, Ang 81* (or *Japji Sahib, Ang 2*) · *the line* · *its Roman letters, when they're on* · *the translation, with its translator* · AmritBani |
+| The shared text, under the card | *the line* · *Roman letters* · "*translation*" (*translator*) · *place* · Shared from AmritBani |
+
 ## Help entries (not built yet)
 
 - **Reading options.** The Aa button in any reader holds the letters, the translation and translator, word meanings and text size. The same choices are in Settings.
@@ -72,5 +82,6 @@ A choice for Nikhil: these downloads are Wi-Fi only (a book is 1.6 GB). Playing 
 - **Voices.** Tap the reciter's name to choose another voice, where there is one. AmritBani remembers your choice for each bani.
 - **Continue.** AmritBani remembers where you stopped in each bani and set. The home screen offers the last one.
 - **Offline.** A recording stays on your phone after it first plays, so it works without the internet after that.
+- **Favorites and sharing.** Touch and hold any line to keep it in Favorites, on the home screen, or to share it as a card with its translation.
 - **Search.** The magnifying glass on the home screen searches every line of both books, without the internet: by the first letter of each word (in Gurmukhi or Roman letters), by words in Roman letters, or by English words.
 - **The whole books.** Play all on Sri Guru Granth Sahib Ji or the Dasam Granth plays the book from the top; Continue picks up where you stopped, ang by ang. On any ang, Play plays from there, and the page turns with the recitation. Prof Satnam Singh Sethi is a second voice for Sri Guru Granth Sahib Ji.

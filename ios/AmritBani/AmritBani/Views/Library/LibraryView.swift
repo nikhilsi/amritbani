@@ -105,6 +105,13 @@ struct LibraryView: View {
             .listRowBackground(theme.cardBackgroundColor)
 
             Section {
+                NavigationLink(value: Route.favorites) {
+                    labelRow(title: "Favorites", detail: settings.favoriteLines.isEmpty ? "" : "\(settings.favoriteLines.count)")
+                }
+            }
+            .listRowBackground(theme.cardBackgroundColor)
+
+            Section {
                 NavigationLink(value: Route.raags) {
                     labelRow(title: "Browse by raag", detail: "1430 angs")
                 }

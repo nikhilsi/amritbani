@@ -172,3 +172,22 @@ extension ReaderLogic {
         return String(out)
     }
 }
+
+extension ReaderLogic {
+    /// A space that lets a line break, except before a danda (। or ॥, often with a verse number), which
+    /// never starts a line in printed Gurbani: there the space is followed by a word joiner (U+2060), which
+    /// allows no break beside it and keeps the full space (a no-break space draws narrow in Sant Lipi).
+    static func space(before word: String) -> String {
+        guard let first = word.unicodeScalars.first else { return " " }
+        return first.value == 0x0964 || first.value == 0x0965 ? " \u{2060}" : " "
+    }
+
+    /// The whole line joined that way, for places that draw it as one string.
+    static func keepingDandasAttached(_ s: String) -> String {
+        let words = s.split(separator: " ", omittingEmptySubsequences: false).map(String.init)
+        guard words.count > 1 else { return s }
+        var out = words[0]
+        for w in words.dropFirst() { out += space(before: w) + w }
+        return out
+    }
+}

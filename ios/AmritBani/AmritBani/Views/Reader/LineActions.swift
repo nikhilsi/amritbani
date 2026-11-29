@@ -1,0 +1,126 @@
+import SwiftUI
+
+/// What touch-and-hold on a line offers, in both readers (spec 3.8): play from it, keep it in Favorites,
+/// share it as a card. A tap still plays.
+struct LineMenu: ViewModifier {
+    let line: Line
+    /// Where the line is, for the card: "Sri Guru Granth Sahib Ji, Ang 1", or a bani's name.
+    let place: String
+    let library: LibraryData
+    let settings: AppSettings
+    let theme: AppTheme
+    /// Nil where there's no recording to play.
+    let onPlay: (() -> Void)?
+    @Binding var sharing: ShareItem?
+
+    func body(content: Content) -> some View {
+        content.contextMenu {
+            if let onPlay {
+                Button { onPlay() } label: { Label("Play from this line", systemImage: "play") }
+            }
+            Button {
+                settings.toggleFavorite(line.id)
+            } label: {
+                settings.isFavorite(line.id)
+                    ? Label("Remove from Favorites", systemImage: "heart.slash")
+                    : Label("Add to Favorites", systemImage: "heart")
+            }
+            Button {
+                sharing = ShareItem.make(line: line, place: place, library: library, settings: settings, theme: theme)
+            } label: {
+                Label("Share", systemImage: "square.and.arrow.up")
+            }
+        }
+    }
+}
+
+/// A line to share: the card as an image, and the same words as text.
+struct ShareItem: Identifiable {
+    let id = UUID()
+    let image: UIImage?
+    let text: String
+
+    @MainActor
+    static func make(line: Line, place: String, library: LibraryData, settings: AppSettings, theme: AppTheme) -> ShareItem {
+        let language = settings.translationLanguage
+        let translation = language.isEmpty ? nil : ReaderLogic.translation(
+            in: line, language: language, preferred: settings.preferredTranslators[language],
+            order: library.translatorOptions(language).map(\.key))
+        let translator = translation.flatMap { t in library.translatorOptions(language).first { $0.key == t.key }?.name }
+        let card = ShareCardView(line: line, place: place, translation: translation?.text, translator: translator,
+                                 showRoman: settings.showRoman, theme: theme)
+        let renderer = ImageRenderer(content: card)
+        renderer.scale = 3
+        var text = ReaderLogic.displayGurmukhi(line.g)
+        if settings.showRoman, !line.r.isEmpty { text += "\n" + line.r }
+        if let translation { text += "\n\"\(translation.text)\"" + (translator.map { " (\($0))" } ?? "") }
+        text += "\n\(place)\n\nShared from AmritBani"
+        return ShareItem(image: renderer.uiImage, text: text)
+    }
+}
+
+/// The card: the line in Gurmukhi, its Roman letters and translation, where it is, and the app's name,
+/// in the reader's theme (spec 3.8; GitaVani's card rebuilt for a Gurbani line).
+struct ShareCardView: View {
+    let line: Line
+    let place: String
+    let translation: String?
+    let translator: String?
+    let showRoman: Bool
+    let theme: AppTheme
+
+    var body: some View {
+        VStack(spacing: 18) {
+            Text(place)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(theme.accentColor)
+            Text(ReaderLogic.keepingDandasAttached(ReaderLogic.displayGurmukhi(line.g)))
+                .font(GurmukhiFont.font(size: 24))
+                .multilineTextAlignment(.center)
+                .foregroundStyle(theme.primaryTextColor)
+                .lineSpacing(6)
+            if showRoman, !line.r.isEmpty {
+                Text(line.r)
+                    .font(.system(size: 14))
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(theme.secondaryTextColor)
+            }
+            if let translation {
+                Rectangle()
+                    .fill(theme.accentColor.opacity(0.3))
+                    .frame(width: 60, height: 1)
+                Text(translation)
+                    .font(.system(size: 15))
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(theme.primaryTextColor)
+                    .lineSpacing(4)
+                if let translator {
+                    Text(translator)
+                        .font(.system(size: 11))
+                        .foregroundStyle(theme.secondaryTextColor)
+                }
+            }
+            Text("AmritBani")
+                .font(.system(size: 11, weight: .medium))
+                .foregroundStyle(theme.accentColor.opacity(0.7))
+                .padding(.top, 6)
+        }
+        .padding(32)
+        .frame(width: 480)
+        .background(theme.backgroundColor)
+    }
+}
+
+/// The system share sheet.
+struct ShareSheet: UIViewControllerRepresentable {
+    let item: ShareItem
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        var items: [Any] = []
+        if let image = item.image { items.append(image) }
+        items.append(item.text)
+        return UIActivityViewController(activityItems: items, applicationActivities: nil)
+    }
+
+    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
+}

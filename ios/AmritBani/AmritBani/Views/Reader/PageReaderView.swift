@@ -21,6 +21,7 @@ struct PageReaderView: View {
     @AppStorage("followAlong") private var follow = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var awakeHolder = UUID()
+    @State private var sharing: ShareItem?
 
     init(source: String, start: Int, library: LibraryData, dataService: DataService, theme: AppTheme,
          settings: AppSettings, playback: PlaybackService, focusLine: Int? = nil) {
@@ -99,6 +100,8 @@ struct PageReaderView: View {
                             .id(lineAnchor(item.line.id))
                             .contentShape(Rectangle())
                             .onTapGesture { playFrom(item) }
+                            .modifier(LineMenu(line: item.line, place: "\(bookName), \(title)", library: library, settings: settings,
+                                               theme: theme, onPlay: book == nil ? nil : { playFrom(item) }, sharing: $sharing))
                             .accessibilityActions {
                                 if book != nil {
                                     Button("Play from this line") { playFrom(item) }
@@ -180,6 +183,7 @@ struct PageReaderView: View {
                   let place = dataService.index?.locate(id), place.source == source, place.page != number else { return }
             number = place.page
         }
+        .sheet(item: $sharing) { ShareSheet(item: $0) }
         .onChange(of: keepAwake) { _, awake in ScreenAwake.set(awake, for: awakeHolder) }
         .onAppear { ScreenAwake.set(keepAwake, for: awakeHolder) }
         .onDisappear { ScreenAwake.set(false, for: awakeHolder) }

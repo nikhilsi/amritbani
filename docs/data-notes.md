@@ -54,3 +54,7 @@ Dasam Granth line 75028 (page 11) and line 105805 (page 709) have empty Gurmukhi
 On 116 lines BaniDB writes a bindi (U+0A02) or tippi (U+0A70) before a vowel sign: "ਗੁਣਂੀ", "ਲਿਖਤਂੀ", "ਤੰੂ". That's the typing order of the old ASCII Gurmukhi fonts. Unicode shaping wants the vowel sign first ("ਗੁਣੀਂ"), or the font draws the mark on a dotted circle in the middle of the word (seen on Ang 81). Breakdown: bindi before ੀ 102 times, tippi before ੂ 11, tippi before ੀ 9, and a few others.
 
 The data stays exactly as BaniDB has it. The app swaps the two marks only when drawing (`ReaderLogic.displayGurmukhi`), so the same characters appear in the order the font can draw. Search and timings are untouched. For Nikhil to confirm, since it touches how Gurbani is shown.
+
+## A danda never starts a line (Nov 28)
+
+The reader and the share card keep a danda (। or ॥, often with a verse number) on the same line as the word before it, as printed Gurbani does. The space before it is followed by a word joiner (U+2060), which allows no break beside it. A no-break space would do the same, but it draws narrow in Sant Lipi. This is drawing only: the text, the pause-mark word positions and search are untouched.

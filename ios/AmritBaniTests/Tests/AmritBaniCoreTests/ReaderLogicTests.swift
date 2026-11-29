@@ -140,3 +140,11 @@ final class GurmukhiDisplayTests: XCTestCase {
         XCTAssertEqual(ReaderLogic.displayGurmukhi("japji"), "japji")
     }
 }
+
+final class DandaSpacingTests: XCTestCase {
+    func testADandaStaysWithTheWordBeforeIt() {
+        XCTAssertEqual(ReaderLogic.keepingDandasAttached("ਤਾਰਿਆ ਜੀਉ ॥"), "ਤਾਰਿਆ ਜੀਉ \u{2060}॥")
+        XCTAssertEqual(ReaderLogic.keepingDandasAttached("ਸਚੁ ॥੧॥"), "ਸਚੁ \u{2060}॥੧॥")
+        XCTAssertEqual(ReaderLogic.space(before: "ਨਾਨਕ"), " ")
+    }
+}

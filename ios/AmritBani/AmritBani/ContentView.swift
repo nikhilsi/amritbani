@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Where a tap in the app leads.
 enum Route: Hashable {
-    case settings, help, about, characterCheck, downloads, search
+    case settings, help, about, characterCheck, downloads, search, favorites
     /// A book line: its page, scrolled to it (from search or favorites).
     case line(Int)
     case set(String)
@@ -28,6 +28,9 @@ struct ContentView: View {
     @State private var navigationPath = NavigationPath()
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     @State private var showOnboarding = false
+    #if DEBUG
+    @State private var debugCard: Line?
+    #endif
     @ScaledMetric(relativeTo: .body) private var dynamicTypeBase: CGFloat = 16
 
     var theme: AppTheme { themeManager.currentTheme }
@@ -63,6 +66,15 @@ struct ContentView: View {
         }
         .tint(theme.accentColor)
         .preferredColorScheme(themeManager.isDarkTheme ? .dark : .light)
+        #if DEBUG
+        .sheet(item: $debugCard) { line in
+            // The image a share sends, scaled to fit.
+            if let library = dataService.library,
+               let image = ShareItem.make(line: line, place: "Sri Guru Granth Sahib Ji, Ang 81", library: library, settings: settings, theme: theme).image {
+                Image(uiImage: image).resizable().scaledToFit().padding()
+            }
+        }
+        #endif
         .fullScreenCover(isPresented: $showOnboarding) {
             OnboardingView {
                 hasSeenOnboarding = true
@@ -90,6 +102,13 @@ struct ContentView: View {
             // Screens: character-check, settings, help, about, all-banis, raags, dasam, set:<key>, bani:<id>,
             // raag:<id>, page:<G|D>:<number>.
             let args = ProcessInfo.processInfo.arguments
+            // "-ABFavorites 3241,3240" sets the favorites; "-ABCard 3240" shows that line's share card.
+            if loaded, let f = args.firstIndex(of: "-ABFavorites"), f + 1 < args.count {
+                settings.favoriteLines = args[f + 1].split(separator: ",").compactMap { Int($0) }
+            }
+            if loaded, let c = args.firstIndex(of: "-ABCard"), c + 1 < args.count, let id = Int(args[c + 1]) {
+                debugCard = dataService.line(id: id)
+            }
             guard loaded, let i = args.firstIndex(of: "-ABOpen"), i + 1 < args.count else { return }
             let parts = args[i + 1].split(separator: ":").map(String.init)
             let route: Route? = switch parts.first {
@@ -99,6 +118,7 @@ struct ContentView: View {
             case "about": .about
             case "downloads": .downloads
             case "search": .search
+            case "favorites": .favorites
             case "line" where parts.count == 2: Int(parts[1]).map { .line($0) }
             case "all-banis": .allBanis
             case "raags": .raags
@@ -134,6 +154,8 @@ struct ContentView: View {
             DownloadsView(dataService: dataService, downloads: playback.downloads, theme: theme)
         case .search:
             SearchView(dataService: dataService, settings: settings, theme: theme)
+        case .favorites:
+            FavoritesView(dataService: dataService, settings: settings, theme: theme)
         default:
             if let library = dataService.library {
                 readingDestination(route, library: library)

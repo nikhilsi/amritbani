@@ -71,7 +71,7 @@ struct GurbaniLineView: View {
     /// and they stay distinct where a theme's bar color is its accent.
     private var gurmukhi: AttributedString {
         let g = ReaderLogic.displayGurmukhi(line.g)
-        guard settings.showVisraam, line.v != nil else { return AttributedString(g) }
+        guard settings.showVisraam, line.v != nil else { return AttributedString(ReaderLogic.keepingDandasAttached(g)) }
         let words = ReaderLogic.words(g, visraam: line.v)
         var text = AttributedString()
         for (i, word) in words.enumerated() {
@@ -82,7 +82,7 @@ struct GurbaniLineView: View {
             case nil: break
             }
             text += piece
-            if i < words.count - 1 { text += AttributedString(" ") }
+            if i < words.count - 1 { text += AttributedString(ReaderLogic.space(before: words[i + 1].text)) }
         }
         return text
     }

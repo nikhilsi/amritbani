@@ -24,6 +24,7 @@ struct BaniReaderView: View {
     @State private var showLengthPicker = false
     @AppStorage("hasSeenLengthNote") private var hasSeenLengthNote = false
     @State private var awakeHolder = UUID()
+    @State private var sharing: ShareItem?
 
     private var summary: BaniSummary? { dataService.baniSummary(id: baniId) }
     private var name: String { summary?.englishName ?? "Bani" }
@@ -76,6 +77,8 @@ struct BaniReaderView: View {
                         .id(item.id)
                         .contentShape(Rectangle())
                         .onTapGesture { playFrom(item) }
+                        .modifier(LineMenu(line: item.line, place: sharePlace(item.line), library: library, settings: settings,
+                                           theme: theme, onPlay: recording == nil ? nil : { playFrom(item) }, sharing: $sharing))
                         .accessibilityActions {
                             if recording != nil {
                                 Button("Play from this line") { playFrom(item) }
@@ -140,6 +143,7 @@ struct BaniReaderView: View {
                 playback.stop()     // keeps the place; the lock screen can't resume the old length
             }
         }
+        .sheet(item: $sharing) { ShareSheet(item: $0) }
         .onChange(of: keepAwake) { _, awake in ScreenAwake.set(awake, for: awakeHolder) }
         .onAppear { ScreenAwake.set(keepAwake, for: awakeHolder) }
         .onDisappear { ScreenAwake.set(false, for: awakeHolder) }
@@ -229,6 +233,12 @@ struct BaniReaderView: View {
         }
         playback.load(track: recording, baseURL: audio.baseUrl, timing: timing, baniId: baniId, title: name,
                       startAt: startAt, autoplay: true)
+    }
+
+    /// The share card's place: the bani, and the ang or page when the line is in a book.
+    private func sharePlace(_ line: Line) -> String {
+        guard let p = dataService.index?.locate(line.id) else { return name }
+        return p.source == "G" ? "\(name), Ang \(p.page)" : "\(name), Dasam Granth page \(p.page)"
     }
 
     /// Tap-to-play (spec 3.3): from this line, or the next line the recording times.

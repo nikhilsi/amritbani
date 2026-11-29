@@ -49,6 +49,21 @@ class AppSettings {
 
     func voice(forBani id: Int) -> Int? { preferredVoices[String(id)] }
 
+    /// Favorite lines by line ID, the newest first (spec 3.8).
+    var favoriteLines: [Int] {
+        didSet { UserDefaults.standard.set(favoriteLines, forKey: "favoriteLines") }
+    }
+
+    func isFavorite(_ line: Int) -> Bool { favoriteLines.contains(line) }
+
+    func toggleFavorite(_ line: Int) {
+        if let i = favoriteLines.firstIndex(of: line) {
+            favoriteLines.remove(at: i)
+        } else {
+            favoriteLines.insert(line, at: 0)
+        }
+    }
+
     /// Dynamic Type scale factor, set from ContentView's @ScaledMetric. Not saved.
     var dynamicTypeScale: Double = 1.0
 
@@ -72,6 +87,7 @@ class AppSettings {
         showVisraam = defaults.object(forKey: "showVisraam") as? Bool ?? true
         showWordMeanings = defaults.object(forKey: "showWordMeanings") as? Bool ?? false
         preferredVoices = defaults.dictionary(forKey: "preferredVoices") as? [String: Int] ?? [:]
+        favoriteLines = defaults.array(forKey: "favoriteLines") as? [Int] ?? []
         traditionLength = TraditionLength(rawValue: defaults.string(forKey: "traditionLength") ?? "") ?? .sgpc
     }
 }
