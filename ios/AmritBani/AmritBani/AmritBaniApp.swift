@@ -5,11 +5,15 @@ struct AmritBaniApp: App {
     @State private var dataService = DataService()
     @State private var themeManager = ThemeManager()
     @State private var settings = AppSettings()
-    @State private var playback = PlaybackService()
+    @State private var downloads: DownloadStore
+    @State private var playback: PlaybackService
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
         GurmukhiFont.register()
+        let store = DownloadStore()
+        _downloads = State(initialValue: store)
+        _playback = State(initialValue: PlaybackService(downloads: store))
     }
 
     var body: some Scene {

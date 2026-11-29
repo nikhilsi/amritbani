@@ -73,3 +73,42 @@ final class PlaybackLogicTests: XCTestCase {
         XCTAssertEqual(PlaybackLogic.resumeTime(place: Place(track: 7, seconds: 5, lineId: nil, row: nil), track: 8, entries: entries), 0)
     }
 }
+
+final class StepAndSetTests: XCTestCase {
+
+    private let entries = [
+        TimingEntry(lineId: 1, start: 8.0, end: 17.7, passed: true, row: 0),
+        TimingEntry(lineId: 2, start: 17.7, end: 18.6, passed: true, row: 1),
+        TimingEntry(lineId: 3, start: 18.6, end: 21.3, passed: false, row: 2),
+        TimingEntry(lineId: 4, start: 21.3, end: 25.0, passed: true, row: 3),
+    ]
+
+    func testNextGoesToTheNextLitLine() {
+        XCTAssertEqual(PlaybackLogic.nextLineStart(after: 3.0, in: entries), 8.0, "before the first line, Next is the first")
+        XCTAssertEqual(PlaybackLogic.nextLineStart(after: 17.8, in: entries), 21.3, "a failed line is skipped")
+        XCTAssertNil(PlaybackLogic.nextLineStart(after: 22.0, in: entries), "the last line: a set steps to its next bani")
+    }
+
+    func testPreviousRestartsTheLineOrGoesBackOne() {
+        XCTAssertEqual(PlaybackLogic.previousLineStart(before: 13.0, in: entries), 8.0, "well into a line: back to its start")
+        XCTAssertEqual(PlaybackLogic.previousLineStart(before: 22.0, in: entries), 17.7, "just after a start: the lit line before")
+        XCTAssertNil(PlaybackLogic.previousLineStart(before: 8.5, in: entries), "the first line: a set steps back a bani")
+        XCTAssertNil(PlaybackLogic.previousLineStart(before: 3.0, in: entries))
+    }
+
+    private func track(_ id: Int, bani: Int, voice: Int, lengths: [String]) throws -> AudioTrack {
+        let lengthsJSON = "[" + lengths.map { "\"\($0)\"" }.joined(separator: ",") + "]"
+        let json = #"{"track":\#(id),"bani":\#(bani),"voice":"V","voice_id":\#(voice),"lengths":\#(lengthsJSON),"file":"daily/\#(id).m4a","duration":1,"bytes":1,"source":"Khalis Foundation","pass_rate":1.0}"#
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+        return try decoder.decode(AudioTrack.self, from: Data(json.utf8))
+    }
+
+    func testASetPlaysEachBaniInOrderWithItsVoice() throws {
+        let tracks = [try track(4002, bani: 2, voice: 10, lengths: ["sgpc"]), try track(1002, bani: 2, voice: 4, lengths: ["sgpc"]),
+                      try track(4004, bani: 4, voice: 10, lengths: ["sgpc"]), try track(4009, bani: 9, voice: 10, lengths: ["sgpc"])]
+        let list = PlaybackLogic.playlist(banis: [2, 4, 9, 36], length: "sgpc", voices: [2: 4], in: tracks)
+        XCTAssertEqual(list.map(\.track), [1002, 4004, 4009], "Japji in the chosen voice; Dukh Bhanjani has no recording")
+        XCTAssertEqual(PlaybackLogic.voices(forBani: 2, length: "sgpc", in: tracks).map(\.voiceId), [4, 10])
+    }
+}

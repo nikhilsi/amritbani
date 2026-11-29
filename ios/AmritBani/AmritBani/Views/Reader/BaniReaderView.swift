@@ -11,6 +11,8 @@ struct BaniReaderView: View {
     let theme: AppTheme
     @Bindable var settings: AppSettings
     let playback: PlaybackService
+    /// Opened from a set's player: Play and a tapped line play the set from this bani (spec 3.3).
+    var set: BaniSet? = nil
 
     @State private var items: [ReaderItem] = []
     /// The screen row of each bani row shown, for lighting and scrolling to the recited line.
@@ -26,8 +28,20 @@ struct BaniReaderView: View {
     private var name: String { summary?.englishName ?? "Bani" }
     private var size: CGFloat { CGFloat(settings.scaledFontSize) }
 
-    /// The recording for this bani at the chosen length (spec 3.6), if there is one.
-    private var recording: AudioTrack? { dataService.recording(forBani: baniId, length: settings.traditionLength)?.track }
+    /// The recording for this bani at the chosen length and voice, with the fallback rule (spec 3.6).
+    private var choice: (track: AudioTrack, fellBack: Bool)? {
+        dataService.recording(forBani: baniId, length: settings.traditionLength, preferredVoice: settings.voice(forBani: baniId))
+    }
+    private var recording: AudioTrack? { choice?.track }
+    /// The voices that recite this bani at this length, for the picker.
+    private var voices: [AudioTrack] {
+        dataService.audio.map { PlaybackLogic.voices(forBani: baniId, length: settings.traditionLength.rawValue, in: $0.tracks) } ?? []
+    }
+    /// "Bhai Jarnail Singh at Taksal length" when the chosen voice doesn't recite this length (spec 3.6).
+    private var fallbackNote: String? {
+        guard let choice, choice.fellBack else { return nil }
+        return "\(choice.track.voice) at \(settings.traditionLength.label) length"
+    }
     /// This bani has recordings, just not at the chosen length.
     private var hasRecordingsElsewhere: Bool { recording == nil && (dataService.audio?.tracks.contains { $0.bani == baniId } ?? false) }
     private var isLoaded: Bool { playback.now?.baniId == baniId && playback.now?.track.track == recording?.track }
@@ -105,6 +119,8 @@ struct BaniReaderView: View {
             }
             if let recording {
                 PlayerBar(playback: playback, theme: theme, isLoaded: isLoaded, voice: recording.voice,
+                          voices: voices, onChooseVoice: { settings.preferredVoices[String(baniId)] = $0 },
+                          fallbackNote: fallbackNote,
                           continueLine: isLoaded ? nil : continueLine,
                           onPlay: { start(resume: true) },
                           onStartOver: {
@@ -120,6 +136,18 @@ struct BaniReaderView: View {
                     .padding(.vertical, 12)
                     .background(theme.cardBackgroundColor.ignoresSafeArea(edges: .bottom))
             }
+            }
+        }
+        .onChange(of: recording?.track) { _, _ in
+            // The voice or length changed while this bani was playing: carry on in the new recording from
+            // the same line, or pause when none has that length (spec 3.4, 3.6).
+            guard playback.now?.baniId == baniId, playback.now?.track.track != recording?.track else { return }
+            let wasPlaying = playback.isPlaying
+            playback.saveNow()
+            if recording != nil {
+                if wasPlaying { start(resume: true) }
+            } else {
+                playback.pause()
             }
         }
         .onChange(of: keepAwake) { _, awake in UIApplication.shared.isIdleTimerDisabled = awake }
@@ -148,17 +176,6 @@ struct BaniReaderView: View {
             var rows: [Int: Int] = [:]
             for item in result.items { if let row = item.baniRow { rows[row] = item.id } }
             itemOfRow = rows
-            // The length changed while this bani was playing: carry on at the new length from the same
-            // line, or pause when no recording has it (spec 3.4, 3.6).
-            if playback.now?.baniId == baniId, playback.now?.track.track != recording?.track {
-                let wasPlaying = playback.isPlaying
-                playback.saveNow()
-                if recording != nil {
-                    if wasPlaying { start(resume: true) }
-                } else {
-                    playback.pause()
-                }
-            }
             #if DEBUG
             // Test aid: launch with "-ABPlay <seconds>" to start this bani's recording that far in.
             let args = ProcessInfo.processInfo.arguments
@@ -210,6 +227,15 @@ struct BaniReaderView: View {
             startAt = PlaybackLogic.startTime(fromRow: row, in: timing) ?? 0
         } else if resume, let place = playback.places.place(forBani: baniId) {
             startAt = PlaybackLogic.resumeTime(place: place, track: recording.track, entries: timing)
+        }
+        if let set {
+            // Play the set from this bani: its other banis follow (spec 3.3).
+            let items = dataService.playlist(forSet: set, length: settings.traditionLength, voices: settings.voice(forBani:))
+            if let at = items.firstIndex(where: { $0.baniId == baniId }) {
+                playback.load(items: items, at: at, setKey: set.key, setName: set.name, baseURL: audio.baseUrl,
+                              startAt: startAt, autoplay: true)
+                return
+            }
         }
         playback.load(track: recording, baseURL: audio.baseUrl, timing: timing, baniId: baniId, title: name,
                       startAt: startAt, autoplay: true)

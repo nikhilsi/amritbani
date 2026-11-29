@@ -1,13 +1,19 @@
 import SwiftUI
 
-/// The player at the bottom of a bani (spec 3.3, 3.5): play and pause, 15 seconds back and forward,
-/// the position, the speed, the voice, and the Follow switch that keeps the lit line in view.
+/// The player at the bottom of a bani (spec 3.3, 3.5, 3.6): play and pause, the previous and next line
+/// (and bani, in a set), the position, the speed, the voice with a picker when there's more than one,
+/// and the Follow switch that keeps the lit line in view. The lock screen keeps 15-second skips.
 struct PlayerBar: View {
     @Bindable var playback: PlaybackService
     let theme: AppTheme
     /// This bani's recording is the one loaded in the player.
     let isLoaded: Bool
     let voice: String
+    /// The voices that recite this bani at this length, for the picker.
+    let voices: [AudioTrack]
+    let onChooseVoice: (Int) -> Void
+    /// Says which voice is playing when the chosen one doesn't recite this length (spec 3.6).
+    let fallbackNote: String?
     /// The saved line's Roman letters, shown before playback starts when there's a place to continue from.
     let continueLine: String?
     let onPlay: () -> Void
@@ -41,11 +47,11 @@ struct PlayerBar: View {
             HStack {
                 speedMenu
                 Spacer(minLength: 8)
-                Button { playback.skip(-15) } label: {
-                    Image(systemName: "gobackward.15").font(.title2)
+                Button { playback.previousLine() } label: {
+                    Image(systemName: "backward.end.fill").font(.title2)
                 }
                 .disabled(!isLoaded)
-                .accessibilityLabel("Back 15 seconds")
+                .accessibilityLabel("Previous line")
                 Button {
                     isLoaded ? playback.toggle() : onPlay()
                 } label: {
@@ -59,11 +65,11 @@ struct PlayerBar: View {
                 }
                 .padding(.horizontal, 18)
                 .accessibilityLabel(isLoaded && playback.isPlaying ? "Pause" : "Play")
-                Button { playback.skip(15) } label: {
-                    Image(systemName: "goforward.15").font(.title2)
+                Button { playback.nextLine() } label: {
+                    Image(systemName: "forward.end.fill").font(.title2)
                 }
                 .disabled(!isLoaded)
-                .accessibilityLabel("Forward 15 seconds")
+                .accessibilityLabel("Next line")
                 Spacer(minLength: 8)
                 Button { follow.toggle() } label: {
                     if typeSize.isAccessibilitySize {
@@ -77,15 +83,51 @@ struct PlayerBar: View {
                 .accessibilityValue(follow ? "On" : "Off")
             }
             .foregroundStyle(theme.accentColor)
-            Text(voice)
-                .font(.caption)
-                .foregroundStyle(theme.secondaryTextColor)
+            voiceLine
+            if let fallbackNote {
+                Text(fallbackNote)
+                    .font(.caption2)
+                    .foregroundStyle(theme.secondaryTextColor)
+                    .multilineTextAlignment(.center)
+            }
         }
         .padding(.horizontal, 16)
         .padding(.top, 10)
         .padding(.bottom, 6)
         .frame(maxWidth: .infinity)
         .background(theme.cardBackgroundColor.ignoresSafeArea(edges: .bottom))
+    }
+
+    /// The voice, with a menu to change it when the bani has more than one at this length, and the set's
+    /// name and place when a set is playing.
+    @ViewBuilder
+    private var voiceLine: some View {
+        HStack(spacing: 6) {
+            if isLoaded, let set = playback.setName {
+                Text("\(set) · \(playback.index + 1) of \(playback.items.count)")
+                Text("·")
+            }
+            if voices.count > 1 {
+                Menu {
+                    Picker("Voice", selection: Binding(get: { voices.first { $0.voice == voice }?.voiceId ?? 0 },
+                                                       set: { onChooseVoice($0) })) {
+                        ForEach(voices) { Text($0.voice).tag($0.voiceId) }
+                    }
+                } label: {
+                    HStack(spacing: 3) {
+                        Text(voice)
+                        Image(systemName: "chevron.up.chevron.down").font(.caption2)
+                    }
+                }
+                .accessibilityLabel("Voice")
+                .accessibilityValue(voice)
+            } else {
+                Text(voice)
+            }
+        }
+        .font(.caption)
+        .foregroundStyle(theme.secondaryTextColor)
+        .lineLimit(1)
     }
 
     private var position: some View {

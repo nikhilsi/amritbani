@@ -4,6 +4,8 @@ import SwiftUI
 enum Route: Hashable {
     case settings, help, about, characterCheck
     case set(String)
+    /// A set's player, opened on one of its banis (or on the one playing, or its saved place).
+    case setPlayer(String, Int?)
     case bani(Int)
     case allBanis
     case raags
@@ -91,6 +93,7 @@ struct ContentView: View {
             case "raags": .raags
             case "dasam": .dasam
             case "set" where parts.count == 2: .set(parts[1])
+            case "set-player" where parts.count == 2: .setPlayer(parts[1], nil)
             case "bani" where parts.count == 2: Int(parts[1]).map { .bani($0) }
             case "raag" where parts.count == 2: Int(parts[1]).map { .raag($0) }
             case "page" where parts.count == 3: Int(parts[2]).map { .page(parts[1], $0) }
@@ -128,7 +131,12 @@ struct ContentView: View {
         switch route {
         case .set(let key):
             if let set = library.sets.first(where: { $0.key == key }) {
-                SetView(set: set, dataService: dataService, theme: theme)
+                SetView(set: set, dataService: dataService, theme: theme, settings: settings, playback: playback, navigate: navigate)
+            }
+        case .setPlayer(let key, let bani):
+            if let set = library.sets.first(where: { $0.key == key }) {
+                SetPlayerView(set: set, startBani: bani, library: library, dataService: dataService, theme: theme,
+                              settings: settings, playback: playback)
             }
         case .bani(let id):
             BaniReaderView(baniId: id, library: library, dataService: dataService, theme: theme, settings: settings, playback: playback)

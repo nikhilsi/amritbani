@@ -47,7 +47,38 @@ nonisolated enum PlaybackLogic {
         return best?.start
     }
 
+    // MARK: Previous and Next (spec 3.3)
+
+    /// Where Next goes: the start of the next lit row after the one playing at `time`. Nil at the last
+    /// line, so a set can step to its next bani.
+    static func nextLineStart(after time: Double, in entries: [TimingEntry]) -> Double? {
+        let current = entryIndex(at: time, in: entries) ?? -1
+        return entries.indices.first { $0 > current && entries[$0].passed && entries[$0].start > time }.map { entries[$0].start }
+    }
+
+    /// Where Previous goes: the start of the line playing, when more than `grace` seconds have gone by
+    /// (the way a music player restarts a song), else the start of the lit line before it. Nil before the
+    /// first line, so a set can step to its previous bani.
+    static func previousLineStart(before time: Double, in entries: [TimingEntry], grace: Double = 2) -> Double? {
+        guard let current = entryIndex(at: time, in: entries) else { return nil }
+        if entries[current].passed, time - entries[current].start > grace { return entries[current].start }
+        return entries.indices.last { $0 < current && entries[$0].passed }.map { entries[$0].start }
+    }
+
+    // MARK: Sets (spec 3.3)
+
+    /// A set's playlist: each bani's recording at the length, in the set's order, with each bani's chosen
+    /// voice (`voices`, by bani) and the fallback rule. Banis with no recording at that length are left out.
+    static func playlist(banis: [Int], length: String, voices: [Int: Int], in tracks: [AudioTrack]) -> [AudioTrack] {
+        banis.compactMap { track(forBani: $0, length: length, preferredVoice: voices[$0], in: tracks)?.track }
+    }
+
     // MARK: Choosing a recording (spec 3.6)
+
+    /// The voices that recite a bani at a length, in order, for the voice picker.
+    static func voices(forBani bani: Int, length: String, in tracks: [AudioTrack]) -> [AudioTrack] {
+        tracks.filter { $0.bani == bani && $0.lengths.contains(length) }.sorted { $0.voiceId < $1.voiceId }
+    }
 
     /// The recording to play for a bani at a length: the chosen voice when it recites that length, else
     /// the default voice, else the first voice that does. `fellBack` says the chosen voice didn't have it,

@@ -42,6 +42,13 @@ class AppSettings {
         didSet { UserDefaults.standard.set(traditionLength.rawValue, forKey: "traditionLength") }
     }
 
+    /// The voice chosen for each bani, by Khalis artist ID (spec 3.6). Keyed by bani ID as text.
+    var preferredVoices: [String: Int] {
+        didSet { UserDefaults.standard.set(preferredVoices, forKey: "preferredVoices") }
+    }
+
+    func voice(forBani id: Int) -> Int? { preferredVoices[String(id)] }
+
     /// Dynamic Type scale factor, set from ContentView's @ScaledMetric. Not saved.
     var dynamicTypeScale: Double = 1.0
 
@@ -64,6 +71,7 @@ class AppSettings {
         preferredTranslators = defaults.dictionary(forKey: "preferredTranslators") as? [String: String] ?? [:]
         showVisraam = defaults.object(forKey: "showVisraam") as? Bool ?? true
         showWordMeanings = defaults.object(forKey: "showWordMeanings") as? Bool ?? false
+        preferredVoices = defaults.dictionary(forKey: "preferredVoices") as? [String: Int] ?? [:]
         traditionLength = TraditionLength(rawValue: defaults.string(forKey: "traditionLength") ?? "") ?? .sgpc
     }
 }

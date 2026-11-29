@@ -25,13 +25,13 @@ struct LibraryView: View {
 
             if let id = playback.lastBani, let summary = dataService.baniSummary(id: id) {
                 Section {
-                    NavigationLink(value: Route.bani(id)) {
+                    NavigationLink(value: continueRoute(bani: id)) {
                         HStack(spacing: 12) {
                             Image(systemName: playback.isPlaying && playback.now?.baniId == id ? "speaker.wave.2.fill" : "play.circle")
                                 .font(.title2)
                                 .foregroundStyle(theme.accentColor)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Continue")
+                                Text(continueSetName.map { "Continue \($0)" } ?? "Continue")
                                     .font(.caption.weight(.semibold))
                                     .foregroundStyle(theme.accentColor)
                                 Text(summary.englishName)
@@ -121,6 +121,17 @@ struct LibraryView: View {
                 .accessibilityLabel("Settings")
             }
         }
+    }
+
+    /// The set the last thing played belonged to, by name, for the Continue row.
+    private var continueSetName: String? {
+        playback.lastSet.flatMap { key in library.sets.first { $0.key == key }?.name }
+    }
+
+    /// Continue opens the set's player when the last thing played was in a set, else the bani.
+    private func continueRoute(bani: Int) -> Route {
+        if let key = playback.lastSet { return .setPlayer(key, nil) }
+        return .bani(bani)
     }
 
     private var header: some View {

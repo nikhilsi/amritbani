@@ -124,6 +124,17 @@ class DataService {
         return page(source: place.source, number: place.page)?.lines.first { $0.id == id }
     }
 
+    /// A set's playlist at a length, with each bani's chosen voice (spec 3.3, 3.6).
+    func playlist(forSet set: BaniSet, length: TraditionLength, voices: (Int) -> Int?) -> [PlaybackService.Item] {
+        guard let audio else { return [] }
+        let tracks = PlaybackLogic.playlist(banis: set.banis, length: length.rawValue,
+                                            voices: Dictionary(uniqueKeysWithValues: set.banis.compactMap { b in voices(b).map { (b, $0) } }),
+                                            in: audio.tracks)
+        return tracks.map { t in
+            PlaybackService.Item(track: t, baniId: t.bani, title: baniSummary(id: t.bani)?.englishName ?? "Bani", entries: timing(track: t.track))
+        }
+    }
+
     func baniSummary(id: Int) -> BaniSummary? {
         library?.banis.first { $0.id == id }
     }

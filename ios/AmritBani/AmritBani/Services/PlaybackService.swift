@@ -1,7 +1,9 @@
 import AVFoundation
 import MediaPlayer
 
-/// Plays one recording at a time with its line timings (spec 3.3, 3.5, 5). The lit row follows the
+/// Plays a bani's recording, or a set's recordings back to back, with their line timings (spec 3.3,
+/// 3.5, 5). The playlist lives here in plain Swift; the AVQueuePlayer holds only the recording playing
+/// and the next one, so the next bani in a set is buffered before this one ends. The lit row follows the
 /// audio clock. The lock screen, Control Center and headphones can play, pause, skip 15 seconds and
 /// scrub. The voice keeps its pitch at every speed, and the speed holds through a pause. The place is
 /// saved every few seconds, on pause, on an interruption and when the app goes to the background
@@ -15,8 +17,27 @@ final class PlaybackService {
         let title: String
     }
 
-    private(set) var now: NowPlaying?
-    private(set) var entries: [TimingEntry] = []
+    /// One recording in the playlist, with its timings.
+    struct Item: Equatable {
+        let track: AudioTrack
+        let baniId: Int
+        let title: String
+        let entries: [TimingEntry]
+    }
+
+    /// The playlist: one item for a bani, one per bani for a set.
+    private(set) var items: [Item] = []
+    private(set) var index = 0
+    /// The set playing, by key, when a set is playing.
+    private(set) var setKey: String?
+    private(set) var setName: String?
+
+    var now: NowPlaying? {
+        items.indices.contains(index) ? NowPlaying(track: items[index].track, baniId: items[index].baniId, title: items[index].title) : nil
+    }
+    var entries: [TimingEntry] { items.indices.contains(index) ? items[index].entries : [] }
+    var hasNextBani: Bool { setKey != nil && index + 1 < items.count }
+    var hasPreviousBani: Bool { setKey != nil && index > 0 }
     private(set) var isPlaying = false
     /// The stream is buffering.
     private(set) var isWaiting = false {
@@ -30,6 +51,8 @@ final class PlaybackService {
     private(set) var problem: String?
     /// The bani played most recently, for the home screen's Continue (spec 3.4).
     private(set) var lastBani: Int?
+    /// The set played most recently, when the last thing played was part of a set.
+    private(set) var lastSet: String?
 
     var speed: Float {
         didSet {
@@ -41,8 +64,11 @@ final class PlaybackService {
     }
 
     let places = PlaceStore()
+    let downloads: DownloadStore
 
-    private let player = AVPlayer()
+    private let player = AVQueuePlayer()
+    private var currentItem: AVPlayerItem?
+    private var queuedItem: AVPlayerItem?
     private var baseURL = ""
     private var currentEntry: Int?
     /// The recording reached its end. Its place was cleared, and nothing is saved until it plays again.
@@ -54,12 +80,14 @@ final class PlaybackService {
     private var itemObservers: [NSObjectProtocol] = []
     private var lastSaved = Date.distantPast
 
-    init() {
+    init(downloads: DownloadStore) {
+        self.downloads = downloads
         let saved = UserDefaults.standard.float(forKey: "playbackSpeed")
         speed = PlaybackLogic.speeds.contains(saved) ? saved : 1
         player.defaultRate = speed
         player.automaticallyWaitsToMinimizeStalling = true
         lastBani = places.lastBani
+        lastSet = places.lastSet
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
         observePlayer()
         observeSession()
@@ -68,33 +96,46 @@ final class PlaybackService {
 
     // MARK: Loading and controls
 
-    /// Load a recording, start at `startAt` seconds, and play when asked.
+    /// Load one bani's recording, start at `startAt` seconds, and play when asked.
     func load(track: AudioTrack, baseURL: String, timing: [TimingEntry], baniId: Int, title: String,
+              startAt: Double, autoplay: Bool) {
+        load(items: [Item(track: track, baniId: baniId, title: title, entries: timing)], at: 0,
+             setKey: nil, setName: nil, baseURL: baseURL, startAt: startAt, autoplay: autoplay)
+    }
+
+    /// Load a playlist (a set, spec 3.3) at one of its items. Starting a set downloads the whole set (spec 4.3).
+    func load(items newItems: [Item], at start: Int, setKey key: String?, setName name: String?, baseURL: String,
               startAt: Double, autoplay: Bool) {
         saveNow()
         self.baseURL = baseURL
-        now = NowPlaying(track: track, baniId: baniId, title: title)
-        entries = timing
-        duration = track.duration ?? 0
+        items = newItems
+        index = min(max(0, start), max(0, newItems.count - 1))
+        setKey = key
+        setName = name
         finished = false
-        guard makeItem(at: startAt) else { return }
+        guard !items.isEmpty, makeItems(at: startAt) else { return }
+        if key != nil { items.forEach { downloads.download($0.track, baseURL: baseURL) } }
+        updateRemoteCommands()
         updateNowPlaying()
         if autoplay { play() }
     }
 
-    /// A fresh player item at `seconds`. Also how a failed stream is retried: a failed AVPlayerItem
-    /// can't play again.
+    /// Fresh player items for the current recording (at `seconds`) and the next one. Also how a failed
+    /// stream is retried: a failed AVPlayerItem can't play again.
     @discardableResult
-    private func makeItem(at seconds: Double) -> Bool {
-        guard let now, let url = now.track.url(base: baseURL) else {
+    private func makeItems(at seconds: Double) -> Bool {
+        guard let item = playerItem(for: items[index]) else {
             problem = "This recording's address is missing."
             return false
         }
         problem = nil
-        let item = AVPlayerItem(url: url)
-        item.audioTimePitchAlgorithm = .timeDomain      // natural pitch at 0.25x to 2x (spec 3.5)
-        player.replaceCurrentItem(with: item)
+        player.removeAllItems()
+        player.insert(item, after: nil)
+        currentItem = item
+        queuedItem = nil
         observeItem(item)
+        enqueueNext()
+        duration = items[index].track.duration ?? 0
         setTime(max(0, seconds))
         if time > 0 {
             player.seek(to: CMTime(seconds: time, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
@@ -102,10 +143,44 @@ final class PlaybackService {
         return true
     }
 
+    /// The downloaded file when there is one, else the stream from R2, which also starts a download.
+    private func playerItem(for item: Item) -> AVPlayerItem? {
+        let url: URL
+        if let local = downloads.localURL(for: item.track) {
+            url = local
+        } else if let remote = item.track.url(base: baseURL) {
+            url = remote
+            downloads.download(item.track, baseURL: baseURL)
+        } else {
+            return nil
+        }
+        let playerItem = AVPlayerItem(url: url)
+        playerItem.audioTimePitchAlgorithm = .timeDomain      // natural pitch at 0.25x to 2x (spec 3.5)
+        return playerItem
+    }
+
+    private func enqueueNext() {
+        guard index + 1 < items.count, let next = playerItem(for: items[index + 1]) else { return }
+        player.insert(next, after: currentItem)
+        queuedItem = next
+    }
+
+    /// Move to another bani in the playlist and start it from the top.
+    private func jump(to newIndex: Int) {
+        guard items.indices.contains(newIndex), newIndex != index else { return }
+        saveNow()
+        let wasPlaying = isPlaying
+        index = newIndex
+        finished = false
+        guard makeItems(at: 0) else { return }
+        updateNowPlaying()
+        if wasPlaying { play() } else { saveNow() }
+    }
+
     func play() {
         guard now != nil else { return }
-        if problem != nil || player.currentItem?.status == .failed {
-            guard makeItem(at: time) else { return }
+        if problem != nil || player.currentItem?.status == .failed || player.currentItem == nil {
+            guard !items.isEmpty, makeItems(at: time) else { return }
         }
         finished = false
         try? AVAudioSession.sharedInstance().setActive(true)
@@ -130,6 +205,29 @@ final class PlaybackService {
         seek(to: time + seconds)
     }
 
+    /// Next line; at a bani's last line in a set, the next bani (spec 3.3).
+    func nextLine() {
+        if let start = PlaybackLogic.nextLineStart(after: time, in: entries) {
+            seek(to: start)
+        } else if hasNextBani {
+            jump(to: index + 1)
+        }
+    }
+
+    /// Back to the start of this line, or the line before; at a bani's first line in a set, the bani before.
+    func previousLine() {
+        if let start = PlaybackLogic.previousLineStart(before: time, in: entries) {
+            seek(to: start)
+        } else if hasPreviousBani {
+            jump(to: index - 1)
+        } else {
+            seek(to: 0)
+        }
+    }
+
+    func nextBani() { if hasNextBani { jump(to: index + 1) } }
+    func previousBani() { if hasPreviousBani { jump(to: index - 1) } }
+
     func seek(to seconds: Double) {
         let target = max(0, duration > 0 ? min(seconds, duration) : seconds)
         player.seek(to: CMTime(seconds: target, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
@@ -151,9 +249,13 @@ final class PlaybackService {
     func saveNow() {
         guard let now, !finished else { return }
         let entry = currentEntry.map { entries[$0] }
-        places.save(Place(track: now.track.track, seconds: time, lineId: entry?.lineId, row: entry?.row), forBani: now.baniId)
+        let place = Place(track: now.track.track, seconds: time, lineId: entry?.lineId, row: entry?.row)
+        places.save(place, forBani: now.baniId)
+        if let setKey { places.save(SetPlace(index: index, baniId: now.baniId, place: place), forSet: setKey) }
+        places.markLastSet(setKey)
         lastSaved = Date()
         lastBani = now.baniId
+        lastSet = setKey
     }
 
     private func setTime(_ seconds: Double) {
@@ -192,7 +294,7 @@ final class PlaybackService {
         itemObservers.forEach(NotificationCenter.default.removeObserver)
         itemObservers = [
             NotificationCenter.default.addObserver(forName: AVPlayerItem.didPlayToEndTimeNotification, object: item, queue: .main) { [weak self] _ in
-                MainActor.assumeIsolated { self?.reachedEnd() }
+                MainActor.assumeIsolated { self?.itemEnded() }
             },
             // The connection dropped mid-play.
             NotificationCenter.default.addObserver(forName: AVPlayerItem.failedToPlayToEndTimeNotification, object: item, queue: .main) { [weak self] _ in
@@ -214,11 +316,30 @@ final class PlaybackService {
         if isPlaying, Date().timeIntervalSince(lastSaved) >= 5 { saveNow() }
     }
 
+    /// A recording ended. In a set the queue player is already on the next one: catch up with it.
+    private func itemEnded() {
+        if let now { places.clear(forBani: now.baniId) }    // a finished bani starts from the top next time
+        guard index + 1 < items.count, let next = queuedItem else {
+            reachedEnd()
+            return
+        }
+        index += 1
+        currentItem = next
+        queuedItem = nil
+        observeItem(next)
+        enqueueNext()
+        duration = items[index].track.duration ?? 0
+        setTime(0)
+        saveNow()
+        updateNowPlaying()
+    }
+
     private func reachedEnd() {
         isPlaying = false
         finished = true
-        if let now { places.clear(forBani: now.baniId) }    // a finished bani starts from the top next time
+        if let setKey { places.clear(forSet: setKey) }
         lastBani = places.lastBani
+        lastSet = places.lastSet
         player.seek(to: .zero)
         setTime(0)
         updateNowPlaying()
@@ -273,8 +394,16 @@ final class PlaybackService {
             Task { @MainActor in self?.seek(to: position) }
             return .success
         }
-        c.nextTrackCommand.isEnabled = false
-        c.previousTrackCommand.isEnabled = false
+        // In a set, the lock screen's track buttons step between banis (spec 3.3).
+        c.nextTrackCommand.addTarget { [weak self] _ in Task { @MainActor in self?.nextBani() }; return .success }
+        c.previousTrackCommand.addTarget { [weak self] _ in Task { @MainActor in self?.previousBani() }; return .success }
+        updateRemoteCommands()
+    }
+
+    private func updateRemoteCommands() {
+        let c = MPRemoteCommandCenter.shared()
+        c.nextTrackCommand.isEnabled = setKey != nil
+        c.previousTrackCommand.isEnabled = setKey != nil
     }
 
     /// The lock screen's title, voice, duration, position and rate. Set on every change of state, speed
@@ -288,7 +417,7 @@ final class PlaybackService {
         MPNowPlayingInfoCenter.default().nowPlayingInfo = [
             MPMediaItemPropertyTitle: now.title,
             MPMediaItemPropertyArtist: now.track.voice,
-            MPMediaItemPropertyAlbumTitle: "AmritBani",
+            MPMediaItemPropertyAlbumTitle: setName ?? "AmritBani",
             MPMediaItemPropertyPlaybackDuration: duration,
             MPNowPlayingInfoPropertyElapsedPlaybackTime: time,
             MPNowPlayingInfoPropertyPlaybackRate: isPlaying && !isWaiting ? Double(speed) : 0,
@@ -297,7 +426,14 @@ final class PlaybackService {
     }
 }
 
-/// Saved places, one per bani, plus which bani played last (for the home screen's Continue).
+/// A set's saved place: which of its banis, and the place in it.
+nonisolated struct SetPlace: Codable, Equatable {
+    let index: Int
+    let baniId: Int
+    let place: Place
+}
+
+/// Saved places, one per bani and one per set, plus which bani played last (for the home screen's Continue).
 final class PlaceStore {
     private let defaults = UserDefaults.standard
 
@@ -312,6 +448,28 @@ final class PlaceStore {
 
     func clear(forBani id: Int) {
         defaults.removeObject(forKey: "place.bani.\(id)")
+    }
+
+    func place(forSet key: String) -> SetPlace? {
+        defaults.data(forKey: "place.set.\(key)").flatMap { try? JSONDecoder().decode(SetPlace.self, from: $0) }
+    }
+
+    func save(_ place: SetPlace, forSet key: String) {
+        defaults.set(try? JSONEncoder().encode(place), forKey: "place.set.\(key)")
+    }
+
+    func clear(forSet key: String) {
+        defaults.removeObject(forKey: "place.set.\(key)")
+    }
+
+    func markLastSet(_ key: String?) {
+        defaults.set(key, forKey: "place.lastSet")
+    }
+
+    /// The set played most recently, if the last thing played was in a set and its place is still saved.
+    var lastSet: String? {
+        guard let key = defaults.string(forKey: "place.lastSet") else { return nil }
+        return place(forSet: key) != nil ? key : nil
     }
 
     /// The bani played most recently, if its place is still saved.

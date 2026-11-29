@@ -1,15 +1,57 @@
 import SwiftUI
 
-/// The banis in a set, in order (spec 3.1). Playing the set back to back arrives with the player.
+/// The banis in a set, in order, with Play all (spec 3.1, 3.3). The set remembers its own place (spec 3.4).
 struct SetView: View {
     let set: BaniSet
     let dataService: DataService
     let theme: AppTheme
+    let settings: AppSettings
+    let playback: PlaybackService
+    let navigate: (Route) -> Void
+
+    private var place: SetPlace? { playback.places.place(forSet: set.key) }
+    private var isPlaying: Bool { playback.setKey == set.key && playback.isPlaying }
+    private var playlist: [PlaybackService.Item] {
+        dataService.playlist(forSet: set, length: settings.traditionLength, voices: settings.voice(forBani:))
+    }
 
     var body: some View {
-        List(set.banis, id: \.self) { id in
-            NavigationLink(value: Route.bani(id)) {
-                BaniRow(summary: dataService.baniSummary(id: id), theme: theme)
+        List {
+            if !playlist.isEmpty {
+                Section {
+                    if isPlaying, let now = playback.now {
+                        Button { navigate(.setPlayer(set.key, nil)) } label: {
+                            Label("Playing: \(now.title)", systemImage: "speaker.wave.2.fill")
+                        }
+                    } else if let place, let name = dataService.baniSummary(id: place.baniId)?.englishName {
+                        Button { play(fromPlace: true) } label: {
+                            Label("Continue: \(name)", systemImage: "play.circle.fill")
+                        }
+                        Button { play(fromPlace: false) } label: {
+                            Label("Start over", systemImage: "arrow.counterclockwise")
+                        }
+                    } else {
+                        Button { play(fromPlace: false) } label: {
+                            Label("Play all", systemImage: "play.circle.fill")
+                        }
+                    }
+                }
+                .font(.headline)
+                .foregroundStyle(theme.accentColor)
+                .listRowBackground(theme.cardBackgroundColor)
+            }
+            Section {
+                ForEach(set.banis, id: \.self) { id in
+                    NavigationLink(value: Route.setPlayer(set.key, id)) {
+                        HStack {
+                            BaniRow(summary: dataService.baniSummary(id: id), theme: theme)
+                            Spacer()
+                            if playback.setKey == set.key && playback.now?.baniId == id {
+                                Image(systemName: "speaker.wave.2.fill").foregroundStyle(theme.accentColor)
+                            }
+                        }
+                    }
+                }
             }
             .listRowBackground(theme.cardBackgroundColor)
         }
@@ -17,6 +59,60 @@ struct SetView: View {
         .background(theme.backgroundColor)
         .navigationTitle(set.name)
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    /// Play the whole set, from its saved place or from the top, and open its player.
+    private func play(fromPlace: Bool) {
+        guard let audio = dataService.audio else { return }
+        let items = playlist
+        guard !items.isEmpty else { return }
+        var at = 0, startAt = 0.0
+        if fromPlace, let place, let i = items.firstIndex(where: { $0.baniId == place.baniId }) {
+            at = i
+            startAt = PlaybackLogic.resumeTime(place: place.place, track: items[i].track.track, entries: items[i].entries)
+        } else {
+            playback.places.clear(forSet: set.key)
+        }
+        playback.load(items: items, at: at, setKey: set.key, setName: set.name, baseURL: audio.baseUrl,
+                      startAt: startAt, autoplay: true)
+        navigate(.setPlayer(set.key, nil))
+    }
+}
+
+/// A set's player: the bani playing in the set, with the reader and player bar. When the set moves on to
+/// its next bani, this follows, unless Follow is off for reading ahead (spec 3.3).
+struct SetPlayerView: View {
+    let set: BaniSet
+    let library: LibraryData
+    let dataService: DataService
+    let theme: AppTheme
+    let settings: AppSettings
+    let playback: PlaybackService
+
+    @State private var shown: Int
+    @AppStorage("followAlong") private var follow = true
+
+    init(set: BaniSet, startBani: Int?, library: LibraryData, dataService: DataService, theme: AppTheme,
+         settings: AppSettings, playback: PlaybackService) {
+        self.set = set
+        self.library = library
+        self.dataService = dataService
+        self.theme = theme
+        self.settings = settings
+        self.playback = playback
+        let playingHere = playback.setKey == set.key ? playback.now?.baniId : nil
+        let saved = playback.places.place(forSet: set.key)?.baniId
+        _shown = State(initialValue: startBani ?? playingHere ?? saved ?? set.banis.first ?? 0)
+    }
+
+    var body: some View {
+        BaniReaderView(baniId: shown, library: library, dataService: dataService, theme: theme,
+                       settings: settings, playback: playback, set: set)
+            .id(shown)
+            .onChange(of: playback.now?.baniId) { _, bani in
+                guard follow, playback.setKey == set.key, let bani, set.banis.contains(bani) else { return }
+                shown = bani
+            }
     }
 }
 
