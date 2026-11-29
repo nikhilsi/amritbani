@@ -123,7 +123,7 @@ Nikhil (Nov 28): like GitaVani's several translators and commentaries, AmritBani
 Nikhil's call (Nov 28): Learn is in the first version. The friend liked GitaVani's Learn and may use it to teach his children and others.
 
 - The same idea as GitaVani's Learn (gitavani `docs/chant-coach-spec.md`): hear a line, recite it back, and the phone marks each word with one tip. Then all lines together, then from memory.
-- Listening stays on the device with Apple's recognizer, as in GitaVani. The Learn button shows on devices that support it (iOS 27 or later in GitaVani). The app itself runs on iOS 17. GitaVani already ships that pattern.
+- Listening stays on the device with Apple's recognizer, as in GitaVani. The Learn button shows on devices that support it (iOS 27 or later, as in GitaVani). The app itself runs on iOS 17, the same pattern GitaVani ships (Nikhil confirmed Nov 28). The friend is on the latest iOS, and Nikhil's iPhone 15 Pro runs iOS 27.2.1, so both get Learn.
 - Lines and their audio come from the same text and timings as playback (4.1, 4.4). Learn is offered only on lines whose timing passed the check.
 
 GitaVani's Learn doesn't carry over as it is. Its own spec section, written before its build step, settles these:
