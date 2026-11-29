@@ -1,0 +1,74 @@
+{
+  "id": "amritbani-phone-test-round-1",
+  "title": "AmritBani phone test, round 1",
+  "meta": "The daily banis on your iPhone, in the app called AmritBani (test), installed Nov 29 at 12:10 PM. The first play needs the internet. Do one card at a time, then Copy my answers and paste them to me.",
+  "sections": [
+    {
+      "kind": "cards",
+      "title": "Round 1: Japji Sahib",
+      "items": [
+        {
+          "id": "T1",
+          "title": "Japji Sahib plays and lights up",
+          "short": "Japji plays",
+          "lines": [
+            "Open AmritBani (test). On the home screen, tap All banis, then Japji Sahib, then Play at the bottom.",
+            "You should hear Bhai Rajinderpal Singh. The line he's reciting is highlighted, and the page moves along with it."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T2",
+          "title": "It keeps playing with the phone locked",
+          "short": "Locked phone",
+          "lines": [
+            "While Japji Sahib plays, press the side button to lock the phone.",
+            "The paath keeps playing. The lock screen shows Japji Sahib and Bhai Rajinderpal Singh, with play, pause and 15-second skip buttons.",
+            "Also tell me if you see next and previous track buttons."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened? What buttons did you see?"
+        },
+        {
+          "id": "T3",
+          "title": "Slower and faster",
+          "short": "Speed",
+          "lines": [
+            "Back in the app, tap 1x at the left of the player and choose 0.75x. Then try 0.25x.",
+            "The voice gets slower but keeps its natural pitch, and the highlight stays with the line being recited. Set it back to 1x after."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "How did it sound?"
+        },
+        {
+          "id": "T4",
+          "title": "Siri or a call pauses it",
+          "short": "Siri or a call",
+          "lines": [
+            "While it plays, ask Siri something short, like the time. Or have someone call you.",
+            "The paath pauses while Siri or the call is on. Afterward it usually starts again by itself. If it doesn't, tell me."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T5",
+          "title": "Continue where you stopped",
+          "short": "Continue",
+          "lines": [
+            "Pause partway through. Close the app completely: swipe it away in the app switcher. Open it again.",
+            "The home screen shows Continue with Japji Sahib and the line you stopped at. Tap it, then Play: it picks up from that line."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        }
+      ]
+    },
+    {
+      "kind": "missed",
+      "title": "Anything else you noticed",
+      "prompt": "Looks, words, sounds, anything that felt off."
+    }
+  ]
+}
