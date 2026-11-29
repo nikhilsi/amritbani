@@ -25,7 +25,11 @@ struct PlayerBar: View {
     var timed = true
     @Binding var follow: Bool
 
-    @State private var scrubbing: Double?
+    /// The slider's own value: it follows the clock while you're not touching it. A binding rebuilt with
+    /// the bar ten times a second during play lost the drag, so letting go never moved the audio (phone
+    /// test round 2, the same cause as the voice menu in round 1).
+    @State private var sliderValue: Double = 0
+    @State private var dragging = false
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
@@ -125,15 +129,13 @@ struct PlayerBar: View {
     }
 
     private var position: some View {
-        let shown = scrubbing ?? playback.time
+        let shown = dragging ? sliderValue : playback.time
         return VStack(spacing: 2) {
-            Slider(value: Binding(get: { shown }, set: { scrubbing = $0 }),
+            Slider(value: $sliderValue,
                    in: 0...max(1, playback.duration),
                    onEditingChanged: { editing in
-                       if !editing, let target = scrubbing {
-                           playback.seek(to: target)
-                           scrubbing = nil
-                       }
+                       dragging = editing
+                       if !editing { playback.seek(to: sliderValue) }
                    })
                 .tint(theme.accentColor)
                 .accessibilityLabel("Position")
@@ -154,6 +156,8 @@ struct PlayerBar: View {
             .font(.caption2.monospacedDigit())
             .foregroundStyle(theme.secondaryTextColor)
         }
+        .onAppear { sliderValue = playback.time }
+        .onChange(of: playback.time) { _, t in if !dragging { sliderValue = t } }
     }
 
     private var speedMenu: some View {

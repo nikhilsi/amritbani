@@ -1,0 +1,94 @@
+{
+  "id": "amritbani-phone-test-round-3",
+  "title": "AmritBani phone test, round 3",
+  "meta": "The slider fix, then Sri Guru Granth Sahib Ji as a whole book. New build installed Nov 29 at 1:00 PM. The Dasam Granth comes in a later build. Do one card at a time, then Copy my answers and paste them to me.",
+  "sections": [
+    {
+      "kind": "cards",
+      "title": "Round 3: the slider and the whole book",
+      "items": [
+        {
+          "id": "T11",
+          "title": "The slider moves the audio",
+          "short": "Slider",
+          "lines": [
+            "Play Japji Sahib. While it plays, drag the slider most of the way to the right and let go.",
+            "The audio jumps there, and the highlight jumps to the line being recited there."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T12",
+          "title": "Play from an ang",
+          "short": "Play an ang",
+          "lines": [
+            "Go home. Under Sri Guru Granth Sahib Ji, tap Go to an ang and enter 100. Tap Play at the bottom.",
+            "Master Darshan Singh Ji recites Ang 100. The line he's reciting lights up and the page follows.",
+            "Drag the slider to near the end of the ang: when it reaches Ang 101, the page turns by itself."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T13",
+          "title": "Switch to Prof. Sethi",
+          "short": "Sethi",
+          "lines": [
+            "While it plays, tap the Voice button and pick Prof Satnam Singh Sethi.",
+            "His voice carries on from about the same line."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T14",
+          "title": "Continue in the book",
+          "short": "Book Continue",
+          "lines": [
+            "Pause. Go home.",
+            "The Continue row shows Sri Guru Granth Sahib Ji with the ang and the line where you stopped. Tap it: the ang opens. Tap Play: it picks up from that line."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T15",
+          "title": "How Master Darshan Singh Ji sounds",
+          "short": "Sound",
+          "lines": [
+            "Listen to Master Darshan Singh Ji for a minute or two, on the phone speaker and on headphones if you have them.",
+            "His recordings are kept at a smaller size than the originals (64 kbps, one channel) so a whole book is 1.6 GB, not 6.5. Does it sound clear?"
+          ],
+          "options": ["Sounds clear", "Sounds thin or muddy", "Something else"],
+          "notePrompt": "How does it sound?"
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "title": "A decision",
+      "items": [
+        {
+          "id": "D1",
+          "title": "Keeping a Sehaj Paath's place",
+          "short": "Sehaj Paath place",
+          "lines": [
+            "Today each book keeps one place. Any play in the book moves it: if you're at Ang 500 in a Sehaj Paath and play a shabad on Ang 5 from search, your place moves to Ang 5.",
+            "Option 1: keep it that way. Simple, but easy to lose a Sehaj Paath's place.",
+            "Option 2: ask before moving the place far. Safe, but a question every time you look something up.",
+            "Option 3: keep a separate Sehaj Paath place. Play all and Continue on the book's screen move it; playing a shabad from search, favorites or an ang you browsed to doesn't. The home screen still shows whatever you played last."
+          ],
+          "lean": "Option 3. Search, favorites and the Hukamnama make looking up a shabad easy, and a weeks-long Sehaj Paath shouldn't lose its place because of it.",
+          "options": ["Option 1", "Option 2", "Option 3", "Something else"],
+          "notePrompt": "Any thoughts?"
+        }
+      ]
+    },
+    {
+      "kind": "missed",
+      "title": "Anything else you noticed",
+      "prompt": "Looks, words, sounds, anything that felt off."
+    }
+  ]
+}

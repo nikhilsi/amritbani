@@ -11,3 +11,9 @@ Noticed:
 2. Choosing another voice while it played did nothing; pausing first worked.
 
 Done: the voice is now a button on its own line under the player ("Voice: ..."), and also a Voice section in the Aa menu (Nikhil's call: both, one in the moment and one with every option). Both use plain buttons. The likely cause of 2: the old picker was rebuilt ten times a second while playing (the time slider redraws the bar), and lost the choice; the new button is its own view that doesn't redraw with the clock. Round 2 checks it.
+
+## Round 2, Nov 29: voices and the Morning set
+
+All five passed: changing the voice while playing from the player and from the Aa menu, changing the translator while playing, the Morning set moving on by itself, and with the phone locked.
+
+Noticed: dragging the position slider while playing didn't move the audio. Same cause as round 1's voice menu: the slider's binding was rebuilt ten times a second during play and lost the drag. Done: the slider keeps a steady value of its own that follows the clock and moves the audio when you let go. Round 3 checks it.

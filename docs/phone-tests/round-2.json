@@ -15,8 +15,13 @@
             "Play Japji Sahib. While it plays, tap the Voice button under the player and pick Bibi Indermohan Kaur.",
             "Her voice carries on from about the same line, without you pausing. The button now says her name."
           ],
-          "options": ["Works", "Doesn't work", "Something else"],
-          "notePrompt": "What happened? Was the button easy to tap?"
+          "options": [
+            "Works",
+            "Doesn't work",
+            "Something else"
+          ],
+          "notePrompt": "What happened? Was the button easy to tap?",
+          "done": "Passed Nov 29"
         },
         {
           "id": "T7",
@@ -26,8 +31,13 @@
             "While it plays, tap Aa at the top right. Under Voice, the one playing has a check. Pick another.",
             "The new voice carries on from about the same line."
           ],
-          "options": ["Works", "Doesn't work", "Something else"],
-          "notePrompt": "What happened?"
+          "options": [
+            "Works",
+            "Doesn't work",
+            "Something else"
+          ],
+          "notePrompt": "What happened?",
+          "done": "Passed Nov 29"
         },
         {
           "id": "T8",
@@ -37,8 +47,13 @@
             "While it plays, tap Aa, then Translator, and pick another one.",
             "The English under each line changes to that translator's words."
           ],
-          "options": ["Works", "Doesn't work", "Something else"],
-          "notePrompt": "What happened?"
+          "options": [
+            "Works",
+            "Doesn't work",
+            "Something else"
+          ],
+          "notePrompt": "What happened?",
+          "done": "Passed Nov 29"
         },
         {
           "id": "T9",
@@ -48,8 +63,13 @@
             "Go home, tap Morning, then Play all. Drag the slider close to the end of Japji Sahib.",
             "When Japji Sahib ends, Jaap Sahib starts by itself and the screen moves to it. Under the player it says Morning, 2 of 5."
           ],
-          "options": ["Works", "Doesn't work", "Something else"],
-          "notePrompt": "What happened?"
+          "options": [
+            "Works",
+            "Doesn't work",
+            "Something else"
+          ],
+          "notePrompt": "What happened?",
+          "done": "Passed Nov 29"
         },
         {
           "id": "T10",
@@ -59,8 +79,13 @@
             "Drag the slider close to the end of Jaap Sahib, then lock the phone.",
             "Tav-Prasad Savaiye starts by itself, and the lock screen shows its name. Unlock: the screen is on Tav-Prasad Savaiye."
           ],
-          "options": ["Works", "Doesn't work", "Something else"],
-          "notePrompt": "What happened?"
+          "options": [
+            "Works",
+            "Doesn't work",
+            "Something else"
+          ],
+          "notePrompt": "What happened?",
+          "done": "Passed Nov 29"
         }
       ]
     },
