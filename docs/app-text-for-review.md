@@ -72,6 +72,16 @@ A choice for Nikhil: these downloads are Wi-Fi only (a book is 1.6 GB). Playing 
 | The share card | *Sri Guru Granth Sahib Ji, Ang 81* (or *Japji Sahib, Ang 2*) · *the line* · *its Roman letters, when they're on* · *the translation, with its translator* · AmritBani |
 | The shared text, under the card | *the line* · *Roman letters* · "*translation*" (*translator*) · *place* · Shared from AmritBani |
 
+## Today's Hukamnama (step 9, built)
+
+| Where | Text |
+|---|---|
+| Home row | Hukamnama · *Sunday, November 29* · *the shabad's first verse* · *its Roman letters* |
+| Its screen | Hukamnama · Hukamnama from Sri Harmandir Sahib · *Sunday, November 29* · *the shabad* · Open Ang *609* |
+| When the one kept isn't today's in Amritsar | The newest one AmritBani has. It's fetched again when the iPhone is online. |
+
+The day follows Amritsar, so in North America it changes during the evening. Before the first fetch succeeds, the row doesn't show.
+
 ## Help entries (not built yet)
 
 - **Reading options.** The Aa button in any reader holds the letters, the translation and translator, word meanings and text size. The same choices are in Settings.
@@ -83,5 +93,6 @@ A choice for Nikhil: these downloads are Wi-Fi only (a book is 1.6 GB). Playing 
 - **Continue.** AmritBani remembers where you stopped in each bani and set. The home screen offers the last one.
 - **Offline.** A recording stays on your phone after it first plays, so it works without the internet after that.
 - **Favorites and sharing.** Touch and hold any line to keep it in Favorites, on the home screen, or to share it as a card with its translation.
+- **Hukamnama.** The home screen shows today's Hukamnama from Sri Harmandir Sahib, by Amritsar's date. AmritBani keeps the last one, so it shows without the internet too.
 - **Search.** The magnifying glass on the home screen searches every line of both books, without the internet: by the first letter of each word (in Gurmukhi or Roman letters), by words in Roman letters, or by English words.
 - **The whole books.** Play all on Sri Guru Granth Sahib Ji or the Dasam Granth plays the book from the top; Continue picks up where you stopped, ang by ang. On any ang, Play plays from there, and the page turns with the recitation. Prof Satnam Singh Sethi is a second voice for Sri Guru Granth Sahib Ji.

@@ -8,6 +8,7 @@ struct LibraryView: View {
     let themeManager: ThemeManager
     let settings: AppSettings
     let playback: PlaybackService
+    let hukamnama: HukamnamaService
     let navigate: (Route) -> Void
 
     @State private var showGoToAng = false
@@ -63,6 +64,32 @@ struct LibraryView: View {
                                     .foregroundStyle(theme.primaryTextColor)
                                 if let lineId = playback.places.place(forBani: id)?.lineId, let line = dataService.line(id: lineId) {
                                     Text(line.r.isEmpty ? ReaderLogic.displayGurmukhi(line.g) : line.r)
+                                        .font(.footnote)
+                                        .foregroundStyle(theme.secondaryTextColor)
+                                        .lineLimit(1)
+                                }
+                            }
+                        }
+                        .padding(.vertical, 2)
+                    }
+                }
+                .listRowBackground(theme.cardBackgroundColor)
+            }
+
+            if let today = hukamnama.current {
+                Section {
+                    NavigationLink(value: Route.hukamnama) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Hukamnama · \(today.dayName)")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(theme.accentColor)
+                            if let line = hukamnamaLine(today) {
+                                Text(ReaderLogic.displayGurmukhi(line.g))
+                                    .font(GurmukhiFont.font(size: 18 * settings.dynamicTypeScale))
+                                    .foregroundStyle(theme.primaryTextColor)
+                                    .lineLimit(2)
+                                if !line.r.isEmpty {
+                                    Text(line.r)
                                         .font(.footnote)
                                         .foregroundStyle(theme.secondaryTextColor)
                                         .lineLimit(1)
@@ -135,6 +162,7 @@ struct LibraryView: View {
         }
         .scrollContentBackground(.hidden)
         .background(theme.backgroundColor)
+        .task { await hukamnama.refresh() }
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(theme.backgroundColor, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
@@ -158,6 +186,14 @@ struct LibraryView: View {
                 }
             }
         }
+    }
+
+    /// The Hukamnama's first line that isn't a heading. A heading names the raag and the Guru in three
+    /// words or fewer ("ਸੋਰਠਿ ਮਹਲਾ ੫ ॥"); book lines carry no heading mark, so count the words with letters.
+    private func hukamnamaLine(_ h: HukamnamaService.Hukamnama) -> Line? {
+        let lines = h.lineIds.prefix(4).compactMap { dataService.line(id: $0) }
+        let words = { (l: Line) in l.g.split(separator: " ").filter { w in w.unicodeScalars.contains { (0x0A05...0x0A39).contains($0.value) } }.count }
+        return lines.first { words($0) > 3 } ?? lines.first
     }
 
     /// The set the last thing played belonged to, by name, for the Continue row.

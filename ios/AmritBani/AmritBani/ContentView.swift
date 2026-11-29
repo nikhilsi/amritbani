@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Where a tap in the app leads.
 enum Route: Hashable {
-    case settings, help, about, characterCheck, downloads, search, favorites
+    case settings, help, about, characterCheck, downloads, search, favorites, hukamnama
     /// A book line: its page, scrolled to it (from search or favorites).
     case line(Int)
     case set(String)
@@ -24,6 +24,7 @@ struct ContentView: View {
     let themeManager: ThemeManager
     let settings: AppSettings
     let playback: PlaybackService
+    let hukamnama: HukamnamaService
 
     @State private var navigationPath = NavigationPath()
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
@@ -40,7 +41,7 @@ struct ContentView: View {
             Group {
                 if let library = dataService.library {
                     LibraryView(library: library, dataService: dataService, themeManager: themeManager, settings: settings,
-                                playback: playback, navigate: navigate)
+                                playback: playback, hukamnama: hukamnama, navigate: navigate)
                 } else if let error = dataService.loadError {
                     VStack(spacing: 16) {
                         Image(systemName: "exclamationmark.triangle")
@@ -119,6 +120,7 @@ struct ContentView: View {
             case "downloads": .downloads
             case "search": .search
             case "favorites": .favorites
+            case "hukamnama": .hukamnama
             case "line" where parts.count == 2: Int(parts[1]).map { .line($0) }
             case "all-banis": .allBanis
             case "raags": .raags
@@ -156,6 +158,10 @@ struct ContentView: View {
             SearchView(dataService: dataService, settings: settings, theme: theme)
         case .favorites:
             FavoritesView(dataService: dataService, settings: settings, theme: theme)
+        case .hukamnama:
+            if let today = hukamnama.current, let library = dataService.library {
+                HukamnamaView(hukamnama: today, library: library, dataService: dataService, settings: settings, theme: theme)
+            }
         default:
             if let library = dataService.library {
                 readingDestination(route, library: library)
