@@ -39,8 +39,22 @@ APP = os.path.join(ROOT, "data", "app")
 OUT = os.path.join(ROOT, "data", "timings", "books")
 SOURCE = {"sggs-dgs": "G", "sggs-sethi": "G", "dasam-dgs": "D"}
 TRACK_BASE = {"sggs-dgs": 50000, "dasam-dgs": 60000, "sggs-sethi": 70000}
-AUDIO_PATH = {"sggs-dgs": "books/sggs-darshan-singh/%s.m4a", "dasam-dgs": "books/dasam-darshan-singh/%s.m4a",
-              "sggs-sethi": "books/sggs-sethi/%s.m4a"}
+def recording_files(book, first=None, last=None):
+    """The book's recordings in order, as (track number, files.json entry). Prof Sethi's track is
+    70000 + its ang; a part's is its base + its place in the order, the introductions left out. On R2
+    each is books/<book>/<track>.m4a (upload_book_audio.py)."""
+    files = [f for f in at.load_json(os.path.join(prep.BOOKS, "files.json")) if f["book"] == book]
+    if book == "sggs-sethi":
+        files = [f for f in files if (first is None or f["ang"] >= first) and (last is None or f["ang"] <= last)]
+        files.sort(key=lambda f: f["ang"])
+        return [(TRACK_BASE[book] + f["ang"], f) for f in files]
+    files = [f for f in files if f["part"] > 0]           # part 0 is each book's spoken introduction
+    files.sort(key=lambda f: (f["part"], f["name"]))
+    return [(TRACK_BASE[book] + n + 1, f) for n, f in enumerate(files)]
+
+
+def r2_key(book, track):
+    return "books/%s/%d.m4a" % (book, track)
 
 
 def book_lines(source):
@@ -187,19 +201,14 @@ def footing_and_cost(lines, gots, guess, before=60, after=900):
 
 
 def align(book, first=None, last=None):
-    files = [f for f in at.load_json(os.path.join(prep.BOOKS, "files.json")) if f["book"] == book]
-    if book == "sggs-sethi":
-        files = [f for f in files if (first is None or f["ang"] >= first) and (last is None or f["ang"] <= last)]
-        files.sort(key=lambda f: f["ang"])
-    else:
-        files = [f for f in files if f["part"] > 0]           # part 0 is the introduction
-        files.sort(key=lambda f: (f["part"], f["name"]))
+    numbered = recording_files(book, first, last)
+    files = [f for _, f in numbered]
     lines = book_lines(SOURCE[book])
     first_of_page = {}
     for l in lines:
         first_of_page.setdefault(l["page"], l["i"])
     recordings, timings, cur = [], {}, 0
-    for n, f in enumerate(files):
+    for track, f in numbered:
         gots = transcripts(f)
         if not any(gots):
             print("no transcript yet for %s" % f["name"])
@@ -242,10 +251,8 @@ def align(book, first=None, last=None):
         lit = sum(1 for r in rows if r[3] == 0)
         placed_last = max((span[k]["i"] for k, _, _, _ in timed), default=lo - 1)
         expected = (hi - lo) if book == "sggs-sethi" else (placed_last - lo + 1)
-        track = TRACK_BASE[book] + (f["ang"] if book == "sggs-sethi" else n + 1)
-        name = os.path.splitext(os.path.basename(prep.m4a_path(f)))[0]
         recordings.append({
-            "track": track, "voice": f["voice"], "file": AUDIO_PATH[book] % name, "source": f["source"],
+            "track": track, "voice": f["voice"], "file": r2_key(book, track), "source": f["source"],
             "duration": duration, "bytes": os.path.getsize(prep.m4a_path(f)),
             "first_line": span[0]["i"] if span else None, "last_line": placed_last,
             "pages": [lines[lo]["page"], lines[max(lo, placed_last)]["page"]] if span else None,
