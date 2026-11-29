@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Where a tap in the app leads.
 enum Route: Hashable {
-    case settings, help, about, characterCheck
+    case settings, help, about, characterCheck, downloads
     case set(String)
     /// A set's player, opened on one of its banis (or on the one playing, or its saved place).
     case setPlayer(String, Int?)
@@ -95,6 +95,7 @@ struct ContentView: View {
             case "settings": .settings
             case "help": .help
             case "about": .about
+            case "downloads": .downloads
             case "all-banis": .allBanis
             case "raags": .raags
             case "dasam": .dasam
@@ -125,6 +126,8 @@ struct ContentView: View {
             AboutView(theme: theme, version: dataService.version)
         case .characterCheck:
             CharacterCheckView(dataService: dataService, theme: theme)
+        case .downloads:
+            DownloadsView(dataService: dataService, downloads: playback.downloads, theme: theme)
         default:
             if let library = dataService.library {
                 readingDestination(route, library: library)

@@ -153,10 +153,16 @@ class DataService {
     /// A book in the chosen voice, or the default voice when that one isn't there (spec 3.6).
     func bookAudio(source: String, voiceId: Int?) -> BookAudio? {
         let voices = bookVoices(source: source)
-        guard let pick = voices.first(where: { $0.voiceId == voiceId }) ?? voices.first, let dir = dataURL else { return nil }
-        if let cached = bookCache[pick.key] { return cached }
-        let book = try? Self.decode(BookAudio.self, at: dir.appendingPathComponent("books/\(pick.key).json"))
-        bookCache[pick.key] = book
+        guard let pick = voices.first(where: { $0.voiceId == voiceId }) ?? voices.first else { return nil }
+        return bookAudio(key: pick.key)
+    }
+
+    /// A book in one voice, by its key ("sggs-dgs").
+    func bookAudio(key: String) -> BookAudio? {
+        if let cached = bookCache[key] { return cached }
+        guard let dir = dataURL else { return nil }
+        let book = try? Self.decode(BookAudio.self, at: dir.appendingPathComponent("books/\(key).json"))
+        bookCache[key] = book
         return book
     }
 

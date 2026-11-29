@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct AmritBaniApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var dataService = DataService()
     @State private var themeManager = ThemeManager()
     @State private var settings = AppSettings()
@@ -23,5 +24,14 @@ struct AmritBaniApp: App {
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { playback.saveNow() }     // going to the background loses no place (spec 3.4)
         }
+    }
+}
+
+/// iOS wakes the app when background downloads finish while it's closed (spec 3.6): keep the completion
+/// until the session has reported every file.
+final class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, handleEventsForBackgroundURLSession identifier: String,
+                     completionHandler: @escaping () -> Void) {
+        BackgroundDownloads.finishEvents = completionHandler
     }
 }

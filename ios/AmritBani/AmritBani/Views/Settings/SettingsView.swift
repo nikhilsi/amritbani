@@ -53,6 +53,7 @@ struct SettingsView: View {
                 }
                 divider
 
+                navRow("Downloads", detail: "Keep voices and whole books on this iPhone", route: .downloads)
                 navRow("About AmritBani", detail: "Credits, sources and privacy", route: .about)
                 navRow("Help", detail: "How each part of the app works", route: .help)
                 #if DEBUG
