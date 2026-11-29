@@ -144,6 +144,20 @@ def main():
     timed = set()
     audio_path = os.path.join(APP, "audio.json")
     tracks = load(audio_path)["tracks"] if os.path.exists(audio_path) else []
+    # The app's launch clean-up deletes saved recordings whose path isn't listed, so every path must be
+    # plain and unique, and the books must be listed (navigation re-review, finding 3).
+    audio = load(audio_path) if os.path.exists(audio_path) else {}
+    files = [t["file"] for t in tracks]
+    for b in audio.get("books") or []:
+        files += [r["file"] for r in load(os.path.join(APP, "books", b["key"] + ".json"))["recordings"]]
+    if audio and not audio.get("books"):
+        fail("audio.json lists no books: the app's clean-up would delete every downloaded book")
+    odd = [f for f in files if f.startswith("/") or ".." in f.split("/") or "//" in f or "\\" in f or not f.endswith(".m4a")]
+    if odd:
+        fail("recording paths the app's clean-up can't match: %s" % odd[:5])
+    if len(files) != len(set(files)):
+        fail("recording paths repeat: %s" % sorted({f for f in files if files.count(f) > 1})[:5])
+    note("%d recording paths, all plain and unique" % len(files))
     untimed = [t for t in tracks if t.get("timed") is False]
     tracks = [t for t in tracks if t.get("timed") is not False]
     bani_ids = {int(os.path.splitext(f)[0]) for f in os.listdir(os.path.join(APP, "banis"))}

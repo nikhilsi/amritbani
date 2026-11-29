@@ -56,6 +56,12 @@ class DataService {
         }
     }
 
+    /// Every recording file this build can play; nil when any list can't be read.
+    func listedAudioFiles() async -> Set<String>? {
+        guard let dir = dataURL else { return nil }
+        return await Task.detached(priority: .utility) { PlaybackLogic.listedFiles(dataDir: dir) }.value
+    }
+
     nonisolated static func decode<T: Decodable>(_ type: T.Type, at url: URL) throws -> T {
         try DataFile.decode(type, at: url)
     }

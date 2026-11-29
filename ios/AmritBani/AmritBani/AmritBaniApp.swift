@@ -22,6 +22,9 @@ struct AmritBaniApp: App {
         WindowGroup {
             ContentView(dataService: dataService, themeManager: themeManager, settings: settings, playback: playback,
                         hukamnama: hukamnama)
+                .task {
+                    if let files = await dataService.listedAudioFiles() { downloads.removeUnlisted(keeping: files) }
+                }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { playback.saveNow() }     // going to the background loses no place (spec 3.4)

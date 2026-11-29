@@ -1,8 +1,10 @@
 # Now
 
-**Last Updated:** November 28, 2026
+**Last Updated:** November 29, 2026
 
-## Phase: building, step 9 of 12 built; step 7's book data finishing; steps 5, 6 and 8 wait on the phone check
+## Phase: building, step 9 of 12 built; phone testing round by round; step 7's Dasam Granth timing finishing
+
+Nikhil tests on his iPhone one card at a time ([results](docs/phone-tests/results.md)); fixes go in between rounds.
 
 The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an independent review ([answers](docs/reviews/2026-11-28-spec-review.md)). The build steps (spec section 6) are CenterEye tasks #636 to #647 in the amritbani area. There's no deadline: the app is ready when it's ready (Nikhil, Nov 28).
 
@@ -12,11 +14,11 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 | 2 (#637) | App shell: themes, settings, onboarding, Sant Lipi | Done Nov 28, checked on Nikhil's iPhone |
 | 3 (#638) | Reader: banis, sets, angs, Dasam Granth pages, letters, translations | Done Nov 28, reviewed ([answers](docs/reviews/2026-11-28-reader-review.md)), read on Nikhil's iPhone |
 | 4 (#639) | Audio for the daily banis: Khalis fetch, timing calibration, import, R2 upload | Done Nov 28, reviewed ([answers](docs/reviews/2026-11-28-audio-pipeline-review.md)): 27 tracks on R2, 92.7% of lines proved by their own audio |
-| 5 (#640) | Japji Sahib end to end: the lit line, lock screen, Continue, speed | Built and reviewed Nov 28 ([answers](docs/reviews/2026-11-28-player-review.md)); Nikhil's phone check next |
-| 6 (#641) | Play at every level: sets back to back, Previous and Next, voices, downloads | Built and reviewed twice Nov 28 ([answers](docs/reviews/2026-11-28-sets-review.md)); Nikhil's phone check next |
-| 7 (#642) | Audio for the whole books: download, convert, place, time, upload | Doing: all three book-voices downloaded (183 hours), converted, and on R2 or uploading; transcription running (both recognizers), then alignment. Tools checked on Khalis recordings (Sukhmani 96.7% lit, 97.6% of those within a second; Master Darshan Singh Ji's Jaap Sahib 88.5% lit) |
-| 8 (#643) | Book playback: Play all, Continue by ang, voices, the page turning with the recitation, whole-book downloads | Built and reviewed twice Nov 28 ([answers](docs/reviews/2026-11-28-book-playback-review.md), [downloads](docs/reviews/2026-11-28-downloads-review.md)); waits on the full book data and Nikhil's phone check |
-| 9 (#644) | The rest of the library: search, favorites, share card, Hukamnama, Downloads, Dukh Bhanjani Sahib | Built and reviewed Nov 28 ([answers](docs/reviews/2026-11-29-library-review.md)); Nikhil's phone check next |
+| 5 (#640) | Japji Sahib end to end: the lit line, lock screen, Continue, speed | Built and reviewed Nov 28 ([answers](docs/reviews/2026-11-28-player-review.md)); passed phone rounds 1 to 3 Nov 29, after fixing the voice choice and the slider |
+| 6 (#641) | Play at every level: sets back to back, Previous and Next, voices, downloads | Built and reviewed twice Nov 28 ([answers](docs/reviews/2026-11-28-sets-review.md)); passed phone rounds 1 and 2 Nov 29 |
+| 7 (#642) | Audio for the whole books: download, convert, place, time, upload | Doing: Sri Guru Granth Sahib Ji timed in both voices (98.4% of lines lit each). After round 3, Master Darshan Singh Ji is 128 kbps stereo on R2 (the 64 kbps copies are deleted for Sri Guru Granth Sahib Ji; the Dasam Granth's go after its timing). The Dasam Granth alignment is running |
+| 8 (#643) | Book playback: Play all, Continue by ang, voices, the page turning with the recitation, whole-book downloads | Built and reviewed twice Nov 28 ([answers](docs/reviews/2026-11-28-book-playback-review.md), [downloads](docs/reviews/2026-11-28-downloads-review.md)); Sri Guru Granth Sahib Ji passed round 3; the separate Sehaj Paath place (Nikhil's D1) passed round 4; the Dasam Granth waits on its timing |
+| 9 (#644) | The rest of the library: search, favorites, share card, Hukamnama, Downloads, Dukh Bhanjani Sahib | Built and reviewed Nov 28 ([answers](docs/reviews/2026-11-29-library-review.md)); passed round 4. Getting around reworked after it: a house, a heart and a gear on every screen, the Options panel, the search bar with its choices above it ([answers](docs/reviews/2026-11-29-navigation-review.md)); round 5 passed, round 6 next |
 | 10 (#645) | Learn | Spec section drafted Nov 29 for Nikhil ([docs/learn-spec.md](docs/learn-spec.md)); the iPhone trial comes before any screen |
 | 11 (#646) | Website at amritbani.app | Pages drafted Nov 29 in [site/](site/) for Nikhil's OK; hosting, analytics and publisher to decide ([site/README.md](site/README.md)) |
 | 12 (#647) | TestFlight | To do |
@@ -55,5 +57,5 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 - `python3 -m unittest discover -s scripts/tests`: the audio pipeline (18 tests), including reruns of the real mapping on the cached transcripts.
 
 - `python3 scripts/validate_app_data.py` after every data build.
-- `cd ios/AmritBaniTests && swift test`: the app's models decode every bundled file, every bani resolves at every length, and the reader rules (30 tests).
+- `cd ios/AmritBaniTests && swift test`: the app's models decode every bundled file, every bani resolves at every length, and the reader rules and the launch clean-up's list (51 tests).
 - `python3 scripts/check_theme_contrast.py`: text, highlight and pause-mark colors in all four themes.

@@ -3,6 +3,38 @@ import Foundation
 /// The player's rules in plain Swift, with no AVFoundation, so the test package can compile them
 /// (spec 5, 7). PlaybackService calls these.
 nonisolated enum PlaybackLogic {
+    /// Every recording file this build can play, relative to the audio folder: audio.json's tracks and each
+    /// book's recordings. Nil when any of them can't be read, so the launch clean-up never removes a
+    /// listener's downloads over a read error (phone test round 5).
+    /// Nil too when audio.json lists no tracks or no books: a data build that lost them mustn't delete every
+    /// downloaded book (navigation re-review, finding 3).
+    static func listedFiles(dataDir dir: URL) -> Set<String>? {
+        guard let audio = try? DataFile.decode(AudioCatalog.self, at: dir.appendingPathComponent("audio.json")),
+              !audio.tracks.isEmpty, let books = audio.books, !books.isEmpty else { return nil }
+        var files = Set(audio.tracks.map(\.file))
+        for book in books {
+            guard let b = try? DataFile.decode(BookAudio.self, at: dir.appendingPathComponent("books/\(book.key).json")) else { return nil }
+            files.formUnion(b.recordings.map(\.file))
+        }
+        return files
+    }
+
+    /// The saved files under `root` that `listed` doesn't name: what the launch clean-up removes. Links are
+    /// resolved on both sides (on the phone /var is /private/var), so a mismatch can only keep a file,
+    /// never remove a listed one. Not symlinks or folders, only regular files.
+    static func unlistedFiles(in root: URL, listed: Set<String>) -> [URL] {
+        let base = root.resolvingSymlinksInPath().path + "/"
+        guard let items = FileManager.default.enumerator(at: root, includingPropertiesForKeys: [.isRegularFileKey]) else { return [] }
+        var found: [URL] = []
+        for case let url as URL in items {
+            guard (try? url.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true else { continue }
+            let path = url.resolvingSymlinksInPath().path
+            guard path.hasPrefix(base), !listed.contains(String(path.dropFirst(base.count))) else { continue }
+            found.append(url)
+        }
+        return found
+    }
+
 
     /// The speeds offered (spec 3.5): Nikhil's list from Nov 11 plus 0.75x.
     static let speeds: [Float] = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2]

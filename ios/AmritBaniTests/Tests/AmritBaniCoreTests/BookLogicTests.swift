@@ -93,3 +93,75 @@ private extension JSONDecoder {
         return d
     }
 }
+
+/// The launch clean-up's list (phone test round 5): every file the build can play, and nothing when a
+/// list can't be read.
+final class ListedFilesTests: XCTestCase {
+    private func dataDir() throws -> URL {
+        var url = URL(fileURLWithPath: #filePath)
+        for _ in 0..<5 { url.deleteLastPathComponent() }
+        let dir = url.appendingPathComponent("data/app")
+        guard FileManager.default.fileExists(atPath: dir.appendingPathComponent("audio.json").path) else {
+            throw XCTSkip("data/app isn't built.")
+        }
+        return dir
+    }
+
+    func testListsDailyAndBookFilesOnly() throws {
+        let files = try XCTUnwrap(PlaybackLogic.listedFiles(dataDir: try dataDir()))
+        XCTAssertTrue(files.contains("daily/1002.m4a"))
+        XCTAssertTrue(files.contains("books/sggs-dgs-128k/50001.m4a"))
+        XCTAssertTrue(files.contains("books/sggs-sethi/1.m4a") || files.contains { $0.hasPrefix("books/sggs-sethi/") })
+        XCTAssertFalse(files.contains("books/sggs-dgs/50001.m4a"), "the old 64 kbps copy isn't listed")
+    }
+
+    func testNothingWhenABookCantBeRead() throws {
+        let dir = try dataDir()
+        let copy = FileManager.default.temporaryDirectory.appendingPathComponent("listed-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: copy, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: copy) }
+        try FileManager.default.copyItem(at: dir.appendingPathComponent("audio.json"), to: copy.appendingPathComponent("audio.json"))
+        // books/ is missing: the clean-up must not run.
+        XCTAssertNil(PlaybackLogic.listedFiles(dataDir: copy))
+        XCTAssertNil(PlaybackLogic.listedFiles(dataDir: copy.appendingPathComponent("nowhere")))
+    }
+}
+
+/// Which saved files the launch clean-up removes (navigation re-review, finding 7). The temporary folder is
+/// under /var, a link to /private/var, as on the phone.
+final class UnlistedFilesTests: XCTestCase {
+    func testRemovesOnlyUnlistedRegularFiles() throws {
+        let fm = FileManager.default
+        let root = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("unlisted-\(UUID().uuidString)/Audio")
+        defer { try? fm.removeItem(at: root.deletingLastPathComponent()) }
+        let listed: Set<String> = ["daily/1002.m4a", "books/sggs-dgs-128k/50001.m4a", "books/with space/1.m4a"]
+        for path in listed.union(["books/sggs-dgs/50001.m4a", "daily/9999.m4a", "stray.txt"]) {
+            let url = root.appendingPathComponent(path)
+            try fm.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try Data("x".utf8).write(to: url)
+        }
+        try fm.createSymbolicLink(at: root.appendingPathComponent("link.m4a"), withDestinationURL: root.appendingPathComponent("daily/1002.m4a"))
+
+        let found = PlaybackLogic.unlistedFiles(in: root, listed: listed)
+        let base = root.resolvingSymlinksInPath().path + "/"
+        let names = Set(found.map { String($0.resolvingSymlinksInPath().path.dropFirst(base.count)) })
+        XCTAssertEqual(names, ["books/sggs-dgs/50001.m4a", "daily/9999.m4a", "stray.txt"])
+        // The same through the unresolved path, and nothing for a folder that isn't there yet.
+        XCTAssertEqual(PlaybackLogic.unlistedFiles(in: URL(fileURLWithPath: root.path + "/"), listed: listed).count, 3)
+        XCTAssertTrue(PlaybackLogic.unlistedFiles(in: root.appendingPathComponent("nowhere"), listed: listed).isEmpty)
+    }
+
+    func testNothingListedWhenBooksAreMissing() throws {
+        var url = URL(fileURLWithPath: #filePath)
+        for _ in 0..<5 { url.deleteLastPathComponent() }
+        let dir = url.appendingPathComponent("data/app")
+        guard FileManager.default.fileExists(atPath: dir.appendingPathComponent("audio.json").path) else { throw XCTSkip("data/app isn't built.") }
+        var audio = try JSONSerialization.jsonObject(with: Data(contentsOf: dir.appendingPathComponent("audio.json"))) as! [String: Any]
+        audio["books"] = nil
+        let copy = FileManager.default.temporaryDirectory.appendingPathComponent("nobooks-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: copy, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: copy) }
+        try JSONSerialization.data(withJSONObject: audio).write(to: copy.appendingPathComponent("audio.json"))
+        XCTAssertNil(PlaybackLogic.listedFiles(dataDir: copy))
+    }
+}

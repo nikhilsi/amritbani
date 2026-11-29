@@ -197,6 +197,35 @@ final class DownloadStore {
         changes += 1
     }
 
+    /// At launch: remove saved recordings this build no longer lists, and stop background downloads of
+    /// them. Files are kept by their path on the server, so an update that moves a recording (a re-encode,
+    /// a replaced recording, a voice dropped) would otherwise leave the old file on the phone for good; a
+    /// downloaded book is gigabytes (phone test round 5). `listed` is every file the build can play.
+    func removeUnlisted(keeping listed: Set<String>) {
+        let root = root
+        DispatchQueue.global(qos: .utility).async { [weak self] in
+            let removed = PlaybackLogic.unlistedFiles(in: root, listed: listed)
+                .filter { (try? FileManager.default.removeItem(at: $0)) != nil }.count
+            DispatchQueue.main.async {
+                if removed > 0 { self?.changes += 1 }
+            }
+        }
+        // As stopAll does: a stopped task's late report is dropped, and it's no longer counted as queued
+        // (navigation re-review, finding 2).
+        background.getAllTasks { [weak self] tasks in
+            let stop = tasks.filter { BackgroundDownloads.parse($0.taskDescription).map { !listed.contains($0.file) } ?? false }
+            stop.forEach { $0.cancel() }
+            let stopped = Set(stop.map(\.taskIdentifier))
+            guard !stopped.isEmpty else { return }
+            DispatchQueue.main.async {
+                guard let self else { return }
+                self.bulkDone.formUnion(stopped)
+                stopped.forEach { self.bulkTasks[$0] = nil }
+                self.publishQueued()
+            }
+        }
+    }
+
     /// Space the phone can give to downloads the listener asked for.
     static var freeBytes: Int64 {
         let home = URL(fileURLWithPath: NSHomeDirectory())
@@ -221,7 +250,9 @@ final class DownloadStore {
             values.isExcludedFromBackup = true
             var target = destination
             try target.setResourceValues(values)
-            localKnown[track] = true
+            // Checked again on disk next time: a task from an older build can carry the same track at an old
+            // path (navigation re-review, finding 2).
+            localKnown[track] = nil
             changes += 1
         } catch {}
     }
