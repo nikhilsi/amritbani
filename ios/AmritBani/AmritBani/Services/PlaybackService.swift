@@ -38,6 +38,9 @@ final class PlaybackService {
     var entries: [TimingEntry] { items.indices.contains(index) ? items[index].entries : [] }
     var hasNextBani: Bool { setKey != nil && index + 1 < items.count }
     var hasPreviousBani: Bool { setKey != nil && index > 0 }
+    /// Bumped when the listener moves to another bani in a set (Next, Previous, the lock screen), so the
+    /// set's screen follows even with Follow off (step 6 review, finding 5).
+    private(set) var jumps = 0
     private(set) var isPlaying = false
     /// The stream is buffering.
     private(set) var isWaiting = false {
@@ -114,7 +117,7 @@ final class PlaybackService {
         setName = name
         finished = false
         guard !items.isEmpty, makeItems(at: startAt) else { return }
-        if key != nil { items.forEach { downloads.download($0.track, baseURL: baseURL) } }
+        downloadAhead()
         updateRemoteCommands()
         updateNowPlaying()
         if autoplay { play() }
@@ -143,14 +146,13 @@ final class PlaybackService {
         return true
     }
 
-    /// The downloaded file when there is one, else the stream from R2, which also starts a download.
+    /// The downloaded file when there is one, else the stream from R2.
     private func playerItem(for item: Item) -> AVPlayerItem? {
         let url: URL
         if let local = downloads.localURL(for: item.track) {
             url = local
         } else if let remote = item.track.url(base: baseURL) {
             url = remote
-            downloads.download(item.track, baseURL: baseURL)
         } else {
             return nil
         }
@@ -165,6 +167,44 @@ final class PlaybackService {
         queuedItem = next
     }
 
+    /// Keep the recordings on the phone (spec 4.3), one at a time so the stream playing keeps the
+    /// bandwidth: the one playing first, then the next, then the rest of a set (step 6 review, finding 9).
+    private func downloadAhead() {
+        guard items.indices.contains(index) else { return }
+        let order = items[index...] + items[..<index]
+        downloads.download(order.map(\.track), baseURL: baseURL)
+    }
+
+    /// The voice or length changed while this playlist is loaded (spec 3.4, 3.6): take the playlist
+    /// rebuilt with the new choices. The bani playing carries on in its new recording from the same line;
+    /// the banis after it get theirs. When the bani playing has no recording at the new length, it pauses
+    /// and the old playlist stays until the next Play (step 6 review, finding 4).
+    func replacePlaylist(_ newItems: [Item]) {
+        guard let now, newItems != items else { return }
+        guard let i = newItems.firstIndex(where: { $0.baniId == now.baniId }) else {
+            pause()
+            return
+        }
+        let wasPlaying = isPlaying
+        saveNow()
+        items = newItems
+        index = i
+        if newItems[i].track.track == now.track.track {
+            if let queuedItem { player.remove(queuedItem) }
+            queuedItem = nil
+            enqueueNext()
+        } else {
+            let startAt = places.place(forBani: now.baniId).map {
+                PlaybackLogic.resumeTime(place: $0, track: newItems[i].track.track, entries: newItems[i].entries)
+            } ?? 0
+            guard makeItems(at: startAt) else { return }
+            if wasPlaying { play() }
+        }
+        downloadAhead()
+        updateRemoteCommands()
+        updateNowPlaying()
+    }
+
     /// Move to another bani in the playlist and start it from the top.
     private func jump(to newIndex: Int) {
         guard items.indices.contains(newIndex), newIndex != index else { return }
@@ -172,7 +212,10 @@ final class PlaybackService {
         let wasPlaying = isPlaying
         index = newIndex
         finished = false
+        jumps += 1
         guard makeItems(at: 0) else { return }
+        downloadAhead()
+        updateRemoteCommands()
         updateNowPlaying()
         if wasPlaying { play() } else { saveNow() }
     }
@@ -273,12 +316,17 @@ final class PlaybackService {
         }
         statusObservation = player.observe(\.timeControlStatus, options: [.new]) { [weak self] player, _ in
             let waiting = player.timeControlStatus == .waitingToPlayAtSpecifiedRate
+            #if DEBUG
+            let file = ((player.currentItem?.asset as? AVURLAsset)?.url.lastPathComponent) ?? "none"
+            print("[AB] player \(["paused", "waiting", "playing"][player.timeControlStatus.rawValue]) item \(file) items \(player.items().count)")
+            #endif
             Task { @MainActor in self?.isWaiting = waiting }
         }
     }
 
     private func observeItem(_ item: AVPlayerItem) {
-        itemObservation = item.observe(\.status, options: [.new]) { [weak self] item, _ in
+        // .initial too: an item queued behind another may have failed before it became the one playing.
+        itemObservation = item.observe(\.status, options: [.initial, .new]) { [weak self] item, _ in
             let failed = item.status == .failed
             let seconds = item.duration.seconds
             Task { @MainActor in
@@ -303,7 +351,16 @@ final class PlaybackService {
         ]
     }
 
+    /// The recording couldn't load or the connection dropped. Stop the queue too, or AVQueuePlayer
+    /// moves on and plays the next bani behind the message (step 6 review, finding 1). Play rebuilds it.
     private func streamFailed() {
+        #if DEBUG
+        print("[AB] stream failed at \(time) in bani \(now?.baniId ?? 0)")
+        #endif
+        player.pause()
+        player.removeAllItems()
+        currentItem = nil
+        queuedItem = nil
         isPlaying = false
         problem = "The recording couldn't play. Check your internet connection and tap Play to try again."
         saveNow()
@@ -311,7 +368,9 @@ final class PlaybackService {
     }
 
     private func tick(_ seconds: Double) {
-        guard seconds.isFinite, now != nil, !finished else { return }
+        // Only the clock of our own recording: between AVQueuePlayer moving on and the end notification,
+        // or after a failure, the player's clock belongs to another item.
+        guard seconds.isFinite, now != nil, !finished, let item = player.currentItem, item === currentItem else { return }
         setTime(seconds)
         if isPlaying, Date().timeIntervalSince(lastSaved) >= 5 { saveNow() }
     }
@@ -324,13 +383,23 @@ final class PlaybackService {
             return
         }
         index += 1
-        currentItem = next
-        queuedItem = nil
-        observeItem(next)
-        enqueueNext()
-        duration = items[index].track.duration ?? 0
-        setTime(0)
+        let wasStream = (next.asset as? AVURLAsset)?.url.isFileURL == false
+        if next.status == .failed || (wasStream && downloads.localURL(for: items[index].track) != nil) {
+            // The next bani failed while it waited, or its file has landed since it was queued (so it
+            // plays offline): give it a fresh item (step 6 review, finding 2).
+            guard makeItems(at: 0) else { return }
+            if isPlaying { play() }
+        } else {
+            currentItem = next
+            queuedItem = nil
+            observeItem(next)
+            enqueueNext()
+            duration = items[index].track.duration ?? 0
+            setTime(0)
+        }
         saveNow()
+        downloadAhead()
+        updateRemoteCommands()
         updateNowPlaying()
     }
 
@@ -394,7 +463,9 @@ final class PlaybackService {
             Task { @MainActor in self?.seek(to: position) }
             return .success
         }
-        // In a set, the lock screen's track buttons step between banis (spec 3.3).
+        // In a set, next and previous track step between banis (spec 3.3). The lock screen most likely
+        // shows the 15-second skips in their place, so these serve headphones and CarPlay (step 6 review,
+        // finding 8; to check on a phone).
         c.nextTrackCommand.addTarget { [weak self] _ in Task { @MainActor in self?.nextBani() }; return .success }
         c.previousTrackCommand.addTarget { [weak self] _ in Task { @MainActor in self?.previousBani() }; return .success }
         updateRemoteCommands()
@@ -402,8 +473,8 @@ final class PlaybackService {
 
     private func updateRemoteCommands() {
         let c = MPRemoteCommandCenter.shared()
-        c.nextTrackCommand.isEnabled = setKey != nil
-        c.previousTrackCommand.isEnabled = setKey != nil
+        c.nextTrackCommand.isEnabled = hasNextBani
+        c.previousTrackCommand.isEnabled = hasPreviousBani
     }
 
     /// The lock screen's title, voice, duration, position and rate. Set on every change of state, speed

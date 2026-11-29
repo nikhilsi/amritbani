@@ -6,12 +6,15 @@ import Foundation
 /// its size matches the catalog's, so a download cut short is never played.
 @Observable
 final class DownloadStore {
-    /// Tracks being downloaded now.
+    /// Tracks waiting or downloading now.
     private(set) var downloading: Set<Int> = []
     /// Bumped when a download lands or a file is removed, so screens that show storage refresh.
     private(set) var changes = 0
 
     private let root: URL
+    /// Waiting, in order; one downloads at a time, so a stream playing keeps most of the bandwidth.
+    private var waiting: [(track: AudioTrack, url: URL)] = []
+    private var active: Int?
 
     init() {
         root = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -29,13 +32,23 @@ final class DownloadStore {
         return size == track.bytes ? url : nil
     }
 
-    /// Download a track unless it's already on the phone or on its way.
-    func download(_ track: AudioTrack, baseURL: String) {
-        guard localURL(for: track) == nil, !downloading.contains(track.track), let url = track.url(base: baseURL) else { return }
-        downloading.insert(track.track)
+    /// Download these tracks, in this order, ahead of anything already waiting. Tracks on the phone are
+    /// skipped; the one downloading now carries on.
+    func download(_ tracks: [AudioTrack], baseURL: String) {
+        let wanted = tracks.filter { $0.track != active && localURL(for: $0) == nil }
+        let ids = Set(wanted.map(\.track))
+        waiting.removeAll { ids.contains($0.track.track) }
+        waiting.insert(contentsOf: wanted.compactMap { t in t.url(base: baseURL).map { (t, $0) } }, at: 0)
+        downloading = Set(waiting.map(\.track.track) + (active.map { [$0] } ?? []))
+        startNext()
+    }
+
+    private func startNext() {
+        guard active == nil, !waiting.isEmpty else { return }
+        let (track, url) = waiting.removeFirst()
+        active = track.track
         let destination = path(for: track)
         let expected = track.bytes
-        let id = track.track
         URLSession.shared.downloadTask(with: url) { [weak self] temporary, response, error in
             // The temporary file is deleted when this returns, so move it here.
             var landed = false
@@ -55,9 +68,13 @@ final class DownloadStore {
                     landed = false
                 }
             }
+            let done = landed
             Task { @MainActor in
-                self?.downloading.remove(id)
-                if landed { self?.changes += 1 }
+                guard let self else { return }
+                self.active = nil
+                self.downloading = Set(self.waiting.map(\.track.track))
+                if done { self.changes += 1 }
+                self.startNext()
             }
         }.resume()
     }

@@ -61,6 +61,17 @@ final class PlaybackLogicTests: XCTestCase {
         XCTAssertNil(PlaybackLogic.track(forBani: 21, length: "buddhaDal", preferredVoice: 10, in: tracks), "no recording at this length")
     }
 
+    func testWithNoChoiceTheFallbackIsStillNamed() throws {
+        // Spec 3.6's own case: a fresh install at Taksal length plays Rehras by Bhai Jarnail Singh, and says so.
+        let tracks = [try track(1021, bani: 21, voice: 4, lengths: ["taksal"]), try track(4021, bani: 21, voice: 10, lengths: ["sgpc"])]
+        let pick = try XCTUnwrap(PlaybackLogic.track(forBani: 21, length: "taksal", preferredVoice: nil, in: tracks))
+        XCTAssertEqual(pick.track.track, 1021)
+        XCTAssertTrue(pick.fellBack)
+        // A bani the default voice never recites has nothing to fall back from.
+        let only = [try track(1009, bani: 9, voice: 4, lengths: ["taksal"])]
+        XCTAssertFalse(try XCTUnwrap(PlaybackLogic.track(forBani: 9, length: "taksal", preferredVoice: nil, in: only)).fellBack)
+    }
+
     func testTheSameRecordingResumesByTime() {
         let place = Place(track: 7, seconds: 42.5, lineId: 4, row: 3)
         XCTAssertEqual(PlaybackLogic.resumeTime(place: place, track: 7, entries: entries), 42.5)
@@ -110,5 +121,19 @@ final class StepAndSetTests: XCTestCase {
         let list = PlaybackLogic.playlist(banis: [2, 4, 9, 36], length: "sgpc", voices: [2: 4], in: tracks)
         XCTAssertEqual(list.map(\.track), [1002, 4004, 4009], "Japji in the chosen voice; Dukh Bhanjani has no recording")
         XCTAssertEqual(PlaybackLogic.voices(forBani: 2, length: "sgpc", in: tracks).map(\.voiceId), [4, 10])
+    }
+
+    func testASetContinuesAtItsSavedBani() {
+        let c = PlaybackLogic.continueIndex(savedBani: 4, setBanis: [2, 4, 6], playlistBanis: [2, 4, 6])
+        XCTAssertEqual(c?.index, 1)
+        XCTAssertEqual(c?.fromPlace, true)
+    }
+
+    func testASavedBaniWithNoRecordingAtThisLengthContinuesAtTheNextOne() {
+        // Chaupai (9) has no recording at this length: Continue starts the bani after it, from its top.
+        let c = PlaybackLogic.continueIndex(savedBani: 9, setBanis: [2, 9, 10], playlistBanis: [2, 10])
+        XCTAssertEqual(c?.index, 1)
+        XCTAssertEqual(c?.fromPlace, false)
+        XCTAssertNil(PlaybackLogic.continueIndex(savedBani: 10, setBanis: [2, 9, 10], playlistBanis: [2, 9]), "nothing after it")
     }
 }

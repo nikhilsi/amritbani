@@ -81,14 +81,26 @@ nonisolated enum PlaybackLogic {
     }
 
     /// The recording to play for a bani at a length: the chosen voice when it recites that length, else
-    /// the default voice, else the first voice that does. `fellBack` says the chosen voice didn't have it,
-    /// so the screen can say which voice is playing. Nil when no recording has that length.
+    /// the default voice, else the first voice that does. `fellBack` says the voice wanted (the chosen
+    /// one, or the default when none was chosen) recites this bani but not at this length, so the screen
+    /// can say which voice is playing. Nil when no recording has that length.
     static func track(forBani bani: Int, length: String, preferredVoice: Int?, in tracks: [AudioTrack]) -> (track: AudioTrack, fellBack: Bool)? {
         let candidates = tracks.filter { $0.bani == bani && $0.lengths.contains(length) }.sorted { $0.voiceId < $1.voiceId }
         guard !candidates.isEmpty else { return nil }
         if let voice = preferredVoice, let t = candidates.first(where: { $0.voiceId == voice }) { return (t, false) }
         let pick = candidates.first { $0.voiceId == defaultVoiceId } ?? candidates[0]
-        return (pick, preferredVoice != nil && preferredVoice != pick.voiceId)
+        let wanted = preferredVoice ?? defaultVoiceId
+        return (pick, pick.voiceId != wanted && tracks.contains { $0.bani == bani && $0.voiceId == wanted })
+    }
+
+    /// Where a set's Continue picks up (spec 3.4): the saved bani, or, when it has no recording at the
+    /// length now chosen, the next bani in the set that has one (step 6 review, finding 7). `fromPlace`
+    /// says to resume inside it rather than from its top. Nil when nothing after it has a recording.
+    static func continueIndex(savedBani: Int, setBanis: [Int], playlistBanis: [Int]) -> (index: Int, fromPlace: Bool)? {
+        if let i = playlistBanis.firstIndex(of: savedBani) { return (i, true) }
+        guard let position = setBanis.firstIndex(of: savedBani) else { return nil }
+        let later = Set(setBanis[(position + 1)...])
+        return playlistBanis.firstIndex { later.contains($0) }.map { ($0, false) }
     }
 
     // MARK: Places (spec 3.4)

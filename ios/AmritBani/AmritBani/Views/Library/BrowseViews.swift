@@ -10,6 +10,11 @@ struct SetView: View {
     let navigate: (Route) -> Void
 
     private var place: SetPlace? { playback.places.place(forSet: set.key) }
+    /// Where Continue picks up, by the playlist at the length now chosen (step 6 review, finding 7).
+    private var continuePoint: (index: Int, fromPlace: Bool)? {
+        guard let place else { return nil }
+        return PlaybackLogic.continueIndex(savedBani: place.baniId, setBanis: set.banis, playlistBanis: playlist.map(\.baniId))
+    }
     private var isPlaying: Bool { playback.setKey == set.key && playback.isPlaying }
     private var playlist: [PlaybackService.Item] {
         dataService.playlist(forSet: set, length: settings.traditionLength, voices: settings.voice(forBani:))
@@ -23,9 +28,9 @@ struct SetView: View {
                         Button { navigate(.setPlayer(set.key, nil)) } label: {
                             Label("Playing: \(now.title)", systemImage: "speaker.wave.2.fill")
                         }
-                    } else if let place, let name = dataService.baniSummary(id: place.baniId)?.englishName {
+                    } else if let point = continuePoint {
                         Button { play(fromPlace: true) } label: {
-                            Label("Continue: \(name)", systemImage: "play.circle.fill")
+                            Label("Continue: \(playlist[point.index].title)", systemImage: "play.circle.fill")
                         }
                         Button { play(fromPlace: false) } label: {
                             Label("Start over", systemImage: "arrow.counterclockwise")
@@ -67,9 +72,11 @@ struct SetView: View {
         let items = playlist
         guard !items.isEmpty else { return }
         var at = 0, startAt = 0.0
-        if fromPlace, let place, let i = items.firstIndex(where: { $0.baniId == place.baniId }) {
-            at = i
-            startAt = PlaybackLogic.resumeTime(place: place.place, track: items[i].track.track, entries: items[i].entries)
+        if fromPlace, let place, let point = continuePoint {
+            at = point.index
+            if point.fromPlace {
+                startAt = PlaybackLogic.resumeTime(place: place.place, track: items[at].track.track, entries: items[at].entries)
+            }
         } else {
             playback.places.clear(forSet: set.key)
         }
@@ -111,6 +118,12 @@ struct SetPlayerView: View {
             .id(shown)
             .onChange(of: playback.now?.baniId) { _, bani in
                 guard follow, playback.setKey == set.key, let bani, set.banis.contains(bani) else { return }
+                shown = bani
+            }
+            // Next, Previous or the lock screen moved to another bani: follow even with Follow off, or the
+            // screen stays on a bani whose controls are off (step 6 review, finding 5).
+            .onChange(of: playback.jumps) { _, _ in
+                guard playback.setKey == set.key, let bani = playback.now?.baniId, set.banis.contains(bani) else { return }
                 shown = bani
             }
     }

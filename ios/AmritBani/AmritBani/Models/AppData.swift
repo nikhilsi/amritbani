@@ -199,7 +199,7 @@ nonisolated struct CharEntry: Decodable, Identifiable {
 /// data/app/audio.json: the recordings the app can play, written by build_app_data.py from data/timings.
 nonisolated struct AudioCatalog: Decodable {
     /// "https://audio.amritbani.app/"; each track's file is relative to it.
-    let baseUrl: String
+    var baseUrl: String
     let tracks: [AudioTrack]
 }
 

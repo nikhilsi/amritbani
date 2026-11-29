@@ -23,6 +23,7 @@ struct BaniReaderView: View {
     @State private var loadFailed = false
     @State private var showLengthPicker = false
     @AppStorage("hasSeenLengthNote") private var hasSeenLengthNote = false
+    @State private var awakeHolder = UUID()
 
     private var summary: BaniSummary? { dataService.baniSummary(id: baniId) }
     private var name: String { summary?.englishName ?? "Bani" }
@@ -139,9 +140,10 @@ struct BaniReaderView: View {
             }
         }
         .onChange(of: recording?.track) { _, _ in
-            // The voice or length changed while this bani was playing: carry on in the new recording from
-            // the same line, or pause when none has that length (spec 3.4, 3.6).
-            guard playback.now?.baniId == baniId, playback.now?.track.track != recording?.track else { return }
+            // The voice or length changed while this bani was playing on its own: carry on in the new
+            // recording from the same line, or pause when none has that length (spec 3.4, 3.6). A set's
+            // playlist is rebuilt by ContentView, for the banis after this one too.
+            guard playback.setKey == nil, playback.now?.baniId == baniId, playback.now?.track.track != recording?.track else { return }
             let wasPlaying = playback.isPlaying
             playback.saveNow()
             if recording != nil {
@@ -150,9 +152,9 @@ struct BaniReaderView: View {
                 playback.pause()
             }
         }
-        .onChange(of: keepAwake) { _, awake in UIApplication.shared.isIdleTimerDisabled = awake }
-        .onAppear { UIApplication.shared.isIdleTimerDisabled = keepAwake }
-        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+        .onChange(of: keepAwake) { _, awake in ScreenAwake.set(awake, for: awakeHolder) }
+        .onAppear { ScreenAwake.set(keepAwake, for: awakeHolder) }
+        .onDisappear { ScreenAwake.set(false, for: awakeHolder) }
         .background(theme.backgroundColor)
         .navigationTitle(name)
         .navigationBarTitleDisplayMode(.inline)

@@ -39,6 +39,12 @@ class DataService {
             }.value
             index = idx
             audio = aud
+            #if DEBUG
+            // Test aid: launch with "-ABBaseURL <url>" to stream from somewhere else, such as an address
+            // that can't answer, to try what happens offline.
+            let args = ProcessInfo.processInfo.arguments
+            if let i = args.firstIndex(of: "-ABBaseURL"), i + 1 < args.count { audio?.baseUrl = args[i + 1] }
+            #endif
             version = ver
             library = lib
         } catch {

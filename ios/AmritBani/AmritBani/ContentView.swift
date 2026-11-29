@@ -76,6 +76,10 @@ struct ContentView: View {
         .onChange(of: dynamicTypeBase) { _, newValue in
             settings.dynamicTypeScale = newValue / 16.0
         }
+        // The voice or length changed while a set is loaded: rebuild its playlist, for the bani playing
+        // and the ones after it (step 6 review, finding 4).
+        .onChange(of: settings.traditionLength) { _, _ in refreshSetPlaylist() }
+        .onChange(of: settings.preferredVoices) { _, _ in refreshSetPlaylist() }
         #if DEBUG
         .onChange(of: dataService.isLoaded) { _, loaded in
             // Test aid for debug builds: launch with "-ABOpen <screen>" to open a screen, for screenshots.
@@ -124,6 +128,11 @@ struct ContentView: View {
                 readingDestination(route, library: library)
             }
         }
+    }
+
+    private func refreshSetPlaylist() {
+        guard let key = playback.setKey, let set = dataService.library?.sets.first(where: { $0.key == key }) else { return }
+        playback.replacePlaylist(dataService.playlist(forSet: set, length: settings.traditionLength, voices: settings.voice(forBani:)))
     }
 
     @ViewBuilder
