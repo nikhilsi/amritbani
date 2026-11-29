@@ -2,7 +2,7 @@
 
 **Last Updated:** November 28, 2026
 
-## Phase: building, step 7 of 12 (the whole books' audio); steps 5 and 6 wait on the phone check
+## Phase: building, steps 7 and 8 of 12 (the whole books' audio and playback); steps 5 and 6 wait on the phone check
 
 The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an independent review ([answers](docs/reviews/2026-11-28-spec-review.md)). The build steps (spec section 6) are CenterEye tasks #636 to #647 in the amritbani area. There's no deadline: the app is ready when it's ready (Nikhil, Nov 28).
 
@@ -14,8 +14,9 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 | 4 (#639) | Audio for the daily banis: Khalis fetch, timing calibration, import, R2 upload | Done Nov 28, reviewed ([answers](docs/reviews/2026-11-28-audio-pipeline-review.md)): 27 tracks on R2, 92.7% of lines proved by their own audio |
 | 5 (#640) | Japji Sahib end to end: the lit line, lock screen, Continue, speed | Built and reviewed Nov 28 ([answers](docs/reviews/2026-11-28-player-review.md)); Nikhil's phone check next |
 | 6 (#641) | Play at every level: sets back to back, Previous and Next, voices, downloads | Built and reviewed twice Nov 28 ([answers](docs/reviews/2026-11-28-sets-review.md)); Nikhil's phone check next |
-| 7 (#642) | Audio for the whole books: download, convert, place, time | Doing: Prof Sethi's 1,430 angs converted and transcribing; Master Darshan Singh Ji's parts downloading. Tools checked on Khalis recordings (Sukhmani 97% lit, 97% of those within a second) |
-| 8 to 12 | Book playback, the rest of the library, Learn, website, TestFlight | To do |
+| 7 (#642) | Audio for the whole books: download, convert, place, time, upload | Doing: all three book-voices downloaded (183 hours), converted, and on R2 or uploading; transcription running (both recognizers), then alignment. Tools checked on Khalis recordings (Sukhmani 96.7% lit, 97.6% of those within a second; Master Darshan Singh Ji's Jaap Sahib 88.5% lit) |
+| 8 (#643) | Book playback: Play all, Continue by ang, voices, the page turning with the recitation, whole-book downloads | First cut built Nov 28 and tried on a temporary 200-ang Sethi book; review running |
+| 9 to 12 | The rest of the library, Learn, website, TestFlight | To do |
 
 ## Decided (Nov 28)
 
