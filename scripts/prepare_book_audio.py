@@ -11,7 +11,7 @@ Prepare the whole-book recordings for the app (spec 4.2, 4.4, step 7). Stages:
 The alignment (where each part starts in the book, line and ang timings) is align_book_audio.py.
 
 Usage:
-    python3 scripts/prepare_book_audio.py convert
+    python3 scripts/prepare_book_audio.py convert [--jobs N]
     python3 scripts/prepare_book_audio.py transcribe [apple|whisper] [book ...]   # books: sggs-dgs dasam-dgs sggs-sethi
 """
 import json
@@ -51,17 +51,28 @@ def m4a_path(f):
                         os.path.splitext(os.path.basename(f["path"]))[0] + ".m4a")
 
 
-def convert():
-    for i, f in enumerate(catalog(), 1):
-        src, out = os.path.join(ROOT, f["path"]), m4a_path(f)
-        if os.path.exists(out) and os.path.getsize(out) > 0:
-            continue
-        os.makedirs(os.path.dirname(out), exist_ok=True)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-ac", CHANNELS[f["book"]], "-ar", RATE[f["book"]],
-                        "-c:a", "aac_at", "-aac_at_mode", "cbr", "-b:a", BITRATE[f["book"]], "-movflags", "+faststart", out + ".part.m4a"], check=True)
-        os.replace(out + ".part.m4a", out)
-        if i % 50 == 0 or f["book"] != "sggs-sethi":
-            print("converted %d: %s" % (i, os.path.relpath(out, ROOT)), flush=True)
+def convert_one(f):
+    src, out = os.path.join(ROOT, f["path"]), m4a_path(f)
+    if os.path.exists(out) and os.path.getsize(out) > 0:
+        return None
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-ac", CHANNELS[f["book"]], "-ar", RATE[f["book"]],
+                    "-c:a", "aac_at", "-aac_at_mode", "cbr", "-b:a", BITRATE[f["book"]], "-movflags", "+faststart", out + ".part.m4a"], check=True)
+    os.replace(out + ".part.m4a", out)
+    return out
+
+
+def convert(jobs=1):
+    """Every file not converted yet, `jobs` at a time (each ffmpeg uses about one core)."""
+    from concurrent.futures import ThreadPoolExecutor
+    todo = [f for f in catalog() if not (os.path.exists(m4a_path(f)) and os.path.getsize(m4a_path(f)) > 0)]
+    print("converting %d files, %d at a time" % (len(todo), jobs), flush=True)
+    done = 0
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        for out in pool.map(convert_one, todo):
+            done += 1
+            if out and (done % 10 == 0 or done == len(todo)):
+                print("converted %d of %d: %s" % (done, len(todo), os.path.relpath(out, ROOT)), flush=True)
     print("convert done")
 
 
@@ -86,7 +97,13 @@ def transcribe(which, books=None):
 def main():
     stage = sys.argv[1] if len(sys.argv) > 1 else ""
     if stage == "convert":
-        convert()
+        try:
+            jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else 1
+        except (IndexError, ValueError):
+            jobs = 0
+        if jobs < 1:
+            sys.exit("--jobs needs a whole number of 1 or more, like --jobs 10")
+        convert(jobs)
     elif stage == "transcribe":
         transcribe(sys.argv[2] if len(sys.argv) > 2 else "apple", set(sys.argv[3:]) or None)
     else:
