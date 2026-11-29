@@ -1,0 +1,63 @@
+{
+  "id": "amritbani-phone-test-round-7",
+  "title": "AmritBani phone test, round 7",
+  "meta": "The new home screen (carried over from round 6), and the Dasam Granth with Master Darshan Singh Ji at 128 kbps. New build installed Nov 29 at 2:34 PM. Do one card at a time, then Copy my answers and paste them to me.",
+  "sections": [
+    {
+      "kind": "cards",
+      "title": "Round 7: Home, and the Dasam Granth",
+      "items": [
+        {
+          "id": "T31",
+          "title": "The new home screen",
+          "short": "Home",
+          "lines": [
+            "Home has three plain groups: Continue and the Hukamnama; Morning, Evening, Night, For hard times and For peace, one line each; then All banis and the two books.",
+            "Tap Sri Guru Granth Sahib Ji: its screen has Play all or Continue, Go to an ang, and the raags. The same for the Dasam Granth."
+          ],
+          "options": [
+            "Feels right",
+            "Still cluttered",
+            "Something else"
+          ],
+          "notePrompt": "How does it feel? Anything you miss or would move?"
+        },
+        {
+          "id": "T32",
+          "title": "A Dasam Granth page plays",
+          "short": "Dasam page",
+          "lines": [
+            "Home, Dasam Granth, Chandi Charitar. Page 100 opens. Tap Play.",
+            "Master Darshan Singh Ji recites, sounding full like his Sri Guru Granth Sahib Ji. The recited line lights up, and the page turns to 101 with him."
+          ],
+          "options": [
+            "Works",
+            "Doesn't work",
+            "Something else"
+          ],
+          "notePrompt": "How did it sound? Did the lighting keep pace?"
+        },
+        {
+          "id": "T33",
+          "title": "Play all and Continue on the Dasam Granth",
+          "short": "Dasam Play all",
+          "lines": [
+            "Back on the Dasam Granth screen, tap Play all. It starts at Jaap Sahib, page 1. Let it play a little, then pause.",
+            "Go home and back to the Dasam Granth screen: it offers to continue where you paused."
+          ],
+          "options": [
+            "Works",
+            "Doesn't work",
+            "Something else"
+          ],
+          "notePrompt": "What happened?"
+        }
+      ]
+    },
+    {
+      "kind": "missed",
+      "title": "Anything else you noticed",
+      "prompt": "Looks, words, sounds, anything that felt off."
+    }
+  ]
+}

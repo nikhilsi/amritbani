@@ -45,3 +45,9 @@ Done (Nikhil's calls H1 and O1, plus both GitaVani patterns):
 Passed: home in one tap, the heart, the gear's Options on a reading screen (voice, Hindi letters and text size while playing; Length on Rehras Sahib; All settings), the gear opening Settings elsewhere, and Master Darshan Singh Ji's 128 kbps sound with the lighting in step. After this, the old 64 kbps Sri Guru Granth Sahib Ji copies were deleted from R2 and the Mac.
 
 - **T26, search at the bottom:** the First letters, Roman and English choices at the top of the screen were barely noticeable, far from the search bar at the bottom. They also didn't show when the search bar on Home was first tapped. Nikhil suggested putting them right over the search bar.
+
+## Round 6, Nov 29: search choices, Back and the house, Options in a set
+
+Passed: the search choices right above the bar (T28), Back keeping the search and the house clearing it (T29), and the Options panel staying open while a set moved on to its next bani (T30). T31, the new home screen, had no answer and carries into round 7.
+
+The launch clean-up worked on the phone: after this build's first launch, the five old 64 kbps Sri Guru Granth Sahib Ji copies (about 139 MB) were gone from the app's Audio folder, and all 14 recordings it still lists were untouched (listed with devicectl before and after).
