@@ -1,0 +1,13 @@
+Thank you for trying AmritBani. Please use it the way you would every day, and tell us anything that feels wrong: a wrong word, a line lit out of step with the reciter, a missing bani, or anything confusing.
+
+Some things to try:
+- Morning: on the home screen, tap Morning, then Play all. The line being recited lights up, and the next bani starts by itself.
+- Your tradition's length: on Rehras Sahib, tap the gear and choose your length.
+- Sehaj Paath: open Sri Guru Granth Sahib Ji, tap Play all, and come back another day. Continue picks up at your ang and line.
+- Search: tap the search bar on the home screen and type the first letter of each word, like ssnh.
+- Today's Hukamnama is on the home screen.
+- Touch and hold any line to save it to Favorites or share it.
+
+The English names of the banis and compositions are new: if one reads wrong to you, please say so.
+
+To send feedback, take a screenshot and share it with TestFlight, or write to support@amritbani.app.
