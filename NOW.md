@@ -11,7 +11,7 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 | 1 (#636) | Text pipeline: fetch, line IDs, build, validate | Done Nov 28 |
 | 2 (#637) | App shell: themes, settings, onboarding, Sant Lipi | Done Nov 28, checked on Nikhil's iPhone |
 | 3 (#638) | Reader: banis, sets, angs, Dasam Granth pages, letters, translations | Done Nov 28, reviewed ([answers](docs/reviews/2026-11-28-reader-review.md)), read on Nikhil's iPhone |
-| 4 (#639) | Audio for the daily banis: Khalis fetch, timing calibration, import, R2 upload | In progress |
+| 4 (#639) | Audio for the daily banis: Khalis fetch, timing calibration, import, R2 upload | Built Nov 28: 27 tracks proved and on R2; independent review next |
 | 5 to 12 | Japji end to end, play at every level, book audio, the rest, Learn, website, TestFlight | To do |
 
 ## Decided (Nov 28)
@@ -39,9 +39,13 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 - Every step gets an independent review before Nikhil tests it; findings and answers go in `docs/reviews/`.
 - Keep CenterEye tasks, this file and checkpoints current as each piece of work lands (Nikhil, Nov 28).
 - The library file's English names, groups and Dasam Granth start pages get checked by a Gurmukhi reader in the friend's family before launch.
-- `docs/data-notes.md` lists BaniDB text issues to report.
+- `docs/data-notes.md` lists BaniDB and Khalis data issues to report.
+- Audio tools on this Mac (not in the app): ffmpeg, the Swift transcriber (built from `scripts/tools/transcribe.swift`), and whisper.cpp (`brew install whisper-cpp`, model `ggml-large-v3-turbo.bin` in `data/raw/tools/`). Step 7 uses Apple's recognizer first and whisper where Apple's check fails (`data/timings/calibration.json`).
+- Raw data backup (a private R2 archive bucket) is task #648, P3.
 
 ## Tests
+
+- `python3 -m unittest discover -s scripts/tests`: the audio pipeline's mapping and sibling rules, and the imported timings.
 
 - `python3 scripts/validate_app_data.py` after every data build.
 - `cd ios/AmritBaniTests && swift test`: the app's models decode every bundled file, every bani resolves at every length, and the reader rules (21 tests).
