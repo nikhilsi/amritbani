@@ -20,6 +20,9 @@ struct PlayerBar: View {
     let onStartOver: () -> Void
     /// A book's page says "Top of the ang": it plays the page from its top, not the book from the start.
     var startOverLabel = "Start over"
+    /// False for a recording with no line timings (spec 3.3): Previous and Next skip 15 seconds, and
+    /// Follow is hidden.
+    var timed = true
     @Binding var follow: Bool
 
     @State private var scrubbing: Double?
@@ -49,11 +52,11 @@ struct PlayerBar: View {
             HStack {
                 speedMenu
                 Spacer(minLength: 8)
-                Button { playback.previousLine() } label: {
-                    Image(systemName: "backward.end.fill").font(.title2)
+                Button { timed ? playback.previousLine() : playback.skip(-15) } label: {
+                    Image(systemName: timed ? "backward.end.fill" : "gobackward.15").font(.title2)
                 }
                 .disabled(!isLoaded)
-                .accessibilityLabel("Previous line")
+                .accessibilityLabel(timed ? "Previous line" : "Back 15 seconds")
                 Button {
                     isLoaded ? playback.toggle() : onPlay()
                 } label: {
@@ -67,11 +70,11 @@ struct PlayerBar: View {
                 }
                 .padding(.horizontal, 18)
                 .accessibilityLabel(isLoaded && playback.isPlaying ? "Pause" : "Play")
-                Button { playback.nextLine() } label: {
-                    Image(systemName: "forward.end.fill").font(.title2)
+                Button { timed ? playback.nextLine() : playback.skip(15) } label: {
+                    Image(systemName: timed ? "forward.end.fill" : "goforward.15").font(.title2)
                 }
                 .disabled(!isLoaded)
-                .accessibilityLabel("Next line")
+                .accessibilityLabel(timed ? "Next line" : "Forward 15 seconds")
                 Spacer(minLength: 8)
                 Button { follow.toggle() } label: {
                     if typeSize.isAccessibilitySize {
@@ -83,6 +86,9 @@ struct PlayerBar: View {
                 }
                 .accessibilityLabel("Follow along")
                 .accessibilityValue(follow ? "On" : "Off")
+                .opacity(timed ? 1 : 0)                 // keeps the bar's layout when hidden
+                .disabled(!timed)
+                .accessibilityHidden(!timed)
             }
             .foregroundStyle(theme.accentColor)
             voiceLine

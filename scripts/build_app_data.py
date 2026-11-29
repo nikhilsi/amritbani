@@ -255,12 +255,18 @@ def main():
     if os.path.exists(catalog_path):
         tracks = [t for t in load(catalog_path) if t.get("status") == "passed"]
         keep = ("track", "bani", "voice", "voice_id", "lengths", "file", "duration", "bytes", "source", "pass_rate")
-        dump(os.path.join(OUT, "audio.json"), {"base_url": AUDIO_BASE_URL, "tracks": [{k: t[k] for k in keep} for t in tracks]})
+        # Recordings with no line timings (spec 3.3; fetch_untimed_audio.py): they play with the text shown
+        # and nothing lit.
+        untimed_path = os.path.join(timings_dir, "untimed.json")
+        untimed = load(untimed_path) if os.path.exists(untimed_path) else []
+        dump(os.path.join(OUT, "audio.json"), {"base_url": AUDIO_BASE_URL,
+                                               "tracks": [{k: t[k] for k in keep} for t in tracks]
+                                               + [dict({k: t[k] for k in keep}, timed=False) for t in untimed]})
         os.makedirs(os.path.join(OUT, "timings"), exist_ok=True)
         for t in tracks:
             name = "%d.json" % t["track"]
             shutil.copy(os.path.join(timings_dir, name), os.path.join(OUT, "timings", name))
-        print("audio: %d tracks with timings" % len(tracks))
+        print("audio: %d tracks with timings, %d without" % (len(tracks), len(untimed)))
 
         # The whole books (step 7, align_book_audio.py): each book's index in books/<key>.json and its
         # recordings' timings beside the daily ones, in the same form.

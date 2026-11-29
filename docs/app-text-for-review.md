@@ -82,6 +82,16 @@ A choice for Nikhil: these downloads are Wi-Fi only (a book is 1.6 GB). Playing 
 
 The day follows Amritsar, so in North America it changes during the evening. Before the first fetch succeeds, the row doesn't show.
 
+## Dukh Bhanjani Sahib (step 9, built)
+
+| Where | Text |
+|---|---|
+| The player, for a recording with no line timings | Previous and Next become 15-second skips (VoiceOver: Back 15 seconds · Forward 15 seconds); Follow is hidden |
+| Before playing, with a saved place | Continue from: *2:04* · Start over |
+| Under the player | Bhai Manjit Singh Bedi |
+
+Nothing lights and a tap on a line doesn't play, since the recording is sung (spec 3.3, open question 8).
+
 ## Help entries (not built yet)
 
 - **Reading options.** The Aa button in any reader holds the letters, the translation and translator, word meanings and text size. The same choices are in Settings.

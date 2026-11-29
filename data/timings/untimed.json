@@ -1,0 +1,21 @@
+[
+ {
+  "track": 5036,
+  "bani": 36,
+  "voice": "Bhai Manjit Singh Bedi",
+  "voice_id": 103,
+  "lengths": [
+   "sgpc",
+   "medium",
+   "taksal",
+   "buddhaDal"
+  ],
+  "file": "daily/5036.m4a",
+  "duration": 2659.196,
+  "bytes": 13526731,
+  "source": "SikhNet",
+  "pass_rate": 0.0,
+  "timed": false,
+  "sha1": "38071046d6b1fe43dee31ea176e1007d691454c6"
+ }
+]

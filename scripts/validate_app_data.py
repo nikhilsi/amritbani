@@ -144,6 +144,11 @@ def main():
     timed = set()
     audio_path = os.path.join(APP, "audio.json")
     tracks = load(audio_path)["tracks"] if os.path.exists(audio_path) else []
+    untimed = [t for t in tracks if t.get("timed") is False]
+    tracks = [t for t in tracks if t.get("timed") is not False]
+    for t in untimed:
+        if os.path.exists(os.path.join(APP, "timings", "%d.json" % t["track"])):
+            fail("track %d is marked untimed but has a timing file" % t["track"])
     for t in tracks:
         path = os.path.join(APP, "timings", "%d.json" % t["track"])
         if not os.path.exists(path):
@@ -166,7 +171,8 @@ def main():
         if not rows:
             fail("track %d has an empty timing file" % t["track"])
     if tracks:
-        note("%d tracks, %d timed lines, lowest pass rate %.1f%%" % (len(tracks), len(timed), 100 * min(t["pass_rate"] for t in tracks)))
+        note("%d tracks, %d timed lines, lowest pass rate %.1f%%; %d untimed: %s" % (len(tracks), len(timed), 100 * min(t["pass_rate"] for t in tracks),
+                                                                         len(untimed), [t["voice"] for t in untimed]))
     else:
         note("no recordings yet")
     # The whole books: rows in book order, back to back, each row's line ID at that place in the book,

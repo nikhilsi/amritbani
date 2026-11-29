@@ -35,6 +35,9 @@ struct BaniReaderView: View {
         dataService.recording(forBani: baniId, length: settings.traditionLength, preferredVoice: settings.voice(forBani: baniId))
     }
     private var recording: AudioTrack? { choice?.track }
+    /// The recording has line timings; without them nothing lights, and tap-to-play and Follow are
+    /// hidden (spec 3.3).
+    private var timed: Bool { recording?.isTimed ?? true }
     /// The voices that recite this bani at this length, for the picker.
     private var voices: [AudioTrack] {
         dataService.audio.map { PlaybackLogic.voices(forBani: baniId, length: settings.traditionLength.rawValue, in: $0.tracks) } ?? []
@@ -78,9 +81,9 @@ struct BaniReaderView: View {
                         .contentShape(Rectangle())
                         .onTapGesture { playFrom(item) }
                         .modifier(LineMenu(line: item.line, place: sharePlace(item.line), library: library, settings: settings,
-                                           theme: theme, onPlay: recording == nil ? nil : { playFrom(item) }, sharing: $sharing))
+                                           theme: theme, onPlay: recording == nil || !timed ? nil : { playFrom(item) }, sharing: $sharing))
                         .accessibilityActions {
-                            if recording != nil {
+                            if recording != nil && timed {
                                 Button("Play from this line") { playFrom(item) }
                             }
                         }
@@ -119,6 +122,7 @@ struct BaniReaderView: View {
                               playback.places.clear(forBani: baniId)
                               start(resume: false)
                           },
+                          timed: timed,
                           follow: $follow)
             } else if hasRecordingsElsewhere {
                 Text("No recording at this length")
@@ -206,6 +210,11 @@ struct BaniReaderView: View {
     /// The saved line's Roman letters, for "Continue from".
     private var continueLine: String? {
         guard let place = playback.places.place(forBani: baniId) else { return nil }
+        if !timed || (place.row == nil && place.lineId == nil) {
+            // No line to name: the time (Continue resumes by time, spec 3.3).
+            let s = Int(place.seconds)
+            return s > 0 ? String(format: "%d:%02d", s / 60, s % 60) : nil
+        }
         let item = items.first { place.row != nil && $0.baniRow == place.row } ?? items.first { $0.line.id == place.lineId }
         return item.map { $0.line.r.isEmpty ? ReaderLogic.displayGurmukhi($0.line.g) : $0.line.r }
     }
@@ -243,7 +252,7 @@ struct BaniReaderView: View {
 
     /// Tap-to-play (spec 3.3): from this line, or the next line the recording times.
     private func playFrom(_ item: ReaderItem) {
-        guard recording != nil, let row = item.baniRow else { return }
+        guard recording != nil, timed, let row = item.baniRow else { return }
         if isLoaded {
             playback.playRow(row)
         } else {

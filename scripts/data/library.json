@@ -624,5 +624,11 @@
     75028,
     105805
   ],
-  "_known_empty_lines_note": "Dasam Granth lines with empty Gurmukhi and Roman in BaniDB (page 11 and page 709, found Nov 28, 2026). The reader skips lines with no Gurmukhi; the validator fails on any other empty line. Reported in docs/data-notes.md."
+  "_known_empty_lines_note": "Dasam Granth lines with empty Gurmukhi and Roman in BaniDB (page 11 and page 709, found Nov 28, 2026). The reader skips lines with no Gurmukhi; the validator fails on any other empty line. Reported in docs/data-notes.md.",
+  "untimed_tracks": [
+    {"track": 5036, "bani": 36, "voice": "Bhai Manjit Singh Bedi", "voice_id": 103,
+     "lengths": ["sgpc", "medium", "taksal", "buddhaDal"], "file": "daily/5036.m4a",
+     "source": "SikhNet", "sikhnet_track": 6027, "bytes_at_source": 13300028,
+     "why": "Sung, with a spoken Punjabi introduction: 10 of 301 lines passed the timing check, so it plays with the text shown and no highlight (spec 3.3, open question 8; Nikhil, Nov 28)."}
+  ]
 }

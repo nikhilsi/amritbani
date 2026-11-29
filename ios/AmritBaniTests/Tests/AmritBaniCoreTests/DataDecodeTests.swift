@@ -107,7 +107,7 @@ final class DataDecodeTests: XCTestCase {
         let catalog = try DataFile.decode(AudioCatalog.self, at: dir.appendingPathComponent("audio.json"))
         XCTAssertEqual(catalog.baseUrl, "https://audio.amritbani.app/")
         XCTAssertFalse(catalog.tracks.isEmpty)
-        for track in catalog.tracks {
+        for track in catalog.tracks where track.isTimed {   // an untimed recording has no timing file
             XCTAssertNotNil(track.url(base: catalog.baseUrl))
             let timing = try DataFile.decode(TrackTiming.self, at: dir.appendingPathComponent("timings/\(track.track).json"))
             let entries = timing.entries

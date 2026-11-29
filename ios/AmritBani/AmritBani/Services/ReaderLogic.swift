@@ -182,12 +182,25 @@ extension ReaderLogic {
         return first.value == 0x0964 || first.value == 0x0965 ? " \u{2060}" : " "
     }
 
+    /// A word with no break inside it: Unicode lets a line break after a danda even mid-word, which split
+    /// "॥੧॥" on Dukh Bhanjani Sahib. A word joiner after a danda that has more of the word after it.
+    static func unbroken(_ word: String) -> String {
+        guard word.unicodeScalars.contains(where: { $0.value == 0x0964 || $0.value == 0x0965 }) else { return word }
+        var out = String.UnicodeScalarView()
+        let scalars = Array(word.unicodeScalars)
+        for (i, c) in scalars.enumerated() {
+            out.append(c)
+            if (c.value == 0x0964 || c.value == 0x0965), i + 1 < scalars.count { out.append("\u{2060}") }
+        }
+        return String(out)
+    }
+
     /// The whole line joined that way, for places that draw it as one string.
     static func keepingDandasAttached(_ s: String) -> String {
         let words = s.split(separator: " ", omittingEmptySubsequences: false).map(String.init)
-        guard words.count > 1 else { return s }
-        var out = words[0]
-        for w in words.dropFirst() { out += space(before: w) + w }
+        guard words.count > 1 else { return unbroken(s) }
+        var out = unbroken(words[0])
+        for w in words.dropFirst() { out += space(before: w) + unbroken(w) }
         return out
     }
 }

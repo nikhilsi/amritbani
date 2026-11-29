@@ -75,7 +75,7 @@ struct GurbaniLineView: View {
         let words = ReaderLogic.words(g, visraam: line.v)
         var text = AttributedString()
         for (i, word) in words.enumerated() {
-            var piece = AttributedString(word.text)
+            var piece = AttributedString(ReaderLogic.unbroken(word.text))
             switch word.pause {
             case .main: piece.foregroundColor = theme.highlightBarColor
             case .light: piece.foregroundColor = theme.secondaryTextColor

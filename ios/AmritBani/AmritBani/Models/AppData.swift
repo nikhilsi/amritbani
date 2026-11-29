@@ -258,7 +258,10 @@ nonisolated struct AudioTrack: Decodable, Hashable, Identifiable {
     let bytes: Int
     let source: String
     let passRate: Double
+    /// False for a recording with no line timings (spec 3.3): Dukh Bhanjani Sahib, which is sung.
+    let timed: Bool?
     var id: Int { track }
+    var isTimed: Bool { timed != false }
 
     func url(base: String) -> URL? { URL(string: base + file) }
 }
@@ -267,7 +270,7 @@ extension AudioTrack {
     /// A whole book's recording, as the player takes it (no bani, no lengths).
     init(book: BookAudio, recording r: BookRecording) {
         self.init(track: r.track, bani: 0, voice: book.voice, voiceId: book.voiceId, lengths: [], file: r.file,
-                  duration: r.duration, bytes: r.bytes, source: r.source, passRate: r.passRate)
+                  duration: r.duration, bytes: r.bytes, source: r.source, passRate: r.passRate, timed: true)
     }
 }
 
