@@ -264,6 +264,10 @@ def align(book, first=None, last=None):
                     f["name"], lines[lo]["page"], hint.group(1), cost))
             if lo > cur + 5:
                 print("  note: %d lines between the last part and %s aren't in any recording" % (lo - cur, f["name"]))
+            elif lo > cur:
+                # A line or few the last part left unlit before this one's first match: recited at the seam,
+                # so they become this part's dark head lines rather than lines in no recording.
+                lo = cur
             hi = span_end(lines, lo, duration)
         span = lines[lo:hi]
         starts = lit_starts(span, gots, duration)
