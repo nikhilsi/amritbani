@@ -1,0 +1,78 @@
+{
+  "id": "amritbani-phone-test-round-6",
+  "title": "AmritBani phone test, round 6",
+  "meta": "The new home screen (your option A), search choices right above the bar, Back and the house with a search, and the Options panel in a set. The review's fixes are in too. New build installed Nov 29 at 2:08 PM. Do one card at a time, then Copy my answers and paste them to me.",
+  "sections": [
+    {
+      "kind": "cards",
+      "title": "Round 6: Home, search, and the panel in a set",
+      "items": [
+        {
+          "id": "T31",
+          "title": "The new home screen",
+          "short": "Home",
+          "lines": [
+            "Open the app. Home now has three plain groups: Continue and the Hukamnama; Morning, Evening, Night, For hard times and For peace, one line each; then All banis and the two books.",
+            "Tap Sri Guru Granth Sahib Ji: its screen has Play all or Continue, Go to an ang, and the raags. The same for the Dasam Granth."
+          ],
+          "options": [
+            "Feels right",
+            "Still cluttered",
+            "Something else"
+          ],
+          "notePrompt": "How does it feel? Anything you miss or would move?"
+        },
+        {
+          "id": "T28",
+          "title": "Search choices above the bar",
+          "short": "Search choices",
+          "lines": [
+            "On Home, tap the search bar. Right above it: First letters, Roman and English, with an example line under them.",
+            "Tap Roman: the example changes. Type waheguru. Then tap English and type true name."
+          ],
+          "options": [
+            "Works",
+            "Doesn't work",
+            "Something else"
+          ],
+          "notePrompt": "What happened? Easy to notice now?"
+        },
+        {
+          "id": "T29",
+          "title": "Back keeps the search, the house clears it",
+          "short": "Back and house",
+          "lines": [
+            "Search ssnh with First letters. Scroll down a few results and open one. Tap Back: the same results, at the same place in the list.",
+            "Open a result again and tap the house: Home, with the search gone."
+          ],
+          "options": [
+            "Works",
+            "Doesn't work",
+            "Something else"
+          ],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T30",
+          "title": "Options stays open when the set moves on",
+          "short": "Options in a set",
+          "lines": [
+            "Home, Morning, Play all. On Japji Sahib, drag the slider to the last half minute.",
+            "Tap the gear and leave Options open. When Jaap Sahib starts, Options stays open, now for Jaap Sahib."
+          ],
+          "options": [
+            "Works",
+            "Doesn't work",
+            "Something else"
+          ],
+          "notePrompt": "What happened?"
+        }
+      ]
+    },
+    {
+      "kind": "missed",
+      "title": "Anything else you noticed",
+      "prompt": "Looks, words, sounds, anything that felt off."
+    }
+  ]
+}

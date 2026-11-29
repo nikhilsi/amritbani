@@ -1,0 +1,85 @@
+{
+  "id": "amritbani-phone-test-round-5",
+  "title": "AmritBani phone test, round 5",
+  "meta": "Getting around: the house, the heart, the gear and search at the bottom. Plus Master Darshan Singh Ji's new 128 kbps sound. New build installed Nov 29 at 1:35 PM. Do one card at a time, then Copy my answers and paste them to me.",
+  "sections": [
+    {
+      "kind": "cards",
+      "title": "Round 5: getting around, and the sound",
+      "items": [
+        {
+          "id": "T22",
+          "title": "Home in one tap",
+          "short": "House",
+          "lines": [
+            "Home now says AmritBani at the top. Tap Browse by raag under Sri Guru Granth Sahib Ji, then any raag, then any ang.",
+            "Tap the house at the top left, beside Back. You're home in one tap. Home itself has no house."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T23",
+          "title": "The heart opens Favorites",
+          "short": "Heart",
+          "lines": [
+            "The heart sits at the top right of every screen, beside the gear, filled because you have favorites. Favorites is no longer a row on Home.",
+            "Tap it from Home, then from inside a bani. Favorites opens each time. Favorites itself shows no heart."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T24",
+          "title": "The gear on a reading screen",
+          "short": "Gear: Options",
+          "lines": [
+            "Open Japji Sahib and tap Play. Tap the gear: Options slides up with Voice, Under each line, Translation and Text size.",
+            "While it plays: pick another voice, turn on Hindi letters, tap Larger. Each takes effect. Tap Done.",
+            "Open Rehras Sahib and tap the gear: it also has Length. Tap All settings at the bottom: Settings opens."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened? Did anything not take effect?"
+        },
+        {
+          "id": "T25",
+          "title": "The gear everywhere else",
+          "short": "Gear: Settings",
+          "lines": [
+            "On Home, or a list like Browse by raag, the gear opens Settings. Settings itself has no gear."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T26",
+          "title": "Search at the bottom",
+          "short": "Search bar",
+          "lines": [
+            "On Home, tap the search bar at the bottom. First letters, Roman and English show at the top. Type ssnh.",
+            "The results take the place of the home list. Tap one: its ang opens at that line. Tap Back: your results are still there.",
+            "Tap the X beside the search bar: Home comes back."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened? Does it feel like GitaVani?"
+        },
+        {
+          "id": "T27",
+          "title": "Master Darshan Singh Ji's new sound",
+          "short": "128 kbps sound",
+          "lines": [
+            "Open any ang of Sri Guru Granth Sahib Ji you haven't played before, pick Master Darshan Singh Ji, and play a minute with headphones.",
+            "It should sound like the 128 kbps sample you chose: full, not thin. The line lighting should still keep pace with him."
+          ],
+          "options": ["Sounds right", "Still thin", "Something else"],
+          "notePrompt": "How did it sound? Did the lighting keep pace?"
+        }
+      ]
+    },
+    {
+      "kind": "missed",
+      "title": "Anything else you noticed",
+      "prompt": "Looks, words, sounds, anything that felt off."
+    }
+  ]
+}

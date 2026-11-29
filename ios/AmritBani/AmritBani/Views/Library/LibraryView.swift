@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// The home screen: four ways in (spec 3.1). Names and menus are English first, with the Gurmukhi
-/// under them. Search, Favorites, the Hukamnama and Continue arrive in later steps.
+/// The home screen (spec 3.1, Nikhil's option A after phone test round 5): Continue and today's Hukamnama,
+/// then the daily banis by time of day, then the library (all banis and the two books), and the search
+/// bar. Favorites and Settings are the heart and the gear at the top right, as on every screen.
 struct LibraryView: View {
     let library: LibraryData
     let dataService: DataService
@@ -10,164 +11,174 @@ struct LibraryView: View {
     let playback: PlaybackService
     let hukamnama: HukamnamaService
     let navigate: (Route) -> Void
+    /// Bumped each time the house is tapped: going home also clears a search (review finding 3). Back keeps it.
+    var homeResets = 0
 
-    @State private var showGoToAng = false
-    @State private var showGoToPage = false
+    @State private var query = ""
+    @State private var searchPresented = false
+    @AppStorage("searchMode") private var searchMode: SearchLogic.Mode = .firstLetters
+    @State private var searchLogic: SearchLogic?
+    @State private var hits: [Int] = []
+    /// The search whose results are in `hits`.
+    @State private var shownKey = ""
+    @State private var debugQueryDone = false
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .largeTitle) private var headingSize: CGFloat = 34
+    private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
+    @State private var searchUnavailable = false
 
     var theme: AppTheme { themeManager.currentTheme }
 
     var body: some View {
         List {
-            Section {
-                header
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-            }
-
-            if let book = continueBook {
+            if searching {
+                searchResults
+            } else {
                 Section {
-                    NavigationLink(value: Route.page(book.source, book.page)) {
-                        HStack(spacing: 12) {
-                            Image(systemName: playback.isPlaying && playback.setKey == book.key ? "speaker.wave.2.fill" : "play.circle")
-                                .font(.title2)
-                                .foregroundStyle(theme.accentColor)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Continue")
-                                    .font(.caption.weight(.semibold))
-                                    .foregroundStyle(theme.accentColor)
-                                Text(book.source == "G" ? "Sri Guru Granth Sahib Ji, Ang \(book.page)" : "Dasam Granth, page \(book.page)")
-                                    .font(.headline)
-                                    .foregroundStyle(theme.primaryTextColor)
-                                Text(book.line.r.isEmpty ? ReaderLogic.displayGurmukhi(book.line.g) : book.line.r)
-                                    .font(.footnote)
-                                    .foregroundStyle(theme.secondaryTextColor)
-                                    .lineLimit(1)
-                            }
-                        }
-                        .padding(.vertical, 2)
-                    }
+                    header
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets())
                 }
-                .listRowBackground(theme.cardBackgroundColor)
-            } else if let id = playback.lastBani, let summary = dataService.baniSummary(id: id) {
-                Section {
-                    NavigationLink(value: continueRoute(bani: id)) {
-                        HStack(spacing: 12) {
-                            Image(systemName: playback.isPlaying && playback.now?.baniId == id ? "speaker.wave.2.fill" : "play.circle")
-                                .font(.title2)
-                                .foregroundStyle(theme.accentColor)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(continueSetName.map { "Continue \($0)" } ?? "Continue")
-                                    .font(.caption.weight(.semibold))
-                                    .foregroundStyle(theme.accentColor)
-                                Text(summary.englishName)
-                                    .font(.headline)
-                                    .foregroundStyle(theme.primaryTextColor)
-                                if let lineId = playback.places.place(forBani: id)?.lineId, let line = dataService.line(id: lineId) {
-                                    Text(line.r.isEmpty ? ReaderLogic.displayGurmukhi(line.g) : line.r)
-                                        .font(.footnote)
-                                        .foregroundStyle(theme.secondaryTextColor)
-                                        .lineLimit(1)
-                                } else if let seconds = playback.places.place(forBani: id)?.seconds, seconds >= 1 {
-                                    // A recording with no line timings: the time (step 9 review, finding 11).
-                                    Text(String(format: "%d:%02d", Int(seconds) / 60, Int(seconds) % 60))
-                                        .font(.footnote)
-                                        .foregroundStyle(theme.secondaryTextColor)
-                                }
-                            }
-                        }
-                        .padding(.vertical, 2)
-                    }
-                }
-                .listRowBackground(theme.cardBackgroundColor)
-            }
 
-            if let today = hukamnama.current {
+                // What's now: the place to pick up, and today's Hukamnama (Nikhil's home option A).
                 Section {
-                    NavigationLink(value: Route.hukamnama) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Hukamnama · \(today.dayName)")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(theme.accentColor)
-                            if let line = hukamnamaLine(today) {
-                                Text(ReaderLogic.keepingDandasAttached(ReaderLogic.displayGurmukhi(line.g)))
-                                    .font(GurmukhiFont.font(size: 18 * settings.dynamicTypeScale))
-                                    .foregroundStyle(theme.primaryTextColor)
-                                    .lineLimit(2)
-                                if !line.r.isEmpty {
-                                    Text(line.r)
+                    if let book = continueBook {
+                        NavigationLink(value: Route.page(book.source, book.page)) {
+                            HStack(spacing: 12) {
+                                Image(systemName: playback.isPlaying && playback.setKey == book.key ? "speaker.wave.2.fill" : "play.circle")
+                                    .font(.title2)
+                                    .foregroundStyle(theme.accentColor)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Continue")
+                                        .font(.caption.weight(.semibold))
+                                        .foregroundStyle(theme.accentColor)
+                                    Text(book.source == "G" ? "Sri Guru Granth Sahib Ji, Ang \(book.page)" : "Dasam Granth, page \(book.page)")
+                                        .font(.headline)
+                                        .foregroundStyle(theme.primaryTextColor)
+                                    Text(book.line.r.isEmpty ? ReaderLogic.displayGurmukhi(book.line.g) : book.line.r)
                                         .font(.footnote)
                                         .foregroundStyle(theme.secondaryTextColor)
                                         .lineLimit(1)
                                 }
                             }
+                            .padding(.vertical, 2)
                         }
-                        .padding(.vertical, 2)
+                    } else if let id = playback.lastBani, let summary = dataService.baniSummary(id: id) {
+                        NavigationLink(value: continueRoute(bani: id)) {
+                            HStack(spacing: 12) {
+                                Image(systemName: playback.isPlaying && playback.now?.baniId == id ? "speaker.wave.2.fill" : "play.circle")
+                                    .font(.title2)
+                                    .foregroundStyle(theme.accentColor)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(continueSetName.map { "Continue \($0)" } ?? "Continue")
+                                        .font(.caption.weight(.semibold))
+                                        .foregroundStyle(theme.accentColor)
+                                    Text(summary.englishName)
+                                        .font(.headline)
+                                        .foregroundStyle(theme.primaryTextColor)
+                                    if let lineId = playback.places.place(forBani: id)?.lineId, let line = dataService.line(id: lineId) {
+                                        Text(line.r.isEmpty ? ReaderLogic.displayGurmukhi(line.g) : line.r)
+                                            .font(.footnote)
+                                            .foregroundStyle(theme.secondaryTextColor)
+                                            .lineLimit(1)
+                                    } else if let seconds = playback.places.place(forBani: id)?.seconds, seconds >= 1 {
+                                        // A recording with no line timings: the time (step 9 review, finding 11).
+                                        Text(String(format: "%d:%02d", Int(seconds) / 60, Int(seconds) % 60))
+                                            .font(.footnote)
+                                            .foregroundStyle(theme.secondaryTextColor)
+                                    }
+                                }
+                            }
+                            .padding(.vertical, 2)
+                        }
+                    }
+                    if let today = hukamnama.current {
+                        NavigationLink(value: Route.hukamnama) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Hukamnama · \(today.dayName)")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(theme.accentColor)
+                                if let line = hukamnamaLine(today) {
+                                    Text(ReaderLogic.keepingDandasAttached(ReaderLogic.displayGurmukhi(line.g)))
+                                        .font(GurmukhiFont.font(size: 18 * settings.dynamicTypeScale))
+                                        .foregroundStyle(theme.primaryTextColor)
+                                        .lineLimit(2)
+                                    if !line.r.isEmpty {
+                                        Text(line.r)
+                                            .font(.footnote)
+                                            .foregroundStyle(theme.secondaryTextColor)
+                                            .lineLimit(1)
+                                    }
+                                }
+                            }
+                            .padding(.vertical, 2)
+                        }
+                    }
+                }
+                .listRowBackground(theme.cardBackgroundColor)
+
+                // The daily banis by time of day, one line each, then the library. No headers or long
+                // subtitles, and each book's Browse and Go to live on its own screen (Nikhil's option A).
+                Section {
+                    ForEach(library.sets) { set in
+                        NavigationLink(value: Route.set(set.key)) {
+                            labelRow(title: set.name, detail: setDetail(set))
+                        }
+                    }
+                }
+                .listRowBackground(theme.cardBackgroundColor)
+
+                Section {
+                    NavigationLink(value: Route.allBanis) {
+                        labelRow(title: "All banis", detail: "\(library.banis.count)")
+                    }
+                    NavigationLink(value: Route.raags) {
+                        labelRow(title: "Sri Guru Granth Sahib Ji", detail: "1430 angs")
+                    }
+                    NavigationLink(value: Route.dasam) {
+                        labelRow(title: "Dasam Granth", detail: "1428 pages")
                     }
                 }
                 .listRowBackground(theme.cardBackgroundColor)
             }
-
-            Section {
-                ForEach(library.sets) { set in
-                    NavigationLink(value: Route.set(set.key)) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(set.name)
-                                .font(.headline)
-                                .foregroundStyle(theme.primaryTextColor)
-                            Text(set.banis.compactMap { dataService.baniSummary(id: $0)?.englishName }.joined(separator: " · "))
-                                .font(.subheadline)
-                                .foregroundStyle(theme.secondaryTextColor)
-                                .lineLimit(2)
-                        }
-                        .padding(.vertical, 2)
-                    }
-                }
-            } header: {
-                sectionHeader("Sets", system: "sunrise")
-            }
-            .listRowBackground(theme.cardBackgroundColor)
-
-            Section {
-                NavigationLink(value: Route.allBanis) {
-                    labelRow(title: "All banis", detail: "\(library.banis.count)")
-                }
-            } header: {
-                sectionHeader("Banis", system: "book")
-            }
-            .listRowBackground(theme.cardBackgroundColor)
-
-            Section {
-                NavigationLink(value: Route.favorites) {
-                    labelRow(title: "Favorites", detail: settings.favoriteLines.isEmpty ? "" : "\(settings.favoriteLines.count)")
-                }
-            }
-            .listRowBackground(theme.cardBackgroundColor)
-
-            Section {
-                NavigationLink(value: Route.raags) {
-                    labelRow(title: "Browse by raag", detail: "1430 angs")
-                }
-                goToButton("Go to an ang") { showGoToAng = true }
-                    .goToPageAlert(isPresented: $showGoToAng, source: "G", navigate: navigate)
-            } header: {
-                sectionHeader("Sri Guru Granth Sahib Ji", system: "books.vertical")
-            }
-            .listRowBackground(theme.cardBackgroundColor)
-
-            Section {
-                NavigationLink(value: Route.dasam) {
-                    labelRow(title: "Browse by composition", detail: "1428 pages")
-                }
-                goToButton("Go to a page") { showGoToPage = true }
-                    .goToPageAlert(isPresented: $showGoToPage, source: "D", navigate: navigate)
-            } header: {
-                sectionHeader("Dasam Granth", system: "book.closed")
-            }
-            .listRowBackground(theme.cardBackgroundColor)
         }
+        .listSectionSpacing(.compact)      // the groups close together, so Home fits on one screen
         .scrollContentBackground(.hidden)
         .background(theme.backgroundColor)
         .task { await hukamnama.refresh() }
+        // Search on Home, as in GitaVani: the bar is at the bottom on iPhone with iOS 26 and later, at the
+        // top elsewhere (phone test round 4). The three ways to search show from the first tap, next to the
+        // field, in place of iOS's scope bar, which was easy to miss at the top and never showed on iPad
+        // (phone test round 5, review finding 1).
+        .searchable(text: $query, isPresented: $searchPresented, prompt: searchPrompt)
+        // Next to the field: above the bar and the keyboard on iPhone; at the top on iPad, whose search field
+        // is at the top right and may have a keyboard of its own (navigation re-review, finding 6). By device,
+        // not width: a large iPhone turned sideways is wide too (final pass, finding 3).
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if searchPresented && !isPad { searchChoices }
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if searchPresented && isPad { searchChoices }
+        }
+        .autocorrectionDisabled()
+        .textInputAutocapitalization(.never)
+        .task(id: searchKey) { await runSearch() }
+        // The index loads when the search bar is tapped, not on the first letter (review finding 9).
+        .task(id: searchPresented) { if searchPresented { await loadSearchIndex() } }
+        .onChange(of: homeResets) {
+            query = ""
+            searchPresented = false
+        }
+        // Old results stay only while the words are being changed, not for a new search after the field
+        // was cleared (navigation re-review, finding 5).
+        .onChange(of: searching) {
+            if !searching {
+                hits = []
+                shownKey = ""
+            }
+        }
+        // The title says you're home (phone test round 4).
+        .navigationTitle("AmritBani")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(theme.backgroundColor, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
@@ -178,19 +189,122 @@ struct LibraryView: View {
                 }
                 .accessibilityLabel("Help")
             }
-            ToolbarItem(placement: .topBarTrailing) {
-                HStack(spacing: 16) {
-                    NavigationLink(value: Route.search) {
-                        Image(systemName: "magnifyingglass")
+        }
+        .appToolbar(home: false)
+        #if DEBUG
+        .task {
+            // Test aid: launch with "-ABQuery <text>" to search for it ("" opens the bar empty). Once only,
+            // not each time Home comes back.
+            let args = ProcessInfo.processInfo.arguments
+            guard !debugQueryDone, let i = args.firstIndex(of: "-ABQuery"), i + 1 < args.count else { return }
+            debugQueryDone = true
+            searchPresented = true
+            query = args[i + 1]
+        }
+        #endif
+    }
+
+    // MARK: Search (spec 3.1)
+
+    private var searching: Bool { !query.trimmingCharacters(in: .whitespaces).isEmpty }
+
+    /// The way and the words searched: a search runs only when these change.
+    private var searchKey: String { "\(searchMode.rawValue)|\(query.trimmingCharacters(in: .whitespaces))" }
+
+    /// The three ways to search, with an example of the one chosen (phone test round 5, Nikhil's S1).
+    private var searchChoices: some View {
+        VStack(spacing: 6) {
+            Picker("Search by", selection: $searchMode) {
+                Text("First letters").tag(SearchLogic.Mode.firstLetters)
+                Text("Roman").tag(SearchLogic.Mode.roman)
+                Text("English").tag(SearchLogic.Mode.english)
+            }
+            .pickerStyle(.segmented)
+            Text(searchExample)
+                .font(.footnote)
+                .foregroundStyle(theme.secondaryTextColor)
+                .multilineTextAlignment(.center)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+        .frame(maxWidth: .infinity)
+        .background(theme.backgroundColor)
+    }
+
+    private var searchExample: String {
+        switch searchMode {
+        case .firstLetters: "ssnh finds sochai soch na hoviee"
+        case .roman: "Words as they sound, like waheguru or sat naam"
+        case .english: "Words from the translation, like true name"
+        }
+    }
+
+    private var searchPrompt: String {
+        switch searchMode {
+        case .firstLetters: "First letters, like ਸਸਨਹ or ssnh"
+        case .roman: "Words in Roman letters"
+        case .english: "English words"
+        }
+    }
+
+    @ViewBuilder
+    private var searchResults: some View {
+        if searchUnavailable {
+            Text("Search isn't available in this build.")
+                .foregroundStyle(theme.secondaryTextColor)
+                .listRowBackground(Color.clear)
+        } else if hits.isEmpty && shownKey == searchKey {
+            Text("No lines found")
+                .foregroundStyle(theme.secondaryTextColor)
+                .listRowBackground(Color.clear)
+        } else if hits.isEmpty {
+            // Only before the first results: later searches keep the last results on screen while they run
+            // (review finding 2).
+            ProgressView()
+                .frame(maxWidth: .infinity)
+                .listRowBackground(Color.clear)
+        } else {
+            Section {
+                ForEach(hits, id: \.self) { id in
+                    // A button that puts the keyboard away before it opens the line: with the keyboard still
+                    // up, iOS switched the search back on after the house (navigation re-review, finding 1).
+                    Button {
+                        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                        navigate(.line(id))
+                    } label: {
+                        HStack {
+                            LineRow(lineId: id, dataService: dataService, settings: settings, theme: theme)
+                            Spacer(minLength: 8)
+                            Image(systemName: "chevron.right")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(theme.secondaryTextColor.opacity(0.6))
+                        }
                     }
-                    .accessibilityLabel("Search")
-                    NavigationLink(value: Route.settings) {
-                        Image(systemName: "gearshape")
-                    }
-                    .accessibilityLabel("Settings")
                 }
             }
+            .listRowBackground(theme.cardBackgroundColor)
         }
+    }
+
+    /// The index loads once, off the main thread (about a second).
+    private func loadSearchIndex() async {
+        guard searchLogic == nil else { return }
+        searchLogic = await dataService.searchLogic()
+        searchUnavailable = searchLogic == nil
+    }
+
+    /// Each search waits 200 ms after the last keystroke and runs off the main thread. Coming back to Home
+    /// with the same words doesn't search again, so the list keeps its place (review finding 2).
+    private func runSearch() async {
+        guard searching, searchKey != shownKey else { return }
+        await loadSearchIndex()
+        try? await Task.sleep(for: .milliseconds(200))
+        guard !Task.isCancelled, let logic = searchLogic else { return }
+        let key = searchKey, q = query, m = searchMode
+        let found = await Task.detached(priority: .userInitiated) { logic.search(q, mode: m).map { logic.ids[$0] } }.value
+        guard !Task.isCancelled else { return }
+        hits = found
+        shownKey = key
     }
 
     /// The Hukamnama's first line that isn't a heading. Book lines carry no heading mark, so a heading is
@@ -231,44 +345,41 @@ struct LibraryView: View {
     }
 
     private var header: some View {
-        VStack(spacing: 4) {
-            Text("ਅੰਮ੍ਰਿਤ ਬਾਣੀ")
-                .font(GurmukhiFont.font(size: 34, weight: 500))
-                .foregroundStyle(theme.primaryTextColor)
-            Text("AmritBani")
-                .font(.headline)
-                .foregroundStyle(theme.secondaryTextColor)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 14)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("AmritBani")
+        // The English name is the bar's title just above, so the heading is the Gurmukhi alone (Nikhil,
+        // after the navigation review's finding 7).
+        // It follows the phone's text size, and VoiceOver skips it: the bar's title already says AmritBani
+        // (final pass, findings 1 and 2).
+        Text("ਅੰਮ੍ਰਿਤ ਬਾਣੀ")
+            .font(GurmukhiFont.font(size: headingSize, weight: 500))
+            .foregroundStyle(theme.primaryTextColor)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 4)
+            .accessibilityHidden(true)
     }
 
-    private func sectionHeader(_ title: String, system: String) -> some View {
-        Label(title, systemImage: system)
-            .font(.footnote.weight(.semibold))
-            .foregroundStyle(theme.accentColor)
-            .textCase(nil)
+    /// A set's detail: its one bani's name, or how many banis it holds.
+    private func setDetail(_ set: BaniSet) -> String {
+        guard set.banis.count != 1 else { return dataService.baniSummary(id: set.banis[0])?.englishName ?? "" }
+        return "\(set.banis.count) banis"
     }
 
+    /// A name with its detail at the right; at the largest text sizes the detail goes under the name, so
+    /// neither squeezes the other (final pass, finding 1).
+    @ViewBuilder
     private func labelRow(title: String, detail: String) -> some View {
-        HStack {
-            Text(title)
-                .font(.headline)
-                .foregroundStyle(theme.primaryTextColor)
-            Spacer()
-            Text(detail)
-                .font(.caption)
-                .foregroundStyle(theme.secondaryTextColor)
-        }
-    }
-
-    private func goToButton(_ title: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Label(title, systemImage: "number")
-                .font(.headline)
-                .foregroundStyle(theme.accentColor)
+        let name = Text(title).font(.headline).foregroundStyle(theme.primaryTextColor)
+        let info = Text(detail).font(.caption).foregroundStyle(theme.secondaryTextColor)
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 2) {
+                name
+                info
+            }
+        } else {
+            HStack {
+                name
+                Spacer()
+                info
+            }
         }
     }
 }

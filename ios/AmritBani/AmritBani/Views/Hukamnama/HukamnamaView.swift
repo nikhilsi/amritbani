@@ -13,6 +13,7 @@ struct HukamnamaView: View {
     private var items: [ReaderItem] { ReaderLogic.items(hukamnama.lineIds.compactMap { dataService.line(id: $0) }) }
     private var place: (source: String, page: Int)? { hukamnama.lineIds.first.flatMap { dataService.index?.locate($0) } }
     private var size: CGFloat { CGFloat(settings.scaledFontSize) }
+    @State private var showOptions = false
 
     var body: some View {
         ScrollView {
@@ -59,10 +60,9 @@ struct HukamnamaView: View {
         .background(theme.backgroundColor)
         .navigationTitle("Hukamnama")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                ReaderOptionsMenu(library: library, settings: settings, lines: items.map(\.line))
-            }
+        .appToolbar(gear: .options { showOptions = true })
+        .sheet(isPresented: $showOptions) {
+            ReadingOptionsSheet(library: library, settings: settings, options: ReadingOptions(lines: items.map(\.line)), theme: theme)
         }
     }
 }

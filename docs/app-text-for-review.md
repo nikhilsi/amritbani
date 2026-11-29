@@ -9,7 +9,7 @@ Drafted Nov 28, 2026 (steps 5 and 6). The first two sections are already in the 
 | Under the controls, before playing, when there's a saved place | Continue from: *the saved line's Roman letters* · Start over |
 | Right of the controls | Follow |
 | Under the controls | Voice: *the reciter's name*, a button with a menu when there's more than one voice (changed after phone test round 1); else just the name |
-| The Aa menu | a Voice section listing the voices, with a check on the one playing (Nikhil, Nov 29) |
+| The gear's Options panel, on a reading screen | a Voice section listing the voices, with a check on the one playing (Nikhil, Nov 29; the Aa menu became the gear after phone test round 4) |
 | Under that, when the chosen voice doesn't recite this length | *Bhai Jarnail Singh* at *Taksal* length |
 | Under the controls, in a set | *Morning* · *2* of *5* |
 | Instead of the player, when no recording has this length | No recording at this length |
@@ -52,13 +52,24 @@ The book screens have no "Start over"; "Play from Ang 1" plays from the top. Tha
 
 A choice for Nikhil: these downloads are Wi-Fi only (a book is 1.6 GB). Playing still streams and keeps recordings over any connection. A second one: each daily-bani voice downloads as a whole (all its banis), not bani by bani; spec 3.6 says "the voices for each bani and book".
 
+## Getting around (phone test round 4, built)
+
+| Where | Text |
+|---|---|
+| Home, title | AmritBani, with ਅੰਮ੍ਰਿਤ ਬਾਣੀ as the heading under it (the English line under the heading is gone, Nikhil, Nov 29) |
+| Every screen but Home, top left beside Back | A house (VoiceOver: Home); one tap goes home |
+| Every screen, top right | A heart, filled once there are favorites (VoiceOver: Favorites), and a gear. Favorites itself has no heart, and Settings no gear. |
+| The gear, on Home and the lists | opens Settings (VoiceOver: Settings) |
+| The gear, on a bani, an ang, a Dasam Granth page or the Hukamnama | opens Options (VoiceOver: Options) |
+| Options panel | Options · Done · Voice · Under each line: Roman letters, Hindi letters, Word meanings (Punjabi), Pause marks · Translation: English, Hindi, Punjabi, None, then the translators · Text size: Smaller, Larger · Length (on a bani whose length varies) · All settings |
+| Home list (Nikhil's option A, after round 5) | Three groups, no headers. First: Continue and the Hukamnama. Second, one line each: Morning · *5 banis*, Evening · *Rehras Sahib*, Night · *Kirtan Sohila*, For hard times · *Dukh Bhanjani Sahib*, For peace · *Sukhmani Sahib* (a set's one bani, or its count). Third: All banis · *104*, Sri Guru Granth Sahib Ji · *1430 angs*, Dasam Granth · *1428 pages*. Gone from Home: the Favorites row (the heart), the Sets, Banis and book headers, the bani names under each set, and Browse by raag, Browse by composition, Go to an ang and Go to a page (each book's own screen has them). |
+
 ## Search (step 9, built)
 
 | Where | Text |
 |---|---|
-| Home, top right | A magnifying glass (VoiceOver: Search) |
-| Screen title | Search |
-| Choice | First letters · Roman · English |
+| Home, the search bar (phone test round 4, as in GitaVani) | the search field; the results take the home list's place while you type. On iPhone with iOS 26 or later the bar is at the bottom; elsewhere it's at the top. |
+| From the first tap, next to the field (phone test round 5): just above the keyboard, and the search bar on iPhone with iOS 26 or later; at the top on iPad | First letters · Roman · English, and under them: ssnh finds sochai soch na hoviee · Words as they sound, like waheguru or sat naam · Words from the translation, like true name |
 | Search field | First letters, like ਸਸਨਹ or ssnh · Words in Roman letters · English words |
 | A result | *the line in Gurmukhi* · *its Roman letters* · Ang *1* (or Dasam Granth, page *45*) |
 | Nothing found | No lines found |
@@ -68,7 +79,7 @@ A choice for Nikhil: these downloads are Wi-Fi only (a book is 1.6 GB). Playing 
 | Where | Text |
 |---|---|
 | Touch and hold a line, in any reader | Play from this line · Add to Favorites (or Remove from Favorites) · Share |
-| Home row | Favorites · *the count* |
+| Home row (gone after round 4: Favorites is the heart) | ~~Favorites · *the count*~~ |
 | Favorites, empty | No favorites yet · Touch and hold any line, then Add to Favorites. |
 | The share card | *Sri Guru Granth Sahib Ji, Ang 81* (or *Japji Sahib, Ang 2*) · *the line* · *its Roman letters, when they're on* · *the translation, with its translator* · AmritBani |
 | The shared text, under the card | *the line* · *Roman letters* · "*translation*" (*translator*) · *place* · Shared from AmritBani |
@@ -106,7 +117,7 @@ Nothing lights and a tap on a line doesn't play, since the recording is sung (sp
 
 ## Help entries (not built yet)
 
-- **Reading options.** The Aa button in any reader holds the letters, the translation and translator, word meanings and text size. The same choices are in Settings.
+- **Reading options.** The gear in any reader holds the voice, the letters, the translation and translator, word meanings, text size and, where it varies, the length. All settings is at the bottom.
 - **Turning pages.** On an ang or a Dasam Granth page, swipe sideways or use the buttons at the bottom.
 - **Playing a bani.** Tap Play at the bottom of a bani. The line being recited is highlighted and the page follows it. Tap any line to play from there. Turn off Follow to read ahead.
 - **Sets.** Play all on a set plays its banis one after another. Previous and Next move by line, and on into the next bani.
@@ -114,7 +125,7 @@ Nothing lights and a tap on a line doesn't play, since the recording is sung (sp
 - **Voices.** Tap the reciter's name to choose another voice, where there is one. AmritBani remembers your choice for each bani.
 - **Continue.** AmritBani remembers where you stopped in each bani and set. The home screen offers the last one.
 - **Offline.** A recording stays on your phone after it first plays, so it works without the internet after that.
-- **Favorites and sharing.** Touch and hold any line to keep it in Favorites, on the home screen, or to share it as a card with its translation.
+- **Favorites and sharing.** Touch and hold any line to keep it in Favorites, or to share it as a card with its translation. The heart at the top of every screen opens Favorites.
 - **Hukamnama.** The home screen shows today's Hukamnama from Sri Harmandir Sahib, by Amritsar's date. AmritBani keeps the last one, so it shows without the internet too.
-- **Search.** The magnifying glass on the home screen searches every line of both books, without the internet: by the first letter of each word (in Gurmukhi or Roman letters), by words in Roman letters, or by English words.
+- **Search.** The search bar on the home screen searches every line of both books, without the internet: by the first letter of each word (in Gurmukhi or Roman letters), by words in Roman letters, or by English words.
 - **The whole books.** Play all on Sri Guru Granth Sahib Ji or the Dasam Granth plays the book from the top; Continue picks up where you stopped, ang by ang. On any ang, Play plays from there, and the page turns with the recitation. Prof Satnam Singh Sethi is a second voice for Sri Guru Granth Sahib Ji.

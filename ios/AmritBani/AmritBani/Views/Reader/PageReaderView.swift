@@ -22,6 +22,7 @@ struct PageReaderView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var awakeHolder = UUID()
     @State private var sharing: ShareItem?
+    @State private var showOptions = false
     /// Opened at a line (search, favorites, the Hukamnama): the line is marked, and Follow holds still
     /// until you play or tap, so a book playing elsewhere doesn't pull the page away (review, finding 15).
     @State private var holdFollow = false
@@ -198,12 +199,12 @@ struct PageReaderView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(theme.backgroundColor, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                ReaderOptionsMenu(library: library, settings: settings, lines: items.map(\.line),
-                                  voice: book?.voice ?? "", voices: voices,
-                                  onChooseVoice: { settings.preferredVoices[bookKey] = $0 })
-            }
+        .appToolbar(gear: .options { showOptions = true })
+        .sheet(isPresented: $showOptions) {
+            ReadingOptionsSheet(library: library, settings: settings,
+                                options: ReadingOptions(lines: items.map(\.line), voice: book?.voice ?? "", voices: voices,
+                                                        onChooseVoice: { settings.preferredVoices[bookKey] = $0 }),
+                                theme: theme)
         }
         #if DEBUG
         .task {

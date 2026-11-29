@@ -24,3 +24,24 @@ Passed: the slider moves the audio while playing, playing Ang 100 with the page 
 
 - **T15, the sound:** Master Darshan Singh Ji sounded thin or muddy at 64 kbps mono. Nikhil compared four samples of the same minute (the 256 kbps original, 64k mono, 128k stereo, 192k stereo) and chose 128 kbps stereo: no difference he could hear between 128 and 192, and his Dasam Granth originals are 128. Both books are re-encoded to new R2 keys. The new copies line up with the old to 0 ms, same length, so every timing stays.
 - **D1, the Sehaj Paath place:** option 3, a separate Sehaj Paath place. Play all and Continue on a book's screen play the Sehaj Paath and keep its place apart; playing a shabad from search, favorites or a browsed ang, or tapping a line, leaves it alone. Picking up from the home screen's Continue at the same spot carries it on.
+
+## Round 4, Nov 29: the rest of the library
+
+All six passed: search by first letters, by Roman letters and English, favorites and sharing, today's Hukamnama, Dukh Bhanjani Sahib, and the Sehaj Paath place.
+
+Noticed:
+1. No clear way home: Back had to be tapped several times, and Home didn't look like home.
+2. The gear (only on Home) and the Aa (only on reading screens, and holding more than fonts) were confusing.
+3. GitaVani puts search in the standard bar at the bottom, and a heart beside the gear for Favorites; AmritBani broke both, and mixed Favorites into the home list.
+
+Done (Nikhil's calls H1 and O1, plus both GitaVani patterns):
+- A house at the top left of every screen but Home goes home in one tap. Home has the title AmritBani.
+- One gear on every screen. On Home and the lists it opens Settings. On a bani, an ang, a Dasam Granth page or the Hukamnama it opens Options: the voice, the letters, the translation and translator, text size, the length where it varies, and All settings. The Aa is gone.
+- A heart beside the gear on every screen opens Favorites, filled once there are some. The Favorites row left the home list.
+- Search is the bar at the bottom of Home, with First letters, Roman and English above the results. The separate Search screen is gone.
+
+## Round 5, Nov 29: getting around, and the sound
+
+Passed: home in one tap, the heart, the gear's Options on a reading screen (voice, Hindi letters and text size while playing; Length on Rehras Sahib; All settings), the gear opening Settings elsewhere, and Master Darshan Singh Ji's 128 kbps sound with the lighting in step. After this, the old 64 kbps Sri Guru Granth Sahib Ji copies were deleted from R2 and the Mac.
+
+- **T26, search at the bottom:** the First letters, Roman and English choices at the top of the screen were barely noticeable, far from the search bar at the bottom. They also didn't show when the search bar on Home was first tapped. Nikhil suggested putting them right over the search bar.

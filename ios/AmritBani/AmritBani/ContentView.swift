@@ -2,8 +2,8 @@ import SwiftUI
 
 /// Where a tap in the app leads.
 enum Route: Hashable {
-    case settings, help, about, characterCheck, downloads, search, favorites, hukamnama
-    /// A book line: its page, scrolled to it (from search or favorites).
+    case settings, help, about, characterCheck, downloads, favorites, hukamnama
+    /// A book line: its page, scrolled to it (from search, favorites or the Hukamnama).
     case line(Int)
     case set(String)
     /// A set's player, opened on one of its banis (or on the one playing, or its saved place).
@@ -27,6 +27,7 @@ struct ContentView: View {
     let hukamnama: HukamnamaService
 
     @State private var navigationPath = NavigationPath()
+    @State private var homeResets = 0
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     @State private var showOnboarding = false
     #if DEBUG
@@ -41,7 +42,7 @@ struct ContentView: View {
             Group {
                 if let library = dataService.library {
                     LibraryView(library: library, dataService: dataService, themeManager: themeManager, settings: settings,
-                                playback: playback, hukamnama: hukamnama, navigate: navigate)
+                                playback: playback, hukamnama: hukamnama, navigate: navigate, homeResets: homeResets)
                 } else if let error = dataService.loadError {
                     VStack(spacing: 16) {
                         Image(systemName: "exclamationmark.triangle")
@@ -65,6 +66,13 @@ struct ContentView: View {
                 destination(route)
             }
         }
+        // Every screen's toolbar can go home, open a screen and see the favorites (phone test round 4).
+        .environment(settings)
+        .environment(\.goHome, {
+            navigationPath = NavigationPath()
+            homeResets += 1
+        })
+        .environment(\.navigateTo, { navigate($0) })
         .tint(theme.accentColor)
         .preferredColorScheme(themeManager.isDarkTheme ? .dark : .light)
         #if DEBUG
@@ -118,7 +126,6 @@ struct ContentView: View {
             case "help": .help
             case "about": .about
             case "downloads": .downloads
-            case "search": .search
             case "favorites": .favorites
             case "hukamnama": .hukamnama
             case "line" where parts.count == 2: Int(parts[1]).map { .line($0) }
@@ -146,18 +153,22 @@ struct ContentView: View {
         switch route {
         case .settings:
             SettingsView(themeManager: themeManager, settings: settings, library: dataService.library)
+                .appToolbar(gear: .none)
         case .help:
             HelpView(theme: theme)
+                .appToolbar()
         case .about:
             AboutView(theme: theme, version: dataService.version)
+                .appToolbar()
         case .characterCheck:
             CharacterCheckView(dataService: dataService, theme: theme)
+                .appToolbar()
         case .downloads:
             DownloadsView(dataService: dataService, downloads: playback.downloads, theme: theme)
-        case .search:
-            SearchView(dataService: dataService, settings: settings, theme: theme)
+                .appToolbar()
         case .favorites:
             FavoritesView(dataService: dataService, settings: settings, theme: theme)
+                .appToolbar(heart: false)
         case .hukamnama:
             if let today = hukamnama.current, let library = dataService.library {
                 HukamnamaView(hukamnama: today, fetchFailed: hukamnama.lastFetchFailed, library: library, dataService: dataService,
@@ -181,6 +192,7 @@ struct ContentView: View {
         case .set(let key):
             if let set = library.sets.first(where: { $0.key == key }) {
                 SetView(set: set, dataService: dataService, theme: theme, settings: settings, playback: playback, navigate: navigate)
+                    .appToolbar()
             }
         case .setPlayer(let key, let bani):
             if let set = library.sets.first(where: { $0.key == key }) {
@@ -191,11 +203,14 @@ struct ContentView: View {
             BaniReaderView(baniId: id, library: library, dataService: dataService, theme: theme, settings: settings, playback: playback)
         case .allBanis:
             BaniListView(library: library, dataService: dataService, theme: theme)
+                .appToolbar()
         case .raags:
             RaagListView(library: library, dataService: dataService, settings: settings, playback: playback, theme: theme, navigate: navigate)
+                .appToolbar()
         case .raag(let id):
             if let raag = library.raags.first(where: { $0.id == id }) {
                 RaagView(raag: raag, theme: theme)
+                    .appToolbar()
             }
         case .page(let source, let number):
             PageReaderView(source: source, start: number, library: library, dataService: dataService, theme: theme,
@@ -207,10 +222,12 @@ struct ContentView: View {
             }
         case .dasam:
             DasamView(library: library, dataService: dataService, settings: settings, playback: playback, theme: theme, navigate: navigate)
+                .appToolbar()
         case .dasamComposition(let start):
             if let composition = library.dasamCompositions.first(where: { $0.page == start }) {
                 DasamCompositionView(composition: composition,
                                      range: ReaderLogic.pages(of: composition, in: library.dasamCompositions), theme: theme)
+                    .appToolbar()
             }
         default:
             EmptyView()

@@ -226,7 +226,7 @@ struct VoiceButton: View, Equatable {
     }
 }
 
-/// The voices as plain buttons with a check on the one playing, in the player's menu and the Aa menu.
+/// The voices as plain buttons with a check on the one playing, in the player's Voice menu and the gear's Options panel.
 struct VoiceChoices: View {
     let voice: String
     let voices: [VoiceChoice]

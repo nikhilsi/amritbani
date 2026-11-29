@@ -99,6 +99,7 @@ struct SetPlayerView: View {
     @State private var shown: Int
     @AppStorage("followAlong") private var follow = true
     @State private var sharing: ShareItem?
+    @State private var options: ReadingOptions?
 
     init(set: BaniSet, startBani: Int?, library: LibraryData, dataService: DataService, theme: AppTheme,
          settings: AppSettings, playback: PlaybackService) {
@@ -121,9 +122,10 @@ struct SetPlayerView: View {
 
     var body: some View {
         BaniReaderView(baniId: shown, library: library, dataService: dataService, theme: theme,
-                       settings: settings, playback: playback, set: set, shareHost: $sharing)
+                       settings: settings, playback: playback, set: set, shareHost: $sharing, optionsHost: $options)
             .id(shown)
             .sheet(item: $sharing) { ShareSheet(item: $0) }
+            .sheet(item: $options) { ReadingOptionsSheet(library: library, settings: settings, options: $0, theme: theme) }
             .onChange(of: playback.now?.baniId) { _, bani in
                 guard follow, playback.setKey == set.key, let bani, set.banis.contains(bani) else { return }
                 shown = bani

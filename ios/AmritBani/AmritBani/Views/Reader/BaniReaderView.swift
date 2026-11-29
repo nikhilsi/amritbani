@@ -16,6 +16,8 @@ struct BaniReaderView: View {
     /// A set's player keeps the share sheet itself, since it swaps this reader when the set moves on
     /// (step 9 review, finding 16).
     var shareHost: Binding<ShareItem?>? = nil
+    /// The same for the Options panel (review finding 4).
+    var optionsHost: Binding<ReadingOptions?>? = nil
 
     @State private var items: [ReaderItem] = []
     /// The screen row of each bani row shown, for lighting and scrolling to the recited line.
@@ -28,8 +30,23 @@ struct BaniReaderView: View {
     @AppStorage("hasSeenLengthNote") private var hasSeenLengthNote = false
     @State private var awakeHolder = UUID()
     @State private var sharing: ShareItem?
+    @State private var options: ReadingOptions?
 
     private var summary: BaniSummary? { dataService.baniSummary(id: baniId) }
+
+    private var optionsBinding: Binding<ReadingOptions?> { optionsHost ?? $options }
+
+    private var currentOptions: ReadingOptions {
+        ReadingOptions(lines: items.map(\.line), voice: recording?.voice ?? "",
+                       voices: voices.map { VoiceChoice(id: $0.voiceId, name: $0.voice) },
+                       onChooseVoice: { [baniId, settings] in settings.preferredVoices[String(baniId)] = $0 },
+                       showsLength: lengthVaries)
+    }
+
+    /// What the Options panel shows changes when this does.
+    private var optionsKey: String {
+        "\(baniId)|\(items.count)|\(recording?.voiceId ?? 0)|\(voices.map(\.voiceId))|\(lengthVaries)"
+    }
     private var name: String { summary?.englishName ?? "Bani" }
     private var size: CGFloat { CGFloat(settings.scaledFontSize) }
 
@@ -159,13 +176,18 @@ struct BaniReaderView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(theme.backgroundColor, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                ReaderOptionsMenu(library: library, settings: settings, lines: items.map(\.line),
-                                  voice: recording?.voice ?? "", voices: voices.map { VoiceChoice(id: $0.voiceId, name: $0.voice) },
-                                  onChooseVoice: { settings.preferredVoices[String(baniId)] = $0 })
-            }
+        .appToolbar(gear: .options { optionsBinding.wrappedValue = currentOptions })
+        .sheet(item: $options) { ReadingOptionsSheet(library: library, settings: settings, options: $0, theme: theme) }  // unused when a set's player hosts it
+        // An open panel follows what's on screen: lines loading, another voice, the set moving on.
+        .onChange(of: optionsKey, initial: true) {
+            if optionsBinding.wrappedValue != nil { optionsBinding.wrappedValue = currentOptions }
         }
+        #if DEBUG
+        .task {
+            // Test aid: launch with "-ABOptions" to open the options panel, for screenshots.
+            if ProcessInfo.processInfo.arguments.contains("-ABOptions") { optionsBinding.wrappedValue = currentOptions }
+        }
+        #endif
         .task(id: settings.traditionLength) {
             let result = await dataService.readerItems(baniId: baniId, lengthIndex: settings.traditionLength.flagIndex)
             // A newer length was picked while this one loaded: its own task will fill the screen.
