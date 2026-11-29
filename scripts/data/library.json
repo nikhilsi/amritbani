@@ -347,6 +347,11 @@
     "46": "Raag Mala"
   },
   "_raag_names_en_note": "English names for Sri Guru Granth Sahib Ji's raag sections, spelled like the bani names. The first four are the opening banis, which BaniDB lists as raags. Checked by the friend's family before launch.",
+  "raag_names_g": {
+    "28": "ਰਾਗੁ ਭੈਰਉ",
+    "41": "ਸਲੋਕ ਸੇਖ ਫਰੀਦ ਕੇ"
+  },
+  "_raag_names_g_note": "Two of BaniDB's Gurmukhi raag names are wrong in its raag list (Nov 28, 2026): 'ਰਾਗੁ  ਭੈਰੳ' (double space, ੳ for ਉ) and 'ਸਲੋਕ ਸੇਖ ਫਰੀਦ ਕ' (cut short). These are labels, not Gurbani text. The fixes come from BaniDB itself: the heading 'ਰਾਗੁ ਭੈਰਉ ਮਹਲਾ ੧' on ang 1125 and bani 78's name. Reported in docs/data-notes.md.",
   "dasam_compositions": [
     {
       "name": "Jaap Sahib",
@@ -418,10 +423,15 @@
     },
     {
       "name": "Further compositions",
-      "page": 1428
+      "page": 1428,
+      "banis": [
+        53,
+        25,
+        26
+      ]
     }
   ],
-  "_dasam_compositions_note": "Start pages found Nov 28, 2026 from each composition's title line in BaniDB's Dasam Granth text (for example 'ਅਥ ਬਚਿਤ੍ਰ ਨਾਟਕ ਗ੍ਰੰਥ ਲਿਖ੍ਯਤੇ ॥' on page 39). Most start mid-page; the app opens the page. Page 1428 holds the appended compositions (Ugardanti, Sri Bhagauti Astotar). Checked by a Gurmukhi reader before launch.",
+  "_dasam_compositions_note": "Start pages found Nov 28, 2026 from each composition's title line in BaniDB's Dasam Granth text (for example 'ਅਥ ਬਚਿਤ੍ਰ ਨਾਟਕ ਗ੍ਰੰਥ ਲਿਖ੍ਯਤੇ ॥' on page 39). Most start mid-page; the app opens the page. Page 1428 holds the appended compositions (Ugardanti, Sri Bhagauti Astotar). Checked by a Gurmukhi reader before launch. 'Further compositions' (page 1428) lists its three compositions, which BaniDB also has as banis: Ugardanti (53, the page's first 308 lines) and the two Sri Bhagauti Astotars (25, 26).",
   "translators": {
     "en": [
       [
@@ -602,11 +612,17 @@
   "drop_translations": {
     "pu": [
       "bdb",
-      "legacy"
+      "legacy",
+      "bvs"
     ],
     "en": [
       "ssk"
     ]
   },
-  "_drop_translations_note": "Decided Nov 28, 2026 from the first build's report. pu: BaniDB's Punjabi equals Prof. Sahib Singh's (ss) on 99.2% of 122,955 lines, so bdb is dropped and ss kept. en: BaniDB's English equals Dr. Sant Singh Khalsa's (ssk) on 92.7% of 60,173 lines; it is his translation with BaniDB's corrections, so bdb is kept (credited as based on his) and ssk dropped. Easy to reverse. Also dropped Nov 28: pu 'legacy', an unnamed older Punjabi text found only alongside other Punjabi translations on 2,276 Sri Guru Granth Sahib Ji lines and 929 Dasam Granth lines; a picker option missing on 96% of lines would confuse."
+  "_drop_translations_note": "Decided Nov 28, 2026 from the first build's report. pu: BaniDB's Punjabi equals Prof. Sahib Singh's (ss) on 99.2% of 122,955 lines, so bdb is dropped and ss kept. en: BaniDB's English equals Dr. Sant Singh Khalsa's (ssk) on 92.7% of 60,173 lines; it is his translation with BaniDB's corrections, so bdb is kept (credited as based on his) and ssk dropped. Easy to reverse. Also dropped Nov 28: pu 'legacy', an unnamed older Punjabi text found only alongside other Punjabi translations on 2,276 Sri Guru Granth Sahib Ji lines and 929 Dasam Granth lines; a picker option missing on 96% of lines would confuse. Also dropped Nov 28: pu 'bvs', unnamed, on one bani-only line (Gur Mantar).",
+  "known_empty_lines": [
+    75028,
+    105805
+  ],
+  "_known_empty_lines_note": "Dasam Granth lines with empty Gurmukhi and Roman in BaniDB (page 11 and page 709, found Nov 28, 2026). The reader skips lines with no Gurmukhi; the validator fails on any other empty line. Reported in docs/data-notes.md."
 }

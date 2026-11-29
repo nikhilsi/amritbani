@@ -56,6 +56,8 @@ struct BaniRow: View {
     let summary: BaniSummary?
     let theme: AppTheme
 
+    @ScaledMetric(relativeTo: .subheadline) private var gurmukhiSize: CGFloat = 16
+
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(summary?.englishName ?? "")
@@ -63,7 +65,7 @@ struct BaniRow: View {
                 .foregroundStyle(theme.primaryTextColor)
             if let g = summary?.g {
                 Text(g)
-                    .font(GurmukhiFont.font(size: 16))
+                    .font(GurmukhiFont.font(size: gurmukhiSize))
                     .foregroundStyle(theme.secondaryTextColor)
             }
         }
@@ -78,6 +80,7 @@ struct RaagListView: View {
     let navigate: (Route) -> Void
 
     @State private var showGoTo = false
+    @ScaledMetric(relativeTo: .subheadline) private var gurmukhiSize: CGFloat = 16
 
     var body: some View {
         List {
@@ -101,7 +104,7 @@ struct RaagListView: View {
                                     .font(.headline)
                                     .foregroundStyle(theme.primaryTextColor)
                                 Text(raag.g ?? "")
-                                    .font(GurmukhiFont.font(size: 16))
+                                    .font(GurmukhiFont.font(size: gurmukhiSize))
                                     .foregroundStyle(theme.secondaryTextColor)
                             }
                             Spacer()
@@ -127,6 +130,8 @@ struct RaagView: View {
     let raag: Raag
     let theme: AppTheme
 
+    @ScaledMetric(relativeTo: .title3) private var gurmukhiSize: CGFloat = 22
+
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
@@ -135,7 +140,7 @@ struct RaagView: View {
                         .font(.title2.weight(.semibold))
                         .foregroundStyle(theme.primaryTextColor)
                     Text(raag.g ?? "")
-                        .font(GurmukhiFont.font(size: 22))
+                        .font(GurmukhiFont.font(size: gurmukhiSize))
                         .foregroundStyle(theme.secondaryTextColor)
                     Text(angsLabel(raag.angRange))
                         .font(.subheadline)
@@ -143,20 +148,7 @@ struct RaagView: View {
                 }
                 .multilineTextAlignment(.center)
                 .padding(.top, 12)
-
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 64), spacing: 10)], spacing: 10) {
-                    ForEach(Array(raag.angRange), id: \.self) { ang in
-                        NavigationLink(value: Route.page("G", ang)) {
-                            Text("\(ang)")
-                                .font(.body.monospacedDigit())
-                                .frame(maxWidth: .infinity, minHeight: 44)
-                                .background(theme.cardBackgroundColor)
-                                .foregroundStyle(theme.primaryTextColor)
-                                .cornerRadius(8)
-                        }
-                        .accessibilityLabel("Ang \(ang)")
-                    }
-                }
+                PageGrid(source: "G", range: raag.angRange, theme: theme)
             }
             .padding()
             .frame(maxWidth: 720)
@@ -168,13 +160,77 @@ struct RaagView: View {
     }
 }
 
-/// The Dasam Granth by composition, with a way to jump to any page (spec 3.1).
+/// The pages of one Dasam Granth composition, as a grid of numbers (spec 3.1).
+struct DasamCompositionView: View {
+    let composition: DasamComposition
+    let range: ClosedRange<Int>
+    let theme: AppTheme
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 16) {
+                VStack(spacing: 4) {
+                    Text(composition.name)
+                        .font(.title2.weight(.semibold))
+                        .foregroundStyle(theme.primaryTextColor)
+                    Text(pagesLabel(range))
+                        .font(.subheadline)
+                        .foregroundStyle(theme.secondaryTextColor)
+                }
+                .multilineTextAlignment(.center)
+                .padding(.top, 12)
+                PageGrid(source: "D", range: range, theme: theme)
+            }
+            .padding()
+            .frame(maxWidth: 720)
+            .frame(maxWidth: .infinity)
+        }
+        .background(theme.backgroundColor)
+        .navigationTitle(composition.name)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// A grid of ang or page numbers. Cells grow with the phone's text size.
+struct PageGrid: View {
+    let source: String
+    let range: ClosedRange<Int>
+    let theme: AppTheme
+
+    @ScaledMetric(relativeTo: .body) private var cellWidth: CGFloat = 64
+    @ScaledMetric(relativeTo: .body) private var cellHeight: CGFloat = 44
+
+    var body: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: cellWidth), spacing: 10)], spacing: 10) {
+            ForEach(Array(range), id: \.self) { n in
+                NavigationLink(value: Route.page(source, n)) {
+                    Text("\(n)")
+                        .font(.body.monospacedDigit())
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .frame(maxWidth: .infinity, minHeight: cellHeight)
+                        .background(theme.cardBackgroundColor)
+                        .foregroundStyle(theme.primaryTextColor)
+                        .cornerRadius(8)
+                }
+                .accessibilityLabel(source == "G" ? "Ang \(n)" : "Page \(n)")
+            }
+        }
+    }
+}
+
+/// The Dasam Granth by composition, with a way to jump to any page (spec 3.1). "Further compositions"
+/// (page 1428) lists its three compositions as banis.
 struct DasamView: View {
     let library: LibraryData
+    let dataService: DataService
     let theme: AppTheme
     let navigate: (Route) -> Void
 
     @State private var showGoTo = false
+
+    private var compositions: [DasamComposition] { library.dasamCompositions.filter { $0.banis == nil } }
+    private var further: DasamComposition? { library.dasamCompositions.first { $0.banis != nil } }
 
     var body: some View {
         List {
@@ -190,16 +246,15 @@ struct DasamView: View {
             .listRowBackground(theme.cardBackgroundColor)
 
             Section {
-                let compositions = library.dasamCompositions
-                ForEach(Array(compositions.enumerated()), id: \.element.id) { i, composition in
-                    let last = i + 1 < compositions.count ? max(composition.page, compositions[i + 1].page - 1) : (ReaderLogic.pageCount["D"] ?? 1428)
-                    NavigationLink(value: Route.page("D", composition.page)) {
+                ForEach(compositions) { composition in
+                    let range = ReaderLogic.pages(of: composition, in: library.dasamCompositions)
+                    NavigationLink(value: Route.dasamComposition(composition.page)) {
                         HStack {
                             Text(composition.name)
                                 .font(.headline)
                                 .foregroundStyle(theme.primaryTextColor)
                             Spacer()
-                            Text(composition.page == last ? "Page \(last)" : "Pages \(composition.page) to \(last)")
+                            Text(pagesLabel(range))
                                 .font(.caption)
                                 .foregroundStyle(theme.secondaryTextColor)
                         }
@@ -207,6 +262,22 @@ struct DasamView: View {
                 }
             }
             .listRowBackground(theme.cardBackgroundColor)
+
+            if let further, let banis = further.banis {
+                Section {
+                    ForEach(banis, id: \.self) { id in
+                        NavigationLink(value: Route.bani(id)) {
+                            BaniRow(summary: dataService.baniSummary(id: id), theme: theme)
+                        }
+                    }
+                } header: {
+                    Text("\(further.name), page \(further.page)")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(theme.accentColor)
+                        .textCase(nil)
+                }
+                .listRowBackground(theme.cardBackgroundColor)
+            }
         }
         .scrollContentBackground(.hidden)
         .background(theme.backgroundColor)
@@ -214,6 +285,10 @@ struct DasamView: View {
         .navigationBarTitleDisplayMode(.inline)
         .goToPageAlert(isPresented: $showGoTo, source: "D", navigate: navigate)
     }
+}
+
+func pagesLabel(_ range: ClosedRange<Int>) -> String {
+    range.lowerBound == range.upperBound ? "Page \(range.lowerBound)" : "Pages \(range.lowerBound) to \(range.upperBound)"
 }
 
 func angsLabel(_ range: ClosedRange<Int>) -> String {

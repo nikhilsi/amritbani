@@ -26,6 +26,7 @@ import unicodedata
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 APP = os.path.join(ROOT, "data", "app")
+LIB_SRC = os.path.join(ROOT, "scripts", "data", "library.json")
 PAGES = {"G": 1430, "D": 1428}
 
 failures, notes = [], []
@@ -107,12 +108,19 @@ def main():
     pages = [c["page"] for c in lib.get("dasam_compositions", [])]
     if pages != sorted(pages) or not all(1 <= p <= 1428 for p in pages):
         fail("Dasam Granth composition pages must rise from 1 to 1428: %s" % pages)
-    for lang, rows in (lib.get("translators") or {}).items():
-        seen = {k for f in glob.glob(os.path.join(APP, "pages", "G", "00[0-9]*.json")) for l in load(f)["lines"]
-                for k in (l.get("t") or {}).get(lang, {})}
-        unnamed = seen - {k for k, _ in rows}
-        if unnamed:
-            fail("%s translations with no name in library.json translators: %s" % (lang, sorted(unnamed)))
+    every_line = [l for f in glob.glob(os.path.join(APP, "pages", "*", "*.json")) for l in load(f)["lines"]] + list(bani_only.values())
+    named = {lang: {k for k, _ in rows} for lang, rows in (lib.get("translators") or {}).items()}
+    unnamed = sorted({(lang, k) for l in every_line for lang, d in (l.get("t") or {}).items() for k in d if k not in named.get(lang, set())})
+    if unnamed:
+        fail("translations with no name in library.json translators: %s" % unnamed)
+    bad_pauses = [l["id"] for l in every_line for p in (l.get("v") or []) if not (isinstance(p[0], int) and p[1] in ("v", "y"))]
+    if bad_pauses:
+        fail("%d lines have pause marks without a numeric word position or a v/y type, first %s" % (len(bad_pauses), bad_pauses[:5]))
+    known_empty = set(load(LIB_SRC).get("known_empty_lines") or [])
+    empty = sorted(l["id"] for l in every_line if not l["g"].strip())
+    if set(empty) - known_empty:
+        fail("lines with no Gurmukhi that aren't in library.json known_empty_lines: %s" % sorted(set(empty) - known_empty))
+    note("%d lines checked for translator names and pause marks; %d known empty lines" % (len(every_line), len(empty)))
     note("%d bani names, %d groups, %d Dasam Granth compositions" % (len(lib["banis"]), len(lib.get("bani_groups", [])), len(pages)))
 
     print("4. sets")

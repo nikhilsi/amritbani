@@ -52,6 +52,8 @@ class DataService {
         guard let dir = dataURL else { return nil }
         let url = dir.appendingPathComponent("pages/\(source)/\(String(format: "%04d", number)).json")
         guard let page = try? Self.decode(Page.self, at: url) else { return nil }
+        // Keep memory bounded when someone turns through hundreds of pages.
+        if pageCache.count >= 60 { pageCache.removeAll(keepingCapacity: true) }
         pageCache[key] = page
         return page
     }

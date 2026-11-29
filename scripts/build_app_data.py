@@ -90,7 +90,8 @@ def slim(v, drops):
             "r": norm(tl.get("english")), "h": norm(tl.get("hindi"))}
     vis = ((v.get("visraam") or {}).get("sttm")) or []
     if vis:
-        line["v"] = [[x["p"], x["t"]] for x in vis]
+        # BaniDB gives some word positions as strings ("0"); the app wants numbers.
+        line["v"] = [[int(x["p"]), x["t"]] for x in vis]
     if v.get("shabadId") is not None:
         line["s"] = v["shabadId"]
     if (v.get("writer") or {}).get("writerId") is not None:
@@ -213,7 +214,7 @@ def main():
                 unmatched.append((bid, b.get("transliteration") or b.get("token"), v["verseId"], page, text))
             out_lines.append({"id": lid, "len": [item.get("existsSGPC", 0), item.get("existsMedium", 0),
                                                  item.get("existsTaksal", 0), item.get("existsBuddhaDal", 0)],
-                              "hd": item.get("header", 0)})
+                              "hd": item.get("header", 0), "pg": item.get("paragraph")})
         info = data.get("baniInfo") or {}
         dump(os.path.join(OUT, "banis", "%03d.json" % bid),
              {"id": bid, "name": {"g": info.get("unicode") or b.get("gurmukhiUni"), "r": info.get("english") or b.get("transliteration")},
@@ -226,7 +227,9 @@ def main():
     # Raag sections: BaniDB's list, with ang ranges taken from the lines (its "RaagWithPage" text is
     # malformed for one raag) and English names spelled to match the bani names.
     raag_names = lib.get("raag_names_en") or {}
-    raags = sorted(({"id": r["RaagID"], "g": r.get("RaagUnicode"), "e": raag_names.get(str(r["RaagID"])) or r.get("RaagEnglish"),
+    raag_names_g = lib.get("raag_names_g") or {}
+    raags = sorted(({"id": r["RaagID"], "g": raag_names_g.get(str(r["RaagID"])) or norm(r.get("RaagUnicode")),
+                     "e": raag_names.get(str(r["RaagID"])) or r.get("RaagEnglish"),
                      "angs": raag_angs[r["RaagID"]]}
                     for r in load(os.path.join(RAW, "raags.json")).get("rows") or [] if r["RaagID"] in raag_angs),
                    key=lambda r: (r["angs"][0], r["id"]))

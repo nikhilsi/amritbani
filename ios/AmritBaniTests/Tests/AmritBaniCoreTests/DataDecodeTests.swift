@@ -76,6 +76,30 @@ final class DataDecodeTests: XCTestCase {
         }
     }
 
+    /// The daily banis show their pause marks and their pauri breaks (the reader review, Nov 28: Jaap Sahib
+    /// had lost every pause mark, and Anand Sahib ran its 40 pauris together).
+    func testDailyBanisHavePauseMarksAndVerseBreaks() throws {
+        let dir = try dataDir()
+        let index = try DataFile.decode(LineIndex.self, at: dir.appendingPathComponent("index.json"))
+        let baniOnly = try DataFile.decode([String: Line].self, at: dir.appendingPathComponent("bani_only.json"))
+        func resolve(_ id: Int) -> Line? {
+            if id >= ReaderLogic.baniOnlyBase { return baniOnly[String(id)] }
+            guard let place = index.locate(id),
+                  let page = try? DataFile.decode(Page.self, at: pageURL(dir, place.source, place.page)) else { return nil }
+            return page.lines.first { $0.id == id }
+        }
+        for (id, minBreaks) in [(2, 38), (4, 40), (6, 10), (9, 25), (10, 40)] {
+            let bani = try DataFile.decode(Bani.self, at: dir.appendingPathComponent("banis/\(String(format: "%03d", id)).json"))
+            let items = ReaderLogic.items(ReaderLogic.lines(bani.lines, atLength: 0), resolve: resolve)
+            // Every line BaniDB marks must show its pauses (Jaap Sahib marks 71 of its 808 lines).
+            let marked = items.filter { !($0.line.v ?? []).isEmpty }.count
+            let paused = items.filter { ReaderLogic.words($0.line.g, visraam: $0.line.v).contains { $0.pause != nil } }.count
+            XCTAssertGreaterThan(marked, 0, "bani \(id) has no pause data")
+            XCTAssertEqual(paused, marked, "bani \(id): \(marked) lines have pause data but only \(paused) show it")
+            XCTAssertGreaterThanOrEqual(items.filter(\.shabadBreak).count, minBreaks, "bani \(id) runs its verses together")
+        }
+    }
+
     /// Spec 3.6: four banis vary by tradition length, and Buddha Dal is the longest in each.
     func testFourBanisVaryByLength() throws {
         let dir = try dataDir()

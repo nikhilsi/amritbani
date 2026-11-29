@@ -11,6 +11,8 @@ enum Route: Hashable {
     /// A book page: "G" with an ang, or "D" with a Dasam Granth page.
     case page(String, Int)
     case dasam
+    /// A Dasam Granth composition's page grid, by its start page.
+    case dasamComposition(Int)
 }
 
 struct ContentView: View {
@@ -140,7 +142,12 @@ struct ContentView: View {
         case .page(let source, let number):
             PageReaderView(source: source, start: number, library: library, dataService: dataService, theme: theme, settings: settings)
         case .dasam:
-            DasamView(library: library, theme: theme, navigate: navigate)
+            DasamView(library: library, dataService: dataService, theme: theme, navigate: navigate)
+        case .dasamComposition(let start):
+            if let composition = library.dasamCompositions.first(where: { $0.page == start }) {
+                DasamCompositionView(composition: composition,
+                                     range: ReaderLogic.pages(of: composition, in: library.dasamCompositions), theme: theme)
+            }
         default:
             EmptyView()
         }

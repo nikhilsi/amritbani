@@ -43,7 +43,7 @@ Four ways in, on the home screen:
 - **Sets.** Morning (Japji Sahib, Jaap Sahib, Tav-Prasad Savaiye, Chaupai Sahib, Anand Sahib), Evening (Rehras Sahib), Night (Kirtan Sohila), For hard times (Dukh Bhanjani Sahib), For peace (Sukhmani Sahib). The friend checks the list and names before launch.
 - **Banis.** Every bani BaniDB lists (104 today), grouped the way gutkas group them. BaniDB has no grouping field, so the groups come from a hand-made library file (4.2).
 - **Sri Guru Granth Sahib Ji.** Browse by raag, then by ang. Jump to an ang by number.
-- **Dasam Granth.** Browse by composition, then by page. BaniDB labels every Dasam Granth line with the raag "Dasam Granth" and has no composition field, so composition start pages come from the library file. Page 1428 holds about 400 lines from 15 shabads appended at the end. It shows as its own section, "Further compositions", listed by shabad.
+- **Dasam Granth.** Browse by composition, then by page. BaniDB labels every Dasam Granth line with the raag "Dasam Granth" and has no composition field, so composition start pages come from the library file. Page 1428 holds about 400 lines appended at the end. It shows as its own section, "Further compositions", listing its three compositions, which BaniDB also has as banis: Ugardanti and the two Sri Bhagauti Astotars (changed Nov 28 after the reader review: most of the page's 15 shabads are three-line ਦੋਹਰਾ, so a list by shabad didn't help).
 
 Also on the home screen:
 
@@ -58,7 +58,7 @@ Also on the home screen:
 - **Under each line, optional:** Roman letters, Hindi letters, and one translation (English, Hindi or Punjabi, with a translator picker where BaniDB has more than one).
 - **Pause marks (visraam),** shown lightly from one scheme: BaniDB's `sttm`. A setting hides them.
 - **Font size,** the four GitaVani themes (Sattva, Parchment, Dusk, Lotus) and Dynamic Type. Each theme gains a highlight color, checked for contrast in all four.
-- **Pauri and shabad breaks** get extra space, as in the Nov 28 trial page.
+- **Pauri and shabad breaks** get extra space, as in the Nov 28 trial page. In a bani, a break goes before a heading, a new shabad or a new BaniDB paragraph (pauri, verse or stanza); on a page, before a new shabad.
 - **Accessibility.**
   - The highlighted line also gets a bar in the margin, so it doesn't rely on color alone.
   - Follow scrolling respects Reduce Motion: it jumps instead of gliding.

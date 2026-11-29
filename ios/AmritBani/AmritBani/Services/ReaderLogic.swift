@@ -77,6 +77,15 @@ nonisolated enum ReaderLogic {
         compositions.last { $0.page <= page }
     }
 
+    /// The pages a composition covers: from its start to the page before the next one starts (or to the
+    /// end of the book). A composition that starts mid-page shares that page with the one before.
+    static func pages(of composition: DasamComposition, in compositions: [DasamComposition]) -> ClosedRange<Int> {
+        let last = pageCount["D"] ?? 1428
+        guard let i = compositions.firstIndex(of: composition) else { return composition.page...composition.page }
+        let next = compositions.dropFirst(i + 1).first?.page
+        return composition.page...max(composition.page, next.map { $0 - 1 } ?? last)
+    }
+
     /// The raag sections an ang belongs to (an ang where one raag ends and the next begins has two).
     static func raags(forAng ang: Int, in raags: [Raag]) -> [Raag] {
         raags.filter { $0.angRange.contains(ang) }
@@ -92,31 +101,45 @@ nonisolated struct ReaderItem: Identifiable {
     let shabadBreak: Bool
 }
 
-extension ReaderLogic {
+nonisolated extension ReaderLogic {
     /// Bani-only lines have IDs from here up (scripts/build_app_data.py, BANI_ONLY_BASE).
     static let baniOnlyBase = 1_000_000
 
-    /// A bani's rows. `resolve` turns a line ID into its line; IDs it can't resolve are skipped
-    /// (the validator guarantees there are none in shipped data).
+    /// A bani's rows. A break goes before a heading, a new shabad or a new paragraph (pauri, verse or
+    /// stanza). `resolve` turns a line ID into its line; IDs it can't resolve are skipped (the validator
+    /// guarantees there are none in shipped data), and so are lines with no Gurmukhi (two in BaniDB,
+    /// library.json known_empty_lines).
     static func items(_ baniLines: [BaniLine], resolve: (Int) -> Line?) -> [ReaderItem] {
         var items: [ReaderItem] = []
-        var previous: Line?
+        var previous: (line: Line, paragraph: Int?)?
         for entry in baniLines {
-            guard let id = entry.id, let line = resolve(id) else { continue }
+            guard let id = entry.id, let line = resolve(id), !line.g.isEmpty else { continue }
             let heading = (entry.hd ?? 0) > 0
+            let newParagraph = previous != nil && entry.pg != nil && entry.pg != previous?.paragraph
             items.append(ReaderItem(id: items.count, line: line, heading: heading,
-                                    shabadBreak: heading || startsShabad(line, after: previous)))
+                                    shabadBreak: heading || newParagraph || startsShabad(line, after: previous?.line)))
+            previous = (line, entry.pg)
+        }
+        return items
+    }
+
+    /// One page's rows, with a break wherever a new shabad starts. Lines with no Gurmukhi are skipped.
+    static func items(_ lines: [Line]) -> [ReaderItem] {
+        var items: [ReaderItem] = []
+        var previous: Line?
+        for line in lines where !line.g.isEmpty {
+            items.append(ReaderItem(id: items.count, line: line, heading: false, shabadBreak: startsShabad(line, after: previous)))
             previous = line
         }
         return items
     }
 
-    /// One page's rows, with a break wherever a new shabad starts.
-    static func items(_ lines: [Line]) -> [ReaderItem] {
-        var previous: Line?
-        return lines.enumerated().map { position, line in
-            defer { previous = line }
-            return ReaderItem(id: position, line: line, heading: false, shabadBreak: startsShabad(line, after: previous))
+    /// The translator keys a set of lines has in one language, so a picker offers only what's on screen.
+    static func translatorKeys(in lines: [Line], language: String) -> Set<String> {
+        var keys = Set<String>()
+        for line in lines {
+            for (key, text) in line.t?[language] ?? [:] where !text.isEmpty { keys.insert(key) }
         }
+        return keys
     }
 }

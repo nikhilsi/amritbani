@@ -45,6 +45,7 @@ struct GurbaniLineView: View {
         .frame(maxWidth: .infinity, alignment: Alignment(horizontal: alignment, vertical: .center))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel([line.r, translation ?? ""].filter { !$0.isEmpty }.joined(separator: ". "))
+        .accessibilityAddTraits(item.heading ? .isHeader : [])
     }
 
     /// The Gurmukhi with pause marks: the word before a main pause in the darker accent, the word before a
@@ -81,6 +82,8 @@ struct GurbaniLineView: View {
 struct ReaderOptionsMenu: View {
     let library: LibraryData
     @Bindable var settings: AppSettings
+    /// The lines on screen. The translator picker lists only translators these lines have.
+    let lines: [Line]
 
     var body: some View {
         Menu {
@@ -96,7 +99,8 @@ struct ReaderOptionsMenu: View {
                 Text("Punjabi").tag("pu")
                 Text("None").tag("")
             }
-            let options = library.translatorOptions(settings.translationLanguage)
+            let present = ReaderLogic.translatorKeys(in: lines, language: settings.translationLanguage)
+            let options = library.translatorOptions(settings.translationLanguage).filter { present.contains($0.key) }
             if options.count > 1 {
                 Picker("Translator", selection: translatorBinding(options)) {
                     ForEach(options, id: \.key) { Text($0.name).tag($0.key) }
@@ -117,7 +121,11 @@ struct ReaderOptionsMenu: View {
     private func translatorBinding(_ options: [(key: String, name: String)]) -> Binding<String> {
         let language = settings.translationLanguage
         return Binding(
-            get: { settings.preferredTranslators[language] ?? options.first?.key ?? "" },
+            get: {
+                // The line text falls back the same way when the chosen translator isn't on this screen.
+                let preferred = settings.preferredTranslators[language]
+                return options.contains { $0.key == preferred } ? preferred ?? "" : options.first?.key ?? ""
+            },
             set: { settings.preferredTranslators[language] = $0 }
         )
     }

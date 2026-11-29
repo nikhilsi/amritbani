@@ -69,6 +69,8 @@ nonisolated struct DasamComposition: Decodable, Hashable, Identifiable {
     let name: String
     /// The Dasam Granth page where it starts. Most start mid-page.
     let page: Int
+    /// For "Further compositions" (page 1428): the banis it holds, listed instead of pages.
+    let banis: [Int]?
     var id: Int { page }
 }
 
@@ -146,7 +148,9 @@ nonisolated enum VisraamPart: Decodable, Hashable {
         if let n = try? container.decode(Int.self) {
             self = .position(n)
         } else {
-            self = .kind(try container.decode(String.self))
+            // The build writes numbers, but BaniDB sends some positions as strings ("0"): accept both.
+            let text = try container.decode(String.self)
+            self = Int(text).map { .position($0) } ?? .kind(text)
         }
     }
 }
@@ -170,6 +174,8 @@ nonisolated struct BaniLine: Decodable {
     let len: [Int]
     /// BaniDB's header flag: 1 or 2 for heading lines (two levels), 0 for a line of Gurbani.
     let hd: Int?
+    /// BaniDB's paragraph number: a pauri, verse or stanza. Breaks go where it changes.
+    let pg: Int?
 }
 
 /// data/app/charset.json, written by validate_app_data.py for the font check.

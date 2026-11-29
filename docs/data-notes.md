@@ -30,3 +30,15 @@ On Dasam Granth page 1394, lines 20 to 26 (the closing lines of Zafarnama's prai
 ## Translation source not confirmed: Punjabi on Dasam Granth lines
 
 BaniDB keys the Punjabi translation on Dasam Granth lines as `ss`, the same key as Prof. Sahib Singh's Sri Guru Granth Sahib Darpan. Its source for the Dasam Granth isn't named in BaniDB's source table. Those lines carry no other Punjabi, so the app shows no translator picker on them.
+
+## Raag names in BaniDB's raag list (found Nov 28, 2026)
+
+Two Gurmukhi names in `/v2/raags` are wrong: raag 28 is "ਰਾਗੁ  ਭੈਰੳ" (two spaces, and ੳ where the text has ਉ, as in the heading "ਰਾਗੁ ਭੈਰਉ ਮਹਲਾ ੧" on ang 1125), and raag 41 is "ਸਲੋਕ ਸੇਖ ਫਰੀਦ ਕ" (cut short; bani 78 is "ਸਲੋਕ ਸੇਖ ਫਰੀਦ ਕੇ"). The English page range for raag 11 ends in a stray "</". The app overrides the two names in `scripts/data/library.json` and takes ang ranges from the lines.
+
+## Lines with no text (found Nov 28, 2026)
+
+Dasam Granth line 75028 (page 11) and line 105805 (page 709) have empty Gurmukhi and Roman letters. 105805 still carries an English translation ("The Lord is One the Victory is of the Lord."). The reader skips both; `known_empty_lines` in the library file lists them.
+
+## Word positions as strings (found Nov 28, 2026)
+
+395 `sttm` pause marks give the word position as a string ("0") instead of a number: 111 on angs, 284 on Dasam Granth pages. The build converts them.

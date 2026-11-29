@@ -21,6 +21,12 @@ final class ReaderLogicTests: XCTestCase {
         XCTAssertEqual(words.map(\.pause), [nil, .main, .light, nil, nil])
     }
 
+    func testPausePositionsGivenAsStringsStillCount() throws {
+        // BaniDB sends some positions as "0" rather than 0 (the reader review, Nov 28).
+        let l = try line(v: #"[["1","v"]]"#)
+        XCTAssertEqual(ReaderLogic.words(l.g, visraam: l.v).map(\.pause), [nil, .main, nil, nil, nil])
+    }
+
     func testWordsWithoutPauseMarks() throws {
         let l = try line()
         XCTAssertTrue(ReaderLogic.words(l.g, visraam: l.v).allSatisfy { $0.pause == nil })
@@ -74,6 +80,31 @@ final class ReaderLogicTests: XCTestCase {
         XCTAssertEqual(items.map(\.line.id), [1, 2])
         XCTAssertEqual(items.map(\.heading), [true, false])
         XCTAssertEqual(items.map(\.id), [0, 1])
+    }
+
+    func testBaniRowsBreakWhereAParagraphChanges() throws {
+        // Anand Sahib keeps one shabad ID across its pauris: the paragraph number carries the breaks.
+        let baniLines = try decode([BaniLine].self, #"[{"id":1,"len":[1,1,1,1],"pg":1},{"id":2,"len":[1,1,1,1],"pg":1},{"id":3,"len":[1,1,1,1],"pg":2}]"#)
+        let known = [1: try line(id: 1, s: "5"), 2: try line(id: 2, s: "5"), 3: try line(id: 3, s: "5")]
+        XCTAssertEqual(ReaderLogic.items(baniLines) { known[$0] }.map(\.shabadBreak), [false, false, true])
+    }
+
+    func testLinesWithNoGurmukhiAreSkipped() throws {
+        let lines = [try line(id: 1, s: "1"), try line(id: 2, g: "", s: "1"), try line(id: 3, s: "1")]
+        XCTAssertEqual(ReaderLogic.items(lines).map(\.line.id), [1, 3])
+        XCTAssertEqual(ReaderLogic.items(lines).map(\.id), [0, 1])
+    }
+
+    func testTranslatorKeysListOnlyWhatTheLinesHave() throws {
+        let lines = [try line(id: 1, t: #"{"pu":{"ss":"S"}}"#), try line(id: 2, t: #"{"pu":{"ss":"S","ft":""}}"#)]
+        XCTAssertEqual(ReaderLogic.translatorKeys(in: lines, language: "pu"), ["ss"])
+        XCTAssertEqual(ReaderLogic.translatorKeys(in: lines, language: "en"), [])
+    }
+
+    func testCompositionPagesRunToTheNextStart() throws {
+        let list = try decode([DasamComposition].self, #"[{"name":"Jaap Sahib","page":1},{"name":"Akal Ustat","page":11},{"name":"Hikayats","page":1394}]"#)
+        XCTAssertEqual(ReaderLogic.pages(of: list[0], in: list), 1...10)
+        XCTAssertEqual(ReaderLogic.pages(of: list[2], in: list), 1394...1428)
     }
 
     // MARK: Finding things

@@ -52,11 +52,14 @@ struct BaniReaderView: View {
         .toolbarBackground(.visible, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                ReaderOptionsMenu(library: library, settings: settings)
+                ReaderOptionsMenu(library: library, settings: settings, lines: items.map(\.line))
             }
         }
         .task(id: settings.traditionLength) {
-            guard let result = await dataService.readerItems(baniId: baniId, lengthIndex: settings.traditionLength.flagIndex) else {
+            let result = await dataService.readerItems(baniId: baniId, lengthIndex: settings.traditionLength.flagIndex)
+            // A newer length was picked while this one loaded: its own task will fill the screen.
+            guard !Task.isCancelled else { return }
+            guard let result else {
                 loadFailed = true
                 return
             }
@@ -94,7 +97,7 @@ struct BaniReaderView: View {
                 .foregroundStyle(theme.primaryTextColor)
             if let gurmukhi = summary?.g {
                 Text(gurmukhi)
-                    .font(GurmukhiFont.font(size: 22))
+                    .font(GurmukhiFont.font(size: 22 * settings.dynamicTypeScale))
                     .foregroundStyle(theme.secondaryTextColor)
             }
             if lengthVaries {
