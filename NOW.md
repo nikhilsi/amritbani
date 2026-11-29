@@ -2,7 +2,7 @@
 
 **Last Updated:** November 29, 2026
 
-## Phase: building, steps 1 to 9 built; phone testing round by round (rounds 1 to 7 passed)
+## Phase: steps 1 to 9 done and passed on Nikhil's iPhone (rounds 1 to 9); next Learn, the website and TestFlight
 
 Nikhil tests on his iPhone one card at a time ([results](docs/phone-tests/results.md)); fixes go in between rounds.
 
@@ -15,10 +15,10 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 | 3 (#638) | Reader: banis, sets, angs, Dasam Granth pages, letters, translations | Done Nov 28, reviewed ([answers](docs/reviews/2026-11-28-reader-review.md)), read on Nikhil's iPhone |
 | 4 (#639) | Audio for the daily banis: Khalis fetch, timing calibration, import, R2 upload | Done Nov 28, reviewed ([answers](docs/reviews/2026-11-28-audio-pipeline-review.md)): 27 tracks on R2, 92.7% of lines proved by their own audio |
 | 5 (#640) | Japji Sahib end to end: the lit line, lock screen, Continue, speed | Built and reviewed Nov 28 ([answers](docs/reviews/2026-11-28-player-review.md)); passed phone rounds 1 to 3 Nov 29, after fixing the voice choice and the slider |
-| 6 (#641) | Play at every level: sets back to back, Previous and Next, voices, downloads | Built and reviewed twice Nov 28 ([answers](docs/reviews/2026-11-28-sets-review.md)); passed phone rounds 1 and 2 Nov 29 |
+| 6 (#641) | Play at every level: sets back to back, Previous and Next, voices, downloads | Done Nov 29: reviewed twice ([answers](docs/reviews/2026-11-28-sets-review.md)); passed phone rounds 1, 2, 8 (downloads) and 9 (a length change while playing) |
 | 7 (#642) | Audio for the whole books: download, convert, place, time, upload | Done Nov 29: every ang and Dasam Granth page has a start in every voice; 98.4% of lines lit in both Sri Guru Granth Sahib Ji voices, 96.4% in the Dasam Granth (results in spec 4.4). Master Darshan Singh Ji is 128 kbps stereo on R2; the 64 kbps copies are deleted |
-| 8 (#643) | Book playback: Play all, Continue by ang, voices, the page turning with the recitation, whole-book downloads | Built and reviewed twice Nov 28 ([answers](docs/reviews/2026-11-28-book-playback-review.md), [downloads](docs/reviews/2026-11-28-downloads-review.md)); Sri Guru Granth Sahib Ji passed round 3, the separate Sehaj Paath place round 4, the Dasam Granth round 7. Whole-book downloads not phone-tested yet |
-| 9 (#644) | The rest of the library: search, favorites, share card, Hukamnama, Downloads, Dukh Bhanjani Sahib | Built and reviewed Nov 28 ([answers](docs/reviews/2026-11-29-library-review.md)); passed round 4. Getting around reworked after it: a house, a heart and a gear on every screen, the Options panel, the search bar with its choices above it ([answers](docs/reviews/2026-11-29-navigation-review.md)); rounds 5 to 7 passed |
+| 8 (#643) | Book playback: Play all, Continue by ang, voices, the page turning with the recitation, whole-book downloads | Done Nov 29: reviewed twice ([answers](docs/reviews/2026-11-28-book-playback-review.md), [downloads](docs/reviews/2026-11-28-downloads-review.md)); passed rounds 3, 4 (the Sehaj Paath place), 7 (the Dasam Granth), 8 (a whole-book download) and 9 (Continue after closing the app) |
+| 9 (#644) | The rest of the library: search, favorites, share card, Hukamnama, Downloads, Dukh Bhanjani Sahib | Done Nov 29: reviewed ([answers](docs/reviews/2026-11-29-library-review.md)); passed round 4; getting around reworked after it ([answers](docs/reviews/2026-11-29-navigation-review.md)); rounds 5 to 9 passed, including the Hukamnama offline |
 | 10 (#645) | Learn | Spec section drafted Nov 29 for Nikhil ([docs/learn-spec.md](docs/learn-spec.md)); the iPhone trial comes before any screen |
 | 11 (#646) | Website at amritbani.app | Pages drafted Nov 29 in [site/](site/) for Nikhil's OK; hosting, analytics and publisher to decide ([site/README.md](site/README.md)) |
 | 12 (#647) | TestFlight | To do |

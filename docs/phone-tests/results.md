@@ -64,3 +64,7 @@ Passed: downloading a voice (T34), listening with no internet, and the right mes
   - The likely cause: the app asks iOS to avoid costly networks, and with "Allow More Data on 5G" on (common on unlimited plans), iOS counts 5G as not costly, like Wi-Fi.
   - Nikhil's call: not worth fixing, an edge case. Only phones whose own setting allows more 5G data download over it; on a capped plan the download waits for Wi-Fi.
   - Stop wasn't confirmed on the phone. On the simulator it stopped every file after it, with the app in front and after a trip to the background (debug aid `-ABStopAfter`).
+
+## Round 9, Nov 29: the last checks for steps 6, 8 and 9
+
+All three passed: a length change while Rehras Sahib plays (Taksal moves to Bhai Jarnail Singh from about the same line; Buddha Dal pauses with No recording at this length and keeps the place), Continue after the app was fully closed (Ang 201, the same line), and today's Hukamnama with the phone offline. Steps 6 (#641), 8 (#643) and 9 (#644) close.
