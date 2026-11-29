@@ -30,19 +30,17 @@ struct CharacterCheckView: View {
                             Text("\(entry.cp)  \(entry.name.capitalized)")
                                 .font(.caption.monospaced())
                                 .foregroundStyle(theme.primaryTextColor)
-                            Text("\(entry.count) uses")
+                            Text(entry.count == 1 ? "1 use" : "\(entry.count) uses")
                                 .font(.caption)
                                 .foregroundStyle(entry.count < 50 ? theme.accentColor : theme.secondaryTextColor)
                         }
                     }
-                    if let line = exampleLine(entry) {
-                        Text(line)
-                            .font(GurmukhiFont.font(size: 22))
-                            .foregroundStyle(theme.primaryTextColor)
-                        Text(exampleLabel(entry))
-                            .font(.caption2)
-                            .foregroundStyle(theme.secondaryTextColor)
-                    }
+                    Text(entry.exampleText)
+                        .font(GurmukhiFont.font(size: 22))
+                        .foregroundStyle(theme.primaryTextColor)
+                    Text(exampleLabel(entry))
+                        .font(.caption2)
+                        .foregroundStyle(theme.secondaryTextColor)
                 }
                 .padding(.vertical, 4)
                 .listRowBackground(theme.cardBackgroundColor)
@@ -57,13 +55,13 @@ struct CharacterCheckView: View {
         }
     }
 
-    private func exampleLine(_ entry: CharEntry) -> String? {
-        guard entry.exampleSource != "bani" else { return nil }
-        return dataService.page(source: entry.exampleSource, number: entry.examplePage)?
-            .lines.first { $0.id == entry.exampleId }?.g
-    }
-
     private func exampleLabel(_ entry: CharEntry) -> String {
-        entry.exampleSource == "G" ? "Sri Guru Granth Sahib Ji, ang \(entry.examplePage)" : "Dasam Granth, page \(entry.examplePage)"
+        switch entry.exampleSource {
+        case "G": return "Sri Guru Granth Sahib Ji, ang \(entry.examplePage)"
+        case "D": return "Dasam Granth, page \(entry.examplePage)"
+        default:
+            let name = dataService.baniSummary(id: entry.examplePage)?.g ?? "bani \(entry.examplePage)"
+            return "A line found only in \(name), not in either book"
+        }
     }
 }

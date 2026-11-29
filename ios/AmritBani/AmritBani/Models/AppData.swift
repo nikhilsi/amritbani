@@ -144,6 +144,8 @@ nonisolated struct CharEntry: Decodable, Identifiable {
     let exampleId: Int
     /// "G", "D", or "bani" for a bani-only line.
     let exampleSource: String
+    /// The ang or page. For a bani-only line, the ID of the bani it comes from.
     let examplePage: Int
+    let exampleText: String
     var id: String { cp }
 }

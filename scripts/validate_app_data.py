@@ -84,10 +84,13 @@ def main():
 
     print("3. banis")
     bani_only = load(os.path.join(APP, "bani_only.json"))
-    bani_ids = set()
+    bani_ids, bani_of = set(), {}
     for path in sorted(glob.glob(os.path.join(APP, "banis", "*.json"))):
         b = load(path)
         bani_ids.add(b["id"])
+        for l in b["lines"]:
+            if l["id"] is not None and str(l["id"]) in bani_only:
+                bani_of.setdefault(l["id"], b["id"])
         bad = [i for i, l in enumerate(b["lines"]) if l["id"] is None or (l["id"] not in book and str(l["id"]) not in bani_only)]
         if bad:
             fail("bani %d has %d lines that resolve to nothing" % (b["id"], len(bad)))
@@ -124,13 +127,16 @@ def main():
         for ch in line["g"]:
             if ord(ch) > 127:
                 chars[ch] = chars.get(ch, 0) + 1
-                example.setdefault(ch, line["id"])
+                example.setdefault(ch, line)
     listing = []
     for ch, n in chars.items():
-        lid = example[ch]
-        src, page = page_of.get(lid, ("bani", 0))
+        line = example[ch]
+        lid = line["id"]
+        # A bani-only line has no page: its "page" is the bani it comes from.
+        src, page = page_of[lid] if lid in page_of else ("bani", bani_of.get(lid, 0))
         listing.append({"cp": "U+%04X" % ord(ch), "char": ch, "name": unicodedata.name(ch, "?"), "count": n,
-                        "example_id": lid, "example_source": src, "example_page": page})
+                        "example_id": lid, "example_source": src, "example_page": page,
+                        "example_text": line["g"]})
     listing.sort(key=lambda x: x["cp"])
     with open(os.path.join(APP, "charset.json"), "w", encoding="utf-8") as f:
         json.dump(listing, f, ensure_ascii=False, indent=1)
