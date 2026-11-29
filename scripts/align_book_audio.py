@@ -151,9 +151,22 @@ def entries(lines, starts, duration, head=False, tail_to=None):
             spread(z, tail_to, starts[z], duration, 0)
         else:
             timed.append((z, starts[z], 0))
+    # Starts must rise. Dark lines given no time of their own (a part whose first lit line is at 0:00, or
+    # a gap too short to share once rounded) give way to the lit lines; they're left out rather than
+    # stacked on one moment (the validator caught three, Nov 29).
+    rising = []
+    for k, start, flag in timed:
+        if rising and start <= rising[-1][1]:
+            if flag == 1:
+                continue
+            while rising and rising[-1][2] == 1 and start <= rising[-1][1]:
+                rising.pop()
+            if rising and start <= rising[-1][1]:
+                continue
+        rising.append((k, start, flag))
     out = []
-    for n, (k, start, flag) in enumerate(timed):
-        nxt = timed[n + 1][1] if n + 1 < len(timed) else duration
+    for n, (k, start, flag) in enumerate(rising):
+        nxt = rising[n + 1][1] if n + 1 < len(rising) else duration
         out.append((k, start, min(nxt, start + 120), flag))
     return out
 
@@ -374,8 +387,9 @@ def align(book, first=None, last=None):
         recordings.append({
             "track": track, "voice": f["voice"], "file": r2_key(book, track), "source": f["source"],
             "duration": duration, "bytes": os.path.getsize(prep.m4a_path(f)),
-            "first_line": span[0]["i"] if span else None, "last_line": placed_last,
-            "pages": [lines[lo]["page"], lines[max(lo, placed_last)]["page"]] if span else None,
+            # From its rows, not its search range: a dropped head line mustn't count as its first.
+            "first_line": rows[0][4], "last_line": placed_last,
+            "pages": [lines[rows[0][4]]["page"], lines[placed_last]["page"]],
             "lines": expected, "lit": lit, "pass_rate": round(lit / max(1, expected), 3)})
         timing_dir = os.path.join(OUT, book)
         os.makedirs(timing_dir, exist_ok=True)
