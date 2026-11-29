@@ -2,7 +2,7 @@
 
 **Last Updated:** November 28, 2026
 
-## Phase: building, steps 7 and 8 of 12 (the whole books' audio and playback); steps 5 and 6 wait on the phone check
+## Phase: building, step 9 of 12 built; step 7's book data finishing; steps 5, 6 and 8 wait on the phone check
 
 The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an independent review ([answers](docs/reviews/2026-11-28-spec-review.md)). The build steps (spec section 6) are CenterEye tasks #636 to #647 in the amritbani area. There's no deadline: the app is ready when it's ready (Nikhil, Nov 28).
 
@@ -15,8 +15,9 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 | 5 (#640) | Japji Sahib end to end: the lit line, lock screen, Continue, speed | Built and reviewed Nov 28 ([answers](docs/reviews/2026-11-28-player-review.md)); Nikhil's phone check next |
 | 6 (#641) | Play at every level: sets back to back, Previous and Next, voices, downloads | Built and reviewed twice Nov 28 ([answers](docs/reviews/2026-11-28-sets-review.md)); Nikhil's phone check next |
 | 7 (#642) | Audio for the whole books: download, convert, place, time, upload | Doing: all three book-voices downloaded (183 hours), converted, and on R2 or uploading; transcription running (both recognizers), then alignment. Tools checked on Khalis recordings (Sukhmani 96.7% lit, 97.6% of those within a second; Master Darshan Singh Ji's Jaap Sahib 88.5% lit) |
-| 8 (#643) | Book playback: Play all, Continue by ang, voices, the page turning with the recitation, whole-book downloads | First cut built Nov 28 and tried on a temporary 200-ang Sethi book; review running |
-| 9 to 12 | The rest of the library, Learn, website, TestFlight | To do |
+| 8 (#643) | Book playback: Play all, Continue by ang, voices, the page turning with the recitation, whole-book downloads | Built and reviewed twice Nov 28 ([answers](docs/reviews/2026-11-28-book-playback-review.md), [downloads](docs/reviews/2026-11-28-downloads-review.md)); waits on the full book data and Nikhil's phone check |
+| 9 (#644) | The rest of the library: search, favorites, share card, Hukamnama, Downloads, Dukh Bhanjani Sahib | Built Nov 28; review running |
+| 10 to 12 | Learn, website, TestFlight | To do |
 
 ## Decided (Nov 28)
 
