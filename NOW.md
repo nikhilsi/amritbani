@@ -13,7 +13,8 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 | 3 (#638) | Reader: banis, sets, angs, Dasam Granth pages, letters, translations | Done Nov 28, reviewed ([answers](docs/reviews/2026-11-28-reader-review.md)), read on Nikhil's iPhone |
 | 4 (#639) | Audio for the daily banis: Khalis fetch, timing calibration, import, R2 upload | Done Nov 28, reviewed ([answers](docs/reviews/2026-11-28-audio-pipeline-review.md)): 27 tracks on R2, 92.7% of lines proved by their own audio |
 | 5 (#640) | Japji Sahib end to end: the lit line, lock screen, Continue, speed | Built and reviewed Nov 28 ([answers](docs/reviews/2026-11-28-player-review.md)); Nikhil's phone check next |
-| 6 to 12 | Play at every level, book audio, the rest, Learn, website, TestFlight | To do |
+| 6 (#641) | Play at every level: sets back to back, Previous and Next, voices, downloads | Built Nov 28; review running |
+| 7 to 12 | Book audio, book playback, the rest of the library, Learn, website, TestFlight | To do |
 
 ## Decided (Nov 28)
 
@@ -36,7 +37,7 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 ## Notes for later steps
 
 - The String Catalog (`Localizable.xcstrings`) is in the app but empty: command-line builds don't write extracted strings back into it. Fill it from Xcode (or `xcstringstool`) before the Punjabi and Hindi translations.
-- App text for new screens gets drafted for Nikhil's OK (CenterEye writing-rules, rule 28). Help entries for reading (the Aa menu, turning pages, Go to an ang) are drafted and go in with step 5's text.
+- App text for new screens gets drafted for Nikhil's OK (CenterEye writing-rules, rule 28). Steps 5 and 6's text and the drafted Help entries are listed in [docs/app-text-for-review.md](docs/app-text-for-review.md).
 - Every step gets an independent review before Nikhil tests it; findings and answers go in `docs/reviews/`.
 - Keep CenterEye tasks, this file and checkpoints current as each piece of work lands (Nikhil, Nov 28).
 - The library file's English names, groups and Dasam Granth start pages get checked by a Gurmukhi reader in the friend's family before launch.
