@@ -197,7 +197,7 @@ Python scripts in `scripts/`, the way GitaVani builds its data. Pure Python, no 
 **Audio:**
 
 - `fetch_khalis.py` reads Khalis's manifests and downloads their tracks and timing files into `data/raw/audio/` (not committed).
-- `prepare_book_audio.py` downloads the whole-book parts (Master Darshan Singh Ji, Prof Sethi), converts every non-Khalis file to AAC `.m4a` at a constant bitrate so seeking lands exactly, finds where each part starts in the book and where each ang starts, and makes line timings (4.4).
+- `fetch_book_audio.py` downloads the whole-book parts (Master Darshan Singh Ji from archive.org, checked against its MD5s; Prof Sethi from SikhNet, checked against the sizes the server gives). `prepare_book_audio.py` converts every non-Khalis file to AAC `.m4a` with Apple's encoder at a constant bitrate, mono, with its index at the front, so seeking lands exactly: 64 kbps for Master Darshan Singh Ji, and 24 kbps at 11 kHz for Prof Sethi, the same as his sources (a 32 kbps copy was 30% bigger for nothing you can hear). It then transcribes them with both recognizers. `align_book_audio.py` finds where each part starts in the book and where each ang starts, and makes line timings (4.4).
 - `import_timings.py` turns Khalis's timing files and our own into the app's timing format, keyed by line ID (4.4). Its results are committed in `data/timings/` (each track's timings, `tracks.json` with pass rates and measured lengths, `agreement.json`).
 - `calibrate_timing.py` measures our own tool against Khalis's timings and records the pass rule (`data/timings/calibration.json`).
 - `upload_audio.py` copies the tracks to the R2 bucket. Creating the bucket and each upload batch get Nikhil's go.
@@ -221,7 +221,7 @@ The other set banis have the same text at every length. Japji, Jaap, Tav-Prasad 
 
 **Dukh Bhanjani Sahib:** Bhai Manjit Singh Bedi (SikhNet), with no timings for now (open question 8).
 
-**Whole books:** Master Darshan Singh Ji on archive.org, recorded 2007, 128 kbps.
+**Whole books:** Master Darshan Singh Ji on archive.org, recorded 2007. The Sri Guru Granth Sahib Ji parts are about 256 kbps MP3 and the Dasam Granth parts 128 kbps (measured Nov 28 from archive.org's sizes and lengths). Both are stereo that is nearly mono: the difference between the channels is 17 dB below the sound.
 
 - Sri Guru Granth Sahib Ji: an introduction (part 00) plus parts 01 to 56, about 55.6 hours.
 - Dasam Granth: an introduction (part 00) plus 57 parts.
@@ -342,7 +342,7 @@ All nine were answered by Nikhil on Nov 28, one at a time. The answers are kept 
 7. **Audio for whole books.** Nikhil wants everything to have audio. Complete recordings found Nov 28 (checked at the source):
    - Sri Guru Granth Sahib Ji: Prof Satnam Singh Sethi on SikhNet, 1,430 tracks (one per ang), 71 hours, 24 kbps, about 780 MB. Also Giani Mehnga Singh (143 tracks, 78 hours), Bhai Sarvan Singh (68 tracks, 77 hours) and Giani Jagtar Singh Jachak (one 91-hour santhia track) on SikhNet, and Master Darshan Singh Ji on archive.org.
    - Dasam Granth: Master Darshan Singh Ji on archive.org. SikhNet has selections only.
-   - Decided (Nikhil, Nov 28): Master Darshan Singh Ji is the main whole-book voice for both books. He is the only reciter found with both, at 128 kbps (4.3). Listeners can switch to another voice. Prof Sethi is the first alternate for Sri Guru Granth Sahib Ji. The other complete recordings can join as voices later.
+   - Decided (Nikhil, Nov 28): Master Darshan Singh Ji is the main whole-book voice for both books. He is the only reciter found with both, at 128 to 256 kbps (4.3). Listeners can switch to another voice. Prof Sethi is the first alternate for Sri Guru Granth Sahib Ji. The other complete recordings can join as voices later.
 8. **The Dukh Bhanjani Sahib recording.** Tried Nov 28: Bhai Manjit Singh Bedi on SikhNet (44:19, 40 kbps), the only complete recording found (none on archive.org, none from Khalis). It opens with a spoken Punjabi introduction and is most likely sung. The recognizer heard 1,166 words against 2,136 in the text, 19% of words matched, and 10 of 301 lines passed the check, so it can't drive the highlight. Decided (Nikhil, Nov 28): the first version ships Bedi's recording with the text shown and no highlight (3.3). Nikhil asks the friend which recording he plays once a beta build is in his hands. A recited recording replaces Bedi's as the default when one is found, and Bedi's stays as a voice.
 9. **Android.** Decided (Nikhil, Nov 28): after the iPhone beta. The data, audio hosting and timing files carry over unchanged.
 

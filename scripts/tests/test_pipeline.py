@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 import audio_tools as at  # noqa: E402
 import import_timings as imp  # noqa: E402
+import align_book_audio as ab  # noqa: E402
 
 ROOT = os.path.join(HERE, "..", "..")
 TIMINGS = os.path.join(ROOT, "data", "timings")
@@ -236,6 +237,35 @@ class LiveMappingTests(unittest.TestCase):
 
 
 @unittest.skipUnless(os.path.exists(os.path.join(APP, "library.json")), "data/app isn't built")
+class BookAlignmentTests(unittest.TestCase):
+    """Step 7's book aligner on a Khalis recording of a bani that sits whole in the book, with Khalis's
+    hand-made starts as the answer."""
+
+    def test_sukhmani_found_and_timed_in_the_whole_book(self):
+        lines = ab.book_lines("G")
+        first_of_page = {}
+        for l in lines:
+            first_of_page.setdefault(l["page"], l["i"])
+        t = [x for x in at.load_json(os.path.join(TIMINGS, "tracks.json")) if x["track"] == 4031][0]
+        gots = [at.read_transcript(os.path.join(d, "4031.txt")) for d in (imp.TRANSCRIPTS, imp.WHISPER_TRANSCRIPTS)]
+        truth = {}
+        for line_id, start, _end, flag, _row in at.load_json(os.path.join(TIMINGS, "4031.json"))["lines"]:
+            if flag == 0:
+                truth.setdefault(line_id, start)
+        true_start = min(l["i"] for l in lines if l["id"] in truth)
+        lo = ab.footing(lines, gots, first_of_page[262] + 40)        # a guess 40 lines late
+        self.assertEqual(lo, true_start)
+        span = lines[lo:lo + int(t["duration"] / 3.5 * 1.6) + 50]
+        timed = ab.time_lines(span, gots, t["duration"])
+        lit = [(span[k]["id"], start) for k, start, _ in timed]
+        self.assertTrue(all(a[1] < b[1] for a, b in zip(lit, lit[1:])), "starts rise with the text")
+        in_bani = [(i, start) for i, start in lit if i in truth]
+        self.assertEqual(len(in_bani), len(lit), "nothing lit outside the bani")
+        self.assertGreaterEqual(len(in_bani) / len(truth), 0.90)
+        close = sum(1 for i, start in in_bani if abs(start - truth[i]) <= 1.0)
+        self.assertGreaterEqual(close / len(in_bani), 0.95)
+
+
 class AppDataTests(unittest.TestCase):
 
     def test_dropped_translations_are_gone(self):

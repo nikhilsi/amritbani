@@ -225,7 +225,8 @@ def transcribe_whisper(audio_path, out_path):
 
 def read_transcript(path):
     """The recognizer's words as (sound key, start, end, raw word), in time order."""
-    text = open(path, encoding="utf-8").read()
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
     got = []
     for w, s, e in re.findall(r"(\S+)@(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)", text):
         k = key_of(w)

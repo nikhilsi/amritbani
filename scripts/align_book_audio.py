@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""
+Line timings and ang starts for the whole-book recordings (spec 4.4, step 7).
+
+For each recording (prepare_book_audio.py converted and transcribed it):
+
+- Its place in the book. A Prof Sethi track is one ang. A Master Darshan Singh Ji part starts where the
+  part before it ended; the first heard words confirm it (find_footing). Dasam Granth file names carry
+  the page they start on ("DGS-0774 Naam Mala"), used as a hint and checked the same way.
+- Every line's start from the windowed aligner (audio_tools.long_line_starts), once per recognizer. A
+  line passes when at least half its words matched and the words heard in it match it at BAR or better
+  and beat both neighbors (the calibrated rule, data/timings/calibration.json). Apple's start is used
+  when it passes, else whisper's; a line neither passes stays dark.
+- Each ang's start: the first lit line of the ang.
+
+Writes, committed:
+- data/timings/books/<book>.json: the recordings with their line ranges and pass rates, and each page's
+  start as (recording, seconds);
+- data/timings/books/<book>/<track>.json: one recording's timings in the daily banis' form,
+  {"lines": [[line ID, start, end, flag, line's index in the book]]}, so the app reads both the same way.
+
+Usage:
+    python3 scripts/align_book_audio.py sggs-sethi [first last]   # e.g. angs 1 to 13
+    python3 scripts/align_book_audio.py sggs-dgs | dasam-dgs
+"""
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import audio_tools as at  # noqa: E402
+import import_timings as imp  # noqa: E402
+import calibrate_timing as cal  # noqa: E402
+import prepare_book_audio as prep  # noqa: E402
+
+ROOT = at.ROOT
+APP = os.path.join(ROOT, "data", "app")
+OUT = os.path.join(ROOT, "data", "timings", "books")
+SOURCE = {"sggs-dgs": "G", "sggs-sethi": "G", "dasam-dgs": "D"}
+TRACK_BASE = {"sggs-dgs": 50000, "dasam-dgs": 60000, "sggs-sethi": 70000}
+AUDIO_PATH = {"sggs-dgs": "books/sggs-darshan-singh/%s.m4a", "dasam-dgs": "books/dasam-darshan-singh/%s.m4a",
+              "sggs-sethi": "books/sggs-sethi/%s.m4a"}
+
+
+def book_lines(source):
+    """Every line of a book in order, with its page, sound key and Roman letters."""
+    out = []
+    pages = 1430 if source == "G" else 1428
+    for n in range(1, pages + 1):
+        for l in at.load_json(os.path.join(APP, "pages", source, "%04d.json" % n))["lines"]:
+            if l["g"]:
+                out.append({"i": len(out), "id": l["id"], "page": n, "roman": l["r"],
+                            "keys": "".join(at.line_keys(l["r"]))})
+    return out
+
+
+def transcripts(f):
+    name = os.path.splitext(os.path.basename(prep.m4a_path(f)))[0] + ".txt"
+    apple = os.path.join(prep.APPLE, f["book"], name)
+    whisper = os.path.join(prep.WHISPER, f["book"], name)
+    return [at.read_transcript(p) if os.path.exists(p) else [] for p in (apple, whisper)]
+
+
+def passes(lines, k, o, got):
+    """The calibrated rule (calibrate_timing.py, data/timings/calibration.json) for line k as one
+    recognizer placed it: at least half its words matched, and the words heard between its start and
+    end match it at BAR or better and no worse than either neighbor."""
+    if o["start"] is None or o["matched"] * 2 < o["words"]:
+        return False
+    heard = at.heard_between(got, o["start"], o["end"])
+    c = at.cost(heard, lines[k]["keys"])
+    rival = min((at.cost(heard, lines[j]["keys"]) for j in (k - 1, k + 1)
+                 if 0 <= j < len(lines) and lines[j]["keys"] != lines[k]["keys"]), default=1.0)
+    return c <= imp.BAR and c <= rival
+
+
+def time_lines(lines, gots, duration):
+    """Each lit line's (index in `lines`, start, end): Apple's start when the line passes the rule for
+    Apple, else whisper's when it passes for whisper. A recognizer that heard under MIN_HEARD of the
+    expected words isn't used. Ends are back to back: the next lit line's start."""
+    expected = sum(len(at.line_keys(l["roman"])) for l in lines)
+    results = []
+    for got in gots:
+        deaf = len(got) < cal.MIN_HEARD * expected
+        results.append(None if deaf else at.long_line_starts([l["roman"] for l in lines], got))
+    starts = []
+    for k in range(len(lines)):
+        pick = None
+        for res, got in zip(results, gots):
+            if res is not None and passes(lines, k, res[k], got):
+                pick = res[k]["start"]
+                break
+        starts.append(pick)
+    starts = in_order(starts)
+    out = []
+    for k, s in enumerate(starts):
+        if s is None:
+            continue
+        nxt = next((starts[j] for j in range(k + 1, len(starts)) if starts[j] is not None), duration)
+        out.append((k, s, min(nxt, s + 120)))
+    return out
+
+
+def in_order(starts):
+    """Keep the longest run of lit lines whose starts rise with the text, and dark the rest. A line
+    placed before the line ahead of it in the text is wrong, one way or the other, and two recognizers'
+    starts can disagree that way (Prof Sethi's angs 3 and 10, Nov 28)."""
+    lit = [(k, s) for k, s in enumerate(starts) if s is not None]
+    tails, tail_at, back = [], [], [None] * len(lit)       # patience sort for a strictly rising sequence
+    for n, (_, s) in enumerate(lit):
+        lo, hi = 0, len(tails)
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if tails[mid] < s:
+                lo = mid + 1
+            else:
+                hi = mid
+        back[n] = tail_at[lo - 1] if lo else None
+        if lo == len(tails):
+            tails.append(s); tail_at.append(n)
+        else:
+            tails[lo] = s; tail_at[lo] = n
+    keep, n = set(), tail_at[-1] if tail_at else None
+    while n is not None:
+        keep.add(lit[n][0]); n = back[n]
+    return [s if k in keep else None for k, s in enumerate(starts)]
+
+
+def footing(lines, gots, guess, before=60, after=900):
+    """Where a part starts in the book: its first heard words searched against the lines from `before`
+    lines ahead of the guess to `after` lines past it. Returns a line index."""
+    lo = max(0, guess - before)
+    stretch = [(l["i"], k) for l in lines[lo:guess + after] for k in at.line_keys(l["roman"])]
+    heard = max(gots, key=len)
+    if not stretch or not heard:
+        return guess
+    return stretch[at.find_footing(stretch, heard[:200], head=60)][0]
+
+
+def align(book, first=None, last=None):
+    files = [f for f in at.load_json(os.path.join(prep.BOOKS, "files.json")) if f["book"] == book]
+    if book == "sggs-sethi":
+        files = [f for f in files if (first is None or f["ang"] >= first) and (last is None or f["ang"] <= last)]
+        files.sort(key=lambda f: f["ang"])
+    else:
+        files = [f for f in files if f["part"] > 0]           # part 0 is the introduction
+        files.sort(key=lambda f: (f["part"], f["name"]))
+    lines = book_lines(SOURCE[book])
+    first_of_page = {}
+    for l in lines:
+        first_of_page.setdefault(l["page"], l["i"])
+    recordings, timings, cur = [], {}, 0
+    for n, f in enumerate(files):
+        gots = transcripts(f)
+        if not any(gots):
+            print("no transcript yet for %s" % f["name"])
+            continue
+        duration = f["seconds"]
+        if book == "sggs-sethi":
+            lo = first_of_page[f["ang"]]
+            hi = first_of_page.get(f["ang"] + 1, len(lines))
+        else:
+            hint = re.match(r"DGS-(\d{4})", f["name"])
+            guess = first_of_page.get(int(hint.group(1)), cur) if hint else cur
+            lo = footing(lines, gots, min(cur, guess))
+            per_line = 3.5                                   # seconds a line takes, before measuring
+            hi = min(len(lines), lo + int(duration / per_line * 1.6) + 50)
+        span = lines[lo:hi]
+        timed = time_lines(span, gots, duration)
+        rows = [[span[k]["id"], round(s, 2), round(e, 2), 0, span[k]["i"]] for k, s, e in timed]
+        lit = len(rows)
+        placed_last = max((span[k]["i"] for k, _, _ in timed), default=lo - 1)
+        expected = (hi - lo) if book == "sggs-sethi" else (placed_last - lo + 1)
+        track = TRACK_BASE[book] + (f["ang"] if book == "sggs-sethi" else n + 1)
+        name = os.path.splitext(os.path.basename(prep.m4a_path(f)))[0]
+        recordings.append({
+            "track": track, "voice": f["voice"], "file": AUDIO_PATH[book] % name, "source": f["source"],
+            "duration": duration, "bytes": os.path.getsize(prep.m4a_path(f)),
+            "first_line": span[0]["i"] if span else None, "last_line": placed_last,
+            "pages": [lines[lo]["page"], lines[max(lo, placed_last)]["page"]] if span else None,
+            "lines": expected, "lit": lit, "pass_rate": round(lit / max(1, expected), 3)})
+        timing_dir = os.path.join(OUT, book)
+        os.makedirs(timing_dir, exist_ok=True)
+        with open(os.path.join(timing_dir, "%d.json" % track), "w", encoding="utf-8") as fh:
+            json.dump({"lines": rows}, fh, separators=(",", ":"))
+        timings[track] = rows
+        cur = placed_last + 1
+        print("%s %-42s lines %5d to %5d (pages %s), %4d of %4d lit = %5.1f%%" % (
+            book, f["name"][:42], lo, placed_last, recordings[-1]["pages"], lit, expected, 100 * lit / max(1, expected)), flush=True)
+    # Each page's start: its first lit line in the text, in the first recording that has one.
+    page_starts = {}
+    for r in recordings:
+        for line_id, start, _e, _flag, i in timings[r["track"]]:
+            page_starts.setdefault(lines[i]["page"], (r["track"], start))
+    os.makedirs(OUT, exist_ok=True)
+    out = {"book": book, "source": SOURCE[book], "voice": files[0]["voice"] if files else None,
+           "recordings": recordings, "page_starts": {str(p): list(v) for p, v in sorted(page_starts.items())}}
+    suffix = "" if first is None else "-%d-%d" % (first, last)
+    with open(os.path.join(OUT, "%s%s.json" % (book, suffix)), "w", encoding="utf-8") as fh:
+        json.dump(out, fh, separators=(",", ":"))
+    pages = 1430 if SOURCE[book] == "G" else 1428
+    want = range(first or 1, (last or pages) + 1)
+    print("%s: %d recordings, %d of %d pages have a start" % (book, len(recordings), sum(1 for p in want if p in page_starts), len(want)))
+
+
+if __name__ == "__main__":
+    book = sys.argv[1] if len(sys.argv) > 1 else sys.exit(__doc__)
+    first, last = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (None, None)
+    align(book, first, last)

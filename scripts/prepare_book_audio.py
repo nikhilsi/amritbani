@@ -28,9 +28,12 @@ BOOKS = os.path.join(ROOT, "data", "raw", "audio", "books")
 M4A = os.path.join(ROOT, "data", "raw", "audio", "books-m4a")
 APPLE = os.path.join(ROOT, "data", "raw", "audio", "transcripts-books")
 WHISPER = os.path.join(ROOT, "data", "raw", "audio", "transcripts-books-whisper")
-# Speech at 64 kbps mono AAC is clear and keeps both books to about 3 GB. Prof Sethi's angs are
-# 24 kbps sources: 32 kbps keeps them as they are.
-BITRATE = {"sggs-dgs": "64k", "dasam-dgs": "64k", "sggs-sethi": "32k"}
+# Apple's AAC encoder (ffmpeg's aac_at), constant bitrate. Speech at 64 kbps mono is clear and keeps
+# both of Master Darshan Singh Ji's books to about 3 GB. Prof Sethi's angs are 24 kbps, 11 kHz sources:
+# the same rate and bitrate keeps what's there at the same size (a 32 kbps, 22 kHz copy was 30% bigger
+# for nothing you can hear).
+BITRATE = {"sggs-dgs": "64k", "dasam-dgs": "64k", "sggs-sethi": "24k"}
+RATE = {"sggs-dgs": "44100", "dasam-dgs": "44100", "sggs-sethi": "11025"}
 
 
 def catalog():
@@ -47,8 +50,8 @@ def convert():
         if os.path.exists(out) and os.path.getsize(out) > 0:
             continue
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-ac", "1", "-ar", "44100",
-                        "-c:a", "aac", "-b:a", BITRATE[f["book"]], "-movflags", "+faststart", out + ".part.m4a"], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-ac", "1", "-ar", RATE[f["book"]],
+                        "-c:a", "aac_at", "-aac_at_mode", "cbr", "-b:a", BITRATE[f["book"]], "-movflags", "+faststart", out + ".part.m4a"], check=True)
         os.replace(out + ".part.m4a", out)
         if i % 50 == 0 or f["book"] != "sggs-sethi":
             print("converted %d: %s" % (i, os.path.relpath(out, ROOT)), flush=True)
