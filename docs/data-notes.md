@@ -48,3 +48,9 @@ Dasam Granth line 75028 (page 11) and line 105805 (page 709) have empty Gurmukhi
 - The timing file for Bhai Jarnail Singh's Jaap Sahib (track 1004) has one entry written backwards: position 373 runs from 481.335 to 480.951 seconds. The end is right (the next line starts there, and the recognizers hear the line just before it); the start is the typo. The import splits the time with the entry before.
 - Bibi Indermohan Kaur's Rehras Sahib is listed under "long" (Taksal), but it recites BaniDB's Medium length: it times every Medium line and 79.5% of the Taksal lines. Her Kirtan Sohila is listed under short and medium but skips the 7 Medium-only lines. The import measures each track's lengths from the lines it times (`data/timings/tracks.json`, `lengths` and `khalis_lengths`).
 - Khalis numbers its SGPC copy of Rehras Sahib differently from its long copy: positions 487 to 490 are Anand Sahib lines in one and the Savaiya in the other. Within one copy, every voice agrees (2,016 of 2,016 shared positions).
+
+## A bindi or tippi before a vowel sign (Nov 28)
+
+On 116 lines BaniDB writes a bindi (U+0A02) or tippi (U+0A70) before a vowel sign: "ਗੁਣਂੀ", "ਲਿਖਤਂੀ", "ਤੰੂ". That's the typing order of the old ASCII Gurmukhi fonts. Unicode shaping wants the vowel sign first ("ਗੁਣੀਂ"), or the font draws the mark on a dotted circle in the middle of the word (seen on Ang 81). Breakdown: bindi before ੀ 102 times, tippi before ੂ 11, tippi before ੀ 9, and a few others.
+
+The data stays exactly as BaniDB has it. The app swaps the two marks only when drawing (`ReaderLogic.displayGurmukhi`), so the same characters appear in the order the font can draw. Search and timings are untouched. For Nikhil to confirm, since it touches how Gurbani is shown.

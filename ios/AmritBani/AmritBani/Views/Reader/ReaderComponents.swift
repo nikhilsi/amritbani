@@ -70,8 +70,9 @@ struct GurbaniLineView: View {
     /// light pause in the secondary text color. Both pass contrast in every theme (check_theme_contrast.py),
     /// and they stay distinct where a theme's bar color is its accent.
     private var gurmukhi: AttributedString {
-        guard settings.showVisraam, line.v != nil else { return AttributedString(line.g) }
-        let words = ReaderLogic.words(line.g, visraam: line.v)
+        let g = ReaderLogic.displayGurmukhi(line.g)
+        guard settings.showVisraam, line.v != nil else { return AttributedString(g) }
+        let words = ReaderLogic.words(g, visraam: line.v)
         var text = AttributedString()
         for (i, word) in words.enumerated() {
             var piece = AttributedString(word.text)

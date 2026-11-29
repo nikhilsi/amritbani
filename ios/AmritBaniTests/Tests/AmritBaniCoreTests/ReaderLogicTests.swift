@@ -130,3 +130,13 @@ final class ReaderLogicTests: XCTestCase {
         XCTAssertEqual(ReaderLogic.raags(forAng: 9, in: raags).map(\.id), [2])
     }
 }
+
+final class GurmukhiDisplayTests: XCTestCase {
+    func testABindiBeforeAVowelSignIsDrawnAfterIt() {
+        XCTAssertEqual(ReaderLogic.displayGurmukhi("ਗੁਣਂੀ"), "ਗੁਣੀਂ")
+        XCTAssertEqual(ReaderLogic.displayGurmukhi("ਲਿਖਤਂੀ ਕੁਲੁ"), "ਲਿਖਤੀਂ ਕੁਲੁ")
+        XCTAssertEqual(ReaderLogic.displayGurmukhi("ਤੰੂ"), "ਤੂੰ", "a tippi before dulainkar")
+        XCTAssertEqual(ReaderLogic.displayGurmukhi("ਸੰਗਿ ਨਾਂਮ"), "ਸੰਗਿ ਨਾਂਮ", "already in order: unchanged")
+        XCTAssertEqual(ReaderLogic.displayGurmukhi("japji"), "japji")
+    }
+}

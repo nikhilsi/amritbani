@@ -148,3 +148,27 @@ nonisolated extension ReaderLogic {
         return keys
     }
 }
+
+extension ReaderLogic {
+    /// Gurmukhi as the font draws it. BaniDB writes a bindi or tippi before a vowel sign on 116 lines
+    /// ("ਗੁਣਂੀ"), the order of the old ASCII Gurmukhi fonts. Unicode shaping wants the vowel sign
+    /// first ("ਗੁਣੀਂ"), or the mark shows on a dotted circle. The data stays exactly as BaniDB has it;
+    /// only the drawing swaps the two marks (Nov 28).
+    static func displayGurmukhi(_ s: String) -> String {
+        guard s.unicodeScalars.contains(where: { $0.value == 0x0A02 || $0.value == 0x0A70 }) else { return s }
+        var scalars = Array(s.unicodeScalars)
+        var i = 0
+        while i + 1 < scalars.count {
+            let a = scalars[i].value, b = scalars[i + 1].value
+            if (a == 0x0A02 || a == 0x0A70), (0x0A3E...0x0A4C).contains(b) {
+                scalars.swapAt(i, i + 1)
+                i += 2
+            } else {
+                i += 1
+            }
+        }
+        var out = String.UnicodeScalarView()
+        out.append(contentsOf: scalars)
+        return String(out)
+    }
+}
