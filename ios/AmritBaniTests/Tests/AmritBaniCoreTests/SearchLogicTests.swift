@@ -1,0 +1,50 @@
+import XCTest
+@testable import AmritBaniCore
+
+/// Offline search (spec 3.1) on a few lines from ang 1, and on the whole bundled index.
+final class SearchLogicTests: XCTestCase {
+
+    private let sample = SearchIndex(
+        ids: [1, 2, 3, 4],
+        fl: ["ੴਸਨਕਪਨਨਅਮਅਸਗਪ", "ਜ", "ਆਸਜਸ", "ਸਸਨਹਜਸਲਵ"],
+        r: ["ikoankaar sat naam karataa purakh nirabhau niravair akaal moorat ajoonee saibha(n) gur prasaadh",
+            "jap", "aadh sach jugaadh sach", "sochai soch na hovaiee je sochee lakh vaar"],
+        en: ["one universal creator god. the name is truth.", "chant and meditate:",
+             "true in the prime, true in the beginning of ages,", "by thinking, he cannot be reduced to thought"])
+
+    func testFirstLettersInGurmukhiFindAVowelByItsBearer() {
+        let s = SearchLogic(sample)
+        XCTAssertEqual(s.search("ਅਸਜਸ", mode: .firstLetters), [2], "ਅ finds ਆਦਿ")
+        XCTAssertEqual(s.search("ਸ ਸ ਨ", mode: .firstLetters), [3], "spaces between letters are fine")
+    }
+
+    func testFirstLettersInRomanLetters() {
+        let s = SearchLogic(sample)
+        XCTAssertEqual(s.search("assj", mode: .firstLetters), [], "not this order")
+        XCTAssertEqual(s.search("asjs", mode: .firstLetters), [2])
+        XCTAssertEqual(s.search("ssnhj", mode: .firstLetters), [3])
+    }
+
+    func testRomanWordsSpelledLoosely() {
+        let s = SearchLogic(sample)
+        XCTAssertEqual(s.search("gur prasad", mode: .roman), [0])
+        XCTAssertEqual(s.search("sochai soch", mode: .roman), [3])
+        XCTAssertEqual(SearchLogic.romanKey("prasaadh"), SearchLogic.romanKey("prasad"))
+    }
+
+    func testEnglishNeedsEveryWord() {
+        let s = SearchLogic(sample)
+        XCTAssertEqual(s.search("true ages", mode: .english), [2])
+        XCTAssertEqual(s.search("true god", mode: .english), [])
+    }
+
+    func testTheWholeIndexFindsJapjisOpening() throws {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("../../../../data/app/search.json").standardized
+        let index = try DataFile.decode(SearchIndex.self, at: url)
+        let s = SearchLogic(index)
+        let hits = s.search("ਸਸਨਹਜਸਲਵ", mode: .firstLetters)
+        XCTAssertTrue(hits.contains { index.ids[$0] == 4 } || hits.contains { index.r[$0].hasPrefix("sochai soch") }, "Japji's first pauri")
+        XCTAssertFalse(s.search("wahiguru", mode: .roman).isEmpty || s.search("vaahiguroo", mode: .roman).isEmpty)
+    }
+}

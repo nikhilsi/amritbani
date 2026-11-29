@@ -2,7 +2,9 @@ import SwiftUI
 
 /// Where a tap in the app leads.
 enum Route: Hashable {
-    case settings, help, about, characterCheck, downloads
+    case settings, help, about, characterCheck, downloads, search
+    /// A book line: its page, scrolled to it (from search or favorites).
+    case line(Int)
     case set(String)
     /// A set's player, opened on one of its banis (or on the one playing, or its saved place).
     case setPlayer(String, Int?)
@@ -96,6 +98,8 @@ struct ContentView: View {
             case "help": .help
             case "about": .about
             case "downloads": .downloads
+            case "search": .search
+            case "line" where parts.count == 2: Int(parts[1]).map { .line($0) }
             case "all-banis": .allBanis
             case "raags": .raags
             case "dasam": .dasam
@@ -128,6 +132,8 @@ struct ContentView: View {
             CharacterCheckView(dataService: dataService, theme: theme)
         case .downloads:
             DownloadsView(dataService: dataService, downloads: playback.downloads, theme: theme)
+        case .search:
+            SearchView(dataService: dataService, settings: settings, theme: theme)
         default:
             if let library = dataService.library {
                 readingDestination(route, library: library)
@@ -165,6 +171,11 @@ struct ContentView: View {
         case .page(let source, let number):
             PageReaderView(source: source, start: number, library: library, dataService: dataService, theme: theme,
                            settings: settings, playback: playback)
+        case .line(let id):
+            if let place = dataService.index?.locate(id) {
+                PageReaderView(source: place.source, start: place.page, library: library, dataService: dataService, theme: theme,
+                               settings: settings, playback: playback, focusLine: id)
+            }
         case .dasam:
             DasamView(library: library, dataService: dataService, settings: settings, playback: playback, theme: theme, navigate: navigate)
         case .dasamComposition(let start):

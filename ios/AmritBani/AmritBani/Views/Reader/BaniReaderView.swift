@@ -203,7 +203,7 @@ struct BaniReaderView: View {
     private var continueLine: String? {
         guard let place = playback.places.place(forBani: baniId) else { return nil }
         let item = items.first { place.row != nil && $0.baniRow == place.row } ?? items.first { $0.line.id == place.lineId }
-        return item.map { $0.line.r.isEmpty ? $0.line.g : $0.line.r }
+        return item.map { $0.line.r.isEmpty ? ReaderLogic.displayGurmukhi($0.line.g) : $0.line.r }
     }
 
     /// Load this bani's recording and play: from a row, from the saved place (by time, or by row after a

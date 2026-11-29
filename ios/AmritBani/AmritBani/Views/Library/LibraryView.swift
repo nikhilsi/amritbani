@@ -37,7 +37,7 @@ struct LibraryView: View {
                                 Text(book.source == "G" ? "Sri Guru Granth Sahib Ji, Ang \(book.page)" : "Dasam Granth, page \(book.page)")
                                     .font(.headline)
                                     .foregroundStyle(theme.primaryTextColor)
-                                Text(book.line.r.isEmpty ? book.line.g : book.line.r)
+                                Text(book.line.r.isEmpty ? ReaderLogic.displayGurmukhi(book.line.g) : book.line.r)
                                     .font(.footnote)
                                     .foregroundStyle(theme.secondaryTextColor)
                                     .lineLimit(1)
@@ -62,7 +62,7 @@ struct LibraryView: View {
                                     .font(.headline)
                                     .foregroundStyle(theme.primaryTextColor)
                                 if let lineId = playback.places.place(forBani: id)?.lineId, let line = dataService.line(id: lineId) {
-                                    Text(line.r.isEmpty ? line.g : line.r)
+                                    Text(line.r.isEmpty ? ReaderLogic.displayGurmukhi(line.g) : line.r)
                                         .font(.footnote)
                                         .foregroundStyle(theme.secondaryTextColor)
                                         .lineLimit(1)
@@ -139,10 +139,16 @@ struct LibraryView: View {
                 .accessibilityLabel("Help")
             }
             ToolbarItem(placement: .topBarTrailing) {
-                NavigationLink(value: Route.settings) {
-                    Image(systemName: "gearshape")
+                HStack(spacing: 16) {
+                    NavigationLink(value: Route.search) {
+                        Image(systemName: "magnifyingglass")
+                    }
+                    .accessibilityLabel("Search")
+                    NavigationLink(value: Route.settings) {
+                        Image(systemName: "gearshape")
+                    }
+                    .accessibilityLabel("Settings")
                 }
-                .accessibilityLabel("Settings")
             }
         }
     }

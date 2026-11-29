@@ -19,6 +19,7 @@ class DataService {
     private var baniCache: [Int: Bani] = [:]
     private var baniOnlyCache: [String: Line]?
     @ObservationIgnored private var bookCache: [String: BookAudio] = [:]
+    @ObservationIgnored private var searchTask: Task<SearchLogic?, Never>?
     /// Book indexes that couldn't be read, so they aren't read again on every screen update.
     @ObservationIgnored private var unreadableBooks: Set<String> = []
 
@@ -142,6 +143,18 @@ class DataService {
         return tracks.map { t in
             PlaybackService.Item(track: t, baniId: t.bani, title: baniSummary(id: t.bani)?.englishName ?? "Bani", entries: timing(track: t.track))
         }
+    }
+
+    /// The search index, read and prepared off the main thread the first time it's asked for (16 MB,
+    /// about a second).
+    func searchLogic() async -> SearchLogic? {
+        if let searchTask { return await searchTask.value }
+        guard let dir = dataURL else { return nil }
+        let task = Task.detached(priority: .userInitiated) { () -> SearchLogic? in
+            (try? DataService.decode(SearchIndex.self, at: dir.appendingPathComponent("search.json"))).map(SearchLogic.init)
+        }
+        searchTask = task
+        return await task.value
     }
 
     // MARK: Whole books (step 8)

@@ -51,6 +51,17 @@ The book screens have no "Start over"; "Play from Ang 1" plays from the top. Tha
 
 A choice for Nikhil: these downloads are Wi-Fi only (a book is 1.6 GB). Playing still streams and keeps recordings over any connection. A second one: each daily-bani voice downloads as a whole (all its banis), not bani by bani; spec 3.6 says "the voices for each bani and book".
 
+## Search (step 9, built)
+
+| Where | Text |
+|---|---|
+| Home, top right | A magnifying glass (VoiceOver: Search) |
+| Screen title | Search |
+| Choice | First letters · Roman · English |
+| Search field | First letters, like ਸਸਨਹ or ssnh · Words in Roman letters · English words |
+| A result | *the line in Gurmukhi* · *its Roman letters* · Ang *1* (or Dasam Granth, page *45*) |
+| Nothing found | No lines found |
+
 ## Help entries (not built yet)
 
 - **Reading options.** The Aa button in any reader holds the letters, the translation and translator, word meanings and text size. The same choices are in Settings.
@@ -61,4 +72,5 @@ A choice for Nikhil: these downloads are Wi-Fi only (a book is 1.6 GB). Playing 
 - **Voices.** Tap the reciter's name to choose another voice, where there is one. AmritBani remembers your choice for each bani.
 - **Continue.** AmritBani remembers where you stopped in each bani and set. The home screen offers the last one.
 - **Offline.** A recording stays on your phone after it first plays, so it works without the internet after that.
+- **Search.** The magnifying glass on the home screen searches every line of both books, without the internet: by the first letter of each word (in Gurmukhi or Roman letters), by words in Roman letters, or by English words.
 - **The whole books.** Play all on Sri Guru Granth Sahib Ji or the Dasam Granth plays the book from the top; Continue picks up where you stopped, ang by ang. On any ang, Play plays from there, and the page turns with the recitation. Prof Satnam Singh Sethi is a second voice for Sri Guru Granth Sahib Ji.

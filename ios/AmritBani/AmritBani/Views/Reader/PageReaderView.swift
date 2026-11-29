@@ -16,12 +16,15 @@ struct PageReaderView: View {
     let playback: PlaybackService
 
     @State private var number: Int
+    /// A line to show when the page opens (from search or favorites).
+    let focusLine: Int?
     @AppStorage("followAlong") private var follow = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var awakeHolder = UUID()
 
     init(source: String, start: Int, library: LibraryData, dataService: DataService, theme: AppTheme,
-         settings: AppSettings, playback: PlaybackService) {
+         settings: AppSettings, playback: PlaybackService, focusLine: Int? = nil) {
+        self.focusLine = focusLine
         self.source = source
         self.library = library
         self.dataService = dataService
@@ -111,6 +114,10 @@ struct PageReaderView: View {
                 .frame(maxWidth: 720)
                 .frame(maxWidth: .infinity)
             }
+            .onAppear {
+                guard let focusLine else { return }
+                DispatchQueue.main.async { proxy.scrollTo(lineAnchor(focusLine), anchor: .center) }
+            }
             .onChange(of: number) { _, _ in
                 // A new page: show the recited line when the page turned with the recitation, else the top.
                 if follow, isLoaded, let id = playback.playingLineId, items.contains(where: { $0.line.id == id }) {
@@ -147,7 +154,7 @@ struct PageReaderView: View {
                     PlayerBar(playback: playback, theme: theme, isLoaded: isLoaded, voice: book.voice,
                               voices: voices, onChooseVoice: { settings.preferredVoices[bookKey] = $0 },
                               fallbackNote: nil,
-                              continueLine: isLoaded ? nil : savedLineHere.map { $0.r.isEmpty ? $0.g : $0.r },
+                              continueLine: isLoaded ? nil : savedLineHere.map { $0.r.isEmpty ? ReaderLogic.displayGurmukhi($0.g) : $0.r },
                               onPlay: { start(savedLineHere != nil ? .resume : .page) },
                               onStartOver: { start(.page) },
                               startOverLabel: isGranth ? "Top of the ang" : "Top of the page",
