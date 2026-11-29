@@ -1,0 +1,53 @@
+{
+  "id": "amritbani-phone-test-round-9",
+  "title": "AmritBani phone test, round 9",
+  "meta": "Three last checks for steps 6, 8 and 9: a length change while playing, Continue after the app is closed, and the Hukamnama offline. Same build as rounds 7 and 8. Do one card at a time, then Copy my answers and paste them to me.",
+  "sections": [
+    {
+      "kind": "cards",
+      "title": "Round 9: the last checks for steps 6, 8 and 9",
+      "items": [
+        {
+          "id": "T38",
+          "title": "Change the length while it plays",
+          "short": "Length change",
+          "lines": [
+            "Home, Evening (Rehras Sahib), Play. At the SGPC length it's Bhai Rajinderpal Singh. Let it play a minute.",
+            "Tap the gear, and under Length choose Taksal. Only Bhai Jarnail Singh recites that length, so his voice carries on from about the same line, and under the player it says he's reciting at the Taksal length.",
+            "Now choose Buddha Dal: no one recites it, so it pauses, says No recording at this length, and keeps your place. Set the length back to SGPC."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T39",
+          "title": "Continue after the app is closed",
+          "short": "Continue closed",
+          "lines": [
+            "Go to Ang 200 and tap Play. Let it turn to Ang 201, then pause.",
+            "Close AmritBani fully: swipe up from the bottom, then swipe the app away. Open it again.",
+            "Home's Continue shows Sri Guru Granth Sahib Ji, Ang 201, and the line. Tap it, then Play: it picks up from that line."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T40",
+          "title": "The Hukamnama with no internet",
+          "short": "Hukamnama offline",
+          "lines": [
+            "Turn on Airplane Mode with Wi-Fi off. Close AmritBani fully and open it again.",
+            "Home still shows today's Hukamnama row. Tap it: the shabad shows. Turn Airplane Mode off."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened? Which date did it show?"
+        }
+      ]
+    },
+    {
+      "kind": "missed",
+      "title": "Anything else you noticed",
+      "prompt": "Looks, words, sounds, anything that felt off."
+    }
+  ]
+}
