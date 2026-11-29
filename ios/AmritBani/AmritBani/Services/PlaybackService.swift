@@ -1,11 +1,11 @@
 import AVFoundation
 import MediaPlayer
 
-/// Plays one recording at a time with its line timings (spec 3.3, 3.5, 5). The lit line follows the
-/// audio clock. The lock screen, Control Center and headphones can play, pause and skip 15 seconds. The
-/// voice keeps its pitch at every speed, and the speed holds through a pause. The place is saved every
-/// few seconds, on pause, on an interruption and when the app goes to the background (spec 3.4).
-/// The rules live in PlaybackLogic, in plain Swift, so the tests can run them.
+/// Plays one recording at a time with its line timings (spec 3.3, 3.5, 5). The lit row follows the
+/// audio clock. The lock screen, Control Center and headphones can play, pause, skip 15 seconds and
+/// scrub. The voice keeps its pitch at every speed, and the speed holds through a pause. The place is
+/// saved every few seconds, on pause, on an interruption and when the app goes to the background
+/// (spec 3.4). The rules live in PlaybackLogic, in plain Swift, so the tests can run them.
 @Observable
 final class PlaybackService {
 
@@ -19,13 +19,17 @@ final class PlaybackService {
     private(set) var entries: [TimingEntry] = []
     private(set) var isPlaying = false
     /// The stream is buffering.
-    private(set) var isWaiting = false
+    private(set) var isWaiting = false {
+        didSet { if isWaiting != oldValue { updateNowPlaying() } }
+    }
     private(set) var time: Double = 0
     private(set) var duration: Double = 0
-    /// The line lit now, or nil (before the first line, or on a line whose timing failed its check).
-    private(set) var litLine: Int?
-    /// A plain sentence when the recording can't play.
+    /// The bani row lit now, or nil (before the first line, or on a line whose timing failed its check).
+    private(set) var litRow: Int?
+    /// A plain sentence when the recording can't play. The next Play tries again.
     private(set) var problem: String?
+    /// The bani played most recently, for the home screen's Continue (spec 3.4).
+    private(set) var lastBani: Int?
 
     var speed: Float {
         didSet {
@@ -37,14 +41,17 @@ final class PlaybackService {
     }
 
     let places = PlaceStore()
-    /// The bani played most recently, for the home screen's Continue (spec 3.4). Observable, unlike the store.
-    private(set) var lastBani: Int?
 
     private let player = AVPlayer()
+    private var baseURL = ""
+    private var currentEntry: Int?
+    /// The recording reached its end. Its place was cleared, and nothing is saved until it plays again.
+    private var finished = false
+    private var wasPlayingBeforeInterruption = false
     private var timeObserver: Any?
     private var statusObservation: NSKeyValueObservation?
     private var itemObservation: NSKeyValueObservation?
-    private var endObserver: NSObjectProtocol?
+    private var itemObservers: [NSObjectProtocol] = []
     private var lastSaved = Date.distantPast
 
     init() {
@@ -65,29 +72,42 @@ final class PlaybackService {
     func load(track: AudioTrack, baseURL: String, timing: [TimingEntry], baniId: Int, title: String,
               startAt: Double, autoplay: Bool) {
         saveNow()
-        problem = nil
-        guard let url = track.url(base: baseURL) else {
-            problem = "This recording's address is missing."
-            return
-        }
-        let item = AVPlayerItem(url: url)
-        item.audioTimePitchAlgorithm = .timeDomain      // natural pitch at 0.25x to 2x (spec 3.5)
-        player.replaceCurrentItem(with: item)
-        observeItem(item)
+        self.baseURL = baseURL
         now = NowPlaying(track: track, baniId: baniId, title: title)
         entries = timing
         duration = track.duration ?? 0
-        time = max(0, startAt)
-        litLine = PlaybackLogic.litLine(at: time, in: entries)
-        if time > 0 {
-            player.seek(to: CMTime(seconds: time, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
-        }
+        finished = false
+        guard makeItem(at: startAt) else { return }
         updateNowPlaying()
         if autoplay { play() }
     }
 
+    /// A fresh player item at `seconds`. Also how a failed stream is retried: a failed AVPlayerItem
+    /// can't play again.
+    @discardableResult
+    private func makeItem(at seconds: Double) -> Bool {
+        guard let now, let url = now.track.url(base: baseURL) else {
+            problem = "This recording's address is missing."
+            return false
+        }
+        problem = nil
+        let item = AVPlayerItem(url: url)
+        item.audioTimePitchAlgorithm = .timeDomain      // natural pitch at 0.25x to 2x (spec 3.5)
+        player.replaceCurrentItem(with: item)
+        observeItem(item)
+        setTime(max(0, seconds))
+        if time > 0 {
+            player.seek(to: CMTime(seconds: time, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
+        }
+        return true
+    }
+
     func play() {
         guard now != nil else { return }
+        if problem != nil || player.currentItem?.status == .failed {
+            guard makeItem(at: time) else { return }
+        }
+        finished = false
         try? AVAudioSession.sharedInstance().setActive(true)
         player.defaultRate = speed      // play() starts at defaultRate, so the speed survives a pause (spec 3.5)
         player.play()
@@ -113,15 +133,15 @@ final class PlaybackService {
     func seek(to seconds: Double) {
         let target = max(0, duration > 0 ? min(seconds, duration) : seconds)
         player.seek(to: CMTime(seconds: target, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
-        time = target
-        litLine = PlaybackLogic.litLine(at: target, in: entries)
+        setTime(target)
         updateNowPlaying()
     }
 
-    /// Play from the start of a line (tap-to-play, spec 3.3). False when the line has no passed timing.
+    /// Play from a row of the bani (tap-to-play, spec 3.3), or the next row the recording times.
+    /// False when nothing from there on is timed.
     @discardableResult
-    func playLine(_ lineId: Int) -> Bool {
-        guard let start = PlaybackLogic.start(ofLine: lineId, in: entries) else { return false }
+    func playRow(_ row: Int) -> Bool {
+        guard let start = PlaybackLogic.startTime(fromRow: row, in: entries) else { return false }
         seek(to: start)
         if !isPlaying { play() }
         return true
@@ -129,11 +149,18 @@ final class PlaybackService {
 
     /// Save the place now (the app calls this when it goes to the background).
     func saveNow() {
-        guard let now else { return }
-        let line = litLine ?? PlaybackLogic.entryIndex(at: time, in: entries).map { entries[$0].lineId }
-        places.save(Place(track: now.track.track, seconds: time, lineId: line), forBani: now.baniId)
+        guard let now, !finished else { return }
+        let entry = currentEntry.map { entries[$0] }
+        places.save(Place(track: now.track.track, seconds: time, lineId: entry?.lineId, row: entry?.row), forBani: now.baniId)
         lastSaved = Date()
         lastBani = now.baniId
+    }
+
+    private func setTime(_ seconds: Double) {
+        time = seconds
+        currentEntry = PlaybackLogic.entryIndex(at: seconds, in: entries)
+        let row = PlaybackLogic.litRow(at: seconds, in: entries)
+        if row != litRow { litRow = row }
     }
 
     // MARK: Observing the player
@@ -155,35 +182,45 @@ final class PlaybackService {
             Task { @MainActor in
                 guard let self else { return }
                 if failed {
-                    self.isPlaying = false
-                    self.problem = "The recording couldn't play. Check your internet connection and try again."
+                    self.streamFailed()
                 } else if seconds.isFinite, seconds > 0 {
                     self.duration = seconds
                     self.updateNowPlaying()
                 }
             }
         }
-        if let endObserver { NotificationCenter.default.removeObserver(endObserver) }
-        endObserver = NotificationCenter.default.addObserver(forName: AVPlayerItem.didPlayToEndTimeNotification, object: item, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.finished() }
-        }
+        itemObservers.forEach(NotificationCenter.default.removeObserver)
+        itemObservers = [
+            NotificationCenter.default.addObserver(forName: AVPlayerItem.didPlayToEndTimeNotification, object: item, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.reachedEnd() }
+            },
+            // The connection dropped mid-play.
+            NotificationCenter.default.addObserver(forName: AVPlayerItem.failedToPlayToEndTimeNotification, object: item, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.streamFailed() }
+            },
+        ]
+    }
+
+    private func streamFailed() {
+        isPlaying = false
+        problem = "The recording couldn't play. Check your internet connection and tap Play to try again."
+        saveNow()
+        updateNowPlaying()
     }
 
     private func tick(_ seconds: Double) {
-        guard seconds.isFinite, now != nil else { return }
-        time = seconds
-        let line = PlaybackLogic.litLine(at: seconds, in: entries)
-        if line != litLine { litLine = line }
+        guard seconds.isFinite, now != nil, !finished else { return }
+        setTime(seconds)
         if isPlaying, Date().timeIntervalSince(lastSaved) >= 5 { saveNow() }
     }
 
-    private func finished() {
+    private func reachedEnd() {
         isPlaying = false
+        finished = true
         if let now { places.clear(forBani: now.baniId) }    // a finished bani starts from the top next time
         lastBani = places.lastBani
-        time = 0
         player.seek(to: .zero)
-        litLine = nil
+        setTime(0)
         updateNowPlaying()
     }
 
@@ -198,11 +235,14 @@ final class PlaybackService {
                 guard let self, let type else { return }
                 switch type {
                 case .began:
+                    self.wasPlayingBeforeInterruption = self.isPlaying
                     self.isPlaying = false
                     self.saveNow()
                     self.updateNowPlaying()
                 case .ended:
-                    if options.contains(.shouldResume) { self.play() }    // resume only when iOS says so
+                    // Resume only when iOS says so, and only what was playing when the call came in.
+                    if options.contains(.shouldResume) && self.wasPlayingBeforeInterruption { self.play() }
+                    self.wasPlayingBeforeInterruption = false
                 @unknown default:
                     break
                 }
@@ -237,8 +277,9 @@ final class PlaybackService {
         c.previousTrackCommand.isEnabled = false
     }
 
-    /// The lock screen's title, voice, duration, position and rate. Set on every change of state or speed,
-    /// so the elapsed time stays right (spec 3.5); iOS moves the clock between updates from the rate.
+    /// The lock screen's title, voice, duration, position and rate. Set on every change of state, speed
+    /// or buffering, so the elapsed time stays right (spec 3.5): iOS moves the clock between updates by
+    /// the rate, which is 0 while paused or buffering.
     private func updateNowPlaying() {
         guard let now else {
             MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
@@ -250,7 +291,7 @@ final class PlaybackService {
             MPMediaItemPropertyAlbumTitle: "AmritBani",
             MPMediaItemPropertyPlaybackDuration: duration,
             MPNowPlayingInfoPropertyElapsedPlaybackTime: time,
-            MPNowPlayingInfoPropertyPlaybackRate: isPlaying ? Double(speed) : 0,
+            MPNowPlayingInfoPropertyPlaybackRate: isPlaying && !isWaiting ? Double(speed) : 0,
             MPNowPlayingInfoPropertyDefaultPlaybackRate: Double(speed),
         ]
     }

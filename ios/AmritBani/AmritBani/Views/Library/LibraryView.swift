@@ -37,6 +37,12 @@ struct LibraryView: View {
                                 Text(summary.englishName)
                                     .font(.headline)
                                     .foregroundStyle(theme.primaryTextColor)
+                                if let lineId = playback.places.place(forBani: id)?.lineId, let line = dataService.line(id: lineId) {
+                                    Text(line.r.isEmpty ? line.g : line.r)
+                                        .font(.footnote)
+                                        .foregroundStyle(theme.secondaryTextColor)
+                                        .lineLimit(1)
+                                }
                             }
                         }
                         .padding(.vertical, 2)

@@ -224,13 +224,14 @@ nonisolated struct AudioTrack: Decodable, Hashable, Identifiable {
 nonisolated struct TrackTiming: Decodable {
     let track: Int
     let bani: Int
-    /// [line ID, start seconds, end seconds, flag]: flag 0 passed the check, 1 failed and isn't lit.
+    /// [line ID, start seconds, end seconds, flag, row]: flag 0 passed the check, 1 failed and isn't lit;
+    /// row is the line's place in the bani, since a bani can hold the same line twice.
     let lines: [[Double]]
 
     var entries: [TimingEntry] {
         lines.compactMap { row in
-            guard row.count == 4 else { return nil }
-            return TimingEntry(lineId: Int(row[0]), start: row[1], end: row[2], passed: row[3] == 0)
+            guard row.count >= 5 else { return nil }
+            return TimingEntry(lineId: Int(row[0]), start: row[1], end: row[2], passed: row[3] == 0, row: Int(row[4]))
         }
     }
 }
@@ -240,4 +241,6 @@ nonisolated struct TimingEntry: Equatable {
     let start: Double
     let end: Double
     let passed: Bool
+    /// The line's place in the bani's full list of lines (all lengths), as in data/app/banis.
+    let row: Int
 }

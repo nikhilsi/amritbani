@@ -99,25 +99,30 @@ nonisolated struct ReaderItem: Identifiable {
     let line: Line
     let heading: Bool
     let shabadBreak: Bool
+    /// In a bani, the line's place in the bani's full list of lines (all lengths), which is what the
+    /// timing files point at. Nil on a book page.
+    var baniRow: Int? = nil
 }
 
 nonisolated extension ReaderLogic {
     /// Bani-only lines have IDs from here up (scripts/build_app_data.py, BANI_ONLY_BASE).
     static let baniOnlyBase = 1_000_000
 
-    /// A bani's rows. A break goes before a heading, a new shabad or a new paragraph (pauri, verse or
-    /// stanza). `resolve` turns a line ID into its line; IDs it can't resolve are skipped (the validator
+    /// A bani's rows, at one tradition length when `flagIndex` is given. A break goes before a heading, a
+    /// new shabad or a new paragraph (pauri, verse or stanza). `resolve` turns a line ID into its line; IDs it can't resolve are skipped (the validator
     /// guarantees there are none in shipped data), and so are lines with no Gurmukhi (two in BaniDB,
     /// library.json known_empty_lines).
-    static func items(_ baniLines: [BaniLine], resolve: (Int) -> Line?) -> [ReaderItem] {
+    static func items(_ baniLines: [BaniLine], atLength flagIndex: Int? = nil, resolve: (Int) -> Line?) -> [ReaderItem] {
         var items: [ReaderItem] = []
         var previous: (line: Line, paragraph: Int?)?
-        for entry in baniLines {
+        for (row, entry) in baniLines.enumerated() {
+            if let flagIndex, !(entry.len.indices.contains(flagIndex) && entry.len[flagIndex] == 1) { continue }
             guard let id = entry.id, let line = resolve(id), !line.g.isEmpty else { continue }
             let heading = (entry.hd ?? 0) > 0
             let newParagraph = previous != nil && entry.pg != nil && entry.pg != previous?.paragraph
             items.append(ReaderItem(id: items.count, line: line, heading: heading,
-                                    shabadBreak: heading || newParagraph || startsShabad(line, after: previous?.line)))
+                                    shabadBreak: heading || newParagraph || startsShabad(line, after: previous?.line),
+                                    baniRow: row))
             previous = (line, entry.pg)
         }
         return items

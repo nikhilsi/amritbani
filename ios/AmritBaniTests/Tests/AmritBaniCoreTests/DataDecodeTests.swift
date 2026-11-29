@@ -69,7 +69,7 @@ final class DataDecodeTests: XCTestCase {
             for length in 0..<4 {
                 let shown = ReaderLogic.lines(bani.lines, atLength: length)
                 XCTAssertFalse(shown.isEmpty, "bani \(summary.id) has no lines at length \(length)")
-                let items = ReaderLogic.items(shown, resolve: resolve)
+                let items = ReaderLogic.items(bani.lines, atLength: length, resolve: resolve)
                 XCTAssertEqual(items.count, shown.count, "bani \(summary.id) at length \(length) has lines that don't resolve")
                 XCTAssertFalse(items.contains { $0.line.g.isEmpty }, "bani \(summary.id) has an empty line")
             }
@@ -114,9 +114,20 @@ final class DataDecodeTests: XCTestCase {
             XCTAssertEqual(entries.count, timing.lines.count, "track \(track.track) has a malformed entry")
             XCTAssertEqual(entries.map(\.start), entries.map(\.start).sorted(), "track \(track.track) is out of time order")
             let bani = try DataFile.decode(Bani.self, at: dir.appendingPathComponent("banis/\(String(format: "%03d", track.bani)).json"))
-            let ids = Set(bani.lines.compactMap(\.id))
-            XCTAssertTrue(entries.allSatisfy { ids.contains($0.lineId) }, "track \(track.track) times a line outside bani \(track.bani)")
+            // Each row points at its own line in the bani (a bani can hold a line twice).
+            XCTAssertTrue(entries.allSatisfy { bani.lines.indices.contains($0.row) && bani.lines[$0.row].id == $0.lineId },
+                          "track \(track.track) has a row that isn't its line")
+            // A reciter may go back a line or two to repeat; a long jump back means the mapping broke.
+            let lit = entries.filter(\.passed)
+            let jumps = zip(lit, lit.dropFirst()).filter { $1.row < $0.row - 3 }
+            XCTAssertTrue(jumps.isEmpty, "track \(track.track) jumps back from row \(jumps.first?.0.row ?? 0) to \(jumps.first?.1.row ?? 0)")
         }
+        // Bhai Jarnail Singh's Rehras (1021) around 952 s, where Khalis skips a position (pipeline review, Nov 28).
+        let rehras = try DataFile.decode(TrackTiming.self, at: dir.appendingPathComponent("timings/1021.json")).entries
+        for (lineId, near) in [(87307, 951.6), (87308, 953.1), (87309, 956.6)] {
+            XCTAssertEqual(rehras.first { $0.lineId == lineId }.map { ($0.start * 10).rounded() / 10 }, near, "Rehras line \(lineId)")
+        }
+        XCTAssertNil(rehras.first { $0.lineId == 39134 && $0.start < 1000 }, "an Anand Sahib line lit inside the Savaiya")
         // Japji Sahib in the default voice, the first milestone (spec 6, step 5).
         let japji = PlaybackLogic.track(forBani: 2, length: "sgpc", preferredVoice: nil, in: catalog.tracks)
         XCTAssertEqual(japji?.track.voiceId, PlaybackLogic.defaultVoiceId)

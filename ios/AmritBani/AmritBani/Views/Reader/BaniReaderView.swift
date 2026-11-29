@@ -13,8 +13,8 @@ struct BaniReaderView: View {
     let playback: PlaybackService
 
     @State private var items: [ReaderItem] = []
-    /// The first row of each line, for scrolling to the lit line.
-    @State private var rowOfLine: [Int: Int] = [:]
+    /// The screen row of each bani row shown, for lighting and scrolling to the recited line.
+    @State private var itemOfRow: [Int: Int] = [:]
     @AppStorage("followAlong") private var follow = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var lengthVaries = false
@@ -31,6 +31,10 @@ struct BaniReaderView: View {
     /// This bani has recordings, just not at the chosen length.
     private var hasRecordingsElsewhere: Bool { recording == nil && (dataService.audio?.tracks.contains { $0.bani == baniId } ?? false) }
     private var isLoaded: Bool { playback.now?.baniId == baniId && playback.now?.track.track == recording?.track }
+    /// Something else is playing: another bani, or this bani's recording at the length it had before.
+    private var otherPlaying: Bool { playback.isPlaying && !isLoaded }
+    /// Keep the screen awake while reading along (spec 3.3): only while this bani's recording plays.
+    private var keepAwake: Bool { isLoaded && playback.isPlaying }
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -51,12 +55,16 @@ struct BaniReaderView: View {
                 }
                 ForEach(items) { item in
                     GurbaniLineView(item: item, library: library, settings: settings, theme: theme,
-                                    lit: isLoaded && playback.litLine == item.line.id)
+                                    lit: isLoaded && item.baniRow != nil && playback.litRow == item.baniRow)
                         .padding(.top, item.shabadBreak ? size * 1.3 : size * 0.7)
                         .id(item.id)
                         .contentShape(Rectangle())
-                        .onTapGesture { playFrom(line: item.line.id) }
-                        .accessibilityAction(named: "Play from this line") { playFrom(line: item.line.id) }
+                        .onTapGesture { playFrom(item) }
+                        .accessibilityActions {
+                            if recording != nil {
+                                Button("Play from this line") { playFrom(item) }
+                            }
+                        }
                 }
             }
             .padding(.horizontal, 10)
@@ -64,18 +72,37 @@ struct BaniReaderView: View {
             .frame(maxWidth: 720)
             .frame(maxWidth: .infinity)
         }
-        .onChange(of: playback.litLine) { _, line in
-            guard follow, isLoaded, let line, let row = rowOfLine[line] else { return }
+        .onChange(of: playback.litRow) { _, row in
+            guard follow, isLoaded, let row, let item = itemOfRow[row] else { return }
             // Reduce Motion: jump instead of gliding (spec 3.2).
-            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.35)) { proxy.scrollTo(row, anchor: .center) }
+            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.35)) { proxy.scrollTo(item, anchor: .center) }
         }
-        .onChange(of: rowOfLine) { _, rows in
+        .onChange(of: itemOfRow) { _, rows in
             // Opening the bani: show the lit line if it's playing, else the saved place (spec 3.4).
-            let line = isLoaded ? playback.litLine : playback.places.place(forBani: baniId)?.lineId
-            if let line, let row = rows[line] { proxy.scrollTo(row, anchor: .center) }
+            let row = isLoaded ? playback.litRow : playback.places.place(forBani: baniId)?.row
+            if let row, let item = rows[row] { proxy.scrollTo(item, anchor: .center) }
         }
         }
         .safeAreaInset(edge: .bottom) {
+            VStack(spacing: 0) {
+            if otherPlaying, let other = playback.now {
+                // Keep a way to stop whatever is playing, here too.
+                HStack {
+                    Image(systemName: "speaker.wave.2.fill")
+                        .foregroundStyle(theme.accentColor)
+                    Text("Playing: \(other.title)")
+                        .font(.footnote)
+                        .foregroundStyle(theme.secondaryTextColor)
+                        .lineLimit(1)
+                    Spacer()
+                    Button("Pause") { playback.pause() }
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(theme.accentColor)
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .background(theme.cardBackgroundColor)
+            }
             if let recording {
                 PlayerBar(playback: playback, theme: theme, isLoaded: isLoaded, voice: recording.voice,
                           continueLine: isLoaded ? nil : continueLine,
@@ -93,7 +120,11 @@ struct BaniReaderView: View {
                     .padding(.vertical, 12)
                     .background(theme.cardBackgroundColor.ignoresSafeArea(edges: .bottom))
             }
+            }
         }
+        .onChange(of: keepAwake) { _, awake in UIApplication.shared.isIdleTimerDisabled = awake }
+        .onAppear { UIApplication.shared.isIdleTimerDisabled = keepAwake }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .background(theme.backgroundColor)
         .navigationTitle(name)
         .navigationBarTitleDisplayMode(.inline)
@@ -115,8 +146,19 @@ struct BaniReaderView: View {
             items = result.items
             lengthVaries = result.lengthVaries
             var rows: [Int: Int] = [:]
-            for item in result.items where rows[item.line.id] == nil { rows[item.line.id] = item.id }
-            rowOfLine = rows
+            for item in result.items { if let row = item.baniRow { rows[row] = item.id } }
+            itemOfRow = rows
+            // The length changed while this bani was playing: carry on at the new length from the same
+            // line, or pause when no recording has it (spec 3.4, 3.6).
+            if playback.now?.baniId == baniId, playback.now?.track.track != recording?.track {
+                let wasPlaying = playback.isPlaying
+                playback.saveNow()
+                if recording != nil {
+                    if wasPlaying { start(resume: true) }
+                } else {
+                    playback.pause()
+                }
+            }
             #if DEBUG
             // Test aid: launch with "-ABPlay <seconds>" to start this bani's recording that far in.
             let args = ProcessInfo.processInfo.arguments
@@ -152,32 +194,34 @@ struct BaniReaderView: View {
 
     /// The saved line's Roman letters, for "Continue from".
     private var continueLine: String? {
-        guard let line = playback.places.place(forBani: baniId)?.lineId else { return nil }
-        return items.first { $0.line.id == line }.map { $0.line.r.isEmpty ? $0.line.g : $0.line.r }
+        guard let place = playback.places.place(forBani: baniId) else { return nil }
+        let item = items.first { place.row != nil && $0.baniRow == place.row } ?? items.first { $0.line.id == place.lineId }
+        return item.map { $0.line.r.isEmpty ? $0.line.g : $0.line.r }
     }
 
-    /// Load this bani's recording and play: from the saved place (by time, or by line after a change of
-    /// voice or length, spec 3.4) or from the top.
-    private func start(resume: Bool, atLine line: Int? = nil) {
+    /// Load this bani's recording and play: from a row, from the saved place (by time, or by row after a
+    /// change of voice or length, spec 3.4), or from the top.
+    private func start(resume: Bool, atRow row: Int? = nil) {
         guard let recording, let audio = dataService.audio else { return }
+        if playback.now?.baniId == baniId { playback.saveNow() }    // resume from where it is now, not 5 s ago
         let timing = dataService.timing(track: recording.track)
         var startAt = 0.0
-        if let line {
-            startAt = PlaybackLogic.start(ofLine: line, in: timing) ?? 0
+        if let row {
+            startAt = PlaybackLogic.startTime(fromRow: row, in: timing) ?? 0
         } else if resume, let place = playback.places.place(forBani: baniId) {
-            startAt = PlaybackLogic.resumeTime(place: place, track: recording.track, entries: timing, lineOrder: items.map(\.line.id))
+            startAt = PlaybackLogic.resumeTime(place: place, track: recording.track, entries: timing)
         }
         playback.load(track: recording, baseURL: audio.baseUrl, timing: timing, baniId: baniId, title: name,
                       startAt: startAt, autoplay: true)
     }
 
-    /// Tap-to-play (spec 3.3): from this line, if the recording times it.
-    private func playFrom(line: Int) {
-        guard recording != nil else { return }
+    /// Tap-to-play (spec 3.3): from this line, or the next line the recording times.
+    private func playFrom(_ item: ReaderItem) {
+        guard recording != nil, let row = item.baniRow else { return }
         if isLoaded {
-            playback.playLine(line)
+            playback.playRow(row)
         } else {
-            start(resume: false, atLine: line)
+            start(resume: false, atRow: row)
         }
     }
 

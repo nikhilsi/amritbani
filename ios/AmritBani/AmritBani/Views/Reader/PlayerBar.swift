@@ -15,6 +15,7 @@ struct PlayerBar: View {
     @Binding var follow: Bool
 
     @State private var scrubbing: Double?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(spacing: 8) {
@@ -39,8 +40,7 @@ struct PlayerBar: View {
             }
             HStack {
                 speedMenu
-                    .frame(width: 64, alignment: .leading)
-                Spacer()
+                Spacer(minLength: 8)
                 Button { playback.skip(-15) } label: {
                     Image(systemName: "gobackward.15").font(.title2)
                 }
@@ -64,12 +64,15 @@ struct PlayerBar: View {
                 }
                 .disabled(!isLoaded)
                 .accessibilityLabel("Forward 15 seconds")
-                Spacer()
+                Spacer(minLength: 8)
                 Button { follow.toggle() } label: {
-                    Label("Follow", systemImage: follow ? "checkmark.circle.fill" : "circle")
-                        .font(.caption)
+                    if typeSize.isAccessibilitySize {
+                        Image(systemName: follow ? "checkmark.circle.fill" : "circle")
+                    } else {
+                        Label("Follow", systemImage: follow ? "checkmark.circle.fill" : "circle")
+                            .font(.caption)
+                    }
                 }
-                .frame(width: 64, alignment: .trailing)
                 .accessibilityLabel("Follow along")
                 .accessibilityValue(follow ? "On" : "Off")
             }
@@ -99,6 +102,14 @@ struct PlayerBar: View {
                 .tint(theme.accentColor)
                 .accessibilityLabel("Position")
                 .accessibilityValue(clock(shown))
+                .accessibilityAdjustableAction { direction in
+                    // VoiceOver's swipe up and down: the slider's own drag path never reaches seek.
+                    switch direction {
+                    case .increment: playback.skip(15)
+                    case .decrement: playback.skip(-15)
+                    @unknown default: break
+                    }
+                }
             HStack {
                 Text(clock(shown))
                 Spacer()

@@ -28,15 +28,23 @@ nonisolated enum PlaybackLogic {
         return found
     }
 
-    /// The line to light up at `time`, or nil when the entry there failed its check (spec 3.3).
-    static func litLine(at time: Double, in entries: [TimingEntry]) -> Int? {
+    /// The bani row to light at `time`, or nil when the entry there failed its check (spec 3.3).
+    static func litRow(at time: Double, in entries: [TimingEntry]) -> Int? {
         guard let i = entryIndex(at: time, in: entries), entries[i].passed else { return nil }
-        return entries[i].lineId
+        return entries[i].row
     }
 
-    /// Where a line starts in a recording: its first passed occurrence (a reciter may repeat a line).
-    static func start(ofLine lineId: Int, in entries: [TimingEntry]) -> Double? {
-        entries.first { $0.lineId == lineId && $0.passed }?.start
+    /// Where a row starts in a recording, or else the next row in the bani that the recording times
+    /// (a row whose timing failed, or one this length doesn't recite). Rows count every length, so a
+    /// place from another length still finds its spot.
+    static func startTime(fromRow row: Int, in entries: [TimingEntry]) -> Double? {
+        var best: (row: Int, start: Double)?
+        for e in entries where e.passed && e.row >= row {
+            if best == nil || e.row < best!.row || (e.row == best!.row && e.start < best!.start) {
+                best = (e.row, e.start)
+            }
+        }
+        return best?.start
     }
 
     // MARK: Choosing a recording (spec 3.6)
@@ -54,24 +62,20 @@ nonisolated enum PlaybackLogic {
 
     // MARK: Places (spec 3.4)
 
-    /// Where to start after a saved place. The same recording resumes by time. A different one (another
-    /// voice or length) resumes at the saved line, or the next line at the new length that the new
-    /// recording times. `lineOrder` is the bani's line IDs at the new length, in order.
-    static func resumeTime(place: Place, track: Int, entries: [TimingEntry], lineOrder: [Int]) -> Double {
+    /// Where to start after a saved place (spec 3.4). The same recording resumes by time. A different one
+    /// (another voice or length) resumes at the saved row, or the next row it times.
+    static func resumeTime(place: Place, track: Int, entries: [TimingEntry]) -> Double {
         if place.track == track { return place.seconds }
-        guard let lineId = place.lineId else { return 0 }
-        if let t = start(ofLine: lineId, in: entries) { return t }
-        guard let from = lineOrder.firstIndex(of: lineId) else { return 0 }
-        for next in lineOrder[from...] {
-            if let t = start(ofLine: next, in: entries) { return t }
-        }
-        return 0
+        guard let row = place.row else { return 0 }
+        return startTime(fromRow: row, in: entries) ?? 0
     }
 }
 
-/// A saved place in a bani or book: the recording, the seconds into it and the line playing (spec 3.4).
+/// A saved place in a bani or book: the recording, the seconds into it, and the line playing with its
+/// row in the bani (spec 3.4).
 nonisolated struct Place: Codable, Equatable {
     let track: Int
     let seconds: Double
     let lineId: Int?
+    let row: Int?
 }

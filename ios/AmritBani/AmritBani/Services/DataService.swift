@@ -17,6 +17,7 @@ class DataService {
     private let dataURL: URL?
     private var pageCache: [String: Page] = [:]
     private var baniCache: [Int: Bani] = [:]
+    private var baniOnlyCache: [String: Line]?
 
     init() {
         dataURL = Bundle.main.resourceURL?.appendingPathComponent("Data", isDirectory: true)
@@ -95,8 +96,7 @@ class DataService {
                 }
                 return pages[key]?.lines.first { $0.id == id }
             }
-            let shown = ReaderLogic.lines(bani.lines, atLength: lengthIndex)
-            return (ReaderLogic.items(shown, resolve: resolve), ReaderLogic.lengthVaries(bani.lines))
+            return (ReaderLogic.items(bani.lines, atLength: lengthIndex, resolve: resolve), ReaderLogic.lengthVaries(bani.lines))
         }.value
     }
 
@@ -110,6 +110,18 @@ class DataService {
     func recording(forBani id: Int, length: TraditionLength, preferredVoice: Int? = nil) -> (track: AudioTrack, fellBack: Bool)? {
         guard let audio else { return nil }
         return PlaybackLogic.track(forBani: id, length: length.rawValue, preferredVoice: preferredVoice, in: audio.tracks)
+    }
+
+    /// One line by ID, from its page or the bani-only lines (the home screen's Continue shows it).
+    func line(id: Int) -> Line? {
+        if id >= ReaderLogic.baniOnlyBase {
+            if baniOnlyCache == nil, let dir = dataURL {
+                baniOnlyCache = (try? Self.decode([String: Line].self, at: dir.appendingPathComponent("bani_only.json"))) ?? [:]
+            }
+            return baniOnlyCache?[String(id)]
+        }
+        guard let place = index?.locate(id) else { return nil }
+        return page(source: place.source, number: place.page)?.lines.first { $0.id == id }
     }
 
     func baniSummary(id: Int) -> BaniSummary? {

@@ -3,12 +3,14 @@ import XCTest
 
 final class PlaybackLogicTests: XCTestCase {
 
+    // Rows are places in the bani's full list of lines. Line 2 sits at rows 1 and 4 in the text, as
+    // ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ does twice in Anand Sahib.
     private let entries = [
-        TimingEntry(lineId: 1, start: 8.0, end: 17.7, passed: true),
-        TimingEntry(lineId: 2, start: 17.7, end: 18.6, passed: true),
-        TimingEntry(lineId: 3, start: 18.6, end: 21.3, passed: false),
-        TimingEntry(lineId: 4, start: 21.3, end: 25.0, passed: true),
-        TimingEntry(lineId: 2, start: 25.0, end: 26.0, passed: true),    // the reciter repeats line 2
+        TimingEntry(lineId: 1, start: 8.0, end: 17.7, passed: true, row: 0),
+        TimingEntry(lineId: 2, start: 17.7, end: 18.6, passed: true, row: 1),
+        TimingEntry(lineId: 3, start: 18.6, end: 21.3, passed: false, row: 2),
+        TimingEntry(lineId: 4, start: 21.3, end: 25.0, passed: true, row: 3),
+        TimingEntry(lineId: 2, start: 25.0, end: 26.0, passed: true, row: 4),
     ]
 
     private func track(_ id: Int, bani: Int, voice: Int, lengths: [String]) throws -> AudioTrack {
@@ -19,22 +21,24 @@ final class PlaybackLogicTests: XCTestCase {
         return try decoder.decode(AudioTrack.self, from: Data(json.utf8))
     }
 
-    func testTheLineLitIsTheLastToStart() {
-        XCTAssertNil(PlaybackLogic.litLine(at: 3.0, in: entries), "nothing before the first line")
-        XCTAssertEqual(PlaybackLogic.litLine(at: 8.0, in: entries), 1)
-        XCTAssertEqual(PlaybackLogic.litLine(at: 18.0, in: entries), 2)
-        XCTAssertEqual(PlaybackLogic.litLine(at: 24.9, in: entries), 4)
-        XCTAssertEqual(PlaybackLogic.litLine(at: 99.0, in: entries), 2, "after the last entry starts, it stays lit")
+    func testTheRowLitIsTheLastToStart() {
+        XCTAssertNil(PlaybackLogic.litRow(at: 3.0, in: entries), "nothing before the first line")
+        XCTAssertEqual(PlaybackLogic.litRow(at: 8.0, in: entries), 0)
+        XCTAssertEqual(PlaybackLogic.litRow(at: 18.0, in: entries), 1)
+        XCTAssertEqual(PlaybackLogic.litRow(at: 24.9, in: entries), 3)
+        XCTAssertEqual(PlaybackLogic.litRow(at: 99.0, in: entries), 4, "the second copy of line 2, not the first")
     }
 
     func testAFailedLineIsNotLit() {
-        XCTAssertNil(PlaybackLogic.litLine(at: 19.0, in: entries))
+        XCTAssertNil(PlaybackLogic.litRow(at: 19.0, in: entries))
         XCTAssertEqual(PlaybackLogic.entryIndex(at: 19.0, in: entries), 2)
     }
 
-    func testALineStartsAtItsFirstPassedOccurrence() {
-        XCTAssertEqual(PlaybackLogic.start(ofLine: 2, in: entries), 17.7)
-        XCTAssertNil(PlaybackLogic.start(ofLine: 3, in: entries), "a failed line has no start to jump to")
+    func testARowStartsAtItsOwnTimeOrTheNextTimedRow() {
+        XCTAssertEqual(PlaybackLogic.startTime(fromRow: 1, in: entries), 17.7)
+        XCTAssertEqual(PlaybackLogic.startTime(fromRow: 4, in: entries), 25.0, "the second copy has its own time")
+        XCTAssertEqual(PlaybackLogic.startTime(fromRow: 2, in: entries), 21.3, "a failed row starts at the next timed one")
+        XCTAssertNil(PlaybackLogic.startTime(fromRow: 9, in: entries))
     }
 
     func testTheChosenVoiceWinsWhenItHasTheLength() throws {
@@ -58,13 +62,14 @@ final class PlaybackLogicTests: XCTestCase {
     }
 
     func testTheSameRecordingResumesByTime() {
-        let place = Place(track: 7, seconds: 42.5, lineId: 4)
-        XCTAssertEqual(PlaybackLogic.resumeTime(place: place, track: 7, entries: entries, lineOrder: [1, 2, 3, 4]), 42.5)
+        let place = Place(track: 7, seconds: 42.5, lineId: 4, row: 3)
+        XCTAssertEqual(PlaybackLogic.resumeTime(place: place, track: 7, entries: entries), 42.5)
     }
 
-    func testAnotherRecordingResumesByLineOrTheNextLineItTimes() {
-        XCTAssertEqual(PlaybackLogic.resumeTime(place: Place(track: 7, seconds: 42.5, lineId: 4), track: 8, entries: entries, lineOrder: [1, 2, 3, 4]), 21.3)
-        // Line 3 failed in the new recording: the next line in the bani that it times is 4.
-        XCTAssertEqual(PlaybackLogic.resumeTime(place: Place(track: 7, seconds: 5, lineId: 3), track: 8, entries: entries, lineOrder: [1, 2, 3, 4]), 21.3)
+    func testAnotherRecordingResumesByRowOrTheNextRowItTimes() {
+        XCTAssertEqual(PlaybackLogic.resumeTime(place: Place(track: 7, seconds: 42.5, lineId: 4, row: 3), track: 8, entries: entries), 21.3)
+        // The saved row isn't recited at the new length (or failed): the next row the new recording times.
+        XCTAssertEqual(PlaybackLogic.resumeTime(place: Place(track: 7, seconds: 5, lineId: 3, row: 2), track: 8, entries: entries), 21.3)
+        XCTAssertEqual(PlaybackLogic.resumeTime(place: Place(track: 7, seconds: 5, lineId: nil, row: nil), track: 8, entries: entries), 0)
     }
 }
