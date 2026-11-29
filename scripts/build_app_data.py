@@ -40,6 +40,9 @@ MANIFEST = os.path.join(ROOT, "data", "manifest", "lines.tsv")
 PAGES = {"G": 1430, "D": 1428}
 BANI_ONLY_BASE = 1_000_000
 AUDIO_BASE_URL = "https://audio.amritbani.app/"
+# The whole-book voices (spec 4.3), with voice IDs clear of Khalis's: Master Darshan Singh Ji for both
+# books, Prof Satnam Singh Sethi as the alternate for Sri Guru Granth Sahib Ji.
+BOOK_VOICES = (("sggs-dgs", 101), ("dasam-dgs", 101), ("sggs-sethi", 102))
 LANGS = ("en", "hi", "pu")
 WORD_MEANINGS = "pss"          # BaniDB's Punjabi word meanings: kept apart from the translations
 
@@ -258,6 +261,33 @@ def main():
             name = "%d.json" % t["track"]
             shutil.copy(os.path.join(timings_dir, name), os.path.join(OUT, "timings", name))
         print("audio: %d tracks with timings" % len(tracks))
+
+        # The whole books (step 7, align_book_audio.py): each book's index in books/<key>.json and its
+        # recordings' timings beside the daily ones, in the same form.
+        catalog = load(os.path.join(OUT, "audio.json"))
+        catalog["books"] = []
+        os.makedirs(os.path.join(OUT, "books"), exist_ok=True)
+        for key, voice_id in BOOK_VOICES:
+            path = os.path.join(timings_dir, "books", "%s.json" % key)
+            if not os.path.exists(path):
+                continue
+            b = load(path)
+            dump(os.path.join(OUT, "books", "%s.json" % key), {
+                "key": key, "source": b["source"], "voice": b["voice"], "voice_id": voice_id,
+                "recordings": [{k: r[k] for k in ("track", "file", "duration", "bytes", "first_line", "last_line", "pages", "pass_rate")}
+                               for r in b["recordings"]],
+                "page_starts": b["page_starts"]})
+            for r in b["recordings"]:
+                shutil.copy(os.path.join(timings_dir, "books", key, "%d.json" % r["track"]),
+                            os.path.join(OUT, "timings", "%d.json" % r["track"]))
+            lines = sum(r["lines"] for r in b["recordings"])
+            lit = sum(r["lit"] for r in b["recordings"])
+            catalog["books"].append({"key": key, "source": b["source"], "voice": b["voice"], "voice_id": voice_id,
+                                     "recordings": len(b["recordings"]), "bytes": sum(r["bytes"] for r in b["recordings"]),
+                                     "duration": round(sum(r["duration"] for r in b["recordings"]), 1),
+                                     "pass_rate": round(lit / max(1, lines), 3)})
+            print("audio: %s, %d recordings, %.1f%% of lines lit" % (key, len(b["recordings"]), 100 * lit / max(1, lines)))
+        dump(os.path.join(OUT, "audio.json"), catalog)
 
     # Reports.
     print("banis: %d, lines matched to the books: %d of %d, declared bani-only: %d, unmatched: %d"

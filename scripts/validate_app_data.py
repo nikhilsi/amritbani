@@ -49,7 +49,7 @@ def load(path):
 
 def main():
     print("1-2. pages, decoding, line IDs")
-    book, page_of = {}, {}
+    book, page_of, order = {}, {}, {}
     decoded = 0
     for src, last in PAGES.items():
         missing = []
@@ -67,6 +67,8 @@ def main():
                     fail("line ID %d appears twice (%s %d and %s %d)" % (line["id"], *page_of[line["id"]], src, page))
                 book[line["id"]] = line
                 page_of[line["id"]] = (src, page)
+                if line["g"]:
+                    order.setdefault(src, []).append(line["id"])     # the book aligner's line order
         if missing:
             fail("%s is missing %d pages, first %s" % (src, len(missing), missing[:5]))
     g_ids = sorted(i for i, (s, _) in page_of.items() if s == "G")
@@ -167,6 +169,32 @@ def main():
         note("%d tracks, %d timed lines, lowest pass rate %.1f%%" % (len(tracks), len(timed), 100 * min(t["pass_rate"] for t in tracks)))
     else:
         note("no recordings yet")
+    # The whole books: rows in book order, back to back, each row's line ID at that place in the book,
+    # and a start for every page.
+    for entry in (load(audio_path).get("books", []) if os.path.exists(audio_path) else []):
+        b = load(os.path.join(APP, "books", "%s.json" % entry["key"]))
+        ids = order.get(b["source"], [])
+        for r in b["recordings"]:
+            path = os.path.join(APP, "timings", "%d.json" % r["track"])
+            if not os.path.exists(path):
+                fail("%s recording %d has no timing file" % (entry["key"], r["track"]))
+                continue
+            rows = load(path)["lines"]
+            last_start, last_end = -1.0, None
+            for line_id, start, end, flag, row in rows:
+                timed.add(line_id)
+                if not 0 <= row < len(ids) or ids[row] != line_id:
+                    fail("%s recording %d: row %d isn't line %d" % (entry["key"], r["track"], row, line_id))
+                if start <= last_start or end < start or end > r["duration"] + 2 or flag not in (0, 1):
+                    fail("%s recording %d has a bad entry for line %d: %s to %s, flag %s" % (entry["key"], r["track"], line_id, start, end, flag))
+                if last_end is not None and abs(start - last_end) > 0.05 and last_end - last_start < 119.9:
+                    fail("%s recording %d: line %d starts at %s, not where the one before ends (%s)" % (entry["key"], r["track"], line_id, start, last_end))
+                last_start, last_end = start, end
+        no_start = [p for p in range(1, PAGES[b["source"]] + 1) if str(p) not in b["page_starts"]]
+        early = sum(1 for v in b["page_starts"].values() if v[2] == 1)
+        if no_start:
+            fail("%s: %d pages have no start, first %s" % (entry["key"], len(no_start), no_start[:10]))
+        note("%s: %d recordings, %.1f%% of lines lit, %d page starts a line early" % (entry["key"], len(b["recordings"]), 100 * entry["pass_rate"], early))
 
     print("7. characters")
     chars, example = {}, {}
