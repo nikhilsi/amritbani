@@ -51,4 +51,4 @@
 14. **Test gaps (low).** *Fixed in part:* there are new tests for a dark last line's start, a row no recording holds, and a page borrowing the next page's start (42 tests). PlaybackService's book paths still have no automated tests. The reviewer's macOS test program shows how they could be driven; that's noted for later.
 15. **replacePlaylist would mis-resume a lazily filled playlist (latent).** *Fixed:* it resumes from the filled timings.
 
-Also: the test run's one failure was a data build made without the validator, which writes `charset.json`. Data builds now run the validator every time.
+Also: the test run's one failure came from a data build made without the validator, which writes `charset.json`. I now run the validator after every data build; nothing enforces it yet.
