@@ -17,12 +17,14 @@ final class PlaybackService {
         let title: String
     }
 
-    /// One recording in the playlist, with its timings.
+    /// One recording in the playlist, with its timings. A whole book's items come with no timings and
+    /// get them from the playlist's loader as each one comes up: Prof Sethi's book is 1,430 recordings.
     struct Item: Equatable {
         let track: AudioTrack
+        /// 0 for a whole book's recording.
         let baniId: Int
         let title: String
-        let entries: [TimingEntry]
+        var entries: [TimingEntry]
     }
 
     /// The playlist: one item for a bani, one per bani for a set.
@@ -50,6 +52,12 @@ final class PlaybackService {
     private(set) var duration: Double = 0
     /// The bani row lit now, or nil (before the first line, or on a line whose timing failed its check).
     private(set) var litRow: Int?
+    /// The line lit now, by ID: how a page of a whole book finds it (step 8).
+    private(set) var litLineId: Int?
+    /// A whole book is playing: its key is "book.G" or "book.D" (PlaybackLogic.bookKey).
+    var isBook: Bool { setKey?.hasPrefix("book.") == true }
+    /// A line's place for the lock screen ("Ang 123"), set by the app; used while a book plays.
+    var lineTitle: ((Int) -> String?)?
     /// A plain sentence when the recording can't play. The next Play tries again.
     private(set) var problem: String?
     /// The bani played most recently, for the home screen's Continue (spec 3.4).
@@ -82,6 +90,10 @@ final class PlaybackService {
     private var itemObservation: NSKeyValueObservation?
     private var itemObservers: [NSObjectProtocol] = []
     private var lastSaved = Date.distantPast
+    /// Loads a recording's timings by track, for a playlist whose items come without them.
+    private var timingLoader: ((Int) -> [TimingEntry])?
+    /// The lock screen's title while a book plays, so it's updated only when the page changes.
+    private var bookTitle: String?
 
     init(downloads: DownloadStore) {
         self.downloads = downloads
@@ -108,9 +120,11 @@ final class PlaybackService {
 
     /// Load a playlist (a set, spec 3.3) at one of its items. Starting a set downloads the whole set (spec 4.3).
     func load(items newItems: [Item], at start: Int, setKey key: String?, setName name: String?, baseURL: String,
-              startAt: Double, autoplay: Bool) {
+              startAt: Double, autoplay: Bool, timing loader: ((Int) -> [TimingEntry])? = nil) {
         saveNow()
         self.baseURL = baseURL
+        timingLoader = loader
+        bookTitle = nil
         items = newItems
         index = min(max(0, start), max(0, newItems.count - 1))
         setKey = key
@@ -127,6 +141,7 @@ final class PlaybackService {
     /// stream is retried: a failed AVPlayerItem can't play again.
     @discardableResult
     private func makeItems(at seconds: Double) -> Bool {
+        fillEntries(index)
         guard let item = playerItem(for: items[index]) else {
             problem = "This recording's address is missing."
             return false
@@ -170,11 +185,19 @@ final class PlaybackService {
         queuedItem = next
     }
 
+    /// Give an item its timings from the loader if it came without them (a whole book's recordings).
+    private func fillEntries(_ i: Int) {
+        guard items.indices.contains(i), items[i].entries.isEmpty, let timingLoader else { return }
+        items[i].entries = timingLoader(items[i].track.track)
+    }
+
     /// Keep the recordings on the phone (spec 4.3), one at a time so the stream playing keeps the
     /// bandwidth: the one playing first, then the next, then the rest of a set (step 6 review, finding 9).
+    /// A whole book keeps only the one playing and the next: the book downloads in one go from Settings
+    /// (spec 3.6), not by playing.
     private func downloadAhead() {
         guard items.indices.contains(index) else { return }
-        let order = items[index...] + items[..<index]
+        let order = isBook ? Array(items[index..<min(items.count, index + 2)]) : Array(items[index...] + items[..<index])
         downloads.download(order.map(\.track), baseURL: baseURL)
     }
 
@@ -193,6 +216,7 @@ final class PlaybackService {
         saveNow()
         items = newItems
         index = i
+        fillEntries(index)
         if newItems[i].track.track == now.track.track {
             // Same recording playing: replace the queued next bani only when its recording changed, and
             // only while our item is still in the player (not after a failure or the end; Play rebuilds then).
@@ -228,6 +252,9 @@ final class PlaybackService {
         setName = nil
         problem = nil
         litRow = nil
+        litLineId = nil
+        bookTitle = nil
+        timingLoader = nil
         updateRemoteCommands()
         updateNowPlaying()
     }
@@ -320,11 +347,13 @@ final class PlaybackService {
         guard let now, !finished else { return }
         let entry = currentEntry.map { entries[$0] }
         let place = Place(track: now.track.track, seconds: time, lineId: entry?.lineId, row: entry?.row)
-        places.save(place, forBani: now.baniId)
+        if !isBook {
+            places.save(place, forBani: now.baniId)
+            lastBani = now.baniId
+        }
         if let setKey { places.save(SetPlace(index: index, baniId: now.baniId, place: place), forSet: setKey) }
         places.markLastSet(setKey)
         lastSaved = Date()
-        lastBani = now.baniId
         lastSet = setKey
     }
 
@@ -333,6 +362,15 @@ final class PlaybackService {
         currentEntry = PlaybackLogic.entryIndex(at: seconds, in: entries)
         let row = PlaybackLogic.litRow(at: seconds, in: entries)
         if row != litRow { litRow = row }
+        let line = currentEntry.flatMap { entries[$0].passed ? entries[$0].lineId : nil }
+        if line != litLineId { litLineId = line }
+        if isBook {
+            let title = currentEntry.flatMap { lineTitle?(entries[$0].lineId) }
+            if let title, title != bookTitle {
+                bookTitle = title
+                updateNowPlaying()
+            }
+        }
     }
 
     // MARK: Observing the player
@@ -404,12 +442,13 @@ final class PlaybackService {
 
     /// A recording ended. In a set the queue player is already on the next one: catch up with it.
     private func itemEnded() {
-        if let now { places.clear(forBani: now.baniId) }    // a finished bani starts from the top next time
+        if let now, !isBook { places.clear(forBani: now.baniId) }    // a finished bani starts from the top next time
         guard index + 1 < items.count, let next = queuedItem else {
             reachedEnd()
             return
         }
         index += 1
+        fillEntries(index)
         let wasStream = (next.asset as? AVURLAsset)?.url.isFileURL == false
         if next.status == .failed || (wasStream && downloads.localURL(for: items[index].track) != nil) {
             // The next bani failed while it waited, or its file has landed since it was queued (so it
@@ -515,7 +554,7 @@ final class PlaybackService {
             return
         }
         MPNowPlayingInfoCenter.default().nowPlayingInfo = [
-            MPMediaItemPropertyTitle: now.title,
+            MPMediaItemPropertyTitle: (isBook ? bookTitle : nil) ?? now.title,
             MPMediaItemPropertyArtist: now.track.voice,
             MPMediaItemPropertyAlbumTitle: setName ?? "AmritBani",
             MPMediaItemPropertyPlaybackDuration: duration,

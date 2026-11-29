@@ -201,6 +201,49 @@ nonisolated struct AudioCatalog: Decodable {
     /// "https://audio.amritbani.app/"; each track's file is relative to it.
     var baseUrl: String
     let tracks: [AudioTrack]
+    /// The whole books, one entry per book and voice (step 7). Missing in data built before them.
+    let books: [BookAudioSummary]?
+}
+
+/// audio.json "books": a whole book in one voice (spec 4.3).
+nonisolated struct BookAudioSummary: Decodable, Hashable, Identifiable {
+    /// "sggs-dgs", "dasam-dgs", "sggs-sethi": the file books/<key>.json.
+    let key: String
+    /// "G" or "D".
+    let source: String
+    let voice: String
+    let voiceId: Int
+    let recordings: Int
+    let bytes: Int
+    let duration: Double
+    let passRate: Double
+    var id: String { key }
+}
+
+/// data/app/books/<key>.json: a whole book's recordings in one voice, and where each page starts.
+nonisolated struct BookAudio: Decodable {
+    let key: String
+    let source: String
+    let voice: String
+    let voiceId: Int
+    let recordings: [BookRecording]
+    /// By page number: [track, seconds, early]. Early is 1 when the page's first line is dark and the
+    /// start is the lit line before it, a little early rather than a guess that might cut the first words.
+    let pageStarts: [String: [Double]]
+}
+
+nonisolated struct BookRecording: Decodable, Hashable {
+    let track: Int
+    let file: String
+    let source: String
+    let duration: Double
+    let bytes: Int
+    /// The first and last lines it recites, as places in the book's line order (the timing rows).
+    let firstLine: Int?
+    let lastLine: Int
+    /// The first and last page it recites.
+    let pages: [Int]?
+    let passRate: Double
 }
 
 nonisolated struct AudioTrack: Decodable, Hashable, Identifiable {
@@ -220,12 +263,22 @@ nonisolated struct AudioTrack: Decodable, Hashable, Identifiable {
     func url(base: String) -> URL? { URL(string: base + file) }
 }
 
+extension AudioTrack {
+    /// A whole book's recording, as the player takes it (no bani, no lengths).
+    init(book: BookAudio, recording r: BookRecording) {
+        self.init(track: r.track, bani: 0, voice: book.voice, voiceId: book.voiceId, lengths: [], file: r.file,
+                  duration: r.duration, bytes: r.bytes, source: r.source, passRate: r.passRate)
+    }
+}
+
 /// data/app/timings/<track>.json: one entry per recited line, in time order.
 nonisolated struct TrackTiming: Decodable {
-    let track: Int
-    let bani: Int
-    /// [line ID, start seconds, end seconds, flag, row]: flag 0 passed the check, 1 failed and isn't lit;
-    /// row is the line's place in the bani, since a bani can hold the same line twice.
+    let track: Int?
+    /// The bani, for a daily recording; a whole book's recordings have none.
+    let bani: Int?
+    /// [line ID, start seconds, end seconds, flag, row]: flag 0 passed the check, 1 failed and isn't lit.
+    /// Row is the line's place in the bani, since a bani can hold the same line twice; for a whole book,
+    /// its place in the book's line order.
     let lines: [[Double]]
 
     var entries: [TimingEntry] {

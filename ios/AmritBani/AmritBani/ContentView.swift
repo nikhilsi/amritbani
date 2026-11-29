@@ -72,6 +72,8 @@ struct ContentView: View {
                 showOnboarding = true
             }
             settings.dynamicTypeScale = dynamicTypeBase / 16.0
+            // The lock screen names the ang or page a whole book is reciting (spec 3.3).
+            playback.lineTitle = { [dataService] in dataService.pageTitle(line: $0) }
         }
         .onChange(of: dynamicTypeBase) { _, newValue in
             settings.dynamicTypeScale = newValue / 16.0
@@ -158,7 +160,8 @@ struct ContentView: View {
                 RaagView(raag: raag, theme: theme)
             }
         case .page(let source, let number):
-            PageReaderView(source: source, start: number, library: library, dataService: dataService, theme: theme, settings: settings)
+            PageReaderView(source: source, start: number, library: library, dataService: dataService, theme: theme,
+                           settings: settings, playback: playback)
         case .dasam:
             DasamView(library: library, dataService: dataService, theme: theme, navigate: navigate)
         case .dasamComposition(let start):

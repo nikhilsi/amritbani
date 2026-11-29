@@ -23,7 +23,31 @@ struct LibraryView: View {
                     .listRowInsets(EdgeInsets())
             }
 
-            if let id = playback.lastBani, let summary = dataService.baniSummary(id: id) {
+            if let book = continueBook {
+                Section {
+                    NavigationLink(value: Route.page(book.source, book.page)) {
+                        HStack(spacing: 12) {
+                            Image(systemName: playback.isPlaying && playback.setKey == book.key ? "speaker.wave.2.fill" : "play.circle")
+                                .font(.title2)
+                                .foregroundStyle(theme.accentColor)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Continue")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(theme.accentColor)
+                                Text(book.source == "G" ? "Sri Guru Granth Sahib Ji, Ang \(book.page)" : "Dasam Granth, page \(book.page)")
+                                    .font(.headline)
+                                    .foregroundStyle(theme.primaryTextColor)
+                                Text(book.line.r.isEmpty ? book.line.g : book.line.r)
+                                    .font(.footnote)
+                                    .foregroundStyle(theme.secondaryTextColor)
+                                    .lineLimit(1)
+                            }
+                        }
+                        .padding(.vertical, 2)
+                    }
+                }
+                .listRowBackground(theme.cardBackgroundColor)
+            } else if let id = playback.lastBani, let summary = dataService.baniSummary(id: id) {
                 Section {
                     NavigationLink(value: continueRoute(bani: id)) {
                         HStack(spacing: 12) {
@@ -130,8 +154,16 @@ struct LibraryView: View {
 
     /// Continue opens the set's player when the last thing played was in a set, else the bani.
     private func continueRoute(bani: Int) -> Route {
-        if let key = playback.lastSet { return .setPlayer(key, nil) }
+        if let key = playback.lastSet, library.sets.contains(where: { $0.key == key }) { return .setPlayer(key, nil) }
         return .bani(bani)
+    }
+
+    /// The whole book played last, with its saved line and that line's page (spec 3.4).
+    private var continueBook: (key: String, source: String, page: Int, line: Line)? {
+        guard let key = playback.lastSet, key.hasPrefix("book."),
+              let lineId = playback.places.place(forSet: key)?.place.lineId,
+              let place = dataService.index?.locate(lineId), let line = dataService.line(id: lineId) else { return nil }
+        return (key, place.source, place.page, line)
     }
 
     private var header: some View {

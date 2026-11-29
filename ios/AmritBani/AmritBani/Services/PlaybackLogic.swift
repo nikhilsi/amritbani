@@ -103,6 +103,43 @@ nonisolated enum PlaybackLogic {
         return playlistBanis.firstIndex { later.contains($0) }.map { ($0, false) }
     }
 
+    // MARK: Whole books (spec 3.3, 3.4, step 8)
+
+    /// The voice the whole books start with (spec 3.6): Master Darshan Singh Ji.
+    static let defaultBookVoiceId = 101
+
+    /// The place key for a book: one place per book, whatever the voice (spec 3.4).
+    static func bookKey(source: String) -> String { "book.\(source)" }
+
+    /// Where a page starts: the recording (its place in the book's list) and the seconds into it.
+    static func start(ofPage page: Int, in book: BookAudio) -> (index: Int, seconds: Double)? {
+        guard let v = book.pageStarts[String(page)], v.count >= 2,
+              let i = book.recordings.firstIndex(where: { $0.track == Int(v[0]) }) else { return nil }
+        return (i, v[1])
+    }
+
+    /// The recordings that recite some of a page, in order: those whose pages cover it.
+    static func recordings(coveringPage page: Int, in book: BookAudio) -> [Int] {
+        book.recordings.indices.filter { i in
+            guard let p = book.recordings[i].pages, p.count == 2 else { return false }
+            return p[0] <= page && page <= p[1]
+        }
+    }
+
+    /// The recording that recites a row of the book (its place in the line order).
+    static func recording(holdingRow row: Int, in book: BookAudio) -> Int? {
+        book.recordings.firstIndex { r in (r.firstLine ?? Int.max) <= row && row <= r.lastLine }
+    }
+
+    /// Where a saved book place picks up in this voice (spec 3.4): the same recording by time, else the
+    /// recording that recites the saved row, at that row or the next one it times. `entries` gives a
+    /// recording's timings by track.
+    static func resume(place: Place, in book: BookAudio, entries: (Int) -> [TimingEntry]) -> (index: Int, seconds: Double)? {
+        if let i = book.recordings.firstIndex(where: { $0.track == place.track }) { return (i, place.seconds) }
+        guard let row = place.row, let i = recording(holdingRow: row, in: book) else { return nil }
+        return (i, startTime(fromRow: row, in: entries(book.recordings[i].track)) ?? 0)
+    }
+
     // MARK: Places (spec 3.4)
 
     /// Where to start after a saved place (spec 3.4). The same recording resumes by time. A different one

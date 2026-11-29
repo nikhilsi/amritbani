@@ -178,3 +178,35 @@ struct TraditionLengthPicker: View {
         }
     }
 }
+
+/// Shown above a reader's player when something else is playing, so there's always a way to stop it.
+struct PlayingElsewhereStrip: View {
+    let playback: PlaybackService
+    let theme: AppTheme
+
+    var body: some View {
+        if let other = playback.now {
+            HStack {
+                Image(systemName: "speaker.wave.2.fill")
+                    .foregroundStyle(theme.accentColor)
+                Text("Playing: \(other.title)")
+                    .font(.footnote)
+                    .foregroundStyle(theme.secondaryTextColor)
+                    .lineLimit(1)
+                Spacer()
+                Button("Pause") { playback.pause() }
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(theme.accentColor)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .background(theme.cardBackgroundColor)
+        }
+    }
+}
+
+/// A voice in the player's picker.
+struct VoiceChoice: Identifiable, Hashable {
+    let id: Int
+    let name: String
+}

@@ -18,6 +18,7 @@ class DataService {
     private var pageCache: [String: Page] = [:]
     private var baniCache: [Int: Bani] = [:]
     private var baniOnlyCache: [String: Line]?
+    @ObservationIgnored private var bookCache: [String: BookAudio] = [:]
 
     init() {
         dataURL = Bundle.main.resourceURL?.appendingPathComponent("Data", isDirectory: true)
@@ -139,6 +140,36 @@ class DataService {
         return tracks.map { t in
             PlaybackService.Item(track: t, baniId: t.bani, title: baniSummary(id: t.bani)?.englishName ?? "Bani", entries: timing(track: t.track))
         }
+    }
+
+    // MARK: Whole books (step 8)
+
+    /// The voices for a book ("G" or "D"), the default voice first (spec 3.6).
+    func bookVoices(source: String) -> [BookAudioSummary] {
+        (audio?.books ?? []).filter { $0.source == source }
+            .sorted { ($0.voiceId == PlaybackLogic.defaultBookVoiceId ? 0 : 1, $0.voiceId) < ($1.voiceId == PlaybackLogic.defaultBookVoiceId ? 0 : 1, $1.voiceId) }
+    }
+
+    /// A book in the chosen voice, or the default voice when that one isn't there (spec 3.6).
+    func bookAudio(source: String, voiceId: Int?) -> BookAudio? {
+        let voices = bookVoices(source: source)
+        guard let pick = voices.first(where: { $0.voiceId == voiceId }) ?? voices.first, let dir = dataURL else { return nil }
+        if let cached = bookCache[pick.key] { return cached }
+        let book = try? Self.decode(BookAudio.self, at: dir.appendingPathComponent("books/\(pick.key).json"))
+        bookCache[pick.key] = book
+        return book
+    }
+
+    /// A whole book's playlist: one item per recording, each getting its timings as it comes up.
+    func bookPlaylist(_ book: BookAudio) -> [PlaybackService.Item] {
+        let name = book.source == "G" ? "Sri Guru Granth Sahib Ji" : "Dasam Granth"
+        return book.recordings.map { PlaybackService.Item(track: AudioTrack(book: book, recording: $0), baniId: 0, title: name, entries: []) }
+    }
+
+    /// "Ang 123" or "Dasam Granth, page 45" for a book line, for the lock screen.
+    func pageTitle(line id: Int) -> String? {
+        guard let place = index?.locate(id) else { return nil }
+        return place.source == "G" ? "Ang \(place.page)" : "Dasam Granth, page \(place.page)"
     }
 
     func baniSummary(id: Int) -> BaniSummary? {

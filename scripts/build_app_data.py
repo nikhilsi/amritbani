@@ -274,7 +274,7 @@ def main():
             b = load(path)
             dump(os.path.join(OUT, "books", "%s.json" % key), {
                 "key": key, "source": b["source"], "voice": b["voice"], "voice_id": voice_id,
-                "recordings": [{k: r[k] for k in ("track", "file", "duration", "bytes", "first_line", "last_line", "pages", "pass_rate")}
+                "recordings": [{k: r[k] for k in ("track", "file", "source", "duration", "bytes", "first_line", "last_line", "pages", "pass_rate")}
                                for r in b["recordings"]],
                 "page_starts": b["page_starts"]})
             for r in b["recordings"]:

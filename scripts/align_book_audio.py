@@ -260,7 +260,7 @@ def align(book, first=None, last=None):
         timing_dir = os.path.join(OUT, book)
         os.makedirs(timing_dir, exist_ok=True)
         with open(os.path.join(timing_dir, "%d.json" % track), "w", encoding="utf-8") as fh:
-            json.dump({"lines": rows}, fh, separators=(",", ":"))
+            json.dump({"track": track, "lines": rows}, fh, separators=(",", ":"))
         timings[track] = rows
         cur = placed_last + 1
         print("%s %-42s lines %5d to %5d (pages %s), %4d of %4d lit = %5.1f%%" % (

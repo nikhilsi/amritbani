@@ -100,27 +100,13 @@ struct BaniReaderView: View {
         }
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 0) {
-            if otherPlaying, let other = playback.now {
-                // Keep a way to stop whatever is playing, here too.
-                HStack {
-                    Image(systemName: "speaker.wave.2.fill")
-                        .foregroundStyle(theme.accentColor)
-                    Text("Playing: \(other.title)")
-                        .font(.footnote)
-                        .foregroundStyle(theme.secondaryTextColor)
-                        .lineLimit(1)
-                    Spacer()
-                    Button("Pause") { playback.pause() }
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(theme.accentColor)
-                }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 8)
-                .background(theme.cardBackgroundColor)
+            if otherPlaying {
+                PlayingElsewhereStrip(playback: playback, theme: theme)
             }
             if let recording {
                 PlayerBar(playback: playback, theme: theme, isLoaded: isLoaded, voice: recording.voice,
-                          voices: voices, onChooseVoice: { settings.preferredVoices[String(baniId)] = $0 },
+                          voices: voices.map { VoiceChoice(id: $0.voiceId, name: $0.voice) },
+                          onChooseVoice: { settings.preferredVoices[String(baniId)] = $0 },
                           fallbackNote: fallbackNote,
                           continueLine: isLoaded ? nil : continueLine,
                           onPlay: { start(resume: true) },

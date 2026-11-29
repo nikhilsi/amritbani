@@ -12,7 +12,7 @@ The alignment (where each part starts in the book, line and ang timings) is alig
 
 Usage:
     python3 scripts/prepare_book_audio.py convert
-    python3 scripts/prepare_book_audio.py transcribe [apple|whisper]
+    python3 scripts/prepare_book_audio.py transcribe [apple|whisper] [book ...]   # books: sggs-dgs dasam-dgs sggs-sethi
 """
 import json
 import os
@@ -58,8 +58,10 @@ def convert():
     print("convert done")
 
 
-def transcribe(which):
+def transcribe(which, books=None):
     for i, f in enumerate(catalog(), 1):
+        if books and f["book"] not in books:
+            continue
         audio = m4a_path(f)
         if not os.path.exists(audio):
             continue
@@ -79,7 +81,7 @@ def main():
     if stage == "convert":
         convert()
     elif stage == "transcribe":
-        transcribe(sys.argv[2] if len(sys.argv) > 2 else "apple")
+        transcribe(sys.argv[2] if len(sys.argv) > 2 else "apple", set(sys.argv[3:]) or None)
     else:
         sys.exit(__doc__)
 

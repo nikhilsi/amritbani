@@ -2,21 +2,32 @@ import SwiftUI
 
 /// One ang of Sri Guru Granth Sahib Ji or one page of the Dasam Granth (spec 3.1, 3.2).
 /// Swipe sideways or use the buttons at the bottom to turn the page.
+///
+/// With the book's audio, the player sits at the bottom (spec 3.3, step 8). Play plays the whole book
+/// from this page, on through the pages after it; a tap on a line plays from that line. The recited
+/// line lights up, and the page turns with the recitation unless Follow is off. The book remembers its
+/// place, one place per book whatever the voice (spec 3.4).
 struct PageReaderView: View {
     let source: String
     let library: LibraryData
     let dataService: DataService
     let theme: AppTheme
     @Bindable var settings: AppSettings
+    let playback: PlaybackService
 
     @State private var number: Int
+    @AppStorage("followAlong") private var follow = true
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var awakeHolder = UUID()
 
-    init(source: String, start: Int, library: LibraryData, dataService: DataService, theme: AppTheme, settings: AppSettings) {
+    init(source: String, start: Int, library: LibraryData, dataService: DataService, theme: AppTheme,
+         settings: AppSettings, playback: PlaybackService) {
         self.source = source
         self.library = library
         self.dataService = dataService
         self.theme = theme
         self.settings = settings
+        self.playback = playback
         _number = State(initialValue: start)
     }
 
@@ -34,13 +45,32 @@ struct PageReaderView: View {
     }
 
     private var title: String { isGranth ? "Ang \(number)" : "Page \(number)" }
+    private var bookName: String { isGranth ? "Sri Guru Granth Sahib Ji" : "Dasam Granth" }
+
+    // MARK: The book's audio
+
+    /// One place and one voice choice per book (spec 3.4, 3.6).
+    private var bookKey: String { PlaybackLogic.bookKey(source: source) }
+    private var book: BookAudio? { dataService.bookAudio(source: source, voiceId: settings.preferredVoices[bookKey]) }
+    private var voices: [VoiceChoice] { dataService.bookVoices(source: source).map { VoiceChoice(id: $0.voiceId, name: $0.voice) } }
+    /// This book is the one in the player, in the voice chosen now.
+    private var isLoaded: Bool { playback.setKey == bookKey && playback.now?.track.voiceId == book?.voiceId }
+    private var otherPlaying: Bool { playback.isPlaying && !isLoaded }
+    /// Keep the screen awake while reading along (spec 3.3).
+    private var keepAwake: Bool { isLoaded && playback.isPlaying }
+    private var savedPlace: Place? { playback.places.place(forSet: bookKey)?.place }
+    /// The saved line, when it's on this page: Play picks up there instead of at the top of the page.
+    private var savedLineHere: Line? {
+        guard let id = savedPlace?.lineId else { return nil }
+        return items.first { $0.line.id == id }?.line
+    }
 
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
                     VStack(spacing: 4) {
-                        Text(isGranth ? "Sri Guru Granth Sahib Ji" : "Dasam Granth")
+                        Text(bookName)
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(theme.accentColor)
                         Text(title)
@@ -59,8 +89,17 @@ struct PageReaderView: View {
                     .id("top")
 
                     ForEach(items) { item in
-                        GurbaniLineView(item: item, library: library, settings: settings, theme: theme)
+                        GurbaniLineView(item: item, library: library, settings: settings, theme: theme,
+                                        lit: isLoaded && playback.litLineId == item.line.id)
                             .padding(.top, item.shabadBreak ? size * 1.3 : size * 0.7)
+                            .id(lineAnchor(item.line.id))
+                            .contentShape(Rectangle())
+                            .onTapGesture { playFrom(item) }
+                            .accessibilityActions {
+                                if book != nil {
+                                    Button("Play from this line") { playFrom(item) }
+                                }
+                            }
                     }
 
                     pageButtons
@@ -72,7 +111,21 @@ struct PageReaderView: View {
                 .frame(maxWidth: .infinity)
             }
             .onChange(of: number) { _, _ in
-                proxy.scrollTo("top", anchor: .top)
+                // A new page: show the recited line when the page turned with the recitation, else the top.
+                if follow, isLoaded, let id = playback.litLineId, items.contains(where: { $0.line.id == id }) {
+                    proxy.scrollTo(lineAnchor(id), anchor: .center)
+                } else {
+                    proxy.scrollTo("top", anchor: .top)
+                }
+            }
+            .onChange(of: playback.litLineId) { _, id in
+                guard follow, isLoaded, let id else { return }
+                if let place = dataService.index?.locate(id), place.source == source, place.page != number {
+                    number = place.page         // turn the page with the recitation
+                } else {
+                    // Reduce Motion: jump instead of gliding (spec 3.2).
+                    withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.35)) { proxy.scrollTo(lineAnchor(id), anchor: .center) }
+                }
             }
         }
         .simultaneousGesture(
@@ -83,6 +136,33 @@ struct PageReaderView: View {
                     turn(dx < 0 ? 1 : -1)
                 }
         )
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: 0) {
+                if otherPlaying {
+                    PlayingElsewhereStrip(playback: playback, theme: theme)
+                }
+                if let book {
+                    PlayerBar(playback: playback, theme: theme, isLoaded: isLoaded, voice: book.voice,
+                              voices: voices, onChooseVoice: { settings.preferredVoices[bookKey] = $0 },
+                              fallbackNote: nil,
+                              continueLine: isLoaded ? nil : savedLineHere.map { $0.r.isEmpty ? $0.g : $0.r },
+                              onPlay: { start(savedLineHere != nil ? .resume : .page) },
+                              onStartOver: { start(.page) },
+                              follow: $follow)
+                }
+            }
+        }
+        .onChange(of: book?.voiceId) { _, _ in
+            // The voice changed while this book was playing: carry on in the new voice from the same line
+            // (spec 3.4, 3.6).
+            guard playback.setKey == bookKey, let book, playback.now?.track.voiceId != book.voiceId else { return }
+            let wasPlaying = playback.isPlaying
+            playback.saveNow()
+            if wasPlaying { start(.resume) } else { playback.stop() }
+        }
+        .onChange(of: keepAwake) { _, awake in ScreenAwake.set(awake, for: awakeHolder) }
+        .onAppear { ScreenAwake.set(keepAwake, for: awakeHolder) }
+        .onDisappear { ScreenAwake.set(false, for: awakeHolder) }
         .background(theme.backgroundColor)
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
@@ -93,7 +173,75 @@ struct PageReaderView: View {
                 ReaderOptionsMenu(library: library, settings: settings, lines: items.map(\.line))
             }
         }
+        #if DEBUG
+        .task {
+            // Test aid: launch with "-ABPlay <seconds>" to play the book from this page, that far past the
+            // page's start.
+            let args = ProcessInfo.processInfo.arguments
+            if let i = args.firstIndex(of: "-ABPlay"), i + 1 < args.count, let seconds = Double(args[i + 1]), !isLoaded {
+                start(.page)
+                if seconds > 0 { playback.skip(seconds) }
+            }
+        }
+        #endif
     }
+
+    private func lineAnchor(_ id: Int) -> String { "line-\(id)" }
+
+    // MARK: Playing
+
+    private enum StartPoint {
+        /// The top of this page.
+        case page
+        /// The book's saved place, by time in the same voice or by line in another (spec 3.4).
+        case resume
+        /// A tapped line, or the next line after it that the recording times.
+        case line(Int)
+    }
+
+    /// Load the whole book and play from a point in it.
+    private func start(_ point: StartPoint) {
+        guard let book, let audio = dataService.audio else { return }
+        let loader: (Int) -> [TimingEntry] = { [dataService] in dataService.timing(track: $0) }
+        var at: (index: Int, seconds: Double)?
+        switch point {
+        case .page:
+            at = PlaybackLogic.start(ofPage: number, in: book)
+        case .resume:
+            if playback.setKey == bookKey { playback.saveNow() }     // from where it is now, not 5 s ago
+            at = savedPlace.flatMap { PlaybackLogic.resume(place: $0, in: book, entries: loader) }
+        case .line(let id):
+            at = lineStart(id, in: book, loader)
+        }
+        guard let at = at ?? PlaybackLogic.start(ofPage: number, in: book) else { return }
+        playback.load(items: dataService.bookPlaylist(book), at: at.index, setKey: bookKey, setName: bookName,
+                      baseURL: audio.baseUrl, startAt: at.seconds, autoplay: true, timing: loader)
+    }
+
+    /// Where a line on this page starts: in the first recording covering the page that times it, at
+    /// that line, or the next line it lights.
+    private func lineStart(_ id: Int, in book: BookAudio, _ loader: (Int) -> [TimingEntry]) -> (index: Int, seconds: Double)? {
+        for i in PlaybackLogic.recordings(coveringPage: number, in: book) {
+            let entries = loader(book.recordings[i].track)
+            if let entry = entries.first(where: { $0.lineId == id }),
+               let seconds = PlaybackLogic.startTime(fromRow: entry.row, in: entries) {
+                return (i, seconds)
+            }
+        }
+        return nil
+    }
+
+    /// Tap-to-play (spec 3.3).
+    private func playFrom(_ item: ReaderItem) {
+        guard book != nil else { return }
+        if isLoaded, let entry = playback.entries.first(where: { $0.lineId == item.line.id }) {
+            playback.playRow(entry.row)
+        } else {
+            start(.line(item.line.id))
+        }
+    }
+
+    // MARK: Turning pages
 
     private var pageButtons: some View {
         HStack {
