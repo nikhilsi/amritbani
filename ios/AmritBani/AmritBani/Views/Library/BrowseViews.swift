@@ -98,6 +98,7 @@ struct SetPlayerView: View {
 
     @State private var shown: Int
     @AppStorage("followAlong") private var follow = true
+    @State private var sharing: ShareItem?
 
     init(set: BaniSet, startBani: Int?, library: LibraryData, dataService: DataService, theme: AppTheme,
          settings: AppSettings, playback: PlaybackService) {
@@ -120,8 +121,9 @@ struct SetPlayerView: View {
 
     var body: some View {
         BaniReaderView(baniId: shown, library: library, dataService: dataService, theme: theme,
-                       settings: settings, playback: playback, set: set)
+                       settings: settings, playback: playback, set: set, shareHost: $sharing)
             .id(shown)
+            .sheet(item: $sharing) { ShareSheet(item: $0) }
             .onChange(of: playback.now?.baniId) { _, bani in
                 guard follow, playback.setKey == set.key, let bani, set.banis.contains(bani) else { return }
                 shown = bani
@@ -179,7 +181,7 @@ struct BaniRow: View {
                 .font(.headline)
                 .foregroundStyle(theme.primaryTextColor)
             if let g = summary?.g {
-                Text(g)
+                Text(ReaderLogic.displayGurmukhi(g))
                     .font(GurmukhiFont.font(size: gurmukhiSize))
                     .foregroundStyle(theme.secondaryTextColor)
             }
@@ -222,7 +224,7 @@ struct RaagListView: View {
                                 Text(raag.e ?? "")
                                     .font(.headline)
                                     .foregroundStyle(theme.primaryTextColor)
-                                Text(raag.g ?? "")
+                                Text(ReaderLogic.displayGurmukhi(raag.g ?? ""))
                                     .font(GurmukhiFont.font(size: gurmukhiSize))
                                     .foregroundStyle(theme.secondaryTextColor)
                             }
@@ -258,7 +260,7 @@ struct RaagView: View {
                     Text(raag.e ?? "")
                         .font(.title2.weight(.semibold))
                         .foregroundStyle(theme.primaryTextColor)
-                    Text(raag.g ?? "")
+                    Text(ReaderLogic.displayGurmukhi(raag.g ?? ""))
                         .font(GurmukhiFont.font(size: gurmukhiSize))
                         .foregroundStyle(theme.secondaryTextColor)
                     Text(angsLabel(raag.angRange))

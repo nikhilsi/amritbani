@@ -50,12 +50,25 @@ def main():
                 if os.path.getsize(src + ".part") != t["bytes_at_source"]:
                     sys.exit("%d: got %d bytes, expected %d" % (t["track"], os.path.getsize(src + ".part"), t["bytes_at_source"]))
                 os.replace(src + ".part", src)
+                if os.path.exists(m4a):
+                    os.remove(m4a)          # a new source: convert it again (step 9 review, finding 13)
             if not os.path.exists(m4a):
                 s = probe(src, "stream=sample_rate,channels,bit_rate")["streams"][0]
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-ac", str(s["channels"]),
                                 "-ar", str(s["sample_rate"]), "-c:a", "aac_at", "-aac_at_mode", "cbr",
                                 "-b:a", str(int(s["bit_rate"])), "-movflags", "+faststart", m4a + ".part.m4a"], check=True)
                 os.replace(m4a + ".part.m4a", m4a)
+        if only_check and not os.path.exists(m4a):
+            # A fresh clone has no local file: check the public address against the size recorded.
+            recorded = {r["track"]: r for r in (json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else [])}
+            if t["track"] not in recorded:
+                sys.exit("%d: no local file and nothing recorded in %s" % (t["track"], OUT))
+            status, length, ctype = up.public_size(t["file"])
+            ok = status == 200 and length == recorded[t["track"]]["bytes"]
+            bad += not ok
+            print("%d %s: public %s %s%s" % (t["track"], t["voice"], status, ctype, "" if ok else "  PROBLEM"))
+            out.append(recorded[t["track"]])
+            continue
         size, digest = os.path.getsize(m4a), up.sha1(m4a)
         if not only_check and up.remote_object(t["file"]) != (size, digest):
             up.aws("s3", "cp", m4a, "s3://%s/%s" % (up.BUCKET, t["file"]), "--content-type", "audio/mp4",

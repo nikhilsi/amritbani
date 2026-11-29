@@ -22,10 +22,14 @@ struct PageReaderView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var awakeHolder = UUID()
     @State private var sharing: ShareItem?
+    /// Opened at a line (search, favorites, the Hukamnama): the line is marked, and Follow holds still
+    /// until you play or tap, so a book playing elsewhere doesn't pull the page away (review, finding 15).
+    @State private var holdFollow = false
 
     init(source: String, start: Int, library: LibraryData, dataService: DataService, theme: AppTheme,
          settings: AppSettings, playback: PlaybackService, focusLine: Int? = nil) {
         self.focusLine = focusLine
+        _holdFollow = State(initialValue: focusLine != nil)
         self.source = source
         self.library = library
         self.dataService = dataService
@@ -95,12 +99,14 @@ struct PageReaderView: View {
                     ForEach(items) { item in
                         GurbaniLineView(item: item, library: library, settings: settings, theme: theme,
                                         lit: isLoaded && playback.litLineId == item.line.id,
-                                        marked: isLoaded && playback.litLineId == nil && playback.playingLineId == item.line.id)
+                                        marked: (isLoaded && playback.litLineId == nil && playback.playingLineId == item.line.id)
+                                            || (holdFollow && item.line.id == focusLine))
                             .padding(.top, item.shabadBreak ? size * 1.3 : size * 0.7)
                             .id(lineAnchor(item.line.id))
                             .contentShape(Rectangle())
                             .onTapGesture { playFrom(item) }
-                            .modifier(LineMenu(line: item.line, place: "\(bookName), \(title)", library: library, settings: settings,
+                            .modifier(LineMenu(line: item.line, place: isGranth ? "Sri Guru Granth Sahib Ji, Ang \(number)" : "Dasam Granth, page \(number)",
+                                               library: library, settings: settings,
                                                theme: theme, onPlay: book == nil ? nil : { playFrom(item) }, sharing: $sharing))
                             .accessibilityActions {
                                 if book != nil {
@@ -123,7 +129,7 @@ struct PageReaderView: View {
             }
             .onChange(of: number) { _, _ in
                 // A new page: show the recited line when the page turned with the recitation, else the top.
-                if follow, isLoaded, let id = playback.playingLineId, items.contains(where: { $0.line.id == id }) {
+                if follow, !holdFollow, isLoaded, let id = playback.playingLineId, items.contains(where: { $0.line.id == id }) {
                     proxy.scrollTo(lineAnchor(id), anchor: .center)
                 } else {
                     proxy.scrollTo("top", anchor: .top)
@@ -131,7 +137,7 @@ struct PageReaderView: View {
             }
             .onChange(of: playback.playingLineId) { _, id in
                 // The line playing, lit or not: a dark line keeps the shabad in view (spec 3.3).
-                guard follow, isLoaded, let id else { return }
+                guard follow, !holdFollow, isLoaded, let id else { return }
                 if let place = dataService.index?.locate(id), place.source == source, place.page != number {
                     number = place.page         // turn the page with the recitation
                 } else {
@@ -179,7 +185,7 @@ struct PageReaderView: View {
             // Next, Previous or the lock screen moved to another recording: follow it even with Follow off
             // (as a set does, step 6 review, finding 5; step 8 review, finding 10).
             // Before the recording's first line, its first line's page (downloads review, finding 2).
-            guard isLoaded, let id = playback.playingLineId ?? playback.entries.first?.lineId,
+            guard isLoaded, !holdFollow, let id = playback.playingLineId ?? playback.entries.first?.lineId,
                   let place = dataService.index?.locate(id), place.source == source, place.page != number else { return }
             number = place.page
         }
@@ -226,6 +232,7 @@ struct PageReaderView: View {
     /// Load the whole book and play from a point in it. False when the point can't be placed.
     @discardableResult
     private func start(_ point: StartPoint) -> Bool {
+        holdFollow = false
         guard let book, let audio = dataService.audio else { return false }
         let loader: (Int) -> [TimingEntry] = { [dataService] in dataService.timing(track: $0) }
         var at: (index: Int, seconds: Double)?
@@ -260,6 +267,7 @@ struct PageReaderView: View {
     /// Tap-to-play (spec 3.3).
     private func playFrom(_ item: ReaderItem) {
         guard book != nil else { return }
+        holdFollow = false
         if isLoaded, let entry = playback.entries.first(where: { $0.lineId == item.line.id }), playback.playRow(entry.row) {
             return
         }
@@ -273,7 +281,8 @@ struct PageReaderView: View {
             Button {
                 turn(-1)
             } label: {
-                Label(isGranth ? "Ang \(number - 1)" : "Page \(number - 1)", systemImage: "chevron.left")
+                // String(...) so SwiftUI doesn't format the number as "1,385".
+                Label(isGranth ? "Ang \(String(number - 1))" : "Page \(String(number - 1))", systemImage: "chevron.left")
             }
             .disabled(number <= 1)
             .opacity(number <= 1 ? 0 : 1)
@@ -282,7 +291,7 @@ struct PageReaderView: View {
                 turn(1)
             } label: {
                 HStack(spacing: 4) {
-                    Text(isGranth ? "Ang \(number + 1)" : "Page \(number + 1)")
+                    Text(isGranth ? "Ang \(String(number + 1))" : "Page \(String(number + 1))")
                     Image(systemName: "chevron.right")
                 }
             }

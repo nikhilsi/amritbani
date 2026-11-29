@@ -36,11 +36,11 @@ struct AboutView: View {
                 section("About", "AmritBani is a free app for reading Gurbani while the paath plays. It has Sri Guru Granth Sahib Ji, the Dasam Granth and the daily banis. The line being recited is highlighted. There are no ads and no sign-in. The app doesn't track you.")
 
                 divider
-                section("Gurbani text", "The Gurmukhi, the Roman and Hindi letters, the translations and the pause marks come from BaniDB. BaniDB is the Khalis Foundation's Gurbani database. AmritBani shows the text exactly as BaniDB has it.\(version.map { " This copy was fetched on \($0.dataVersion)." } ?? "")")
+                section("Gurbani text", "The Gurmukhi, the Roman and Hindi letters, the translations and the pause marks come from BaniDB. BaniDB is the Khalis Foundation's Gurbani database. AmritBani keeps the text exactly as BaniDB has it. Where BaniDB writes a vowel mark in an older typing order, the app draws the mark where the font needs it, without changing the text.\(version.map { " This copy was fetched on \($0.dataVersion)." } ?? "")")
                 linkRow("BaniDB", url: "https://www.banidb.com")
 
                 divider
-                section("Recitations", "The daily banis are recited by Bhai Rajinderpal Singh, Bhai Jarnail Singh, Bibi Indermohan Kaur and Giani Gurdev Singh. These recordings come from the Khalis Foundation. Master Darshan Singh Ji recites both books. Prof Satnam Singh Sethi also recites Sri Guru Granth Sahib Ji. Dukh Bhanjani Sahib is recited by Bhai Manjit Singh Bedi.")
+                section("Recitations", "The daily banis are recited by Bhai Rajinderpal Singh, Bhai Jarnail Singh, Bibi Indermohan Kaur and Giani Gurdev Singh, from the Khalis Foundation. Master Darshan Singh Ji recites both books, from archive.org. Prof Satnam Singh Sethi also recites Sri Guru Granth Sahib Ji, and Bhai Manjit Singh Bedi recites Dukh Bhanjani Sahib, both from SikhNet.")
 
                 divider
                 section("Font", "Gurbani is set in Sant Lipi. Shabad OS made this font for Gurbani and shares it under the SIL Open Font License.")

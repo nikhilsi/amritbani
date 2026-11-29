@@ -36,13 +36,13 @@ struct GurbaniLineView: View {
                     .foregroundStyle(theme.secondaryTextColor)
             }
             if let translation {
-                Text(translation)
+                Text(ReaderLogic.displayGurmukhi(translation))     // Punjabi translations carry the same marks
                     .font(.system(size: size * 0.74))
                     .foregroundStyle(theme.primaryTextColor)
                     .lineSpacing(2)
             }
             if settings.showWordMeanings, let meanings = line.pm, !meanings.isEmpty {
-                Text(meanings)
+                Text(ReaderLogic.displayGurmukhi(meanings))
                     .font(GurmukhiFont.font(size: size * 0.66))
                     .foregroundStyle(theme.secondaryTextColor)
             }

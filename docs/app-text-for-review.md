@@ -92,6 +92,17 @@ The day follows Amritsar, so in North America it changes during the evening. Bef
 
 Nothing lights and a tap on a line doesn't play, since the recording is sung (spec 3.3, open question 8).
 
+## Changed after the step 9 review (needs Nikhil's OK; About was approved before)
+
+| Where | Text |
+|---|---|
+| About, Gurbani text | ... BaniDB is the Khalis Foundation's Gurbani database. AmritBani keeps the text exactly as BaniDB has it. Where BaniDB writes a vowel mark in an older typing order, the app draws the mark where the font needs it, without changing the text. |
+| About, Recitations | The daily banis are recited by Bhai Rajinderpal Singh, Bhai Jarnail Singh, Bibi Indermohan Kaur and Giani Gurdev Singh, from the Khalis Foundation. Master Darshan Singh Ji recites both books, from archive.org. Prof Satnam Singh Sethi also recites Sri Guru Granth Sahib Ji, and Bhai Manjit Singh Bedi recites Dukh Bhanjani Sahib, both from SikhNet. |
+| iOS's photo permission, the first time Save Image is chosen | AmritBani saves a line's card to your photos when you choose Save Image. |
+| Hukamnama, when it isn't today's and the iPhone is online | Today's hasn't been posted in Amritsar yet. This is the one before. |
+| Search, when its index can't be read | Search isn't available in this build. |
+| Favorites, empty | No favorites yet · Touch and hold a line on any ang or bani, then Add to Favorites. |
+
 ## Help entries (not built yet)
 
 - **Reading options.** The Aa button in any reader holds the letters, the translation and translator, word meanings and text size. The same choices are in Settings.

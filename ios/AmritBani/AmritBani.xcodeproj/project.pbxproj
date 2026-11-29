@@ -282,6 +282,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "AmritBani (test)";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "AmritBani listens while you recite so Learn can show where you slipped. Audio stays on your device.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "AmritBani saves a line's card to your photos when you choose Save Image.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "AmritBani turns your recitation into text on your device to check each word. Nothing leaves your device.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -320,6 +321,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = AmritBani;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "AmritBani listens while you recite so Learn can show where you slipped. Audio stays on your device.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "AmritBani saves a line's card to your photos when you choose Save Image.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "AmritBani turns your recitation into text on your device to check each word. Nothing leaves your device.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

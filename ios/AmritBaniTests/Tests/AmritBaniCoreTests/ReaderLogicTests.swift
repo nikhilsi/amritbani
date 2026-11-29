@@ -138,6 +138,12 @@ final class GurmukhiDisplayTests: XCTestCase {
         XCTAssertEqual(ReaderLogic.displayGurmukhi("ਤੰੂ"), "ਤੂੰ", "a tippi before dulainkar")
         XCTAssertEqual(ReaderLogic.displayGurmukhi("ਸੰਗਿ ਨਾਂਮ"), "ਸੰਗਿ ਨਾਂਮ", "already in order: unchanged")
         XCTAssertEqual(ReaderLogic.displayGurmukhi("japji"), "japji")
+        // The step 9 review's cases: an iri carrier (Ang 386), an addak before a vowel sign (Tav-Prasad
+        // Savaiye) and before a virama (Chaupai Sahib ॥੩੮੬॥).
+        XCTAssertEqual(ReaderLogic.displayGurmukhi("ਜਾੲਂੀ"), "ਜਾਈਂ")
+        XCTAssertEqual(ReaderLogic.displayGurmukhi("ਸੱੁਧ"), "ਸੁੱਧ")
+        XCTAssertEqual(ReaderLogic.displayGurmukhi("ਸਤੱ੍ਰੁਨ"), "ਸਤ੍ਰੁੱਨ")
+        XCTAssertEqual(ReaderLogic.displayGurmukhi("ਸਤੱ੍ਰੁਨ ॥੩੮੬॥").split(separator: " ").count, 2, "words untouched")
     }
 }
 

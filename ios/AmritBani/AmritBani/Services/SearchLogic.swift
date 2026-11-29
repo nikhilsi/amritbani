@@ -23,6 +23,7 @@ nonisolated struct SearchLogic {
     private let gurmukhiInitials: [String]
     private let romanInitials: [String]
     private let romanKeys: [String]
+    private let skeletons: [String]
     private let english: [String]
 
     /// Prepares the index once: about a second for 128,000 lines, so do it off the main thread.
@@ -31,6 +32,7 @@ nonisolated struct SearchLogic {
         gurmukhiInitials = index.fl.map(Self.gurmukhiKey)
         romanInitials = index.r.map(Self.initials)
         romanKeys = index.r.map(Self.romanKey)
+        skeletons = index.r.map(Self.skeleton)
         english = index.en
     }
 
@@ -54,7 +56,17 @@ nonisolated struct SearchLogic {
                 scan(romanInitials, Self.romanLetters(q).replacingOccurrences(of: " ", with: ""))
             }
         case .roman:
-            scan(romanKeys, Self.romanKey(q))
+            // Close spellings first, then lines whose loose outline matches (waheguru finds vaahiguroo).
+            let key = Self.romanKey(q)
+            if key.replacingOccurrences(of: " ", with: "").count >= 2 { scan(romanKeys, key) }
+            let outline = Self.skeleton(q)
+            if outline.count >= 3, out.count < limit {
+                let seen = Set(out)
+                for i in skeletons.indices where !seen.contains(i) && skeletons[i].contains(outline) {
+                    out.append(i)
+                    if out.count >= limit { break }
+                }
+            }
         case .english:
             let words = q.lowercased().split(whereSeparator: { !$0.isLetter && $0 != "'" }).map(String.init)
             guard !words.isEmpty else { return [] }
@@ -90,9 +102,26 @@ nonisolated struct SearchLogic {
         return out
     }
 
-    /// Lowercase Roman letters and spaces only, as the build writes them.
+    /// Lowercase Roman letters and spaces only, the nasal mark read as an n (the build writes it "~").
     static func romanLetters(_ s: String) -> String {
-        String(s.lowercased().replacingOccurrences(of: "(n)", with: "n").filter { ("a"..."z").contains($0) || $0 == " " })
+        String(s.lowercased().replacingOccurrences(of: "(n)", with: "n").replacingOccurrences(of: "~", with: "n")
+            .filter { ("a"..."z").contains($0) || $0 == " " })
+    }
+
+    /// A loose consonant outline with no spaces: vowels, h, y, the nasal mark and doubled letters
+    /// dropped, w read as v. "waheguru" and "vaahiguroo" both give "vgr", "satnam" and "sat naam" give
+    /// "stnm", "amrit" and "a(n)mirat" give "mrt" (step 9 review, finding 3).
+    static func skeleton(_ s: String) -> String {
+        let t = s.lowercased().replacingOccurrences(of: "(n)", with: "").replacingOccurrences(of: "~", with: "")
+            .replacingOccurrences(of: "w", with: "v")
+        var out = ""
+        var previous: Character = " "
+        for ch in t where ("a"..."z").contains(ch) && !"aeiouyh".contains(ch) {
+            if ch == previous { continue }
+            out.append(ch)
+            previous = ch
+        }
+        return out
     }
 
     /// The first letter of each Roman word.

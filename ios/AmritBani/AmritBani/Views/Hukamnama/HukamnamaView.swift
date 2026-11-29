@@ -3,6 +3,8 @@ import SwiftUI
 /// Today's Hukamnama (spec 3.1): the shabad's lines from the bundle, the day it's for, and its ang.
 struct HukamnamaView: View {
     let hukamnama: HukamnamaService.Hukamnama
+    /// The last fetch failed, so an older one is shown for that reason, not because today's isn't out.
+    var fetchFailed = false
     let library: LibraryData
     let dataService: DataService
     let settings: AppSettings
@@ -23,7 +25,8 @@ struct HukamnamaView: View {
                         .font(.title2.weight(.semibold))
                         .foregroundStyle(theme.primaryTextColor)
                     if !hukamnama.dateMatches(HukamnamaService.amritsarToday()) {
-                        Text("The newest one AmritBani has. It's fetched again when the iPhone is online.")
+                        Text(fetchFailed ? "The newest one AmritBani has. It's fetched again when the iPhone is online."
+                                         : "Today's hasn't been posted in Amritsar yet. This is the one before.")
                             .font(.footnote)
                             .foregroundStyle(theme.secondaryTextColor)
                             .multilineTextAlignment(.center)

@@ -120,7 +120,9 @@ def first_letters(gurmukhi):
 
 
 def roman_key(roman):
-    return re.sub(r"[^a-z ]", "", roman.lower().replace("(n)", "n")).strip()
+    """Lowercase Roman letters and spaces, with BaniDB's nasal mark "(n)" kept as "~": search reads it
+    as an n, and the loose outline drops it, so "amrit" finds "a(n)mirat" (step 9 review, finding 3)."""
+    return re.sub(r"[^a-z~ ]", "", roman.lower().replace("(n)", "~")).strip()
 
 
 def main():
@@ -165,7 +167,9 @@ def main():
                 search["ids"].append(line["id"])
                 search["fl"].append(first_letters(line["g"]))
                 search["r"].append(roman_key(line["r"]))
-                search["en"].append(next(iter(en.values()), "").lower() if en else "")
+                # Every English translation, so a search finds the words of whichever translator the reader
+                # shows (step 9 review, finding 2: indexing only BaniDB's first missed the default one).
+                search["en"].append(" / ".join(t for t in en.values() if t).lower())
             page_text[(src, page)] = [(l["g"], l["id"]) for l in lines]
             dump(os.path.join(OUT, "pages", src, "%04d.json" % page), {"source": src, "page": page, "lines": lines})
             n_lines += len(lines)

@@ -17,6 +17,9 @@ final class HukamnamaService {
     }
 
     private(set) var current: Hukamnama?
+    /// The last fetch failed (offline, or BaniDB didn't answer), so the screen can say why it shows an
+    /// older one (step 9 review, finding 6).
+    private(set) var lastFetchFailed = false
     @ObservationIgnored private var lastTry = Date.distantPast
     private static let key = "hukamnama"
     private static let url = URL(string: "https://api.banidb.com/v2/hukamnamas/today")!
@@ -35,7 +38,11 @@ final class HukamnamaService {
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         guard let (data, response) = try? await URLSession.shared.data(for: request),
               (response as? HTTPURLResponse)?.statusCode == 200,
-              let today = Self.parse(data) else { return }
+              let today = Self.parse(data) else {
+            lastFetchFailed = true
+            return
+        }
+        lastFetchFailed = false
         current = today
         UserDefaults.standard.set(try? JSONEncoder().encode(today), forKey: Self.key)
     }

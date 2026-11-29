@@ -146,9 +146,19 @@ def main():
     tracks = load(audio_path)["tracks"] if os.path.exists(audio_path) else []
     untimed = [t for t in tracks if t.get("timed") is False]
     tracks = [t for t in tracks if t.get("timed") is not False]
+    bani_ids = {int(os.path.splitext(f)[0]) for f in os.listdir(os.path.join(APP, "banis"))}
+    all_ids = [t["track"] for t in tracks + untimed]
+    if len(all_ids) != len(set(all_ids)):
+        fail("track IDs repeat: %s" % sorted(i for i in set(all_ids) if all_ids.count(i) > 1))
     for t in untimed:
         if os.path.exists(os.path.join(APP, "timings", "%d.json" % t["track"])):
             fail("track %d is marked untimed but has a timing file" % t["track"])
+        if t["bani"] not in bani_ids:
+            fail("untimed track %d points at bani %s, which isn't in the data" % (t["track"], t["bani"]))
+        if not t["lengths"] or not set(t["lengths"]) <= {"sgpc", "medium", "taksal", "buddhaDal"}:
+            fail("untimed track %d has bad lengths %s" % (t["track"], t["lengths"]))
+        if not (t.get("duration") or 0) > 0 or not (t.get("bytes") or 0) > 0:
+            fail("untimed track %d has no duration or size" % t["track"])
     for t in tracks:
         path = os.path.join(APP, "timings", "%d.json" % t["track"])
         if not os.path.exists(path):

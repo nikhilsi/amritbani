@@ -49,11 +49,29 @@ Dasam Granth line 75028 (page 11) and line 105805 (page 709) have empty Gurmukhi
 - Bibi Indermohan Kaur's Rehras Sahib is listed under "long" (Taksal), but it recites BaniDB's Medium length: it times every Medium line and 79.5% of the Taksal lines. Her Kirtan Sohila is listed under short and medium but skips the 7 Medium-only lines. The import measures each track's lengths from the lines it times (`data/timings/tracks.json`, `lengths` and `khalis_lengths`).
 - Khalis numbers its SGPC copy of Rehras Sahib differently from its long copy: positions 487 to 490 are Anand Sahib lines in one and the Savaiya in the other. Within one copy, every voice agrees (2,016 of 2,016 shared positions).
 
-## A bindi or tippi before a vowel sign (Nov 28)
+## Marks in an older typing order (Nov 28)
 
-On 116 lines BaniDB writes a bindi (U+0A02) or tippi (U+0A70) before a vowel sign: "ਗੁਣਂੀ", "ਲਿਖਤਂੀ", "ਤੰੂ". That's the typing order of the old ASCII Gurmukhi fonts. Unicode shaping wants the vowel sign first ("ਗੁਣੀਂ"), or the font draws the mark on a dotted circle in the middle of the word (seen on Ang 81). Breakdown: bindi before ੀ 102 times, tippi before ੂ 11, tippi before ੀ 9, and a few others.
+BaniDB keeps the typing order of the old ASCII Gurmukhi fonts on a few hundred lines, and Unicode shaping draws those marks on a dotted circle in the middle of a word:
 
-The data stays exactly as BaniDB has it. The app swaps the two marks only when drawing (`ReaderLogic.displayGurmukhi`), so the same characters appear in the order the font can draw. Search and timings are untouched. For Nikhil to confirm, since it touches how Gurbani is shown.
+- a bindi, tippi or addak before a vowel sign ("ਗੁਣਂੀ", "ਸੱੁਧ") or before a virama and consonant ("ਸਤੱ੍ਰੁਨ", in Chaupai Sahib and Rehras Sahib);
+- a vowel sign on ੲ or ੳ ("ਜਾੲਂੀ", a whole shabad on Ang 386), which Unicode asks to write as the vowel letter (ਈ).
+
+The data stays exactly as BaniDB has it. The app changes only the drawing (`ReaderLogic.displayGurmukhi`):
+
+1. It moves the mark after the vowel signs, or after the virama and consonant.
+2. It draws ੲ or ੳ with a vowel sign as the vowel letter.
+
+It never touches spaces, so the pause-mark word positions still line up. Search and timings use the text as it is.
+
+The first version (Nov 28) only swapped a bindi or tippi before one vowel sign. The step 9 review shaped every book line with CoreText and Sant Lipi and found that it made 30 lines worse and missed others.
+
+Measured on every book line after the fix:
+
+- Lines with a dotted circle went from 194 to 7, and no line draws worse than BaniDB's own order.
+- The 7 left are BaniDB typos: a vowel sign after a space, or two vowel signs on one letter ("ਤਾਂੈ"). They're left alone; moving a mark there only draws worse.
+- The same drawing applies to Punjabi translations, word meanings, and bani and raag names.
+
+For Nikhil to confirm, since it touches how Gurbani is shown.
 
 ## A danda never starts a line (Nov 28)
 

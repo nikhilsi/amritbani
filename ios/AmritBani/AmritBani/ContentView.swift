@@ -160,7 +160,8 @@ struct ContentView: View {
             FavoritesView(dataService: dataService, settings: settings, theme: theme)
         case .hukamnama:
             if let today = hukamnama.current, let library = dataService.library {
-                HukamnamaView(hukamnama: today, library: library, dataService: dataService, settings: settings, theme: theme)
+                HukamnamaView(hukamnama: today, fetchFailed: hukamnama.lastFetchFailed, library: library, dataService: dataService,
+                              settings: settings, theme: theme)
             }
         default:
             if let library = dataService.library {

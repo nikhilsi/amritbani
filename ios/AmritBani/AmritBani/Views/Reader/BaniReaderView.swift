@@ -13,6 +13,9 @@ struct BaniReaderView: View {
     let playback: PlaybackService
     /// Opened from a set's player: Play and a tapped line play the set from this bani (spec 3.3).
     var set: BaniSet? = nil
+    /// A set's player keeps the share sheet itself, since it swaps this reader when the set moves on
+    /// (step 9 review, finding 16).
+    var shareHost: Binding<ShareItem?>? = nil
 
     @State private var items: [ReaderItem] = []
     /// The screen row of each bani row shown, for lighting and scrolling to the recited line.
@@ -81,7 +84,7 @@ struct BaniReaderView: View {
                         .contentShape(Rectangle())
                         .onTapGesture { playFrom(item) }
                         .modifier(LineMenu(line: item.line, place: sharePlace(item.line), library: library, settings: settings,
-                                           theme: theme, onPlay: recording == nil || !timed ? nil : { playFrom(item) }, sharing: $sharing))
+                                           theme: theme, onPlay: recording == nil || !timed ? nil : { playFrom(item) }, sharing: shareHost ?? $sharing))
                         .accessibilityActions {
                             if recording != nil && timed {
                                 Button("Play from this line") { playFrom(item) }
@@ -147,7 +150,7 @@ struct BaniReaderView: View {
                 playback.stop()     // keeps the place; the lock screen can't resume the old length
             }
         }
-        .sheet(item: $sharing) { ShareSheet(item: $0) }
+        .sheet(item: $sharing) { ShareSheet(item: $0) }       // unused when a set's player hosts it
         .onChange(of: keepAwake) { _, awake in ScreenAwake.set(awake, for: awakeHolder) }
         .onAppear { ScreenAwake.set(keepAwake, for: awakeHolder) }
         .onDisappear { ScreenAwake.set(false, for: awakeHolder) }
@@ -211,7 +214,9 @@ struct BaniReaderView: View {
     private var continueLine: String? {
         guard let place = playback.places.place(forBani: baniId) else { return nil }
         if !timed || (place.row == nil && place.lineId == nil) {
-            // No line to name: the time (Continue resumes by time, spec 3.3).
+            // No line to name: the time (Continue resumes by time, spec 3.3), and only for this same
+            // recording, since another one starts from its top (step 9 review, finding 11).
+            guard place.track == recording?.track else { return nil }
             let s = Int(place.seconds)
             return s > 0 ? String(format: "%d:%02d", s / 60, s % 60) : nil
         }
@@ -246,8 +251,8 @@ struct BaniReaderView: View {
 
     /// The share card's place: the bani, and the ang or page when the line is in a book.
     private func sharePlace(_ line: Line) -> String {
-        guard let p = dataService.index?.locate(line.id) else { return name }
-        return p.source == "G" ? "\(name), Ang \(p.page)" : "\(name), Dasam Granth page \(p.page)"
+        guard let page = dataService.pageTitle(line: line.id) else { return name }
+        return "\(name), \(page)"      // "Japji Sahib, Ang 2", "Jaap Sahib, Dasam Granth, page 3"
     }
 
     /// Tap-to-play (spec 3.3): from this line, or the next line the recording times.
@@ -266,7 +271,7 @@ struct BaniReaderView: View {
                 .font(.title2.weight(.semibold))
                 .foregroundStyle(theme.primaryTextColor)
             if let gurmukhi = summary?.g {
-                Text(gurmukhi)
+                Text(ReaderLogic.displayGurmukhi(gurmukhi))
                     .font(GurmukhiFont.font(size: 22 * settings.dynamicTypeScale))
                     .foregroundStyle(theme.secondaryTextColor)
             }

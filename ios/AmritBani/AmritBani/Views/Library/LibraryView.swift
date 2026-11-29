@@ -67,6 +67,11 @@ struct LibraryView: View {
                                         .font(.footnote)
                                         .foregroundStyle(theme.secondaryTextColor)
                                         .lineLimit(1)
+                                } else if let seconds = playback.places.place(forBani: id)?.seconds, seconds >= 1 {
+                                    // A recording with no line timings: the time (step 9 review, finding 11).
+                                    Text(String(format: "%d:%02d", Int(seconds) / 60, Int(seconds) % 60))
+                                        .font(.footnote)
+                                        .foregroundStyle(theme.secondaryTextColor)
                                 }
                             }
                         }
@@ -84,7 +89,7 @@ struct LibraryView: View {
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(theme.accentColor)
                             if let line = hukamnamaLine(today) {
-                                Text(ReaderLogic.displayGurmukhi(line.g))
+                                Text(ReaderLogic.keepingDandasAttached(ReaderLogic.displayGurmukhi(line.g)))
                                     .font(GurmukhiFont.font(size: 18 * settings.dynamicTypeScale))
                                     .foregroundStyle(theme.primaryTextColor)
                                     .lineLimit(2)
@@ -188,12 +193,19 @@ struct LibraryView: View {
         }
     }
 
-    /// The Hukamnama's first line that isn't a heading. A heading names the raag and the Guru in three
-    /// words or fewer ("ਸੋਰਠਿ ਮਹਲਾ ੫ ॥"); book lines carry no heading mark, so count the words with letters.
+    /// The Hukamnama's first line that isn't a heading. Book lines carry no heading mark, so a heading is
+    /// told by its words: it names the Guru (ਮਹਲਾ, ਮਃ) or the house (ਘਰੁ), starts with ਰਾਗੁ or ਸਲੋਕ, or
+    /// has three words or fewer (step 9 review, finding 7: long headings passed the word count alone).
     private func hukamnamaLine(_ h: HukamnamaService.Hukamnama) -> Line? {
-        let lines = h.lineIds.prefix(4).compactMap { dataService.line(id: $0) }
-        let words = { (l: Line) in l.g.split(separator: " ").filter { w in w.unicodeScalars.contains { (0x0A05...0x0A39).contains($0.value) } }.count }
-        return lines.first { words($0) > 3 } ?? lines.first
+        let lines = h.lineIds.prefix(6).compactMap { dataService.line(id: $0) }
+        func isHeading(_ l: Line) -> Bool {
+            let words = l.g.split(separator: " ").map(String.init)
+            let lettered = words.filter { w in w.unicodeScalars.contains { (0x0A05...0x0A39).contains($0.value) } }
+            if lettered.count <= 3 { return true }
+            if words.contains(where: { ["ਮਹਲਾ", "ਮਃ", "ਘਰੁ"].contains($0) }) { return true }
+            return ["ਰਾਗੁ", "ਸਲੋਕ"].contains { l.g.hasPrefix($0) }
+        }
+        return lines.first { !isHeading($0) } ?? lines.first
     }
 
     /// The set the last thing played belonged to, by name, for the Continue row.

@@ -25,6 +25,8 @@ struct AmritBaniApp: App {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { playback.saveNow() }     // going to the background loses no place (spec 3.4)
+            // Back in front, maybe a day later: today's Hukamnama (step 9 review, finding 5).
+            if phase == .active { Task { await hukamnama.refresh() } }
         }
     }
 }

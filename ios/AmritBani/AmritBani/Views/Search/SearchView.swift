@@ -12,6 +12,8 @@ struct SearchView: View {
     @State private var logic: SearchLogic?
     @State private var hits: [Int] = []
     @State private var done = false
+    /// The search index couldn't be read (review, finding 9): say so instead of spinning.
+    @State private var unavailable = false
 
     private var prompt: String {
         switch mode {
@@ -33,7 +35,11 @@ struct SearchView: View {
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets())
             }
-            if logic == nil {
+            if logic == nil && unavailable {
+                Text("Search isn't available in this build.")
+                    .foregroundStyle(theme.secondaryTextColor)
+                    .listRowBackground(Color.clear)
+            } else if logic == nil {
                 ProgressView()
                     .frame(maxWidth: .infinity)
                     .listRowBackground(Color.clear)
@@ -60,6 +66,7 @@ struct SearchView: View {
         .textInputAutocapitalization(.never)
         .task {
             logic = await dataService.searchLogic()
+            unavailable = logic == nil
             #if DEBUG
             // Test aid: launch with "-ABQuery <text>" to search for it.
             let args = ProcessInfo.processInfo.arguments
@@ -67,6 +74,7 @@ struct SearchView: View {
             #endif
         }
         .task(id: "\(mode.rawValue)|\(query)|\(logic != nil)") {
+            done = false        // no "No lines found" from the last search while this one runs (review, finding 9)
             // A short pause so each keystroke doesn't start a search of 128,000 lines.
             try? await Task.sleep(for: .milliseconds(200))
             guard !Task.isCancelled, let logic else { return }
@@ -91,7 +99,7 @@ struct LineRow: View {
         let place = dataService.index?.locate(lineId)
         VStack(alignment: .leading, spacing: 3) {
             if let line {
-                Text(ReaderLogic.displayGurmukhi(line.g))
+                Text(ReaderLogic.keepingDandasAttached(ReaderLogic.displayGurmukhi(line.g)))
                     .font(GurmukhiFont.font(size: 19 * settings.dynamicTypeScale))
                     .foregroundStyle(theme.primaryTextColor)
                 if !line.r.isEmpty {
@@ -108,6 +116,9 @@ struct LineRow: View {
             }
         }
         .padding(.vertical, 2)
-        .accessibilityElement(children: .combine)
+        // VoiceOver reads the Roman letters and the place, as in the readers (spec 3.2).
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel([line?.r ?? "", place.map { $0.source == "G" ? "Ang \($0.page)" : "Dasam Granth, page \($0.page)" } ?? ""]
+            .filter { !$0.isEmpty }.joined(separator: ". "))
     }
 }

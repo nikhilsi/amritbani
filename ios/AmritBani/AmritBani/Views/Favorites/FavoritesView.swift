@@ -16,7 +16,7 @@ struct FavoritesView: View {
                     Text("No favorites yet")
                         .font(.headline)
                         .foregroundStyle(theme.primaryTextColor)
-                    Text("Touch and hold any line, then Add to Favorites.")
+                    Text("Touch and hold a line on any ang or bani, then Add to Favorites.")
                         .font(.subheadline)
                         .foregroundStyle(theme.secondaryTextColor)
                         .multilineTextAlignment(.center)

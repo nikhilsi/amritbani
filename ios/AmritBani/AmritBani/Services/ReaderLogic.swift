@@ -150,26 +150,51 @@ nonisolated extension ReaderLogic {
 }
 
 extension ReaderLogic {
-    /// Gurmukhi as the font draws it. BaniDB writes a bindi or tippi before a vowel sign on 116 lines
-    /// ("ਗੁਣਂੀ"), the order of the old ASCII Gurmukhi fonts. Unicode shaping wants the vowel sign
-    /// first ("ਗੁਣੀਂ"), or the mark shows on a dotted circle. The data stays exactly as BaniDB has it;
-    /// only the drawing swaps the two marks (Nov 28).
+    /// Gurmukhi as the font draws it. BaniDB keeps the typing order of the old ASCII Gurmukhi fonts on
+    /// a few hundred lines, and Unicode shaping draws those marks on a dotted circle. The data stays
+    /// exactly as BaniDB has it; only the drawing changes, in two steps (step 9 review, finding 1, tested
+    /// on every book line with CoreText and Sant Lipi: lines with a dotted circle went from 194 to 7, all
+    /// BaniDB typos, and none draws worse than BaniDB's own order):
+    /// 1. A run of bindi, tippi or addak moves after the vowel signs that follow it, and after a following
+    ///    virama and consonant ("ਗੁਣਂੀ" draws as "ਗੁਣੀਂ", "ਸੱੁਧ" as "ਸੁੱਧ").
+    /// 2. ੲ or ੳ with a vowel sign is drawn as the vowel letter, as Unicode asks ("ਜਾੲਂੀ" as "ਜਾਈਂ").
+    /// Spaces and words are never touched, so the pause-mark positions still line up.
     static func displayGurmukhi(_ s: String) -> String {
-        guard s.unicodeScalars.contains(where: { $0.value == 0x0A02 || $0.value == 0x0A70 }) else { return s }
-        var scalars = Array(s.unicodeScalars)
+        guard s.unicodeScalars.contains(where: { [0x0A02, 0x0A70, 0x0A71, 0x0A72, 0x0A73].contains($0.value) }) else { return s }
+        var a = s.unicodeScalars.map(\.value)
+        func isMark(_ v: UInt32) -> Bool { v == 0x0A02 || v == 0x0A70 || v == 0x0A71 }
+        func isVowelSign(_ v: UInt32) -> Bool { (0x0A3E...0x0A4C).contains(v) || v == 0x0A51 || v == 0x0A75 }
+        func isConsonant(_ v: UInt32) -> Bool { (0x0A15...0x0A39).contains(v) || (0x0A59...0x0A5E).contains(v) }
         var i = 0
-        while i + 1 < scalars.count {
-            let a = scalars[i].value, b = scalars[i + 1].value
-            if (a == 0x0A02 || a == 0x0A70), (0x0A3E...0x0A4C).contains(b) {
-                scalars.swapAt(i, i + 1)
-                i += 2
+        while i < a.count {
+            guard isMark(a[i]) else { i += 1; continue }
+            var j = i + 1
+            while j < a.count, isMark(a[j]) { j += 1 }
+            // Between two vowel signs on one letter ("ਤਾਂੈ", a BaniDB typo), moving it only draws worse.
+            if i > 0, isVowelSign(a[i - 1]), j < a.count, isVowelSign(a[j]) { i = j; continue }
+            var k = j
+            if k + 1 < a.count, a[k] == 0x0A4D, isConsonant(a[k + 1]) { k += 2 }
+            while k < a.count, isVowelSign(a[k]) { k += 1 }
+            if k > j {
+                let marks = Array(a[i..<j])
+                a.removeSubrange(i..<j)
+                a.insert(contentsOf: marks, at: k - marks.count)
+                i = k
             } else {
-                i += 1
+                i = j
             }
         }
-        var out = String.UnicodeScalarView()
-        out.append(contentsOf: scalars)
-        return String(out)
+        let iri: [UInt32: UInt32] = [0x0A3F: 0x0A07, 0x0A40: 0x0A08, 0x0A47: 0x0A0F]
+        let ura: [UInt32: UInt32] = [0x0A41: 0x0A09, 0x0A42: 0x0A0A, 0x0A4B: 0x0A13]
+        var out: [UInt32] = []
+        for v in a {
+            if out.last == 0x0A72, let m = iri[v] { out[out.count - 1] = m; continue }
+            if out.last == 0x0A73, let m = ura[v] { out[out.count - 1] = m; continue }
+            out.append(v)
+        }
+        var view = String.UnicodeScalarView()
+        view.append(contentsOf: out.compactMap(UnicodeScalar.init))
+        return String(view)
     }
 }
 

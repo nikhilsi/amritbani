@@ -45,6 +45,15 @@ final class SearchLogicTests: XCTestCase {
         let s = SearchLogic(index)
         let hits = s.search("ਸਸਨਹਜਸਲਵ", mode: .firstLetters)
         XCTAssertTrue(hits.contains { index.ids[$0] == 4 } || hits.contains { index.r[$0].hasPrefix("sochai soch") }, "Japji's first pauri")
-        XCTAssertFalse(s.search("wahiguru", mode: .roman).isEmpty || s.search("vaahiguroo", mode: .roman).isEmpty)
+        // Common spellings that differ from BaniDB's (step 9 review, finding 3).
+        for q in ["waheguru", "satnam", "ik onkar", "ek onkar", "sukhmani sukh amrit prabh naam", "anand bhaya meri maye",
+                  "satgur paya", "hukmee hovan aakaar", "vaahiguroo"] {
+            XCTAssertFalse(s.search(q, mode: .roman).isEmpty, q)
+        }
+        let anand = s.search("anand bhaya meri maye", mode: .roman).map { index.r[$0] }
+        XCTAssertTrue(anand.contains { $0.hasPrefix("ana~dh bhiaa meree maae") || $0.hasPrefix("anandh bhiaa meree maae") }, "Anand Sahib's first line")
+        XCTAssertTrue(s.search("zzzzzz", mode: .roman).isEmpty, "a run of one letter finds nothing")
+        // English finds the default translator's words too (step 9 review, finding 2): Ang 1, line 5.
+        XCTAssertFalse(s.search("bathes thousands cleansed", mode: .english).isEmpty)
     }
 }

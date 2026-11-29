@@ -89,7 +89,7 @@ struct ShareCardView: View {
                 Rectangle()
                     .fill(theme.accentColor.opacity(0.3))
                     .frame(width: 60, height: 1)
-                Text(translation)
+                Text(ReaderLogic.displayGurmukhi(translation))
                     .font(.system(size: 15))
                     .multilineTextAlignment(.center)
                     .foregroundStyle(theme.primaryTextColor)
