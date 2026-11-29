@@ -2,7 +2,7 @@
 
 **Last Updated:** November 28, 2026
 
-## Phase: building, step 4 of 12 (audio for the daily banis)
+## Phase: building, steps 4 and 5 of 12 (audio, then Japji Sahib end to end)
 
 The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an independent review ([answers](docs/reviews/2026-11-28-spec-review.md)). The build steps (spec section 6) are CenterEye tasks #636 to #647 in the amritbani area. There's no deadline: the app is ready when it's ready (Nikhil, Nov 28).
 
@@ -12,7 +12,8 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 | 2 (#637) | App shell: themes, settings, onboarding, Sant Lipi | Done Nov 28, checked on Nikhil's iPhone |
 | 3 (#638) | Reader: banis, sets, angs, Dasam Granth pages, letters, translations | Done Nov 28, reviewed ([answers](docs/reviews/2026-11-28-reader-review.md)), read on Nikhil's iPhone |
 | 4 (#639) | Audio for the daily banis: Khalis fetch, timing calibration, import, R2 upload | Built Nov 28: 27 tracks proved and on R2; independent review next |
-| 5 to 12 | Japji end to end, play at every level, book audio, the rest, Learn, website, TestFlight | To do |
+| 5 (#640) | Japji Sahib end to end: the lit line, lock screen, Continue, speed | Built Nov 28; review, then Nikhil's phone check |
+| 6 to 12 | Play at every level, book audio, the rest, Learn, website, TestFlight | To do |
 
 ## Decided (Nov 28)
 
