@@ -17,7 +17,9 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 | 7 (#642) | Audio for the whole books: download, convert, place, time, upload | Doing: all three book-voices downloaded (183 hours), converted, and on R2 or uploading; transcription running (both recognizers), then alignment. Tools checked on Khalis recordings (Sukhmani 96.7% lit, 97.6% of those within a second; Master Darshan Singh Ji's Jaap Sahib 88.5% lit) |
 | 8 (#643) | Book playback: Play all, Continue by ang, voices, the page turning with the recitation, whole-book downloads | Built and reviewed twice Nov 28 ([answers](docs/reviews/2026-11-28-book-playback-review.md), [downloads](docs/reviews/2026-11-28-downloads-review.md)); waits on the full book data and Nikhil's phone check |
 | 9 (#644) | The rest of the library: search, favorites, share card, Hukamnama, Downloads, Dukh Bhanjani Sahib | Built and reviewed Nov 28 ([answers](docs/reviews/2026-11-29-library-review.md)); Nikhil's phone check next |
-| 10 to 12 | Learn, website, TestFlight | To do |
+| 10 (#645) | Learn | Spec section drafted Nov 29 for Nikhil ([docs/learn-spec.md](docs/learn-spec.md)); the iPhone trial comes before any screen |
+| 11 (#646) | Website at amritbani.app | Pages drafted Nov 29 in [site/](site/) for Nikhil's OK; hosting, analytics and publisher to decide ([site/README.md](site/README.md)) |
+| 12 (#647) | TestFlight | To do |
 
 ## Decided (Nov 28)
 
