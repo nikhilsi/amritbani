@@ -171,12 +171,19 @@ def span_end(lines, lo, duration):
 def footing(lines, gots, guess, before=60, after=900):
     """Where a part starts in the book: its first heard words searched against the lines from `before`
     lines ahead of the guess to `after` lines past it. Returns a line index."""
+    return footing_and_cost(lines, gots, guess, before, after)[0]
+
+
+def footing_and_cost(lines, gots, guess, before=60, after=900):
+    """footing(), with how well the first 60 heard words match the text there (0 is exact)."""
     lo = max(0, guess - before)
     stretch = [(l["i"], k) for l in lines[lo:guess + after] for k in at.line_keys(l["roman"])]
     heard = max(gots, key=len)
     if not stretch or not heard:
-        return guess
-    return stretch[at.find_footing(stretch, heard[:200], head=60)][0]
+        return guess, 1.0
+    at_word = at.find_footing(stretch, heard[:200], head=60)
+    text = "".join(k for _, k in stretch[at_word:at_word + 60])
+    return stretch[at_word][0], at.cost("".join(w[0] for w in heard[:60]), text)
 
 
 def align(book, first=None, last=None):
@@ -202,9 +209,20 @@ def align(book, first=None, last=None):
             lo = first_of_page[f["ang"]]
             hi = first_of_page.get(f["ang"] + 1, len(lines))
         else:
+            # Search where the last part ended, and at the page the file name gives (the Dasam Granth's
+            # files), and keep the better match.
             hint = re.match(r"DGS-(\d{4})", f["name"])
-            guess = first_of_page.get(int(hint.group(1)), cur) if hint else cur
-            lo = footing(lines, gots, min(cur, guess))
+            named = first_of_page.get(int(hint.group(1))) if hint else None
+            lo, cost = footing_and_cost(lines, gots, cur)
+            if named is not None and abs(named - lo) > 30:
+                lo2, cost2 = footing_and_cost(lines, gots, named)
+                if cost2 < cost:
+                    lo, cost = lo2, cost2
+            if named is not None and abs(lines[lo]["page"] - int(hint.group(1))) > 2:
+                print("  note: %s starts on page %d by its words, page %s by its name (match cost %.2f)" % (
+                    f["name"], lines[lo]["page"], hint.group(1), cost))
+            if lo > cur + 5:
+                print("  note: %d lines between the last part and %s aren't in any recording" % (lo - cur, f["name"]))
             hi = span_end(lines, lo, duration)
         span = lines[lo:hi]
         if book == "sggs-sethi":
@@ -240,12 +258,18 @@ def align(book, first=None, last=None):
         cur = placed_last + 1
         print("%s %-42s lines %5d to %5d (pages %s), %4d of %4d lit = %5.1f%%" % (
             book, f["name"][:42], lo, placed_last, recordings[-1]["pages"], lit, expected, 100 * lit / max(1, expected)), flush=True)
-    # Each page's start: its first lit line in the text, in the first recording that has one.
+    # Each page's start, from the first recording that has the page's first entry: that line's start
+    # when it's lit, [track, seconds, 0]; when it's dark, the start of the last lit line before it, a
+    # checked point a little early rather than a guess that might cut the first words, [track, seconds, 1].
     page_starts = {}
     for r in recordings:
+        last_lit = 0.0
         for line_id, start, _e, flag, i in timings[r["track"]]:
+            p = lines[i]["page"]
+            if p not in page_starts:
+                page_starts[p] = (r["track"], start, 0) if flag == 0 else (r["track"], last_lit, 1)
             if flag == 0:
-                page_starts.setdefault(lines[i]["page"], (r["track"], start))
+                last_lit = start
     os.makedirs(OUT, exist_ok=True)
     out = {"book": book, "source": SOURCE[book], "voice": files[0]["voice"] if files else None,
            "recordings": recordings, "page_starts": {str(p): list(v) for p, v in sorted(page_starts.items())}}
@@ -254,7 +278,14 @@ def align(book, first=None, last=None):
         json.dump(out, fh, separators=(",", ":"))
     pages = 1430 if SOURCE[book] == "G" else 1428
     want = range(first or 1, (last or pages) + 1)
-    print("%s: %d recordings, %d of %d pages have a start" % (book, len(recordings), sum(1 for p in want if p in page_starts), len(want)))
+    have = [p for p in want if p in page_starts]
+    est = [p for p in have if page_starts[p][2] == 1]
+    missing = [p for p in want if p not in page_starts]
+    print("%s: %d recordings, %d of %d pages have a start (%d of them a line early: %s); no start: %s" % (
+        book, len(recordings), len(have), len(want), len(est), est[:20], missing[:40]))
+    lit_total = sum(r["lit"] for r in recordings)
+    line_total = sum(r["lines"] for r in recordings)
+    print("%s: %d of %d lines lit = %.1f%%" % (book, lit_total, line_total, 100 * lit_total / max(1, line_total)))
 
 
 if __name__ == "__main__":
