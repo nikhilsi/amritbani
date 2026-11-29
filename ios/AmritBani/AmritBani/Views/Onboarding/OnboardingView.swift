@@ -26,7 +26,7 @@ struct OnboardingView: View {
         OnboardingPage(
             icon: "drop.fill",
             title: "AmritBani",
-            description: "Read Gurbani while the paath plays. The line being recited is highlighted. Sri Guru Granth Sahib Ji and the Dasam Granth are both on your phone and work without internet. It's free. There are no ads and no sign-in."
+            description: "Read Gurbani while the paath plays. The line being recited is highlighted. Sri Guru Granth Sahib Ji and the Dasam Granth are both on your phone and work without internet. It's free. There are no ads and no sign\u{2011}in."
         ),
         OnboardingPage(
             icon: "play.circle.fill",
@@ -101,11 +101,12 @@ struct OnboardingPageView: View {
                 .fontWeight(.bold)
                 .multilineTextAlignment(.center)
             Text(page.description)
-                .font(.body)
-                .foregroundStyle(.secondary)
+                .font(.title3)
+                .foregroundStyle(.primary)
                 .multilineTextAlignment(.center)
-                .padding(.horizontal, 32)
-                .lineSpacing(4)
+                .lineSpacing(5)
+                .frame(maxWidth: 560)
+                .padding(.horizontal, 24)
             Spacer()
             Spacer()
         }
