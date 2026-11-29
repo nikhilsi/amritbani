@@ -83,10 +83,10 @@ enum TraditionLength: String, CaseIterable, Identifiable {
 
     var detail: String {
         switch self {
-        case .sgpc: "The Akal Takht (SGPC) standard, the shortest"
-        case .medium: "Often read by the Akhand Kirtani Jatha and others"
-        case .taksal: "Often read by Damdami Taksal and others"
-        case .buddhaDal: "Most common in the Buddha Dal, the longest"
+        case .sgpc: "Shortest. The Akal Takht (SGPC) standard."
+        case .medium: "Often read by the Akhand Kirtani Jatha and others."
+        case .taksal: "Often read by Damdami Taksal and others."
+        case .buddhaDal: "Longest. Most common in the Buddha Dal."
         }
     }
 }

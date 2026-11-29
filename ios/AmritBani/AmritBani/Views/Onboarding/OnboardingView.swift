@@ -3,41 +3,40 @@ import SwiftUI
 struct OnboardingPage {
     let icon: String
     let title: String
-    let subtitle: String
     let description: String
 }
 
 struct OnboardingView: View {
     let onComplete: () -> Void
 
-    @State private var currentPage = 0
+    @State private var currentPage = OnboardingView.startPage
+
+    /// Test aid for debug builds: launch with "-ABOnboardingPage 2" to open on the third screen.
+    private static var startPage: Int {
+        #if DEBUG
+        let args = ProcessInfo.processInfo.arguments
+        if let i = args.firstIndex(of: "-ABOnboardingPage"), i + 1 < args.count, let n = Int(args[i + 1]) { return n }
+        #endif
+        return 0
+    }
 
     private let gold = Color(red: 0.95, green: 0.62, blue: 0.12)
 
     private let pages: [OnboardingPage] = [
         OnboardingPage(
             icon: "drop.fill",
-            title: "Welcome to AmritBani",
-            subtitle: "Gurbani to read and to hear",
-            description: "Read along while the paath plays. The line being recited lights up, so you never lose your place."
+            title: "AmritBani",
+            description: "Read Gurbani while the paath plays. The line being recited is highlighted. Sri Guru Granth Sahib Ji and the Dasam Granth are both on your phone and work without internet. It's free. There are no ads and no sign-in."
         ),
         OnboardingPage(
             icon: "play.circle.fill",
-            title: "Play at every level",
-            subtitle: "A shabad, a bani, a set or a whole book",
-            description: "Tap Play on the morning Nitnem and it runs from Japji Sahib to Anand Sahib. Lock your phone and it keeps going. Next time, pick up where you stopped."
+            title: "Nitnem",
+            description: "Tap Play on Morning and it runs from Japji Sahib to Anand Sahib. You can lock your phone. Next time it starts where you left off."
         ),
         OnboardingPage(
-            icon: "slider.horizontal.3",
-            title: "Your choices",
-            subtitle: "Voice, translation and tradition",
-            description: "Pick the voice you love and a translation in English, Hindi or Punjabi. Rehras, Chaupai, Kirtan Sohila and Aarti follow your tradition's length. Each choice sits on the bani's own screen."
-        ),
-        OnboardingPage(
-            icon: "textformat.size",
-            title: "Make it yours",
-            subtitle: "Four themes, any size, any speed",
-            description: "Choose a theme and a text size that suit your eyes. Slow the recitation down to learn, or speed it up once you know it."
+            icon: "gearshape.fill",
+            title: "Settings",
+            description: "Choose the reciter, and a translation in English, Hindi or Punjabi. Set the length your tradition uses for Rehras Sahib, Chaupai Sahib and Kirtan Sohila. The paath can play slower or faster. Text size and color themes are there too."
         )
     ]
 
@@ -100,10 +99,6 @@ struct OnboardingPageView: View {
             Text(page.title)
                 .font(.title)
                 .fontWeight(.bold)
-                .multilineTextAlignment(.center)
-            Text(page.subtitle)
-                .font(.title3)
-                .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             Text(page.description)
                 .font(.body)

@@ -33,20 +33,20 @@ struct AboutView: View {
                 .padding(.vertical, 12)
 
                 divider
-                section("About", "AmritBani is a free Gurbani app. Read Sri Guru Granth Sahib Ji, the Dasam Granth and the daily banis while the paath plays. The line being recited lights up as you listen. No ads, no accounts, no tracking.")
+                section("About", "AmritBani is a free app for reading Gurbani while the paath plays. It has Sri Guru Granth Sahib Ji, the Dasam Granth and the daily banis. The line being recited is highlighted. There are no ads and no sign-in. The app doesn't track you.")
 
                 divider
-                section("Gurbani text", "Gurmukhi, Roman and Hindi letters, translations and pause marks come from BaniDB, the Gurbani database of the Khalis Foundation. The text is shown exactly as BaniDB has it.\(version.map { " This copy was fetched on \($0.dataVersion)." } ?? "")")
+                section("Gurbani text", "The Gurmukhi, the Roman and Hindi letters, the translations and the pause marks come from BaniDB. BaniDB is the Khalis Foundation's Gurbani database. AmritBani shows the text exactly as BaniDB has it.\(version.map { " This copy was fetched on \($0.dataVersion)." } ?? "")")
                 linkRow("BaniDB", url: "https://www.banidb.com")
 
                 divider
-                section("Recitations", "The daily banis are recited by Bhai Rajinderpal Singh, Bhai Jarnail Singh, Bibi Indermohan Kaur and Giani Gurdev Singh, from the Khalis Foundation. The whole books are recited by Master Darshan Singh Ji, and Sri Guru Granth Sahib Ji also by Prof Satnam Singh Sethi. Dukh Bhanjani Sahib is by Bhai Manjit Singh Bedi.")
+                section("Recitations", "The daily banis are recited by Bhai Rajinderpal Singh, Bhai Jarnail Singh, Bibi Indermohan Kaur and Giani Gurdev Singh. These recordings come from the Khalis Foundation. Master Darshan Singh Ji recites both books. Prof Satnam Singh Sethi also recites Sri Guru Granth Sahib Ji. Dukh Bhanjani Sahib is recited by Bhai Manjit Singh Bedi.")
 
                 divider
-                section("Font", "Gurbani is set in Sant Lipi, made for Gurbani by Shabad OS and shared under the SIL Open Font License.")
+                section("Font", "Gurbani is set in Sant Lipi. Shabad OS made this font for Gurbani and shares it under the SIL Open Font License.")
 
                 divider
-                section("Privacy", "AmritBani collects no personal data. Your settings and places stay on your device. The app goes online only to fetch today's Hukamnama and to download recordings. Learn listens on your device, and the audio is never saved or sent.")
+                section("Privacy", "AmritBani doesn't collect personal data. Your settings and your place in each bani stay on your phone. The app goes online only for today's Hukamnama and to download recordings. Learn listens to you on the phone itself. Your voice is never saved or sent.")
 
                 divider
                 linkRow("Write to us: support@amritbani.app", url: "mailto:support@amritbani.app")

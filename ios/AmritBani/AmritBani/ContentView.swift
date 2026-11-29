@@ -91,18 +91,18 @@ struct ContentView: View {
             CharacterCheckView(dataService: dataService, theme: theme)
         case .set(let key):
             ComingSoonView(theme: theme, title: dataService.library?.sets.first { $0.key == key }?.name ?? "Set",
-                           note: "The set screen arrives in step 3, the reader.")
+                           note: "Coming in the next build.")
         case .bani(let id):
             ComingSoonView(theme: theme, title: dataService.baniSummary(id: id)?.r?.capitalized ?? "Bani",
-                           note: "The bani screen arrives in step 3, the reader.")
+                           note: "Coming in the next build.")
         case .allBanis:
             BaniListView(library: dataService.library, theme: theme)
         case .raag(let id):
             ComingSoonView(theme: theme, title: dataService.library?.raags.first { $0.raagID == id }?.english ?? "Raag",
-                           note: "Reading by ang arrives in step 3, the reader.")
+                           note: "Coming in the next build.")
         case .dasam:
             ComingSoonView(theme: theme, title: "Dasam Granth",
-                           note: "Browsing by composition and page arrives in step 3, the reader.")
+                           note: "Coming in the next build.")
         }
     }
 }

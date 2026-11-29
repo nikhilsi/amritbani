@@ -113,9 +113,6 @@ struct LibraryView: View {
             Text("ਅੰਮ੍ਰਿਤ ਬਾਣੀ")
                 .font(GurmukhiFont.font(size: 34, weight: 500))
                 .foregroundStyle(theme.primaryTextColor)
-            Text("Read along while the paath plays")
-                .font(.subheadline)
-                .foregroundStyle(theme.secondaryTextColor)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 18)

@@ -14,32 +14,32 @@ struct HelpView: View {
         HelpItem(
             icon: "sunrise",
             title: "Sets",
-            description: "The Morning set runs Japji Sahib, Jaap Sahib, Tav-Prasad Savaiye, Chaupai Sahib and Anand Sahib back to back. Evening is Rehras Sahib, Night is Kirtan Sohila. For hard times holds Dukh Bhanjani Sahib, and For peace holds Sukhmani Sahib."
+            description: "Morning plays Japji Sahib, Jaap Sahib, Tav-Prasad Savaiye, Chaupai Sahib and Anand Sahib one after another. Evening is Rehras Sahib. Night is Kirtan Sohila. For hard times has Dukh Bhanjani Sahib. For peace has Sukhmani Sahib."
         ),
         HelpItem(
             icon: "books.vertical",
             title: "The books",
-            description: "Read Sri Guru Granth Sahib Ji by raag and by ang, and the Dasam Granth by composition and page. Every page is on your phone, so it works without the internet."
+            description: "Sri Guru Granth Sahib Ji is listed by raag, with the angs each raag covers. The Dasam Granth is listed by composition. Both are on your phone and work without internet."
         ),
         HelpItem(
             icon: "character.book.closed",
             title: "Letters and translations",
-            description: "Under each line you can show Roman letters, Hindi letters and one translation in English, Hindi or Punjabi. Turn them on or off in Settings."
+            description: "Under each line you can show Roman letters, Hindi letters and one translation (English, Hindi or Punjabi). Turn them on or off in Settings."
         ),
         HelpItem(
             icon: "pause.circle",
             title: "Pause marks",
-            description: "Small marks in the Gurmukhi show where to pause when reading aloud. Hide them in Settings if you prefer the plain text."
+            description: "Small marks in the Gurmukhi show where to pause when reading aloud. You can hide them in Settings."
         ),
         HelpItem(
             icon: "ruler",
             title: "Tradition length",
-            description: "Rehras Sahib, Chaupai Sahib, Kirtan Sohila and Aarti are recited at different lengths in different traditions. AmritBani starts with the SGPC length. Pick yours in Settings."
+            description: "Rehras Sahib, Chaupai Sahib, Kirtan Sohila and Aarti are read at different lengths in different traditions. AmritBani starts with the SGPC length. You can change it in Settings."
         ),
         HelpItem(
             icon: "paintpalette",
             title: "Themes and text size",
-            description: "Settings has four themes: Sattva (light), Parchment (warm), Dusk (dark) and Lotus (saffron). The text size slider runs from small to large, and the app follows your phone's text size too."
+            description: "There are four themes: Sattva (light), Parchment (warm), Dusk (dark) and Lotus (saffron). Set the text size in Settings. AmritBani also follows your phone's text size."
         ),
         HelpItem(
             icon: "envelope",

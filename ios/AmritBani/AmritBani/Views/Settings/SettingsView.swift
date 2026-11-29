@@ -43,7 +43,7 @@ struct SettingsView: View {
                     Text("Tradition length")
                         .font(.headline)
                         .foregroundStyle(theme.primaryTextColor)
-                    Text("Rehras, Chaupai, Kirtan Sohila and Aarti are recited at different lengths in different traditions. This sets the text and the recording.")
+                    Text("Rehras Sahib, Chaupai Sahib, Kirtan Sohila and Aarti are read at different lengths in different traditions. This sets both the text and the recording.")
                         .font(.caption)
                         .foregroundStyle(theme.secondaryTextColor)
                     ForEach(TraditionLength.allCases) { length in
