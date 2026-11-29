@@ -331,3 +331,138 @@ def heard_between(got, start, end, pad=0.25):
 def load_json(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+
+# --- Long recordings: windowed alignment (spec 4.4, "Hour-long parts") ---------------------------
+
+def align_window(exp, got, band=300, rate=1.0, free_start=0):
+    """Word alignment of one window of heard words to a stretch of expected words that may run past
+    what the window recites: the alignment may stop anywhere in the expected words at no cost. Banded
+    around where the pace (`rate`, expected words per heard word) puts each heard word. One row of the
+    grid is computed at a time; only the moves inside the band are kept for the trace back.
+    exp: [(line index, key)]; got: [(key, start, end, raw)]. Returns {expected index: (heard index, cost)}."""
+    n, m = len(exp), len(got)
+    if not n or not m:
+        return {}
+    INF = float("inf")
+    width = 2 * band + 1
+
+    def first(j):                        # the expected index at band column 0 for heard index j
+        return int(j * rate) - band
+
+    prev = [INF] * width
+    for k in range(width):               # before any heard word: skipped expected words cost 0.9 each,
+        i = first(0) + k                 # except the first `free_start`, where the window may begin
+        if 0 <= i <= n:
+            prev[k] = 0.0 if i <= free_start else 0.9 * (i - free_start)
+    back = []
+    for j in range(1, m + 1):
+        f, fp = first(j), first(j - 1)
+        row = [INF] * width
+        moves = bytearray(width)
+        gk = got[j - 1][0]
+        for k in range(width):
+            i = f + k
+            if i < 0 or i > n:
+                continue
+            b, how = INF, 0
+            kp = i - fp                   # heard word j skipped as noise
+            if 0 <= kp < width and prev[kp] + 0.7 < b:
+                b, how = prev[kp] + 0.7, 1
+            kp = i - 1 - fp               # expected word i matched by heard word j
+            if i > 0 and 0 <= kp < width and prev[kp] < INF:
+                c = prev[kp] + cost(exp[i - 1][1], gk)
+                if c < b:
+                    b, how = c, 2
+            if i > 0 and k > 0 and row[k - 1] + 0.9 < b:   # expected word i skipped
+                b, how = row[k - 1] + 0.9, 3
+            row[k], moves[k] = b, how
+        back.append(moves)
+        prev = row
+    # End after the last heard word, anywhere in the expected words: the rest of the stretch is free.
+    k = min(range(width), key=lambda kk: prev[kk])
+    if prev[k] == INF:
+        return {}
+    i, j = first(m) + k, m
+    match = {}
+    while j > 0:
+        how = back[j - 1][i - first(j)] if 0 <= i - first(j) < width else 0
+        if how == 2:
+            match[i - 1] = (j - 1, cost(exp[i - 1][1], got[j - 1][0]))
+            i, j = i - 1, j - 1
+        elif how == 1:
+            j -= 1
+        elif how == 3:
+            i -= 1
+        else:
+            break
+    return match
+
+
+def find_footing(exp, got, head=40, step=3):
+    """Where in a stretch of expected words a window's first `head` heard words begin: the best match,
+    found by a quick two-letter overlap over every `step` words, then the exact cost on the best few."""
+    heard = "".join(w[0] for w in got[:head])
+    if not heard or len(exp) <= head:
+        return 0
+    hg = {heard[i:i + 2] for i in range(len(heard) - 1)}
+    rough = []
+    for p in range(0, len(exp) - head + 1, step):
+        text = "".join(k for _, k in exp[p:p + head])
+        g = {text[i:i + 2] for i in range(len(text) - 1)}
+        rough.append((len(hg & g) / max(1, len(hg | g)), p))
+    best = sorted(rough, reverse=True)[:8]
+    return min(best, key=lambda x: cost(heard, "".join(k for _, k in exp[x[1]:x[1] + head])))[1]
+
+
+def long_line_starts(romans, got, window=600.0, overlap=60.0):
+    """Line starts for a long recording of `romans` (in order) from its heard words `got`, aligned in
+    windows of `window` seconds overlapping by `overlap`. Each window gets the stretch of lines from the
+    last line placed on, sized by the pace so far; the pace (expected words per heard word) is refined
+    from each window's matches. Returns [{start, end, matched, words}] per line; start is None for a
+    line it couldn't place."""
+    keys = [line_keys(r) for r in romans]
+    n = len(romans)
+    out = [{"start": None, "end": None, "matched": 0, "words": len(k)} for k in keys]
+    if not got:
+        return out
+    end_time = got[-1][2]
+    t0, cur, rate = 0.0, 0, 1.0
+    while t0 < end_time and cur < n:
+        t1 = t0 + window
+        g = [w for w in got if t0 <= w[1] < t1]
+        last = t1 >= end_time
+        if g:
+            need = int(len(g) * rate * 1.4) + 60
+            exp, li = [], max(0, cur - 3)
+            while li < n and len(exp) < need + 400:
+                exp += [(li, k) for k in keys[li]]
+                li += 1
+            # Find the window's footing: where its first heard words best match the stretch. A window
+            # that follows a stretch the recognizer missed would otherwise start behind and stay behind.
+            at_word = find_footing(exp, g)
+            exp = exp[max(0, at_word - 40):]
+            exp = exp[:need + 80]
+            match = align_window(exp, g, band=300, rate=rate, free_start=80)
+            good = sorted((gi, ei) for ei, (gi, c) in match.items() if c <= GOOD_WORD)
+            keep_until = float("inf") if last else t1 - overlap
+            furthest = None
+            for gi, ei in good:
+                li = exp[ei][0]
+                start, end = g[gi][1], g[gi][2]
+                if start >= keep_until:
+                    continue                    # the next window places it, with more context
+                o = out[li]
+                if o["start"] is None or start < o["start"]:
+                    o["start"] = start
+                o["end"] = end if o["end"] is None else max(o["end"], end)
+                o["matched"] += 1
+                furthest = li if furthest is None else max(furthest, li)
+            if len(good) >= 20:
+                (g0, e0), (g1, e1) = good[0], good[-1]
+                if g1 > g0:
+                    rate = min(3.0, max(0.3, 0.5 * rate + 0.5 * (e1 - e0) / (g1 - g0)))
+            if furthest is not None:
+                cur = max(cur, furthest + 1)
+        t0 = t1 - overlap
+    return out

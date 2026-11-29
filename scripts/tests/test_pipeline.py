@@ -214,6 +214,20 @@ class LiveMappingTests(unittest.TestCase):
         self.assertGreater(tried, 300)
         self.assertLess(wrongly / tried, 0.15, "%d of %d wrong lines proved" % (wrongly, tried))
 
+    def test_the_long_recording_aligner_holds_its_place(self):
+        # Step 7's windowed aligner on Sukhmani Sahib (87 minutes, Bhai Rajinderpal Singh), with Khalis's
+        # hand-made starts as the answer: Apple's recognizer must put 90% of all lines within a second.
+        t = [x for x in at.load_json(os.path.join(TIMINGS, "tracks.json")) if x["track"] == 4031][0]
+        allowed = [l for l in imp.bani_lines(31) if any(l["len"][imp.FLAG[x]] for x in t["lengths"])]
+        truth = {}
+        for _lid, start, _end, flag, row in at.load_json(os.path.join(TIMINGS, "4031.json"))["lines"]:
+            if flag == 0:
+                truth.setdefault(row, start)
+        got = at.read_transcript(os.path.join(imp.TRANSCRIPTS, "4031.txt"))
+        res = at.long_line_starts([l["roman"] for l in allowed], got)
+        close = sum(1 for l, o in zip(allowed, res) if l["i"] in truth and o["start"] is not None and abs(o["start"] - truth[l["i"]]) <= 1.0)
+        self.assertGreaterEqual(close / len(truth), 0.90)
+
     def test_jaap_numbering_matches_banidb(self):
         # Khalis numbers Jaap Sahib as BaniDB does, so a lit entry at position p is line p - 1.
         lit = [m for m in self.jaap["mapped"] if m["ok"]]
