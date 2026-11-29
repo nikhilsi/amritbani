@@ -150,7 +150,7 @@ def main():
     found = sum(1 for s in starts if s is not None)
     print("lines with a matched word: %d of %d" % (found, len(lines)))
 
-    # Fill lines with no match by spacing them evenly between their neighbours.
+    # Fill lines with no match by spacing them evenly between their neighbors.
     i = 0
     while i < len(lines):
         if starts[i] is None:

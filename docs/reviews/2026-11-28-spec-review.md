@@ -78,7 +78,7 @@
 *Fixed in:* spec 3.7.
 
 **16. GitaVani reuse is thinner than section 1 said.**  
-*Answer:* Accepted. Section 1 now says the player, the following reader and the timing pipeline are new code, and why. The share card is rebuilt. Each theme gains a highlight colour, checked for contrast.  
+*Answer:* Accepted. Section 1 now says the player, the following reader and the timing pipeline are new code, and why. The share card is rebuilt. Each theme gains a highlight color, checked for contrast.  
 *Fixed in:* spec 1, 3.2, 3.8, 5.
 
 **17. Recordings without timings.**  
@@ -107,7 +107,7 @@
 *Answer:* Accepted. Restore by line after a voice or length change. Save on pause, interruption and going to the background. *Fixed in:* spec 3.4.
 
 **24. Accessibility.**  
-*Answer:* Accepted. A margin bar alongside the highlight colour, Reduce Motion respected, and VoiceOver labels from the Roman letters. *Fixed in:* spec 3.2.
+*Answer:* Accepted. A margin bar alongside the highlight color, Reduce Motion respected, and VoiceOver labels from the Roman letters. *Fixed in:* spec 3.2.
 
 **25. Stale docs.**  
 *Answer:* Accepted. NOW.md and README updated in the same commit.

@@ -53,10 +53,10 @@ Also on the home screen:
 - **Gurmukhi first,** large, in Sant Lipi, a Unicode font made for Gurbani (Shabad OS, SIL Open Font License). It ships inside the app as a resource. The text uses rarer marks such as udaat (U+0A51) and yakash (U+0A75), so the validator lists every character in the data. Step 2 checks they all render.
 - **Under each line, optional:** Roman letters, Hindi letters, and one translation (English, Hindi or Punjabi, with a translator picker where BaniDB has more than one).
 - **Pause marks (visraam),** shown lightly from one scheme: BaniDB's `sttm`. A setting hides them.
-- **Font size,** the four GitaVani themes (Sattva, Parchment, Dusk, Lotus) and Dynamic Type. Each theme gains a highlight colour, checked for contrast in all four.
+- **Font size,** the four GitaVani themes (Sattva, Parchment, Dusk, Lotus) and Dynamic Type. Each theme gains a highlight color, checked for contrast in all four.
 - **Pauri and shabad breaks** get extra space, as in the Nov 28 trial page.
 - **Accessibility.**
-  - The highlighted line also gets a bar in the margin, so it doesn't rely on colour alone.
+  - The highlighted line also gets a bar in the margin, so it doesn't rely on color alone.
   - Follow scrolling respects Reduce Motion: it jumps instead of gliding.
   - VoiceOver reads each line's Roman letters as its label, since its handling of Gurmukhi is unproven.
 
@@ -109,7 +109,7 @@ Nikhil (Nov 28): like GitaVani's several translators and commentaries, AmritBani
 - **Voices.** Where more than one reciter is available, you pick the voice. The choice is remembered per bani and per book. Defaults: Bhai Rajinderpal Singh for the daily banis, Master Darshan Singh Ji for the whole books (open questions 5 and 7). At SGPC length, Japji, Jaap, Tav-Prasad Savaiye, Anand, Chaupai and Kirtan Sohila have more than one voice. Rehras and Sukhmani have only Bhai Rajinderpal Singh (4.3).
 - **Explanations.** Under each line, a translation and optional explanations, each with a picker: English (3 translators on Sri Guru Granth Sahib Ji), Hindi (2), Punjabi (4), and Punjabi word meanings, the way GitaVani shows word-by-word meanings. The preferred one in each language is remembered. Where two translator keys carry identical text, the build keeps one, so a picker never shows the same words under two names.
 - **Downloads setting.** Every voice can play on demand. Settings lists the voices for each bani and book, with their size, so you can keep any of them on the phone for offline listening. A whole book's audio downloads in one go from there, after a free-space check.
-- **Tradition length.** Four banis (Rehras, Chaupai, Kirtan Sohila, Aarti) come in different lengths by tradition. One setting picks the length, labelled by tradition. It changes both the text shown and the recording played. The default is the SGPC (Akal Takht) length (Nikhil, Nov 28), as in Sundar Gutka.
+- **Tradition length.** Four banis (Rehras, Chaupai, Kirtan Sohila, Aarti) come in different lengths by tradition. One setting picks the length, labeled by tradition. It changes both the text shown and the recording played. The default is the SGPC (Akal Takht) length (Nikhil, Nov 28), as in Sundar Gutka.
 - **When a voice lacks the chosen length** (table in 4.3):
   - If the chosen voice has no recording at that length, the app plays the first voice that has one. The bani screen says so, for example "Bhai Jarnail Singh at Taksal length".
   - If no voice has that length, the text shows with "No recording at this length" and a button to hear the nearest length.
@@ -218,7 +218,7 @@ The other set banis have the same text at every length. Japji, Jaap, Tav-Prasad 
 
 - Sri Guru Granth Sahib Ji: an introduction (part 00) plus parts 01 to 56, about 55.6 hours.
 - Dasam Granth: an introduction (part 00) plus 57 parts.
-- The parts are not labelled by ang. The pipeline finds each part's place in the book (4.4).
+- The parts are not labeled by ang. The pipeline finds each part's place in the book (4.4).
 
 Prof Sethi (SikhNet) is the alternate voice for Sri Guru Granth Sahib Ji: 1,430 tracks, one per ang, 71 hours, 24 kbps, about 780 MB.
 
@@ -248,7 +248,7 @@ Prof Sethi (SikhNet) is the alternate voice for Sri Guru Granth Sahib Ji: 1,430 
 
 - *Calibrate first.* Khalis's timings are ground truth we already have. Run our tool on the 4 Khalis Japji and 4 Khalis Jaap recordings and compare its line starts with Khalis's. The spread of that error sets the pass bar.
 - *Fail weak lines.* Any line with fewer than half its words matched fails, whatever the per-line check says.
-- *Short lines.* Lines of four words or fewer are checked together with a neighbour. The boundary inside the pair is judged by the calibrated start error.
+- *Short lines.* Lines of four words or fewer are checked together with a neighbor. The boundary inside the pair is judged by the calibrated start error.
 - *Hour-long parts.* For each of Master Darshan Singh Ji's parts, the first minute's transcript is searched against the book to find where the part starts. Then the part is aligned in 10-minute windows that overlap by a minute. The alignment keeps one row of numbers at a time, not the whole grid, so an hour of audio fits in memory.
 - *Ang starts.* With a part aligned, each ang's first line gives the time at which that ang starts in that part.
 
@@ -261,7 +261,7 @@ Prof Sethi (SikhNet) is the alternate voice for Sri Guru Granth Sahib Ji: 1,430 
 | Master Darshan Singh Ji, Jaap Sahib (128 kbps) | 86% | 510 of 808 (63%); 276 of the 298 misses are lines of four words or fewer |
 | Bhai Manjit Singh Bedi, Dukh Bhanjani Sahib (sung) | 19% | 10 of 301 |
 
-The reviewer's cautions on the trial check are taken as design inputs. A start one or two words late can still pass. The check uses the same recognizer as the alignment. Repeated refrains weaken the neighbour test. That is why the bar is calibrated against Khalis's timings and weak lines fail.
+The reviewer's cautions on the trial check are taken as design inputs. A start one or two words late can still pass. The check uses the same recognizer as the alignment. Repeated refrains weaken the neighbor test. That is why the bar is calibrated against Khalis's timings and weak lines fail.
 
 ## 5. How it's built
 
@@ -284,7 +284,7 @@ The reviewer's cautions on the trial check are taken as design inputs. A start o
 Each step becomes a CenterEye task with what done means.
 
 1. **Text pipeline.** Fetch, line-ID mapping, build and validate (4.2). Done when the validator passes on both books and every bani, and a test decodes every bundled file.
-2. **App shell.** Xcode project from GitaVani's pieces: themes with the highlight colour, settings, about, onboarding, the Sant Lipi font. Done when it runs on Nikhil's iPhone with the library's four sections showing, and a test page shows every character in the data drawn correctly.
+2. **App shell.** Xcode project from GitaVani's pieces: themes with the highlight color, settings, about, onboarding, the Sant Lipi font. Done when it runs on Nikhil's iPhone with the library's four sections showing, and a test page shows every character in the data drawn correctly.
 3. **Reader.** Bani screen, set screen, book browsing by raag, composition and ang, scripts, translations and pickers. Done when the decode test passes and Nikhil has read a short named list of banis and angs on his phone.
 4. **Audio for the daily banis.** `fetch_khalis.py`, calibrating our timing tool against Khalis's timings, the Khalis import with its position mapping, and the R2 bucket and upload (on Nikhil's go). Done when every Khalis track has a mapping with its pass rate recorded, and the tracks play from R2.
 5. **One bani end to end.** Japji Sahib in Bhai Rajinderpal Singh's voice on Nikhil's iPhone: the highlight, lock-screen controls, Continue and speed. This is the first milestone.

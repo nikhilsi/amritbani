@@ -12,7 +12,7 @@ The question: can we find when each line starts in a Gurbani recording that has 
 
 1. `transcribe hi-IN japji.wav` with `TIMINGS=1` (16 kHz mono WAV). 49 seconds for the whole recording.
 2. `align.py`: a word-level match of the heard words to the text's Roman transliteration (one-to-one, one-to-two, two-to-one, inside a band). A line starts at its first well-matched word. Lines run back to back.
-3. `verify.py`: each line is cut out and recognized alone. It passes when it matches its own text at 0.6 or better and no worse than either neighbour. This is GitaVani's `build_line_timings.py --verify` method.
+3. `verify.py`: each line is cut out and recognized alone. It passes when it matches its own text at 0.6 or better and no worse than either neighbor. This is GitaVani's `build_line_timings.py --verify` method.
 4. `build_player.py`, `serve.sh`, `serve_range.py`: a local listen-along page for checking by ear. `serve_range.py` supports HTTP Range so the browser can seek.
 
 ## Results

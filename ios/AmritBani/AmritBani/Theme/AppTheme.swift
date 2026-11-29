@@ -13,7 +13,7 @@ struct AppTheme {
     let cardBackgroundColor: Color
     /// Behind the line being recited.
     let highlightColor: Color
-    /// The bar in the margin of the line being recited, so the highlight never relies on colour alone.
+    /// The bar in the margin of the line being recited, so the highlight never relies on color alone.
     let highlightBarColor: Color
 }
 

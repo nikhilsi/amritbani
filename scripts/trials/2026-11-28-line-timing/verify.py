@@ -4,7 +4,7 @@
 Usage: python3 -I verify.py <timings.json> <audio.wav> <locale> <transcribe binary> <cut dir> <report.json>
 
 Every line is cut out by its timing and transcribed alone. A line passes when its transcript
-matches its own text at least MIN_SCORE and no worse than either neighbour's text.
+matches its own text at least MIN_SCORE and no worse than either neighbor's text.
 """
 import array
 import json
@@ -95,11 +95,11 @@ def main():
         ok = own >= MIN_SCORE and all(o <= own for o in nb)
         passed += ok
         results.append({"line": i + 1, "id": ln["id"], "start": ln["start"], "end": ln["end"],
-                        "own": round(own, 2), "neighbours": [round(o, 2) for o in nb], "pass": ok,
+                        "own": round(own, 2), "neighbors": [round(o, 2) for o in nb], "pass": ok,
                         "roman": ln["roman"], "heard": text})
     print("%s: lines checked %d, passed %d (%.0f%%)" % (loc, len(lines), passed, 100 * passed / len(lines)))
-    best_nb = sum(1 for r in results if all(o <= r["own"] for o in r["neighbours"]))
-    print("%s: lines matching their own text better than both neighbours: %d" % (loc, best_nb))
+    best_nb = sum(1 for r in results if all(o <= r["own"] for o in r["neighbors"]))
+    print("%s: lines matching their own text better than both neighbors: %d" % (loc, best_nb))
     json.dump(results, open(report, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 

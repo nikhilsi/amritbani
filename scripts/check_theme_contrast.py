@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Check the contrast of AmritBani's theme colours (spec 3.2), using the WCAG 2.x formula.
+Check the contrast of AmritBani's theme colors (spec 3.2), using the WCAG 2.x formula.
 
 Reads ios/AmritBani/AmritBani/Theme/AppTheme.swift and prints, for each theme:
   - primary text on the background, and secondary text on the background,
