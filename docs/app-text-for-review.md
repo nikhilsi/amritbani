@@ -50,7 +50,7 @@ The book screens have no "Start over"; "Play from Ang 1" plays from the top. Tha
 | Not enough room | Not enough space · *Sri Guru Granth Sahib Ji, Master Darshan Singh Ji,* needs *1.6 GB*. After what's already downloading, and 300 MB kept free for the iPhone itself, there's room for *1.2 GB*. |
 | Before removing | Remove *Sri Guru Granth Sahib Ji, Master Darshan Singh Ji,* from this iPhone? · It plays from the internet again, and can be downloaded again here. · Remove |
 
-A choice for Nikhil: these downloads are Wi-Fi only (a book is 1.6 GB). Playing still streams and keeps recordings over any connection. A second one: each daily-bani voice downloads as a whole (all its banis), not bani by bani; spec 3.6 says "the voices for each bani and book".
+Decided (Nikhil, Nov 29): these downloads stay Wi-Fi only (a book is 0.8 to 3.2 GB); playing still streams and keeps recordings over any connection. Each daily-bani voice downloads as a whole (all its banis), not bani by bani, for now.
 
 ## Getting around (phone test round 4, built)
 

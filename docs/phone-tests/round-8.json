@@ -1,0 +1,65 @@
+{
+  "id": "amritbani-phone-test-round-8",
+  "title": "AmritBani phone test, round 8",
+  "meta": "Downloads: keeping voices and books on the phone for listening without the internet. Same build as round 7. Start on Wi-Fi. Do one card at a time, then Copy my answers and paste them to me.",
+  "sections": [
+    {
+      "kind": "cards",
+      "title": "Round 8: downloads",
+      "items": [
+        {
+          "id": "T34",
+          "title": "Download a voice",
+          "short": "Download voice",
+          "lines": [
+            "Home, the gear, Downloads. Daily banis lists each voice with its size; Whole books lists each book and voice. Some rows already show part of a voice on this iPhone, from playing it earlier.",
+            "On Wi-Fi, tap Download on Bhai Jarnail Singh (80 MB). The row shows Downloading with a count, then On this iPhone."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened? Roughly how long did it take?"
+        },
+        {
+          "id": "T35",
+          "title": "Listen with no internet",
+          "short": "Offline",
+          "lines": [
+            "Turn on Airplane Mode, and make sure Wi-Fi is off too.",
+            "Open Japji Sahib, tap the gear and choose Bhai Jarnail Singh. Tap Play: it plays, with the lines lighting, with no internet.",
+            "Now go to Ang 500 (Sri Guru Granth Sahib Ji, Go to an ang), choose Prof Satnam Singh Sethi in the gear, and tap Play. That ang isn't on the phone, so it should say the recording couldn't play and to check the internet connection.",
+            "Turn Airplane Mode off again."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T36",
+          "title": "A whole book waits for Wi-Fi and keeps going locked",
+          "short": "Book download",
+          "lines": [
+            "Back in Downloads, on Wi-Fi, tap Download on Sri Guru Granth Sahib Ji, Prof Satnam Singh Sethi (781 MB). Note the count, lock the phone for a minute, unlock: the count went up.",
+            "Turn Wi-Fi off and leave cellular on. The row says Waiting for Wi-Fi. Turn Wi-Fi back on: it carries on.",
+            "Tap Stop. It stops, and keeps what it already downloaded."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T37",
+          "title": "Remove a voice",
+          "short": "Remove",
+          "lines": [
+            "Tap Remove on Bhai Jarnail Singh. iOS asks: Remove Bhai Jarnail Singh, 7 banis, from this iPhone? It plays from the internet again, and can be downloaded again here. Tap Remove.",
+            "The row offers Download again, and Free on this iPhone at the bottom goes up."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened? Is the wording clear?"
+        }
+      ]
+    },
+    {
+      "kind": "missed",
+      "title": "Anything else you noticed",
+      "prompt": "Looks, words, sounds, anything that felt off."
+    }
+  ]
+}

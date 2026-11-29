@@ -34,6 +34,7 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 - App language in English, Punjabi and Hindi through iOS's per-app language. Names follow it. Translations come just before TestFlight, checked by native readers (spec 3.1).
 - The spec's nine open questions are answered (spec section 8).
 - Nikhil asks the friend about his recordings once a beta is in his hands.
+- Downloads (Nov 29): whole downloads use Wi-Fi only, and each daily-bani voice downloads as a whole, not bani by bani, for now.
 
 ## Approvals (Nikhil, Nov 28)
 
