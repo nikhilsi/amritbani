@@ -34,6 +34,8 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 - App language in English, Punjabi and Hindi through iOS's per-app language. Names follow it. Translations come just before TestFlight, checked by native readers (spec 3.1).
 - The spec's nine open questions are answered (spec section 8).
 - Nikhil asks the friend about his recordings once a beta is in his hands.
+- Website (Nov 29): GitHub Pages like gitavani.app, repo omsparkllc/amritbani-site, DNS in the OmSpark Cloudflare account, Google Analytics property amritbani.app, OmSpark LLC as publisher.
+- TestFlight (Nov 29): the first build goes out in English; the app's own words in Punjabi and Hindi are P4 (#657). Learn comes after TestFlight. Testers: Ravi, Preeti and Kaira first, then Jyotika and Kapil (emails from Ravi).
 - Downloads (Nov 29): whole downloads use Wi-Fi only, and each daily-bani voice downloads as a whole, not bani by bani, for now.
 
 ## Approvals (Nikhil, Nov 28)
