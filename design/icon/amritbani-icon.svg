@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- AmritBani app icon, direction A (Nikhil, Nov 28, 2026): a drop of amrit over the early-morning sky, with ripples like a voice. Full bleed: iOS rounds the corners. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#151B3D"/><stop offset="0.65" stop-color="#2D3A78"/><stop offset="1" stop-color="#5B4A8A"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE29A"/><stop offset="1" stop-color="#F29E1F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  <circle cx="210" cy="190" r="6" fill="#FFF3D6" opacity="0.7"/>
+  <circle cx="820" cy="150" r="5" fill="#FFF3D6" opacity="0.6"/>
+  <circle cx="760" cy="300" r="4" fill="#FFF3D6" opacity="0.5"/>
+  <circle cx="270" cy="360" r="4" fill="#FFF3D6" opacity="0.5"/>
+  <path d="M512 150 C512 150 342 390 342 520 C342 618 418 690 512 690 C606 690 682 618 682 520 C682 390 512 150 512 150 Z" fill="url(#gold)"/>
+  <path d="M455 430 C440 470 432 505 436 540" stroke="#FFF6DD" stroke-width="22" stroke-linecap="round" fill="none" opacity="0.65"/>
+  <ellipse cx="512" cy="805" rx="300" ry="46" fill="none" stroke="#FFD27A" stroke-width="14" opacity="0.28"/>
+  <ellipse cx="512" cy="790" rx="210" ry="32" fill="none" stroke="#FFD27A" stroke-width="14" opacity="0.45"/>
+  <ellipse cx="512" cy="777" rx="120" ry="18" fill="none" stroke="#FFD27A" stroke-width="14" opacity="0.7"/>
+</svg>

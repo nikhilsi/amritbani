@@ -137,7 +137,9 @@ GitaVani's Learn doesn't carry over as it is. Its own spec section, written befo
 
 ### 3.8 Carried over from GitaVani
 
-Favorites, sharing a line as a themed image card, first-launch onboarding, a Help screen, and an About screen with credits for BaniDB, Khalis Foundation and every reciter. GitaVani's share card has "Bhagavad Gita" and "Chapter x, Verse y" written into it, so the card is rebuilt for a Gurbani line and its source.
+Favorites, sharing a line as a themed image card, first-launch onboarding, a Help screen, and an About screen with credits for BaniDB, Khalis Foundation and every reciter. Support address: support@amritbani.app.
+
+**App icon** (Nikhil, Nov 28): a golden drop of amrit over the early-morning sky, with ripples spreading like a voice. Source `design/icon/amritbani-icon.svg`, rendered to `design/icon/AppIcon-1024.png`. GitaVani's share card has "Bhagavad Gita" and "Chapter x, Verse y" written into it, so the card is rebuilt for a Gurbani line and its source.
 
 ## 4. Data
 
