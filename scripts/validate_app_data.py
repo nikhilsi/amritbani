@@ -119,13 +119,19 @@ def main():
     note("%d timing files" % len(timing_files) if timing_files else "no timing files yet (they arrive in step 4)")
 
     print("7. characters")
-    chars = {}
+    chars, example = {}, {}
     for line in list(book.values()) + list(bani_only.values()):
         for ch in line["g"]:
             if ord(ch) > 127:
                 chars[ch] = chars.get(ch, 0) + 1
-    listing = sorted(({"cp": "U+%04X" % ord(ch), "char": ch, "name": unicodedata.name(ch, "?"), "count": n}
-                      for ch, n in chars.items()), key=lambda x: x["cp"])
+                example.setdefault(ch, line["id"])
+    listing = []
+    for ch, n in chars.items():
+        lid = example[ch]
+        src, page = page_of.get(lid, ("bani", 0))
+        listing.append({"cp": "U+%04X" % ord(ch), "char": ch, "name": unicodedata.name(ch, "?"), "count": n,
+                        "example_id": lid, "example_source": src, "example_page": page})
+    listing.sort(key=lambda x: x["cp"])
     with open(os.path.join(APP, "charset.json"), "w", encoding="utf-8") as f:
         json.dump(listing, f, ensure_ascii=False, indent=1)
     rare = [x for x in listing if x["count"] < 50]

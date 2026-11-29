@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""
+Check the contrast of AmritBani's theme colours (spec 3.2), using the WCAG 2.x formula.
+
+Reads ios/AmritBani/AmritBani/Theme/AppTheme.swift and prints, for each theme:
+  - primary text on the background, and secondary text on the background,
+  - primary text on the highlight (the line being recited),
+  - the margin bar against the highlight (a non-text mark: WCAG asks 3:1).
+Exits 1 when any text pair falls below 4.5:1 or the bar below 3:1.
+
+Usage:
+    python3 scripts/check_theme_contrast.py
+"""
+
+import os
+import re
+import sys
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+SWIFT = os.path.join(ROOT, "ios", "AmritBani", "AmritBani", "Theme", "AppTheme.swift")
+
+
+def lum(rgb):
+    def ch(c):
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (ch(c) for c in rgb)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def ratio(a, b):
+    la, lb = sorted((lum(a), lum(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def main():
+    src = open(SWIFT, encoding="utf-8").read()
+    themes = re.findall(r"static let (\w+) = AppTheme\((.*?)\n    \)", src, re.S)
+    failed = False
+    for name, body in themes:
+        col = {k: tuple(float(x) for x in v) for k, *v in re.findall(
+            r"(\w+): Color\(red: ([\d.]+), green: ([\d.]+), blue: ([\d.]+)\)", body)}
+        checks = [
+            ("primary on background", ratio(col["primaryTextColor"], col["backgroundColor"]), 4.5),
+            ("secondary on background", ratio(col["secondaryTextColor"], col["backgroundColor"]), 4.5),
+            ("primary on highlight", ratio(col["primaryTextColor"], col["highlightColor"]), 4.5),
+            ("bar on highlight", ratio(col["highlightBarColor"], col["highlightColor"]), 3.0),
+        ]
+        line = ", ".join("%s %.1f:1%s" % (label, r, "" if r >= need else " (BELOW %.1f)" % need) for label, r, need in checks)
+        print("%-9s %s" % (name, line))
+        failed |= any(r < need for _, r, need in checks)
+    if failed:
+        print("CONTRAST CHECK FAILED")
+        sys.exit(1)
+    print("contrast check passed")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,92 @@
+import SwiftUI
+
+/// Reading settings, saved in UserDefaults (spec 3.2, 3.6). Voices, speed and places arrive with the player (step 5).
+@Observable
+class AppSettings {
+    var fontSize: Double {
+        didSet { UserDefaults.standard.set(fontSize, forKey: "fontSize") }
+    }
+
+    /// Roman letters under each line.
+    var showRoman: Bool {
+        didSet { UserDefaults.standard.set(showRoman, forKey: "showRoman") }
+    }
+
+    /// Hindi (Devanagari) letters under each line.
+    var showHindi: Bool {
+        didSet { UserDefaults.standard.set(showHindi, forKey: "showHindi") }
+    }
+
+    /// Which translation shows under each line: "en", "hi", "pu", or "" for none.
+    var translationLanguage: String {
+        didSet { UserDefaults.standard.set(translationLanguage, forKey: "translationLanguage") }
+    }
+
+    /// The preferred translator in each language, by BaniDB key.
+    var preferredTranslators: [String: String] {
+        didSet { UserDefaults.standard.set(preferredTranslators, forKey: "preferredTranslators") }
+    }
+
+    /// Pause marks (visraam), shown lightly.
+    var showVisraam: Bool {
+        didSet { UserDefaults.standard.set(showVisraam, forKey: "showVisraam") }
+    }
+
+    /// The tradition length for Rehras, Chaupai, Kirtan Sohila and Aarti (spec 3.6). SGPC by default.
+    var traditionLength: TraditionLength {
+        didSet { UserDefaults.standard.set(traditionLength.rawValue, forKey: "traditionLength") }
+    }
+
+    /// Dynamic Type scale factor, set from ContentView's @ScaledMetric. Not saved.
+    var dynamicTypeScale: Double = 1.0
+
+    /// Font size adjusted for the system Dynamic Type setting.
+    var scaledFontSize: Double { fontSize * dynamicTypeScale }
+
+    init() {
+        let defaults = UserDefaults.standard
+        let defaultFontSize: Double = UIDevice.current.userInterfaceIdiom == .pad ? 24.0 : 20.0
+        fontSize = defaults.object(forKey: "fontSize") as? Double ?? defaultFontSize
+        showRoman = defaults.object(forKey: "showRoman") as? Bool ?? true
+        showHindi = defaults.object(forKey: "showHindi") as? Bool ?? false
+        translationLanguage = defaults.string(forKey: "translationLanguage") ?? "en"
+        preferredTranslators = defaults.dictionary(forKey: "preferredTranslators") as? [String: String] ?? [:]
+        showVisraam = defaults.object(forKey: "showVisraam") as? Bool ?? true
+        traditionLength = TraditionLength(rawValue: defaults.string(forKey: "traditionLength") ?? "") ?? .sgpc
+    }
+}
+
+/// BaniDB's four length flags for the banis whose length varies by tradition (spec 3.6, 4.3).
+enum TraditionLength: String, CaseIterable, Identifiable {
+    case sgpc, medium, taksal, buddhaDal
+
+    var id: String { rawValue }
+
+    /// The position of this length in a bani line's `len` flags.
+    var flagIndex: Int {
+        switch self {
+        case .sgpc: 0
+        case .medium: 1
+        case .taksal: 2
+        case .buddhaDal: 3
+        }
+    }
+
+    var label: String {
+        switch self {
+        case .sgpc: "SGPC"
+        case .medium: "Medium"
+        case .taksal: "Taksal"
+        case .buddhaDal: "Buddha Dal"
+        }
+    }
+
+    var detail: String {
+        switch self {
+        case .sgpc: "The Akal Takht (SGPC) standard, the shortest"
+        case .medium: "Often read by the Akhand Kirtani Jatha and others"
+        case .taksal: "Often read by Damdami Taksal and others"
+        case .buddhaDal: "Most common in the Buddha Dal, the longest"
+        }
+    }
+}
