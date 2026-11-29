@@ -26,3 +26,13 @@
 
 - Test aids, debug builds only: `-ABBaseURL <url>` streams from another address, to try offline behavior; the console logs the player's state with an `[AB]` prefix.
 - 36 Swift tests (3 new).
+
+## Second review, of the fixes (f23c400)
+
+A second independent agent (Claude Opus) read f23c400 cold and checked AVQueuePlayer with a muted macOS test program. It confirmed the failure fix, the rebuild at a bani change, the clock guard, ScreenAwake, the jumps counter, and the fallback and Continue rules. It found 5 issues, all fixed:
+
+1. **After a set finished, a voice or length change started the audio while the screen showed Play (high, a regression from finding 4's fix).** When the queue runs out, AVQueuePlayer keeps its rate, so the next item inserted starts by itself. *Fixed:* the end pauses the player, and building new items pauses it unless we're playing. This also fixes Previous on a finished set, and the spinner left on Play after any end. *Checked on the simulator:* at the end of the Night set the player settles on paused, with Play showing, no spinner and 0:00.
+2. **Downloads: the one playing wasn't first when another download was running, and tracks the listener left stayed queued (medium).** *Fixed:* each call replaces the waiting list with the playlist's order. A running download that isn't first stops, and goes back in line if it's still wanted. A voice change while paused no longer starts downloads.
+3. **Home Continue could open a set on a bani with no recording at this length (low).** *Fixed:* the set's player opens on the bani Continue plays, by the same rule as the set screen.
+4. **A voice change re-queued the next bani even when its recording hadn't changed (low).** *Fixed:* the queue is touched only when the next recording changed and our item is still in the player.
+5. **When the bani playing had no recording at the new length, the lock screen's Play resumed the old recording (low).** *Fixed:* PlaybackService unloads instead of pausing, and keeps the saved place. It does the same for a single bani, so Continue picks up from the place.

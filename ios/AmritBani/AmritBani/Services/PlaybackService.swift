@@ -132,6 +132,9 @@ final class PlaybackService {
             return false
         }
         problem = nil
+        // After a queue runs out, AVQueuePlayer keeps its rate, so a new item would start by itself while
+        // the screen shows Play (re-review, finding 1). Play starts it.
+        if !isPlaying { player.pause() }
         player.removeAllItems()
         player.insert(item, after: nil)
         currentItem = item
@@ -182,17 +185,23 @@ final class PlaybackService {
     func replacePlaylist(_ newItems: [Item]) {
         guard let now, newItems != items else { return }
         guard let i = newItems.firstIndex(where: { $0.baniId == now.baniId }) else {
-            pause()
+            stop()
             return
         }
         let wasPlaying = isPlaying
+        let oldNext = items.indices.contains(index + 1) ? items[index + 1].track.track : nil
         saveNow()
         items = newItems
         index = i
         if newItems[i].track.track == now.track.track {
-            if let queuedItem { player.remove(queuedItem) }
-            queuedItem = nil
-            enqueueNext()
+            // Same recording playing: replace the queued next bani only when its recording changed, and
+            // only while our item is still in the player (not after a failure or the end; Play rebuilds then).
+            let newNext = newItems.indices.contains(i + 1) ? newItems[i + 1].track.track : nil
+            if newNext != oldNext, let currentItem, player.items().contains(currentItem) {
+                if let queuedItem { player.remove(queuedItem) }
+                queuedItem = nil
+                enqueueNext()
+            }
         } else {
             let startAt = places.place(forBani: now.baniId).map {
                 PlaybackLogic.resumeTime(place: $0, track: newItems[i].track.track, entries: newItems[i].entries)
@@ -200,7 +209,25 @@ final class PlaybackService {
             guard makeItems(at: startAt) else { return }
             if wasPlaying { play() }
         }
-        downloadAhead()
+        if wasPlaying { downloadAhead() }
+        updateRemoteCommands()
+        updateNowPlaying()
+    }
+
+    /// Unload what's playing, keeping its saved place: the bani playing has no recording at the length
+    /// now chosen. Pausing alone would let the lock screen's Play resume the old recording under text at
+    /// the new length (re-review, finding 5). Continue picks up from the saved place.
+    func stop() {
+        pause()
+        player.removeAllItems()
+        currentItem = nil
+        queuedItem = nil
+        items = []
+        index = 0
+        setKey = nil
+        setName = nil
+        problem = nil
+        litRow = nil
         updateRemoteCommands()
         updateNowPlaying()
     }
@@ -404,12 +431,14 @@ final class PlaybackService {
     }
 
     private func reachedEnd() {
+        player.pause()      // the queue is empty, but AVQueuePlayer keeps its rate (re-review, finding 1)
         isPlaying = false
         finished = true
+        currentItem = nil
+        queuedItem = nil
         if let setKey { places.clear(forSet: setKey) }
         lastBani = places.lastBani
         lastSet = places.lastSet
-        player.seek(to: .zero)
         setTime(0)
         updateNowPlaying()
     }

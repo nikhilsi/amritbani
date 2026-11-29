@@ -149,7 +149,7 @@ struct BaniReaderView: View {
             if recording != nil {
                 if wasPlaying { start(resume: true) }
             } else {
-                playback.pause()
+                playback.stop()     // keeps the place; the lock screen can't resume the old length
             }
         }
         .onChange(of: keepAwake) { _, awake in ScreenAwake.set(awake, for: awakeHolder) }
