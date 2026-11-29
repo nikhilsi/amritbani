@@ -8,6 +8,8 @@ class DataService {
     private(set) var version: DataVersion?
     /// Where every book line lives. Loads at launch with the library.
     private(set) var index: LineIndex?
+    /// The recordings (spec 4.3). Nil in a build made before step 4's timings existed.
+    private(set) var audio: AudioCatalog?
     private(set) var loadError: String?
 
     var isLoaded: Bool { library != nil }
@@ -28,12 +30,14 @@ class DataService {
             return
         }
         do {
-            let (lib, ver, idx) = try await Task.detached(priority: .userInitiated) {
+            let (lib, ver, idx, aud) = try await Task.detached(priority: .userInitiated) {
                 (try DataService.decode(LibraryData.self, at: dir.appendingPathComponent("library.json")),
                  try DataService.decode(DataVersion.self, at: dir.appendingPathComponent("version.json")),
-                 try DataService.decode(LineIndex.self, at: dir.appendingPathComponent("index.json")))
+                 try DataService.decode(LineIndex.self, at: dir.appendingPathComponent("index.json")),
+                 try? DataService.decode(AudioCatalog.self, at: dir.appendingPathComponent("audio.json")))
             }.value
             index = idx
+            audio = aud
             version = ver
             library = lib
         } catch {
@@ -94,6 +98,18 @@ class DataService {
             let shown = ReaderLogic.lines(bani.lines, atLength: lengthIndex)
             return (ReaderLogic.items(shown, resolve: resolve), ReaderLogic.lengthVaries(bani.lines))
         }.value
+    }
+
+    /// A recording's line timings, in time order. Empty when the file is missing.
+    func timing(track: Int) -> [TimingEntry] {
+        guard let dir = dataURL else { return [] }
+        return (try? Self.decode(TrackTiming.self, at: dir.appendingPathComponent("timings/\(track).json")))?.entries ?? []
+    }
+
+    /// The recording for a bani at a tradition length, with the voice fallback rule (spec 3.6).
+    func recording(forBani id: Int, length: TraditionLength, preferredVoice: Int? = nil) -> (track: AudioTrack, fellBack: Bool)? {
+        guard let audio else { return nil }
+        return PlaybackLogic.track(forBani: id, length: length.rawValue, preferredVoice: preferredVoice, in: audio.tracks)
     }
 
     func baniSummary(id: Int) -> BaniSummary? {

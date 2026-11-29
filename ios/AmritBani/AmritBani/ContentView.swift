@@ -19,6 +19,7 @@ struct ContentView: View {
     let dataService: DataService
     let themeManager: ThemeManager
     let settings: AppSettings
+    let playback: PlaybackService
 
     @State private var navigationPath = NavigationPath()
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
@@ -32,7 +33,7 @@ struct ContentView: View {
             Group {
                 if let library = dataService.library {
                     LibraryView(library: library, dataService: dataService, themeManager: themeManager, settings: settings,
-                                navigate: navigate)
+                                playback: playback, navigate: navigate)
                 } else if let error = dataService.loadError {
                     VStack(spacing: 16) {
                         Image(systemName: "exclamationmark.triangle")
@@ -130,7 +131,7 @@ struct ContentView: View {
                 SetView(set: set, dataService: dataService, theme: theme)
             }
         case .bani(let id):
-            BaniReaderView(baniId: id, library: library, dataService: dataService, theme: theme, settings: settings)
+            BaniReaderView(baniId: id, library: library, dataService: dataService, theme: theme, settings: settings, playback: playback)
         case .allBanis:
             BaniListView(library: library, dataService: dataService, theme: theme)
         case .raags:

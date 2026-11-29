@@ -7,6 +7,9 @@ struct GurbaniLineView: View {
     let library: LibraryData
     let settings: AppSettings
     let theme: AppTheme
+    /// The line being recited: the theme's highlight with a bar in the margin, so it doesn't rely on
+    /// color alone (spec 3.2).
+    var lit = false
 
     private var size: CGFloat { CGFloat(settings.scaledFontSize) }
     private var line: Line { item.line }
@@ -43,9 +46,21 @@ struct GurbaniLineView: View {
         }
         .multilineTextAlignment(textAlignment)
         .frame(maxWidth: .infinity, alignment: Alignment(horizontal: alignment, vertical: .center))
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(RoundedRectangle(cornerRadius: 8).fill(lit ? theme.highlightColor : Color.clear))
+        .overlay(alignment: .leading) {
+            if lit {
+                RoundedRectangle(cornerRadius: 2)
+                    .fill(theme.highlightBarColor)
+                    .frame(width: 4)
+                    .padding(.vertical, 6)
+            }
+        }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel([line.r, translation ?? ""].filter { !$0.isEmpty }.joined(separator: ". "))
         .accessibilityAddTraits(item.heading ? .isHeader : [])
+        .accessibilityAddTraits(lit ? .isSelected : [])
     }
 
     /// The Gurmukhi with pause marks: the word before a main pause in the darker accent, the word before a

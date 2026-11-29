@@ -278,6 +278,7 @@
 				DEVELOPMENT_TEAM = F66D7QPY4N;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "AmritBani-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "AmritBani (test)";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "AmritBani listens while you recite so Learn can show where you slipped. Audio stays on your device.";
@@ -315,6 +316,7 @@
 				DEVELOPMENT_TEAM = F66D7QPY4N;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "AmritBani-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = AmritBani;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "AmritBani listens while you recite so Learn can show where you slipped. Audio stays on your device.";

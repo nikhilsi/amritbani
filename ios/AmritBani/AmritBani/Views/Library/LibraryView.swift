@@ -7,6 +7,7 @@ struct LibraryView: View {
     let dataService: DataService
     let themeManager: ThemeManager
     let settings: AppSettings
+    let playback: PlaybackService
     let navigate: (Route) -> Void
 
     @State private var showGoToAng = false
@@ -20,6 +21,28 @@ struct LibraryView: View {
                 header
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
+            }
+
+            if let id = playback.lastBani, let summary = dataService.baniSummary(id: id) {
+                Section {
+                    NavigationLink(value: Route.bani(id)) {
+                        HStack(spacing: 12) {
+                            Image(systemName: playback.isPlaying && playback.now?.baniId == id ? "speaker.wave.2.fill" : "play.circle")
+                                .font(.title2)
+                                .foregroundStyle(theme.accentColor)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Continue")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(theme.accentColor)
+                                Text(summary.englishName)
+                                    .font(.headline)
+                                    .foregroundStyle(theme.primaryTextColor)
+                            }
+                        }
+                        .padding(.vertical, 2)
+                    }
+                }
+                .listRowBackground(theme.cardBackgroundColor)
             }
 
             Section {
