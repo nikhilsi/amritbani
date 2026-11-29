@@ -255,7 +255,7 @@ class BookAlignmentTests(unittest.TestCase):
         true_start = min(l["i"] for l in lines if l["id"] in truth)
         lo = ab.footing(lines, gots, first_of_page[262] + 40)        # a guess 40 lines late
         self.assertEqual(lo, true_start)
-        span = lines[lo:lo + int(t["duration"] / 3.5 * 1.6) + 50]
+        span = lines[lo:ab.span_end(lines, lo, t["duration"])]
         timed = ab.time_lines(span, gots, t["duration"])
         self.assertTrue(all(a[1] < b[1] for a, b in zip(timed, timed[1:])), "starts rise with the text")
         self.assertTrue(all(a[2] == b[1] for a, b in zip(timed, timed[1:])), "entries back to back")

@@ -87,19 +87,21 @@ def time_lines(lines, gots, duration, exact=False):
     spreading the gap by word count, so the highlight goes off there instead of the line before staying
     lit, and a tap there plays from the next lit line. A line lights when it passes the calibrated rule:
     Apple's start when it passes for Apple, else whisper's. A recognizer that heard under MIN_HEARD of
-    the expected words isn't used. `exact`: `lines` are exactly what the recording recites, so a
+    the expected words (counted up to the last line either one lights, since `lines` may run past
+    what a part recites) isn't used. `exact`: `lines` are exactly what the recording recites, so a
     recording up to EXACT_MAX seconds uses the whole-recording aligner."""
-    expected = sum(len(at.line_keys(l["roman"])) for l in lines)
     aligner = at.line_starts if exact and duration <= EXACT_MAX else at.long_line_starts
-    results = []
-    for got in gots:
-        deaf = len(got) < cal.MIN_HEARD * expected
-        results.append(None if deaf else aligner([l["roman"] for l in lines], got))
+    results = [aligner([l["roman"] for l in lines], got) if got else None for got in gots]
+    ok = [[res is not None and passes(lines, k, res[k], got) for k in range(len(lines))]
+          for res, got in zip(results, gots)]
+    last = max((k for row in ok for k, v in enumerate(row) if v), default=-1)
+    expected = sum(len(at.line_keys(l["roman"])) for l in lines[:last + 1])
+    heard = [bool(got) and len(got) >= cal.MIN_HEARD * expected for got in gots]
     starts = []
     for k in range(len(lines)):
         pick = None
-        for res, got in zip(results, gots):
-            if res is not None and passes(lines, k, res[k], got):
+        for res, row, used in zip(results, ok, heard):
+            if used and row[k]:
                 pick = res[k]["start"]
                 break
         starts.append(pick)
@@ -151,6 +153,21 @@ def in_order(starts):
     return [s if k in keep else None for k, s in enumerate(starts)]
 
 
+# Recitation in these recordings runs at 2 to 2.3 words a second (Jaap Sahib, Sukhmani Sahib); the
+# search range for a part allows 4, so a fast part never runs past the end of its range.
+WORDS_PER_SECOND_MAX = 4.0
+
+
+def span_end(lines, lo, duration):
+    """Where a part's search range ends: enough lines from `lo` for WORDS_PER_SECOND_MAX over its
+    length, plus 200 words."""
+    budget, hi = duration * WORDS_PER_SECOND_MAX + 200, lo
+    while hi < len(lines) and budget > 0:
+        budget -= max(1, len(at.line_keys(lines[hi]["roman"])))
+        hi += 1
+    return hi
+
+
 def footing(lines, gots, guess, before=60, after=900):
     """Where a part starts in the book: its first heard words searched against the lines from `before`
     lines ahead of the guess to `after` lines past it. Returns a line index."""
@@ -188,17 +205,21 @@ def align(book, first=None, last=None):
             hint = re.match(r"DGS-(\d{4})", f["name"])
             guess = first_of_page.get(int(hint.group(1)), cur) if hint else cur
             lo = footing(lines, gots, min(cur, guess))
-            per_line = 3.5                                   # seconds a line takes, before measuring
-            hi = min(len(lines), lo + int(duration / per_line * 1.6) + 50)
+            hi = span_end(lines, lo, duration)
         span = lines[lo:hi]
         if book == "sggs-sethi":
             timed = time_lines(span, gots, duration, exact=True)
         else:
             timed = time_lines(span, gots, duration)
             if duration <= EXACT_MAX and timed:
-                # A short part: the windowed pass found where it ends; time it again on exactly those lines.
-                span = span[:max(k for k, _, _, flag in timed if flag == 0) + 1]
-                timed = time_lines(span, gots, duration, exact=True)
+                # A short part: the windowed pass found where it ends; time it again on exactly those
+                # lines, and keep that only when it lights at least as many.
+                exact_span = span[:max(k for k, _, _, flag in timed if flag == 0) + 1]
+                again = time_lines(exact_span, gots, duration, exact=True)
+                if sum(1 for x in again if x[3] == 0) >= sum(1 for x in timed if x[3] == 0):
+                    span, timed = exact_span, again
+            if timed and max(k for k, _, _, _ in timed) > 0.95 * len(span):
+                print("  note: %s lit lines up to the end of its search range; widen span_end" % f["name"])
         rows = [[span[k]["id"], round(s, 2), round(e, 2), flag, span[k]["i"]] for k, s, e, flag in timed]
         lit = sum(1 for r in rows if r[3] == 0)
         placed_last = max((span[k]["i"] for k, _, _, _ in timed), default=lo - 1)
