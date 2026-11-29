@@ -2,7 +2,7 @@
 
 **Last Updated:** November 28, 2026
 
-## Phase: building, step 3 of 12 (the reader)
+## Phase: building, step 4 of 12 (audio for the daily banis)
 
 The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an independent review ([answers](docs/reviews/2026-11-28-spec-review.md)). The build steps (spec section 6) are CenterEye tasks #636 to #647 in the amritbani area. There's no deadline: the app is ready when it's ready (Nikhil, Nov 28).
 
@@ -10,8 +10,9 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 |---|---|---|
 | 1 (#636) | Text pipeline: fetch, line IDs, build, validate | Done Nov 28 |
 | 2 (#637) | App shell: themes, settings, onboarding, Sant Lipi | Done Nov 28, checked on Nikhil's iPhone |
-| 3 (#638) | Reader: banis, sets, angs, Dasam Granth pages, letters, translations | Built; review, then Nikhil's reading list |
-| 4 to 12 | Audio, Japji end to end, play at every level, book audio, the rest, Learn, website, TestFlight | To do |
+| 3 (#638) | Reader: banis, sets, angs, Dasam Granth pages, letters, translations | Done Nov 28, reviewed ([answers](docs/reviews/2026-11-28-reader-review.md)), read on Nikhil's iPhone |
+| 4 (#639) | Audio for the daily banis: Khalis fetch, timing calibration, import, R2 upload | In progress |
+| 5 to 12 | Japji end to end, play at every level, book audio, the rest, Learn, website, TestFlight | To do |
 
 ## Decided (Nov 28)
 
@@ -34,12 +35,14 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 ## Notes for later steps
 
 - The String Catalog (`Localizable.xcstrings`) is in the app but empty: command-line builds don't write extracted strings back into it. Fill it from Xcode (or `xcstringstool`) before the Punjabi and Hindi translations.
-- App text for new screens gets drafted for Nikhil's OK (CenterEye writing-rules, rule 28).
+- App text for new screens gets drafted for Nikhil's OK (CenterEye writing-rules, rule 28). Help entries for reading (the Aa menu, turning pages, Go to an ang) are drafted and go in with step 5's text.
+- Every step gets an independent review before Nikhil tests it; findings and answers go in `docs/reviews/`.
+- Keep CenterEye tasks, this file and checkpoints current as each piece of work lands (Nikhil, Nov 28).
 - The library file's English names, groups and Dasam Granth start pages get checked by a Gurmukhi reader in the friend's family before launch.
 - `docs/data-notes.md` lists BaniDB text issues to report.
 
 ## Tests
 
 - `python3 scripts/validate_app_data.py` after every data build.
-- `cd ios/AmritBaniTests && swift test`: the app's models decode every bundled file, every bani resolves at every length, and the reader rules (15 tests).
+- `cd ios/AmritBaniTests && swift test`: the app's models decode every bundled file, every bani resolves at every length, and the reader rules (21 tests).
 - `python3 scripts/check_theme_contrast.py`: text, highlight and pause-mark colors in all four themes.
