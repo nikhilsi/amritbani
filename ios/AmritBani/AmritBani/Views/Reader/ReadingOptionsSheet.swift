@@ -41,7 +41,7 @@ struct ReadingOptionsSheet: View {
                 if options.voices.count > 1 {
                     Section("Voice") {
                         ForEach(options.voices) { v in
-                            checkRow(v.name, checked: v.name == options.voice) { options.onChooseVoice(v.id) }
+                            checkRow(localizedName(v.name), checked: v.name == options.voice) { options.onChooseVoice(v.id) }
                         }
                     }
                 }
@@ -62,7 +62,7 @@ struct ReadingOptionsSheet: View {
                     .pickerStyle(.segmented)
                     if translators.count > 1 {
                         ForEach(translators, id: \.key) { t in
-                            checkRow(t.name, checked: t.key == translator) {
+                            checkRow(localizedName(t.name), checked: t.key == translator) {
                                 settings.preferredTranslators[settings.translationLanguage] = t.key
                             }
                         }

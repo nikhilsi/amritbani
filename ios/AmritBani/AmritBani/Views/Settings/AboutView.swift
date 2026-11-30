@@ -33,23 +33,23 @@ struct AboutView: View {
                 .padding(.vertical, 12)
 
                 divider
-                section("About", "AmritBani is a free app for reading Gurbani while the paath plays. It has Sri Guru Granth Sahib Ji, the Dasam Granth and the daily banis. The line being recited is highlighted. There are no ads and no sign\u{2011}in. The app doesn't track you.")
+                section(String(localized: "About"), String(localized: "AmritBani is a free app for reading Gurbani while the paath plays. It has Sri Guru Granth Sahib Ji, the Dasam Granth and the daily banis. The line being recited is highlighted. There are no ads and no sign\u{2011}in. The app doesn't track you."))
 
                 divider
-                section("Gurbani text", "The Gurbani text comes from BaniDB. So do the Roman and Hindi letters, the translations and the pause marks. BaniDB is the Khalis Foundation's Gurbani database. AmritBani keeps the text exactly as BaniDB has it. Some lines in BaniDB type a vowel mark in an older order. The app draws those marks where the font needs them. The text itself doesn't change.\(version.map { " This copy was fetched on \($0.dataVersion)." } ?? "")")
-                linkRow("BaniDB", url: "https://www.banidb.com")
+                section(String(localized: "Gurbani text"), String(localized: "The Gurbani text comes from BaniDB. So do the Roman and Hindi letters, the translations and the pause marks. BaniDB is the Khalis Foundation's Gurbani database. AmritBani keeps the text exactly as BaniDB has it. Some lines in BaniDB type a vowel mark in an older order. The app draws those marks where the font needs them. The text itself doesn't change.") + (version.map { " " + String(localized: "This copy was fetched on \($0.dataVersion).") } ?? ""))
+                linkRow(String(localized: "BaniDB"), url: "https://www.banidb.com")
 
                 divider
-                section("Recitations", "Bhai Rajinderpal Singh, Bhai Jarnail Singh, Bibi Indermohan Kaur and Giani Gurdev Singh recite the daily banis. Their recordings come from the Khalis Foundation. Master Darshan Singh Ji recites both books. His recordings come from archive.org. Prof Satnam Singh Sethi also recites Sri Guru Granth Sahib Ji. Bhai Manjit Singh Bedi sings Dukh Bhanjani Sahib. Their recordings come from SikhNet.")
+                section(String(localized: "Recitations"), String(localized: "Bhai Rajinderpal Singh, Bhai Jarnail Singh, Bibi Indermohan Kaur and Giani Gurdev Singh recite the daily banis. Their recordings come from the Khalis Foundation. Master Darshan Singh Ji recites both books. His recordings come from archive.org. Prof Satnam Singh Sethi also recites Sri Guru Granth Sahib Ji. Bhai Manjit Singh Bedi sings Dukh Bhanjani Sahib. Their recordings come from SikhNet."))
 
                 divider
-                section("Font", "Gurbani is set in Sant Lipi. Shabad OS made this font for Gurbani and shares it under the SIL Open Font License.")
+                section(String(localized: "Font"), String(localized: "Gurbani is set in Sant Lipi. Shabad OS made this font for Gurbani and shares it under the SIL Open Font License."))
 
                 divider
-                section("Privacy", "AmritBani does not collect anything about you. Your settings and your place in each bani stay on your phone. The app uses the internet for two things only: recordings and today's Hukamnama.")
+                section(String(localized: "Privacy"), String(localized: "AmritBani does not collect anything about you. Your settings and your place in each bani stay on your phone. The app uses the internet for two things only: recordings and today's Hukamnama."))
 
                 divider
-                linkRow("Write to us: support@amritbani.app", url: "mailto:support@amritbani.app")
+                linkRow(String(localized: "Write to us: support@amritbani.app"), url: "mailto:support@amritbani.app")
             }
             .padding()
         }
@@ -66,10 +66,10 @@ struct AboutView: View {
 
     private func section(_ title: String, _ text: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.headline)
                 .foregroundStyle(theme.primaryTextColor)
-            Text(text)
+            Text(LocalizedStringKey(text))
                 .font(.subheadline)
                 .foregroundStyle(theme.secondaryTextColor)
                 .lineSpacing(3)
@@ -79,7 +79,7 @@ struct AboutView: View {
     private func linkRow(_ title: String, url: String) -> some View {
         Link(destination: URL(string: url)!) {
             HStack {
-                Text(title)
+                Text(LocalizedStringKey(title))
                     .font(.subheadline)
                     .foregroundStyle(theme.accentColor)
                 Spacer()

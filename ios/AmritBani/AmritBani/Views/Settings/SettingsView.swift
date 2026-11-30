@@ -10,6 +10,8 @@ struct SettingsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
+                languageRow
+                divider
                 ThemePickerView(themeManager: themeManager)
                 divider
                 FontSizeView(settings: settings, theme: theme)
@@ -19,10 +21,10 @@ struct SettingsView: View {
                     Text("Under each line")
                         .font(.headline)
                         .foregroundStyle(theme.primaryTextColor)
-                    toggleRow("Roman letters", detail: "Gurbani in Roman letters", isOn: $settings.showRoman)
-                    toggleRow("Hindi letters", detail: "Gurbani in Hindi letters", isOn: $settings.showHindi)
-                    toggleRow("Word meanings", detail: "Punjabi meanings of each word", isOn: $settings.showWordMeanings)
-                    toggleRow("Pause marks", detail: "Marks that show where to pause", isOn: $settings.showVisraam)
+                    toggleRow(String(localized: "Roman letters"), detail: String(localized: "Gurbani in Roman letters"), isOn: $settings.showRoman)
+                    toggleRow(String(localized: "Hindi letters"), detail: String(localized: "Gurbani in Hindi letters"), isOn: $settings.showHindi)
+                    toggleRow(String(localized: "Word meanings"), detail: String(localized: "Punjabi meanings of each word"), isOn: $settings.showWordMeanings)
+                    toggleRow(String(localized: "Pause marks"), detail: String(localized: "Marks that show where to pause"), isOn: $settings.showVisraam)
                 }
                 divider
 
@@ -53,11 +55,11 @@ struct SettingsView: View {
                 }
                 divider
 
-                navRow("Downloads", detail: "Keep reciters and whole books on this \(UIDevice.current.model)", route: .downloads)
-                navRow("About AmritBani", detail: "Credits, sources and privacy", route: .about)
-                navRow("Help", detail: "How each part of the app works", route: .help)
+                navRow(String(localized: "Downloads"), detail: String(localized: "Keep reciters and whole books on this \(UIDevice.current.model)"), route: .downloads)
+                navRow(String(localized: "About AmritBani"), detail: String(localized: "Credits, sources and privacy"), route: .about)
+                navRow(String(localized: "Help"), detail: String(localized: "How each part of the app works"), route: .help)
                 #if DEBUG
-                navRow("Character check", detail: "Every character in the text, drawn in Sant Lipi", route: .characterCheck)
+                navRow(String(localized: "Character check"), detail: String(localized: "Every character in the text, drawn in Sant Lipi"), route: .characterCheck)
                 #endif
             }
             .padding()
@@ -84,7 +86,7 @@ struct SettingsView: View {
                     get: { settings.preferredTranslators[language] ?? options.first?.key ?? "" },
                     set: { settings.preferredTranslators[language] = $0 }
                 )) {
-                    ForEach(options, id: \.key) { Text($0.name).tag($0.key) }
+                    ForEach(options, id: \.key) { Text(localizedName($0.name)).tag($0.key) }
                 }
                 .pickerStyle(.menu)
                 .tint(theme.accentColor)
@@ -99,10 +101,10 @@ struct SettingsView: View {
     private func toggleRow(_ title: String, detail: String, isOn: Binding<Bool>) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                Text(title)
+                Text(LocalizedStringKey(title))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(theme.primaryTextColor)
-                Text(detail)
+                Text(LocalizedStringKey(detail))
                     .font(.caption)
                     .foregroundStyle(theme.secondaryTextColor)
             }
@@ -133,14 +135,43 @@ struct SettingsView: View {
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
+    /// The app's language: English, Punjabi or Hindi (spec 3.1). iOS keeps the choice in its own Settings,
+    /// so the row opens AmritBani's page there, where Language is.
+    private var languageRow: some View {
+        Button {
+            if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+        } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Language")
+                        .font(.headline)
+                        .foregroundStyle(theme.primaryTextColor)
+                    Text("\(languageName). Opens iOS Settings, where you can choose English, ਪੰਜਾਬੀ or हिन्दी.")
+                        .font(.caption)
+                        .foregroundStyle(theme.secondaryTextColor)
+                }
+                Spacer()
+                Image(systemName: "arrow.up.forward.app")
+                    .font(.caption)
+                    .foregroundStyle(theme.secondaryTextColor)
+            }
+        }
+        .buttonStyle(.plain)
+    }
+
+    /// The app's language, named in itself: English, ਪੰਜਾਬੀ, हिन्दी.
+    private var languageName: String {
+        Locale(identifier: AppLanguage.code).localizedString(forLanguageCode: AppLanguage.code)?.capitalized ?? "English"
+    }
+
     private func navRow(_ title: String, detail: String, route: Route) -> some View {
         NavigationLink(value: route) {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(title)
+                    Text(LocalizedStringKey(title))
                         .font(.headline)
                         .foregroundStyle(theme.primaryTextColor)
-                    Text(detail)
+                    Text(LocalizedStringKey(detail))
                         .font(.caption)
                         .foregroundStyle(theme.secondaryTextColor)
                 }

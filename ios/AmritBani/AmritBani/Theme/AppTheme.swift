@@ -20,7 +20,7 @@ struct AppTheme {
 extension AppTheme {
     static let sattva = AppTheme(
         name: "sattva",
-        displayName: "Sattva",
+        displayName: String(localized: "Sattva"),
         backgroundColor: Color(red: 1.0, green: 1.0, blue: 1.0),
         primaryTextColor: Color(red: 0.102, green: 0.102, blue: 0.102),
         secondaryTextColor: Color(red: 0.4, green: 0.4, blue: 0.4),
@@ -32,7 +32,7 @@ extension AppTheme {
 
     static let parchment = AppTheme(
         name: "parchment",
-        displayName: "Parchment",
+        displayName: String(localized: "Parchment"),
         backgroundColor: Color(red: 0.961, green: 0.941, blue: 0.91),
         primaryTextColor: Color(red: 0.243, green: 0.173, blue: 0.11),
         secondaryTextColor: Color(red: 0.478, green: 0.396, blue: 0.322),
@@ -44,7 +44,7 @@ extension AppTheme {
 
     static let dusk = AppTheme(
         name: "dusk",
-        displayName: "Dusk",
+        displayName: String(localized: "Dusk"),
         backgroundColor: Color(red: 0.11, green: 0.11, blue: 0.18),
         primaryTextColor: Color(red: 0.91, green: 0.894, blue: 0.863),
         secondaryTextColor: Color(red: 0.659, green: 0.596, blue: 0.502),
@@ -56,7 +56,7 @@ extension AppTheme {
 
     static let lotus = AppTheme(
         name: "lotus",
-        displayName: "Lotus",
+        displayName: String(localized: "Lotus"),
         backgroundColor: Color(red: 1.0, green: 0.961, blue: 0.902),
         primaryTextColor: Color(red: 0.29, green: 0.11, blue: 0.11),
         secondaryTextColor: Color(red: 0.47, green: 0.37, blue: 0.27),

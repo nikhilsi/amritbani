@@ -60,8 +60,8 @@ struct PageReaderView: View {
         return ReaderLogic.composition(forPage: number, in: library.dasamCompositions)?.name ?? ""
     }
 
-    private var title: String { isGranth ? "Ang \(number)" : "Page \(number)" }
-    private var bookName: String { isGranth ? "Sri Guru Granth Sahib Ji" : "Dasam Granth" }
+    private var title: String { isGranth ? String(localized: "Ang \(String(number))") : String(localized: "Page \(String(number))") }
+    private var bookName: String { isGranth ? String(localized: "Sri Guru Granth Sahib Ji") : String(localized: "Dasam Granth") }
 
     // MARK: The book's audio
 
@@ -113,7 +113,7 @@ struct PageReaderView: View {
                             .id(lineAnchor(item.line.id))
                             .contentShape(Rectangle())
                             .onTapGesture { playFrom(item) }
-                            .modifier(LineMenu(line: item.line, place: isGranth ? "Sri Guru Granth Sahib Ji, Ang \(number)" : "Dasam Granth, page \(number)",
+                            .modifier(LineMenu(line: item.line, place: isGranth ? String(localized: "Sri Guru Granth Sahib Ji, Ang \(number)") : String(localized: "Dasam Granth, page \(number)"),
                                                library: library, settings: settings,
                                                theme: theme, onPlay: book == nil ? nil : { playFrom(item) }, sharing: $sharing))
                             .accessibilityActions {
@@ -194,7 +194,7 @@ struct PageReaderView: View {
                               continueLine: isLoaded ? nil : savedLineHere.map { $0.r.isEmpty ? ReaderLogic.displayGurmukhi($0.g) : $0.r },
                               onPlay: { start(savedLineHere != nil ? .resume : .page) },
                               onStartOver: { start(.page) },
-                              startOverLabel: isGranth ? "Top of the ang" : "Top of the page",
+                              startOverLabel: isGranth ? String(localized: "Top of the ang") : String(localized: "Top of the page"),
                               follow: $follow)
                 }
             }
@@ -277,7 +277,7 @@ struct PageReaderView: View {
             at = lineStart(id, in: book, loader)
             if at == nil {
                 // No recording has this line, such as the Dasam Granth's last 94 (breaker finding 11).
-                showLineNote("This line has no recording.")
+                showLineNote(String(localized: "This line has no recording."))
                 return false
             }
         }
@@ -342,7 +342,7 @@ struct PageReaderView: View {
                 turn(-1)
             } label: {
                 // String(...) so SwiftUI doesn't format the number as "1,385".
-                Label(isGranth ? "Ang \(String(number - 1))" : "Page \(String(number - 1))", systemImage: "chevron.left")
+                Label(isGranth ? String(localized: "Ang \(String(number - 1))") : String(localized: "Page \(String(number - 1))"), systemImage: "chevron.left")
             }
             .disabled(number <= 1)
             .opacity(number <= 1 ? 0 : 1)
@@ -351,7 +351,7 @@ struct PageReaderView: View {
                 turn(1)
             } label: {
                 HStack(spacing: 4) {
-                    Text(isGranth ? "Ang \(String(number + 1))" : "Page \(String(number + 1))")
+                    Text(isGranth ? String(localized: "Ang \(String(number + 1))") : String(localized: "Page \(String(number + 1))"))
                     Image(systemName: "chevron.right")
                 }
             }

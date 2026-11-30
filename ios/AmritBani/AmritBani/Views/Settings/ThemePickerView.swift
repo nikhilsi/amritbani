@@ -43,7 +43,7 @@ struct ThemePickerView: View {
                         }
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("\(t.displayName) theme\(theme.name == t.name ? ", selected" : "")")
+                    .accessibilityLabel(theme.name == t.name ? String(localized: "\(t.displayName) theme, selected") : String(localized: "\(t.displayName) theme"))
                 }
             }
         }

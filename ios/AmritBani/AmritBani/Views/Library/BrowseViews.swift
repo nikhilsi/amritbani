@@ -69,7 +69,7 @@ struct SetView: View {
         }
         .scrollContentBackground(.hidden)
         .background(theme.backgroundColor)
-        .navigationTitle(set.name)
+        .navigationTitle(set.displayName)
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -87,7 +87,7 @@ struct SetView: View {
         } else {
             playback.places.clear(forSet: set.key)
         }
-        playback.load(items: items, at: at, setKey: set.key, setName: set.name, baseURL: audio.baseUrl,
+        playback.load(items: items, at: at, setKey: set.key, setName: set.displayName, baseURL: audio.baseUrl,
                       startAt: startAt, autoplay: true)
         navigate(.setPlayer(set.key, nil))
     }
@@ -186,10 +186,10 @@ struct BaniRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(summary?.englishName ?? "")
+            Text(summary?.name ?? "")
                 .font(.headline)
                 .foregroundStyle(theme.primaryTextColor)
-            if let g = summary?.g {
+            if !AppLanguage.isPunjabi, let g = summary?.g {      // in Punjabi the name above is already Gurmukhi
                 Text(ReaderLogic.displayGurmukhi(g))
                     .font(GurmukhiFont.font(size: gurmukhiSize))
                     .foregroundStyle(theme.secondaryTextColor)
@@ -230,12 +230,14 @@ struct RaagListView: View {
                     NavigationLink(value: Route.raag(raag.id)) {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(raag.e ?? "")
+                                Text(raag.name)
                                     .font(.headline)
                                     .foregroundStyle(theme.primaryTextColor)
-                                Text(ReaderLogic.displayGurmukhi(raag.g ?? ""))
-                                    .font(GurmukhiFont.font(size: gurmukhiSize))
-                                    .foregroundStyle(theme.secondaryTextColor)
+                                if !AppLanguage.isPunjabi {
+                                    Text(ReaderLogic.displayGurmukhi(raag.g ?? ""))
+                                        .font(GurmukhiFont.font(size: gurmukhiSize))
+                                        .foregroundStyle(theme.secondaryTextColor)
+                                }
                             }
                             Spacer()
                             Text(angsLabel(raag.angRange))
@@ -249,7 +251,7 @@ struct RaagListView: View {
         }
         .scrollContentBackground(.hidden)
         .background(theme.backgroundColor)
-        .navigationTitle("Sri Guru Granth Sahib Ji")
+        .navigationTitle(String(localized: "Sri Guru Granth Sahib Ji"))
         .navigationBarTitleDisplayMode(.inline)
         .goToPageAlert(isPresented: $showGoTo, source: "G", navigate: navigate)
     }
@@ -266,12 +268,14 @@ struct RaagView: View {
         ScrollView {
             VStack(spacing: 16) {
                 VStack(spacing: 4) {
-                    Text(raag.e ?? "")
+                    Text(raag.name)
                         .font(.title2.weight(.semibold))
                         .foregroundStyle(theme.primaryTextColor)
-                    Text(ReaderLogic.displayGurmukhi(raag.g ?? ""))
-                        .font(GurmukhiFont.font(size: gurmukhiSize))
-                        .foregroundStyle(theme.secondaryTextColor)
+                    if !AppLanguage.isPunjabi {
+                        Text(ReaderLogic.displayGurmukhi(raag.g ?? ""))
+                            .font(GurmukhiFont.font(size: gurmukhiSize))
+                            .foregroundStyle(theme.secondaryTextColor)
+                    }
                     Text(angsLabel(raag.angRange))
                         .font(.subheadline)
                         .foregroundStyle(theme.secondaryTextColor)
@@ -285,7 +289,7 @@ struct RaagView: View {
             .frame(maxWidth: .infinity)
         }
         .background(theme.backgroundColor)
-        .navigationTitle(raag.e ?? "Raag")
+        .navigationTitle(raag.name.isEmpty ? String(localized: "Raag") : raag.name)
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -300,7 +304,7 @@ struct DasamCompositionView: View {
         ScrollView {
             VStack(spacing: 16) {
                 VStack(spacing: 4) {
-                    Text(composition.name)
+                    Text(composition.displayName)
                         .font(.title2.weight(.semibold))
                         .foregroundStyle(theme.primaryTextColor)
                     Text(pagesLabel(range))
@@ -316,7 +320,7 @@ struct DasamCompositionView: View {
             .frame(maxWidth: .infinity)
         }
         .background(theme.backgroundColor)
-        .navigationTitle(composition.name)
+        .navigationTitle(composition.displayName)
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -343,7 +347,7 @@ struct PageGrid: View {
                         .foregroundStyle(theme.primaryTextColor)
                         .cornerRadius(8)
                 }
-                .accessibilityLabel(source == "G" ? "Ang \(String(n))" : "Page \(String(n))")
+                .accessibilityLabel(source == "G" ? String(localized: "Ang \(String(n))") : String(localized: "Page \(String(n))"))
             }
         }
     }
@@ -383,7 +387,7 @@ struct DasamView: View {
                     let range = ReaderLogic.pages(of: composition, in: library.dasamCompositions)
                     NavigationLink(value: Route.dasamComposition(composition.page)) {
                         HStack {
-                            Text(composition.name)
+                            Text(composition.displayName)
                                 .font(.headline)
                                 .foregroundStyle(theme.primaryTextColor)
                             Spacer()
@@ -404,7 +408,7 @@ struct DasamView: View {
                         }
                     }
                 } header: {
-                    Text(verbatim: "\(further.name), page \(further.page)")
+                    Text(verbatim: String(localized: "\(further.displayName), page \(String(further.page))"))
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(theme.accentColor)
                         .textCase(nil)
@@ -414,18 +418,18 @@ struct DasamView: View {
         }
         .scrollContentBackground(.hidden)
         .background(theme.backgroundColor)
-        .navigationTitle("Dasam Granth")
+        .navigationTitle(String(localized: "Dasam Granth"))
         .navigationBarTitleDisplayMode(.inline)
         .goToPageAlert(isPresented: $showGoTo, source: "D", navigate: navigate)
     }
 }
 
 func pagesLabel(_ range: ClosedRange<Int>) -> String {
-    range.lowerBound == range.upperBound ? "Page \(range.lowerBound)" : "Pages \(range.lowerBound) to \(range.upperBound)"
+    range.lowerBound == range.upperBound ? "Page \(range.lowerBound)" : String(localized: "Pages \(range.lowerBound) to \(range.upperBound)")
 }
 
 func angsLabel(_ range: ClosedRange<Int>) -> String {
-    range.lowerBound == range.upperBound ? "Ang \(range.lowerBound)" : "Angs \(range.lowerBound) to \(range.upperBound)"
+    range.lowerBound == range.upperBound ? "Ang \(range.lowerBound)" : String(localized: "Angs \(range.lowerBound) to \(range.upperBound)")
 }
 
 /// Asks for an ang or page number and opens it.
@@ -440,7 +444,7 @@ private struct GoToPageAlert: ViewModifier {
 
     func body(content: Content) -> some View {
         content.alert(source == "G" ? "Go to an ang" : "Go to a page", isPresented: $isPresented) {
-            TextField("1 to \(String(last))", text: $text)
+            TextField(String(localized: "1 to \(String(last))"), text: $text)
                 .keyboardType(.numberPad)
             Button("Open") {
                 if let n = Int(text.trimmingCharacters(in: .whitespaces)), (1...last).contains(n) {
@@ -476,8 +480,8 @@ struct BookPlaySection: View {
     /// The Sehaj Paath's place, kept apart from the book's (Nikhil, Nov 29).
     private var place: Place? { playback.places.place(forSet: PlaybackLogic.sehajKey(source: source))?.place }
     private func page(ofLine id: Int?) -> Int? { id.flatMap { dataService.index?.locate($0)?.page } }
-    private func pageName(_ n: Int) -> String { source == "G" ? "Ang \(n)" : "page \(n)" }
-    private var bookName: String { source == "G" ? "Sri Guru Granth Sahib Ji" : "Dasam Granth" }
+    private func pageName(_ n: Int) -> String { source == "G" ? "Ang \(n)" : String(localized: "page \(n)") }
+    private var bookName: String { source == "G" ? String(localized: "Sri Guru Granth Sahib Ji") : String(localized: "Dasam Granth") }
 
     @State private var confirmRestart = false
     @State private var restartFrom = 1
@@ -489,11 +493,11 @@ struct BookPlaySection: View {
                     // The page playing; before a recording's first line, the saved place's (review, finding 1).
                     let n = page(ofLine: playback.playingLineId) ?? place.flatMap { dataService.page(of: $0, source: source) } ?? 1
                     Button { navigate(.page(source, n)) } label: {
-                        Label("Playing: \(pageName(n))", systemImage: "speaker.wave.2.fill")
+                        Label(String(localized: "Playing: \(pageName(n))"), systemImage: "speaker.wave.2.fill")
                     }
                 } else if let place, let n = dataService.page(of: place, source: source) {
                     Button { play(fromPlace: true, page: n) } label: {
-                        Label("Continue Sehaj Paath: \(pageName(n))", systemImage: "play.circle.fill")
+                        Label(String(localized: "Continue Sehaj Paath: \(pageName(n))"), systemImage: "play.circle.fill")
                     }
                     Button {
                         // Ask first: one tap would move a weeks-long Sehaj Paath back to the start (breaker
@@ -505,7 +509,7 @@ struct BookPlaySection: View {
                             play(fromPlace: false, page: 1)
                         }
                     } label: {
-                        Label("Play from \(pageName(1))", systemImage: "arrow.counterclockwise")
+                        Label(String(localized: "Play from \(pageName(1))"), systemImage: "arrow.counterclockwise")
                     }
                 } else {
                     Button { play(fromPlace: false, page: 1) } label: {
@@ -516,11 +520,11 @@ struct BookPlaySection: View {
             .font(.headline)
             .foregroundStyle(theme.accentColor)
             .listRowBackground(theme.cardBackgroundColor)
-            .confirmationDialog("Start again from \(pageName(1))?", isPresented: $confirmRestart, titleVisibility: .visible) {
-                Button("Start from \(pageName(1))") { play(fromPlace: false, page: 1) }
+            .confirmationDialog(String(localized: "Start again from \(pageName(1))?"), isPresented: $confirmRestart, titleVisibility: .visible) {
+                Button(String(localized: "Start from \(pageName(1))")) { play(fromPlace: false, page: 1) }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("Your Sehaj Paath is at \(pageName(restartFrom)). This moves it to \(pageName(1)).")
+                Text(String(localized: "Your Sehaj Paath is at \(pageName(restartFrom)). This moves it to \(pageName(1))."))
             }
         }
     }

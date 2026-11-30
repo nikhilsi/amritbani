@@ -17,7 +17,7 @@ struct FontSizeView: View {
                 Slider(value: $settings.fontSize, in: 16...34, step: 1)
                     .tint(theme.accentColor)
                     .accessibilityLabel("Font size")
-                    .accessibilityValue("\(Int(settings.fontSize)) points")
+                    .accessibilityValue(String(localized: "\(Int(settings.fontSize)) points"))
                 Text("ੳ")
                     .font(GurmukhiFont.font(size: 30))
                     .foregroundStyle(theme.secondaryTextColor)
@@ -26,7 +26,7 @@ struct FontSizeView: View {
             Text("ਆਦਿ ਸਚੁ ਜੁਗਾਦਿ ਸਚੁ ॥")
                 .font(GurmukhiFont.font(size: settings.scaledFontSize))
                 .foregroundStyle(theme.primaryTextColor)
-            Text("Preview at \(Int(settings.fontSize)) points")
+            Text(String(localized: "Preview at \(Int(settings.fontSize)) points"))
                 .font(.caption)
                 .foregroundStyle(theme.secondaryTextColor)
         }

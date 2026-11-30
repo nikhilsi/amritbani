@@ -182,7 +182,7 @@ final class PlaybackService {
     private func makeItems(at seconds: Double) -> Bool {
         fillEntries(index)
         guard let item = playerItem(for: items[index]) else {
-            problem = "This recording is missing from the app."
+            problem = String(localized: "This recording is missing from the app.")
             return false
         }
         problem = nil
@@ -493,7 +493,7 @@ final class PlaybackService {
         currentItem = nil
         queuedItem = nil
         isPlaying = false
-        problem = "The recording couldn't play. Check your internet connection. Then tap Play to try again."
+        problem = String(localized: "The recording couldn't play. Check your internet connection. Then tap Play to try again.")
         saveNow()
         updateNowPlaying()
     }
@@ -630,7 +630,7 @@ final class PlaybackService {
         }
         var info: [String: Any] = [
             MPMediaItemPropertyTitle: (isBook ? bookTitle : nil) ?? now.title,
-            MPMediaItemPropertyArtist: now.track.voice,
+            MPMediaItemPropertyArtist: localizedName(now.track.voice),
             MPMediaItemPropertyAlbumTitle: setName ?? "AmritBani",
             MPMediaItemPropertyPlaybackDuration: duration,
             MPNowPlayingInfoPropertyElapsedPlaybackTime: time,

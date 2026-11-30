@@ -47,7 +47,7 @@ struct BaniReaderView: View {
     private var optionsKey: String {
         "\(baniId)|\(items.count)|\(recording?.voiceId ?? 0)|\(voices.map(\.voiceId))|\(lengthVaries)"
     }
-    private var name: String { summary?.englishName ?? "Bani" }
+    private var name: String { summary?.name ?? String(localized: "Bani") }
     private var size: CGFloat { CGFloat(settings.scaledFontSize) }
 
     /// The recording for this bani at the chosen length and voice, with the fallback rule (spec 3.6).
@@ -65,7 +65,7 @@ struct BaniReaderView: View {
     /// "Bhai Jarnail Singh at Taksal length" when the chosen voice doesn't recite this length (spec 3.6).
     private var fallbackNote: String? {
         guard let choice, choice.fellBack else { return nil }
-        return "\(choice.track.voice) at \(settings.traditionLength.label) length"
+        return String(localized: "\(localizedName(choice.track.voice)) at \(settings.traditionLength.label) length")
     }
     /// This bani has recordings, just not at the chosen length.
     private var hasRecordingsElsewhere: Bool { recording == nil && (dataService.audio?.tracks.contains { $0.bani == baniId } ?? false) }
@@ -253,7 +253,7 @@ struct BaniReaderView: View {
             // Play the set from this bani: its other banis follow (spec 3.3).
             let items = dataService.playlist(forSet: set, length: settings.traditionLength, voices: settings.voice(forBani:))
             if let at = items.firstIndex(where: { $0.baniId == baniId }) {
-                playback.load(items: items, at: at, setKey: set.key, setName: set.name, baseURL: audio.baseUrl,
+                playback.load(items: items, at: at, setKey: set.key, setName: set.displayName, baseURL: audio.baseUrl,
                               startAt: startAt, autoplay: true)
                 return
             }

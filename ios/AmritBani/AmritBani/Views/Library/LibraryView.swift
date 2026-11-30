@@ -52,7 +52,7 @@ struct LibraryView: View {
                                     Text("Continue")
                                         .font(.caption.weight(.semibold))
                                         .foregroundStyle(theme.accentColor)
-                                    Text(verbatim: book.source == "G" ? "Sri Guru Granth Sahib Ji, Ang \(book.page)" : "Dasam Granth, page \(book.page)")
+                                    Text(verbatim: book.source == "G" ? String(localized: "Sri Guru Granth Sahib Ji, Ang \(book.page)") : String(localized: "Dasam Granth, page \(book.page)"))
                                         .font(.headline)
                                         .foregroundStyle(theme.primaryTextColor)
                                     Text(book.line.r.isEmpty ? ReaderLogic.displayGurmukhi(book.line.g) : book.line.r)
@@ -73,7 +73,7 @@ struct LibraryView: View {
                                     Text(continueSetName.map { "Continue \($0)" } ?? "Continue")
                                         .font(.caption.weight(.semibold))
                                         .foregroundStyle(theme.accentColor)
-                                    Text(summary.englishName)
+                                    Text(summary.name)
                                         .font(.headline)
                                         .foregroundStyle(theme.primaryTextColor)
                                     if let lineId = playback.places.place(forBani: id)?.lineId, let line = dataService.line(id: lineId) {
@@ -122,7 +122,7 @@ struct LibraryView: View {
                 Section {
                     ForEach(library.sets) { set in
                         NavigationLink(value: Route.set(set.key)) {
-                            labelRow(title: set.name, detail: setDetail(set))
+                            labelRow(title: set.displayName, detail: setDetail(set))
                         }
                     }
                 }
@@ -130,13 +130,13 @@ struct LibraryView: View {
 
                 Section {
                     NavigationLink(value: Route.allBanis) {
-                        labelRow(title: "All banis", detail: "\(library.banis.count)")
+                        labelRow(title: String(localized: "All banis"), detail: String(library.banis.count))
                     }
                     NavigationLink(value: Route.raags) {
-                        labelRow(title: "Sri Guru Granth Sahib Ji", detail: "1430 angs")
+                        labelRow(title: String(localized: "Sri Guru Granth Sahib Ji"), detail: String(localized: "1430 angs"))
                     }
                     NavigationLink(value: Route.dasam) {
-                        labelRow(title: "Dasam Granth", detail: "1428 pages")
+                        labelRow(title: String(localized: "Dasam Granth"), detail: String(localized: "1428 pages"))
                     }
                 }
                 .listRowBackground(theme.cardBackgroundColor)
@@ -233,17 +233,17 @@ struct LibraryView: View {
 
     private var searchExample: String {
         switch searchMode {
-        case .firstLetters: "ssnh finds sochai soch na hoviee"
-        case .roman: "Words as they sound, like waheguru or sat naam"
-        case .english: "Words from the translation, like true name"
+        case .firstLetters: String(localized: "ssnh finds sochai soch na hoviee")
+        case .roman: String(localized: "Words as they sound, like waheguru or sat naam")
+        case .english: String(localized: "Words from the translation, like true name")
         }
     }
 
     private var searchPrompt: String {
         switch searchMode {
-        case .firstLetters: "First letters, like ਸਸਨਹ or ssnh"
-        case .roman: "Words in Roman letters"
-        case .english: "English words"
+        case .firstLetters: String(localized: "First letters, like ਸਸਨਹ or ssnh")
+        case .roman: String(localized: "Words in Roman letters")
+        case .english: String(localized: "English words")
         }
     }
 
@@ -359,16 +359,16 @@ struct LibraryView: View {
 
     /// A set's detail: its one bani's name, or how many banis it holds.
     private func setDetail(_ set: BaniSet) -> String {
-        guard set.banis.count != 1 else { return dataService.baniSummary(id: set.banis[0])?.englishName ?? "" }
-        return "\(set.banis.count) banis"
+        guard set.banis.count != 1 else { return dataService.baniSummary(id: set.banis[0])?.name ?? "" }
+        return String(localized: "\(set.banis.count) banis")
     }
 
     /// A name with its detail at the right; at the largest text sizes the detail goes under the name, so
     /// neither squeezes the other (final pass, finding 1).
     @ViewBuilder
     private func labelRow(title: String, detail: String) -> some View {
-        let name = Text(title).font(.headline).foregroundStyle(theme.primaryTextColor)
-        let info = Text(detail).font(.caption).foregroundStyle(theme.secondaryTextColor)
+        let name = Text(LocalizedStringKey(title)).font(.headline).foregroundStyle(theme.primaryTextColor)
+        let info = Text(LocalizedStringKey(detail)).font(.caption).foregroundStyle(theme.secondaryTextColor)
         if typeSize.isAccessibilitySize {
             VStack(alignment: .leading, spacing: 2) {
                 name

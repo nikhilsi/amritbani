@@ -44,7 +44,7 @@ struct HukamnamaView: View {
 
                 if let place {
                     NavigationLink(value: Route.line(hukamnama.lineIds[0])) {
-                        Label(place.source == "G" ? "Open Ang \(String(place.page))" : "Open page \(String(place.page))", systemImage: "book")
+                        Label(place.source == "G" ? String(localized: "Open Ang \(String(place.page))") : String(localized: "Open page \(String(place.page))"), systemImage: "book")
                             .font(.subheadline.weight(.medium))
                             .foregroundStyle(theme.accentColor)
                     }

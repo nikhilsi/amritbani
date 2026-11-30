@@ -124,7 +124,7 @@ struct PlayerBar: View {
             if isLoaded, let set = playback.setName {
                 // A set counts its banis; a whole book just names itself (its recordings aren't units a
                 // listener knows).
-                Text(playback.isBook ? set : "\(set) · \(playback.index + 1) of \(playback.items.count)")
+                Text(playback.isBook ? set : String(localized: "\(set) · \(playback.index + 1) of \(playback.items.count)"))
                     .font(.caption)
                     .foregroundStyle(theme.secondaryTextColor)
                     .lineLimit(1)
@@ -208,7 +208,7 @@ struct VoiceButton: View, Equatable {
                 VoiceChoices(voice: voice, voices: voices, onChoose: onChoose)
             } label: {
                 HStack(spacing: 6) {
-                    Text("Voice: \(voice)")
+                    Text("Voice: \(localizedName(voice))")
                         .lineLimit(1)
                     Image(systemName: "chevron.down")
                         .font(.caption2.weight(.semibold))
@@ -224,7 +224,7 @@ struct VoiceButton: View, Equatable {
             .accessibilityLabel("Voice")
             .accessibilityValue(voice)
         } else {
-            Text(voice)
+            Text(localizedName(voice))
                 .font(.caption)
                 .foregroundStyle(theme.secondaryTextColor)
                 .lineLimit(1)
@@ -242,9 +242,9 @@ struct VoiceChoices: View {
         ForEach(voices) { v in
             Button { onChoose(v.id) } label: {
                 if v.name == voice {
-                    Label(v.name, systemImage: "checkmark")
+                    Label(localizedName(v.name), systemImage: "checkmark")
                 } else {
-                    Text(v.name)
+                    Text(localizedName(v.name))
                 }
             }
         }

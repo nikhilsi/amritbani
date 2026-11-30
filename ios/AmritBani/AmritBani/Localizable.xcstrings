@@ -1,7 +1,471 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "" : {
 
+    },
+    "%@  %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@  %2$@"
+          }
+        }
+      }
+    },
+    "%@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ length · Change" : {
+
+    },
+    "%@ of %@ on this %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@ on this %3$@"
+          }
+        }
+      }
+    },
+    "%@ theme%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ theme%2$@"
+          }
+        }
+      }
+    },
+    "%lld %@ in the text. Rarest first. Each line below the character is where it first appears." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld %2$@ in the text. Rarest first. Each line below the character is where it first appears."
+          }
+        }
+      }
+    },
+    "%lld points" : {
+
+    },
+    "%lld uses" : {
+
+    },
+    "1 to %@" : {
+
+    },
+    "1 use" : {
+
+    },
+    "About" : {
+
+    },
+    "Add to Favorites" : {
+
+    },
+    "All settings" : {
+
+    },
+    "AmritBani" : {
+
+    },
+    "Ang %@" : {
+
+    },
+    "Back 15 seconds" : {
+
+    },
+    "Banis" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Change length" : {
+
+    },
+    "Character check" : {
+
+    },
+    "Continue" : {
+
+    },
+    "Continue %@" : {
+
+    },
+    "Continue from: %@" : {
+
+    },
+    "Continue Sehaj Paath: %@" : {
+
+    },
+    "Continue: %@" : {
+
+    },
+    "Daily banis" : {
+
+    },
+    "Dasam Granth" : {
+
+    },
+    "Done" : {
+
+    },
+    "Download" : {
+
+    },
+    "Downloading: %@ of %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Downloading: %1$@ of %2$@"
+          }
+        }
+      }
+    },
+    "Downloads" : {
+
+    },
+    "Downloads wait for Wi-Fi. They keep going when the %@ is locked. Free space on this %@: %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Downloads wait for Wi-Fi. They keep going when the %1$@ is locked. Free space on this %2$@: %3$@."
+          }
+        }
+      }
+    },
+    "English" : {
+
+    },
+    "Favorites" : {
+
+    },
+    "First letters" : {
+
+    },
+    "Follow" : {
+
+    },
+    "Follow along" : {
+
+    },
+    "Font size" : {
+
+    },
+    "Forward 15 seconds" : {
+
+    },
+    "Get started" : {
+
+    },
+    "Go to a page" : {
+
+    },
+    "Go to an ang" : {
+
+    },
+    "Help" : {
+
+    },
+    "Hindi" : {
+
+    },
+    "Hindi letters" : {
+
+    },
+    "Home" : {
+
+    },
+    "How AmritBani works" : {
+
+    },
+    "Hukamnama" : {
+
+    },
+    "Hukamnama · %@" : {
+
+    },
+    "Hukamnama from Sri Harmandir Sahib" : {
+
+    },
+    "It will play from the internet again. You can download it here again." : {
+
+    },
+    "Larger" : {
+
+    },
+    "Length" : {
+
+    },
+    "Loading…" : {
+
+    },
+    "Next" : {
+
+    },
+    "Next line" : {
+
+    },
+    "No favorites yet" : {
+
+    },
+    "No lines found" : {
+
+    },
+    "No recording at this length" : {
+
+    },
+    "None" : {
+
+    },
+    "Not enough space" : {
+
+    },
+    "Off" : {
+
+    },
+    "OK" : {
+
+    },
+    "On" : {
+
+    },
+    "On this %@" : {
+
+    },
+    "Open" : {
+
+    },
+    "Open Ang %@" : {
+
+    },
+    "Open page %@" : {
+
+    },
+    "Options" : {
+
+    },
+    "Page %@" : {
+
+    },
+    "Pause" : {
+
+    },
+    "Pause marks" : {
+
+    },
+    "Play" : {
+
+    },
+    "Play all" : {
+
+    },
+    "Play from %@" : {
+
+    },
+    "Play from this line" : {
+
+    },
+    "Playing: %@" : {
+
+    },
+    "Position" : {
+
+    },
+    "Preview at %lld points" : {
+
+    },
+    "Previous line" : {
+
+    },
+    "Punjabi" : {
+
+    },
+    "Rehras Sahib, Chaupai Sahib, Kirtan Sohila and Aarti are read at different lengths in different traditions. This sets both the text and the recording." : {
+
+    },
+    "Remove" : {
+
+    },
+    "Remove %@ (%@) from this %@?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Remove %1$@ (%2$@) from this %3$@?"
+          }
+        }
+      }
+    },
+    "Remove from Favorites" : {
+
+    },
+    "Roman" : {
+
+    },
+    "Roman letters" : {
+
+    },
+    "Search by" : {
+
+    },
+    "Search isn't available in this build." : {
+
+    },
+    "Settings" : {
+
+    },
+    "Share" : {
+
+    },
+    "Skip" : {
+
+    },
+    "Smaller" : {
+
+    },
+    "Speed" : {
+
+    },
+    "Sri Guru Granth Sahib Ji" : {
+
+    },
+    "Sri Guru Granth Sahib Ji has 1430 angs." : {
+
+    },
+    "Start again from %@?" : {
+
+    },
+    "Start from %@" : {
+
+    },
+    "Start over" : {
+
+    },
+    "Stop" : {
+
+    },
+    "Text size" : {
+
+    },
+    "The Dasam Granth has 1428 pages." : {
+
+    },
+    "Theme" : {
+
+    },
+    "This bani couldn't be read." : {
+
+    },
+    "This is the %@ length. Your tradition may recite more of %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "This is the %1$@ length. Your tradition may recite more of %2$@."
+          }
+        }
+      }
+    },
+    "This is the newest one AmritBani has. A new one comes when the %@ is online." : {
+
+    },
+    "Today's hasn't been posted in Amritsar yet. This is the one before." : {
+
+    },
+    "Touch and hold any line. Then tap Add to Favorites." : {
+
+    },
+    "Tradition length" : {
+
+    },
+    "Traditions recite Rehras Sahib, Chaupai Sahib, Kirtan Sohila and Aarti at different lengths. Your choice changes both the text and the recording." : {
+
+    },
+    "Translation" : {
+
+    },
+    "Translator" : {
+
+    },
+    "Unable to load" : {
+
+    },
+    "Under each line" : {
+
+    },
+    "Version %@ (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Version %1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "Voice" : {
+
+    },
+    "Voice: %@" : {
+
+    },
+    "Waiting for the internet." : {
+
+    },
+    "Waiting for Wi-Fi: %@ of %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Waiting for Wi-Fi: %1$@ of %2$@"
+          }
+        }
+      }
+    },
+    "Whole books" : {
+
+    },
+    "Word meanings (Punjabi)" : {
+
+    },
+    "Your Sehaj Paath is at %@. This moves it to %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your Sehaj Paath is at %1$@. This moves it to %2$@."
+          }
+        }
+      }
+    },
+    "ੴ" : {
+
+    },
+    "ੳ" : {
+
+    },
+    "ਅੰਮ੍ਰਿਤ ਬਾਣੀ" : {
+
+    },
+    "ਆਦਿ ਸਚੁ ਜੁਗਾਦਿ ਸਚੁ ॥" : {
+
+    }
   },
   "version" : "1.0"
 }

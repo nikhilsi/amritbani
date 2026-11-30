@@ -26,17 +26,17 @@ struct OnboardingView: View {
         OnboardingPage(
             icon: "drop.fill",
             title: "AmritBani",
-            description: "Read Gurbani while the paath plays. The line being recited is highlighted. Sri Guru Granth Sahib Ji and the Dasam Granth are both on your phone. Reading works without internet. It's free. There are no ads and no sign\u{2011}in."
+            description: String(localized: "Read Gurbani while the paath plays. The line being recited is highlighted. Sri Guru Granth Sahib Ji and the Dasam Granth are both on your phone. Reading works without internet. It's free. There are no ads and no sign\u{2011}in.")
         ),
         OnboardingPage(
             icon: "play.circle.fill",
-            title: "Nitnem",
-            description: "Tap Morning and then Play all. It plays from Japji Sahib through Anand Sahib. You can lock your phone while it plays. Next time it starts where you stopped."
+            title: String(localized: "Nitnem"),
+            description: String(localized: "Tap Morning and then Play all. It plays from Japji Sahib through Anand Sahib. You can lock your phone while it plays. Next time it starts where you stopped.")
         ),
         OnboardingPage(
             icon: "gearshape.fill",
             title: "Settings",
-            description: "The gear at the top right of a bani holds your choices. Pick a reciter and a translation in English, Hindi or Punjabi. Set your tradition's length for Rehras Sahib and other banis. Text size and themes are in Settings on the home screen."
+            description: String(localized: "The gear at the top right of a bani holds your choices. Pick a reciter and a translation in English, Hindi or Punjabi. Set your tradition's length for Rehras Sahib and other banis. Text size and themes are in Settings on the home screen.")
         )
     ]
 

@@ -31,7 +31,7 @@ class DataService {
     @MainActor
     private func load() async {
         guard let dir = dataURL, FileManager.default.fileExists(atPath: dir.appendingPathComponent("library.json").path) else {
-            loadError = "The Gurbani data is missing from this build."
+            loadError = String(localized: "The Gurbani data is missing from this build.")
             return
         }
         do {
@@ -52,7 +52,7 @@ class DataService {
             version = ver
             library = lib
         } catch {
-            loadError = "The Gurbani data couldn't be read: \(error.localizedDescription)"
+            loadError = String(localized: "The Gurbani data couldn't be read: \(error.localizedDescription)")
         }
     }
 
@@ -147,7 +147,7 @@ class DataService {
                                             voices: Dictionary(uniqueKeysWithValues: set.banis.compactMap { b in voices(b).map { (b, $0) } }),
                                             in: audio.tracks)
         return tracks.map { t in
-            PlaybackService.Item(track: t, baniId: t.bani, title: baniSummary(id: t.bani)?.englishName ?? "Bani", entries: timing(track: t.track))
+            PlaybackService.Item(track: t, baniId: t.bani, title: baniSummary(id: t.bani)?.name ?? String(localized: "Bani"), entries: timing(track: t.track))
         }
     }
 
@@ -193,7 +193,7 @@ class DataService {
 
     /// A whole book's playlist: one item per recording, each getting its timings as it comes up.
     func bookPlaylist(_ book: BookAudio) -> [PlaybackService.Item] {
-        let name = book.source == "G" ? "Sri Guru Granth Sahib Ji" : "Dasam Granth"
+        let name = book.source == "G" ? String(localized: "Sri Guru Granth Sahib Ji") : String(localized: "Dasam Granth")
         return book.recordings.map { PlaybackService.Item(track: AudioTrack(book: book, recording: $0), baniId: 0, title: name, entries: []) }
     }
 
@@ -209,7 +209,7 @@ class DataService {
     /// "Ang 123" or "Dasam Granth, page 45" for a book line, for the lock screen.
     func pageTitle(line id: Int) -> String? {
         guard let place = index?.locate(id) else { return nil }
-        return place.source == "G" ? "Ang \(place.page)" : "Dasam Granth, page \(place.page)"
+        return place.source == "G" ? "Ang \(place.page)" : String(localized: "Dasam Granth, page \(place.page)")
     }
 
     func baniSummary(id: Int) -> BaniSummary? {

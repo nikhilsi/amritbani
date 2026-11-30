@@ -38,7 +38,7 @@ struct DownloadsView: View {
         return order.compactMap { id in
             guard let tracks = byVoice[id], let first = tracks.first else { return nil }
             let banis = Set(tracks.map(\.bani)).count
-            return Group(id: "voice.\(id)", title: first.voice, detail: banis == 1 ? "1 bani" : "\(banis) banis", tracks: tracks)
+            return Group(id: "voice.\(id)", title: localizedName(first.voice), detail: String(localized: "\(banis) banis"), tracks: tracks)
         }
     }
 
@@ -46,8 +46,8 @@ struct DownloadsView: View {
     private var bookGroups: [Group] {
         (dataService.audio?.books ?? []).compactMap { summary in
             guard let book = dataService.bookAudio(key: summary.key) else { return nil }
-            return Group(id: summary.key, title: summary.source == "G" ? "Sri Guru Granth Sahib Ji" : "Dasam Granth",
-                         detail: summary.voice, tracks: book.recordings.map { AudioTrack(book: book, recording: $0) })
+            return Group(id: summary.key, title: summary.source == "G" ? String(localized: "Sri Guru Granth Sahib Ji") : String(localized: "Dasam Granth"),
+                         detail: localizedName(summary.voice), tracks: book.recordings.map { AudioTrack(book: book, recording: $0) })
         }
     }
 
@@ -67,7 +67,7 @@ struct DownloadsView: View {
             }
             Section {
             } footer: {
-                Text("Downloads wait for Wi-Fi. They keep going when the \(device) is locked. Free space on this \(device): \(size(free)).")
+                Text(String(localized: "Downloads wait for Wi-Fi. They keep going when the \(device) is locked. Free space on this \(device): \(size(free))."))
             }
         }
         .scrollContentBackground(.hidden)
@@ -140,11 +140,11 @@ struct DownloadsView: View {
                     .font(.caption)
                     .foregroundStyle(theme.secondaryTextColor)
                 if waiting && !onWiFi {
-                    Text("Waiting for Wi-Fi: \(size(Int64(stored))) of \(size(Int64(g.total)))")
+                    Text(String(localized: "Waiting for Wi-Fi: \(size(Int64(stored))) of \(size(Int64(g.total)))"))
                         .font(.caption)
                         .foregroundStyle(theme.secondaryTextColor)
                 } else if waiting {
-                    Text("Downloading: \(size(Int64(stored))) of \(size(Int64(g.total)))")
+                    Text(String(localized: "Downloading: \(size(Int64(stored))) of \(size(Int64(g.total)))"))
                         .font(.caption)
                         .foregroundStyle(theme.accentColor)
                 } else if stored == g.total {
@@ -152,7 +152,7 @@ struct DownloadsView: View {
                         .font(.caption)
                         .foregroundStyle(theme.accentColor)
                 } else if stored > 0 {
-                    Text("\(size(Int64(stored))) of \(size(Int64(g.total))) on this \(device)")
+                    Text(String(localized: "\(size(Int64(stored))) of \(size(Int64(g.total))) on this \(device)"))
                         .font(.caption)
                         .foregroundStyle(theme.secondaryTextColor)
                 }
@@ -185,7 +185,7 @@ struct DownloadsView: View {
         let needed = Int64(g.total - stored)
         let room = DownloadStore.freeBytes - Int64(downloads.queuedBytes) - 300_000_000
         guard room >= needed else {
-            shortOfSpace = "\(g.title) (\(g.detail)) needs \(size(needed)). There's room for \(size(max(0, room))). That counts what's already downloading. It also leaves 300 MB free for the \(device)."
+            shortOfSpace = String(localized: "\(g.title) (\(g.detail)) needs \(size(needed)). There's room for \(size(max(0, room))). That counts what's already downloading. It also leaves 300 MB free for the \(device).")
             return
         }
         downloads.downloadAll(g.tracks, baseURL: audio.baseUrl)
