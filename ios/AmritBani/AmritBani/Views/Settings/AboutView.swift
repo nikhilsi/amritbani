@@ -33,20 +33,20 @@ struct AboutView: View {
                 .padding(.vertical, 12)
 
                 divider
-                section("About", "AmritBani is a free app for reading Gurbani while the paath plays. It has Sri Guru Granth Sahib Ji, the Dasam Granth and the daily banis. The line being recited is highlighted. There are no ads and no sign-in. The app doesn't track you.")
+                section("About", "AmritBani is a free app for reading Gurbani while the paath plays. It has Sri Guru Granth Sahib Ji, the Dasam Granth and the daily banis. The line being recited is highlighted. There are no ads and no sign\u{2011}in. The app doesn't track you.")
 
                 divider
-                section("Gurbani text", "The Gurmukhi, the Roman and Hindi letters, the translations and the pause marks come from BaniDB. BaniDB is the Khalis Foundation's Gurbani database. AmritBani keeps the text exactly as BaniDB has it. Where BaniDB writes a vowel mark in an older typing order, the app draws the mark where the font needs it, without changing the text.\(version.map { " This copy was fetched on \($0.dataVersion)." } ?? "")")
+                section("Gurbani text", "The Gurbani text comes from BaniDB. So do the Roman and Hindi letters, the translations and the pause marks. BaniDB is the Khalis Foundation's Gurbani database. AmritBani keeps the text exactly as BaniDB has it. Some lines in BaniDB type a vowel mark in an older order. The app draws those marks where the font needs them. The text itself doesn't change.\(version.map { " This copy was fetched on \($0.dataVersion)." } ?? "")")
                 linkRow("BaniDB", url: "https://www.banidb.com")
 
                 divider
-                section("Recitations", "The daily banis are recited by Bhai Rajinderpal Singh, Bhai Jarnail Singh, Bibi Indermohan Kaur and Giani Gurdev Singh, from the Khalis Foundation. Master Darshan Singh Ji recites both books, from archive.org. Prof Satnam Singh Sethi also recites Sri Guru Granth Sahib Ji, and Bhai Manjit Singh Bedi recites Dukh Bhanjani Sahib, both from SikhNet.")
+                section("Recitations", "Bhai Rajinderpal Singh, Bhai Jarnail Singh, Bibi Indermohan Kaur and Giani Gurdev Singh recite the daily banis. Their recordings come from the Khalis Foundation. Master Darshan Singh Ji recites both books. His recordings come from archive.org. Prof Satnam Singh Sethi also recites Sri Guru Granth Sahib Ji. Bhai Manjit Singh Bedi sings Dukh Bhanjani Sahib. Their recordings come from SikhNet.")
 
                 divider
                 section("Font", "Gurbani is set in Sant Lipi. Shabad OS made this font for Gurbani and shares it under the SIL Open Font License.")
 
                 divider
-                section("Privacy", "AmritBani doesn't collect personal data. Your settings and your place in each bani stay on your phone. The app goes online only for today's Hukamnama and to download recordings. Learn listens to you on the phone itself. Your voice is never saved or sent.")
+                section("Privacy", "AmritBani does not collect anything about you. Your settings and your place in each bani stay on your phone. The app uses the internet for two things only: recordings and today's Hukamnama.")
 
                 divider
                 linkRow("Write to us: support@amritbani.app", url: "mailto:support@amritbani.app")

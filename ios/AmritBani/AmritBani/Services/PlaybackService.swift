@@ -151,7 +151,7 @@ final class PlaybackService {
     private func makeItems(at seconds: Double) -> Bool {
         fillEntries(index)
         guard let item = playerItem(for: items[index]) else {
-            problem = "This recording's address is missing."
+            problem = "This recording is missing from the app."
             return false
         }
         problem = nil
@@ -461,7 +461,7 @@ final class PlaybackService {
         currentItem = nil
         queuedItem = nil
         isPlaying = false
-        problem = "The recording couldn't play. Check your internet connection and tap Play to try again."
+        problem = "The recording couldn't play. Check your internet connection. Then tap Play to try again."
         saveNow()
         updateNowPlaying()
     }

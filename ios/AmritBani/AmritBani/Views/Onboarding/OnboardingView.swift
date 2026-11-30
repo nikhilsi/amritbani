@@ -31,12 +31,12 @@ struct OnboardingView: View {
         OnboardingPage(
             icon: "play.circle.fill",
             title: "Nitnem",
-            description: "Tap Play on Morning and it runs from Japji Sahib to Anand Sahib. You can lock your phone. Next time it starts where you left off."
+            description: "Tap Morning and then Play all. It plays from Japji Sahib through Anand Sahib. You can lock your phone while it plays. Next time it starts where you stopped."
         ),
         OnboardingPage(
             icon: "gearshape.fill",
             title: "Settings",
-            description: "Choose the reciter, and a translation in English, Hindi or Punjabi. Set the length your tradition uses for Rehras Sahib, Chaupai Sahib and Kirtan Sohila. The paath can play slower or faster. Text size and color themes are there too."
+            description: "The gear at the top right of a bani holds your choices. Pick a reciter and a translation in English, Hindi or Punjabi. Set your tradition's length for Rehras Sahib and other banis. Text size and themes are in Settings on the home screen."
         )
     ]
 

@@ -1,5 +1,7 @@
 # App text waiting for Nikhil's OK
 
+**Superseded Nov 29, 2026.** Nikhil found the sentences below broke his writing rules (comma joins, payoff clauses). Every sentence and phrase in the app was rewritten under the rules and approved card by card: docs/app-text-review-2.json is the approved text, and it is built into the app. The TestFlight texts are in appstore/metadata. This file stays as the record of where each string lives; its wording is the old wording.
+
 Drafted Nov 28, 2026 (steps 5 and 6). The first two sections are already in the build and can change once he's read them. The Help entries aren't built yet. Rule: app text gets his OK (CenterEye writing-rules, rule 28).
 
 ## In the player

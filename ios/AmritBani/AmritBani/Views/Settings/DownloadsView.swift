@@ -65,7 +65,7 @@ struct DownloadsView: View {
             }
             Section {
             } footer: {
-                Text("Downloads here use Wi-Fi only, and carry on with the phone locked. Free on this iPhone: \(size(free)).")
+                Text("Downloads wait for Wi-Fi. They keep going when the phone is locked. Free space on this iPhone: \(size(free)).")
             }
         }
         .scrollContentBackground(.hidden)
@@ -77,14 +77,14 @@ struct DownloadsView: View {
         } message: {
             Text(shortOfSpace ?? "")
         }
-        .confirmationDialog(removing.map { "Remove \($0.title), \($0.detail), from this iPhone?" } ?? "",
+        .confirmationDialog(removing.map { "Remove \($0.title) (\($0.detail)) from this iPhone?" } ?? "",
                             isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }),
                             titleVisibility: .visible) {
             Button("Remove", role: .destructive) {
                 if let removing { downloads.removeAll(removing.tracks) }
             }
         } message: {
-            Text("It plays from the internet again, and can be downloaded again here.")
+            Text("It will play from the internet again. You can download it here again.")
         }
         .task {
             banis = baniGroups
@@ -183,7 +183,7 @@ struct DownloadsView: View {
         let needed = Int64(g.total - stored)
         let room = DownloadStore.freeBytes - Int64(downloads.queuedBytes) - 300_000_000
         guard room >= needed else {
-            shortOfSpace = "\(g.title), \(g.detail), needs \(size(needed)). After what's already downloading, and 300 MB kept free for the iPhone itself, there's room for \(size(max(0, room)))."
+            shortOfSpace = "\(g.title) (\(g.detail)) needs \(size(needed)). There's room for \(size(max(0, room))). That counts what's already downloading. It also leaves 300 MB free for the iPhone."
             return
         }
         downloads.downloadAll(g.tracks, baseURL: audio.baseUrl)

@@ -19,10 +19,10 @@ struct SettingsView: View {
                     Text("Under each line")
                         .font(.headline)
                         .foregroundStyle(theme.primaryTextColor)
-                    toggleRow("Roman letters", detail: "Read aloud without knowing Gurmukhi", isOn: $settings.showRoman)
-                    toggleRow("Hindi letters", detail: "The same, in Devanagari", isOn: $settings.showHindi)
-                    toggleRow("Word meanings", detail: "Prof. Sahib Singh's Punjabi meanings, word by word", isOn: $settings.showWordMeanings)
-                    toggleRow("Pause marks", detail: "Where to breathe when reading aloud", isOn: $settings.showVisraam)
+                    toggleRow("Roman letters", detail: "Gurbani in Roman letters", isOn: $settings.showRoman)
+                    toggleRow("Hindi letters", detail: "Gurbani in Hindi letters", isOn: $settings.showHindi)
+                    toggleRow("Word meanings", detail: "Punjabi meanings of each word", isOn: $settings.showWordMeanings)
+                    toggleRow("Pause marks", detail: "Marks that show where to pause", isOn: $settings.showVisraam)
                 }
                 divider
 
@@ -53,7 +53,7 @@ struct SettingsView: View {
                 }
                 divider
 
-                navRow("Downloads", detail: "Keep voices and whole books on this iPhone", route: .downloads)
+                navRow("Downloads", detail: "Keep reciters and whole books on this iPhone", route: .downloads)
                 navRow("About AmritBani", detail: "Credits, sources and privacy", route: .about)
                 navRow("Help", detail: "How each part of the app works", route: .help)
                 #if DEBUG

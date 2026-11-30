@@ -26,7 +26,7 @@ struct HukamnamaView: View {
                         .font(.title2.weight(.semibold))
                         .foregroundStyle(theme.primaryTextColor)
                     if !hukamnama.dateMatches(HukamnamaService.amritsarToday()) {
-                        Text(fetchFailed ? "The newest one AmritBani has. It's fetched again when the iPhone is online."
+                        Text(fetchFailed ? "This is the newest one AmritBani has. A new one comes when the iPhone is online."
                                          : "Today's hasn't been posted in Amritsar yet. This is the one before.")
                             .font(.footnote)
                             .foregroundStyle(theme.secondaryTextColor)

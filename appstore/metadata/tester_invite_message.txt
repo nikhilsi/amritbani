@@ -1,0 +1,6 @@
+AmritBani is ready to test. To get it:
+1. Install TestFlight from the App Store.
+2. Open the email from TestFlight and tap View in TestFlight.
+3. Tap Install.
+
+It needs iOS 17 or later.

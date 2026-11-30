@@ -1,13 +1,23 @@
-Thank you for trying AmritBani. Please use it the way you would every day, and tell us anything that feels wrong: a wrong word, a line lit out of step with the reciter, a missing bani, or anything confusing.
+Thank you for testing AmritBani. Please use it the way you would every day. Tell us about anything that feels wrong. That can be a wrong word, a line highlighted out of step or a missing bani.
 
-Some things to try:
-- Morning: on the home screen, tap Morning, then Play all. The line being recited lights up, and the next bani starts by itself.
-- Your tradition's length: on Rehras Sahib, tap the gear and choose your length.
-- Sehaj Paath: open Sri Guru Granth Sahib Ji, tap Play all, and come back another day. Continue picks up at your ang and line.
-- Search: tap the search bar on the home screen and type the first letter of each word, like ssnh.
-- Today's Hukamnama is on the home screen.
-- Touch and hold any line to save it to Favorites or share it.
+Things to try:
+- Tap Morning on the home screen and then Play all. The next bani starts by itself.
+- Open Rehras Sahib and tap the gear. Choose your tradition's length.
+- Open Sri Guru Granth Sahib Ji and tap Play all. Come back another day and tap Continue.
+- Tap the search bar and type the first letter of each word, like ssnh.
+- Touch and hold any line to save it or share it.
 
-The English names of the banis and compositions are new: if one reads wrong to you, please say so.
+Good to know:
+- Some lines are not highlighted. AmritBani skips a line when it isn't sure of the timing.
+- The app is in English for now. Punjabi and Hindi come later.
+- A whole book download is large, up to 3.2 GB. Use Wi-Fi for it.
 
-To send feedback, take a screenshot and share it with TestFlight, or write to support@amritbani.app.
+The English names of the banis are new. Tell us if one reads wrong.
+
+To send feedback:
+1. Take a screenshot.
+2. Tap the small preview that appears.
+3. Tap the Share button and choose Share Beta Feedback.
+4. Add a note and tap Submit.
+
+You can also write to support@amritbani.app.

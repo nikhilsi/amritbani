@@ -214,7 +214,7 @@ struct BaniReaderView: View {
             NavigationStack {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
-                        Text("Rehras Sahib, Chaupai Sahib, Kirtan Sohila and Aarti are read at different lengths in different traditions. This sets both the text and the recording.")
+                        Text("Traditions recite Rehras Sahib, Chaupai Sahib, Kirtan Sohila and Aarti at different lengths. Your choice changes both the text and the recording.")
                             .font(.subheadline)
                             .foregroundStyle(theme.secondaryTextColor)
                         TraditionLengthPicker(settings: settings, theme: theme)
