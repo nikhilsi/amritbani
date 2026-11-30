@@ -20,8 +20,8 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 | 8 (#643) | Book playback: Play all, Continue by ang, voices, the page turning with the recitation, whole-book downloads | Done Nov 29: reviewed twice ([answers](docs/reviews/2026-11-28-book-playback-review.md), [downloads](docs/reviews/2026-11-28-downloads-review.md)); passed rounds 3, 4 (the Sehaj Paath place), 7 (the Dasam Granth), 8 (a whole-book download) and 9 (Continue after closing the app) |
 | 9 (#644) | The rest of the library: search, favorites, share card, Hukamnama, Downloads, Dukh Bhanjani Sahib | Done Nov 29: reviewed ([answers](docs/reviews/2026-11-29-library-review.md)); passed round 4; getting around reworked after it ([answers](docs/reviews/2026-11-29-navigation-review.md)); rounds 5 to 9 passed, including the Hukamnama offline |
 | 10 (#645) | Learn | Spec section drafted Nov 29 for Nikhil ([docs/learn-spec.md](docs/learn-spec.md)); the iPhone trial comes before any screen |
-| 11 (#646) | Website at amritbani.app | Pages drafted Nov 29 in [site/](site/) for Nikhil's OK; hosting, analytics and publisher to decide ([site/README.md](site/README.md)) |
-| 12 (#647) | TestFlight | To do |
+| 11 (#646) | Website at amritbani.app | Live Nov 29 on GitHub Pages (omsparkllc/amritbani-site), text approved by Nikhil; HTTPS certificate pending from GitHub |
+| 12 (#647) | TestFlight | Doing: app text approved and built, version 1.0; App Store Connect app AmritBani (Apple ID 6840794868, bundle com.nikhilsi.AmritBani) with TestFlight test information; breaker pass running; then the upload |
 
 ## Decided (Nov 28)
 
