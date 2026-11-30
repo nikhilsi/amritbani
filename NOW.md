@@ -35,7 +35,7 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 - The spec's nine open questions are answered (spec section 8).
 - Nikhil asks the friend about his recordings once a beta is in his hands.
 - Website (Nov 29): GitHub Pages like gitavani.app, repo omsparkllc/amritbani-site, DNS in the OmSpark Cloudflare account, Google Analytics property amritbani.app, OmSpark LLC as publisher.
-- TestFlight (Nov 29): builds 1 and 2 are English only; build 3 adds Punjabi and Hindi (#657). Learn comes after TestFlight. Testers: Ravi, Preeti and Kaira first, then Jyotika and Kapil (emails from Ravi).
+- TestFlight (Nov 29): builds 1 and 2 are English only; build 3 adds Punjabi and Hindi (#657). Build 2 came out of beta review unreviewed and build 3 went in instead, so the family testers and the public link start with Punjabi and Hindi. Learn comes after TestFlight. Testers: Ravi, Preeti and Kaira first, then Jyotika and Kapil (emails from Ravi).
 - Downloads (Nov 29): whole downloads use Wi-Fi only, and each daily-bani voice downloads as a whole, not bani by bani, for now.
 
 ## Approvals (Nikhil, Nov 28)
