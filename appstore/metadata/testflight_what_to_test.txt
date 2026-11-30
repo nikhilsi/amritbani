@@ -10,6 +10,7 @@ Things to try:
 Good to know:
 - Some lines are not highlighted. AmritBani skips a line when it isn't sure of the timing.
 - AmritBani is in English, Punjabi and Hindi. It follows your phone's language. To change it for AmritBani only, open Settings in the app and tap Language.
+- If no Language choice shows there, add Punjabi or Hindi to your iPhone first. Open the iPhone's Settings and go to General, then Language & Region. Tap Add Language. When the iPhone asks which language to use, keep your current one.
 - The Punjabi and Hindi words are new. Tell us if a word reads wrong.
 - A whole book download is large, up to 3.2 GB. Use Wi-Fi for it.
 
