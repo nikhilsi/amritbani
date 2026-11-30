@@ -2,7 +2,7 @@
 
 **Last Updated:** November 29, 2026
 
-## Phase: steps 1 to 9 done and passed on Nikhil's iPhone (rounds 1 to 9); next Learn, the website and TestFlight
+## Phase: TestFlight build 3 (English, Punjabi and Hindi) is in Apple's beta review; Learn comes after
 
 Nikhil tests on his iPhone one card at a time ([results](docs/phone-tests/results.md)); fixes go in between rounds.
 
@@ -21,7 +21,14 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 | 9 (#644) | The rest of the library: search, favorites, share card, Hukamnama, Downloads, Dukh Bhanjani Sahib | Done Nov 29: reviewed ([answers](docs/reviews/2026-11-29-library-review.md)); passed round 4; getting around reworked after it ([answers](docs/reviews/2026-11-29-navigation-review.md)); rounds 5 to 9 passed, including the Hukamnama offline |
 | 10 (#645) | Learn | Spec section drafted Nov 29 for Nikhil ([docs/learn-spec.md](docs/learn-spec.md)); the iPhone trial comes before any screen |
 | 11 (#646) | Website at amritbani.app | Done Nov 29: live on GitHub Pages (omsparkllc/amritbani-site) with HTTPS enforced; text approved by Nikhil |
-| 12 (#647) | TestFlight | Doing: app text approved and built, version 1.0; App Store Connect app AmritBani (Apple ID 6840794868, bundle com.nikhilsi.AmritBani) with TestFlight test information; breaker pass running; then the upload |
+| 12 (#647) | TestFlight | Doing: build 1.0 (3), with Punjabi and Hindi (#657), is in Beta App Review for Family Testers, which also carries the public link (Nov 29). Builds 1 and 2 never reached testers. App Store Connect app AmritBani (Apple ID 6840794868, bundle com.nikhilsi.AmritBani) |
+
+## Next (Nov 30)
+
+1. Check the Language row on Nikhil's phone. iOS shows a per-app Language choice only when the phone has more than one preferred language. If his phone doesn't show it, the Settings row text and the tester note need a line about adding Punjabi under Language & Region first.
+2. Apple's beta review of build 3. When it's approved, confirm the invites went out. Then Nikhil shares the WhatsApp message and the link, and #647 closes.
+3. Tester feedback, above all on the Punjabi and Hindi words (#657). Wording fixes go in the String Catalog and ship in the next build.
+4. Then Learn (#645).
 
 ## Decided (Nov 28)
 
@@ -60,5 +67,5 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 - `python3 -m unittest discover -s scripts/tests`: the audio pipeline (18 tests), including reruns of the real mapping on the cached transcripts.
 
 - `python3 scripts/validate_app_data.py` after every data build.
-- `cd ios/AmritBaniTests && swift test`: the app's models decode every bundled file, every bani resolves at every length, and the reader rules and the launch clean-up's list (51 tests).
+- `cd ios/AmritBaniTests && swift test`: the app's models decode every bundled file, every bani resolves at every length, the reader rules (including the English fallback for a missing translation) and the launch clean-up's list (54 tests).
 - `python3 scripts/check_theme_contrast.py`: text, highlight and pause-mark colors in all four themes.
