@@ -25,8 +25,10 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 
 ## Next (Nov 30)
 
-1. Tester feedback, above all on the Punjabi and Hindi words (#657). Wording fixes go in the String Catalog and ship in the next build. Nikhil may send the tester message to more people in small groups.
-2. The next build also gives the app's Language row the same hint as the tester note: add Punjabi or Hindi to the iPhone first. Its wording gets Nikhil's OK and its Punjabi and Hindi before the build.
+1. Tester feedback, above all on the Punjabi and Hindi words. Nikhil may send the tester message to more people in small groups.
+2. The next build (idea #660): wording fixes from that feedback go in the String Catalog. The app's Language row also gets the same hint as the tester note: add Punjabi or Hindi to the iPhone first. Its wording gets Nikhil's OK and its Punjabi and Hindi before the build.
+
+The app's words in Punjabi and Hindi (#657) are done: they shipped in build 3 and Nikhil checked them on his iPhone (closed Nov 30).
 3. Then Learn (#645).
 
 Done Nov 30: Nikhil checked Punjabi and Hindi on his iPhone after adding both languages to the phone ("it works and looks beautiful"). iOS shows an app's Language choice only when the phone has more than one preferred language. The tester note on build 3 now says to add Punjabi or Hindi first (saved in App Store Connect, and in `appstore/metadata/testflight_what_to_test.txt`).
