@@ -2,7 +2,7 @@
 
 **Last Updated:** November 30, 2026
 
-## Phase: the TestFlight beta is with Ravi and his family; feedback next, then Learn
+## Phase: the TestFlight beta is with the first testers; feedback next, then Learn
 
 Nikhil tests on his iPhone one card at a time ([results](docs/phone-tests/results.md)); fixes go in between rounds.
 
@@ -21,7 +21,7 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 | 9 (#644) | The rest of the library: search, favorites, share card, Hukamnama, Downloads, Dukh Bhanjani Sahib | Done Nov 29: reviewed ([answers](docs/reviews/2026-11-29-library-review.md)); passed round 4; getting around reworked after it ([answers](docs/reviews/2026-11-29-navigation-review.md)); rounds 5 to 9 passed, including the Hukamnama offline |
 | 10 (#645) | Learn | Spec section drafted Nov 29 for Nikhil ([docs/learn-spec.md](docs/learn-spec.md)); the iPhone trial comes before any screen |
 | 11 (#646) | Website at amritbani.app | Done Nov 29: live on GitHub Pages (omsparkllc/amritbani-site) with HTTPS enforced; text approved by Nikhil |
-| 12 (#647) | TestFlight | Done Nov 30: build 1.0 (3), with Punjabi and Hindi (#657), passed Beta App Review at 6:36 AM. All four Family Testers were invited that day. At 7:37 AM Nikhil sent Ravi the tester message with the public link to share with his network ([text](appstore/metadata/tester_public_link_message.txt)). The link takes up to 100 people. Builds 1 and 2 never reached testers. App Store Connect app AmritBani (Apple ID 6840794868, bundle com.nikhilsi.AmritBani) |
+| 12 (#647) | TestFlight | Done Nov 30: build 1.0 (3), with Punjabi and Hindi (#657), passed Beta App Review at 6:36 AM. All four Family Testers were invited that day. At 7:37 AM Nikhil sent the friend the tester message with the public link to share with his network. He also texted it to a few more people that morning ([text](appstore/metadata/tester_public_link_message.txt)). The link takes up to 100 people. Builds 1 and 2 never reached testers. App Store Connect app AmritBani (Apple ID 6840794868, bundle com.nikhilsi.AmritBani) |
 
 ## Next (Nov 30)
 
@@ -43,7 +43,7 @@ Done Nov 30: Nikhil checked Punjabi and Hindi on his iPhone after adding both la
 - The spec's nine open questions are answered (spec section 8).
 - Nikhil asks the friend about his recordings once a beta is in his hands.
 - Website (Nov 29): GitHub Pages like gitavani.app, repo omsparkllc/amritbani-site, DNS in the OmSpark Cloudflare account, Google Analytics property amritbani.app, OmSpark LLC as publisher.
-- TestFlight (Nov 29): builds 1 and 2 are English only; build 3 adds Punjabi and Hindi (#657). Build 2 came out of beta review unreviewed and build 3 went in instead, so the family testers and the public link start with Punjabi and Hindi. Learn comes after TestFlight. Testers: Ravi, Preeti and Kaira first, then Jyotika and Kapil (emails from Ravi).
+- TestFlight (Nov 29): builds 1 and 2 are English only; build 3 adds Punjabi and Hindi (#657). Build 2 came out of beta review unreviewed and build 3 went in instead, so the family testers and the public link start with Punjabi and Hindi. Learn comes after TestFlight. Testers: the friend and his family first, by email invite. More people join through the public link.
 - Downloads (Nov 29): whole downloads use Wi-Fi only, and each daily-bani voice downloads as a whole, not bani by bani, for now.
 
 ## Approvals (Nikhil, Nov 28)
