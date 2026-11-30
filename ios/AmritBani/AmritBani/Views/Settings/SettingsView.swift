@@ -127,7 +127,7 @@ struct SettingsView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 8)
                 .background(selected ? theme.accentColor : Color.clear)
-                .foregroundStyle(selected ? .white : theme.secondaryTextColor)
+                .foregroundStyle(selected ? theme.onAccentColor : theme.secondaryTextColor)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])

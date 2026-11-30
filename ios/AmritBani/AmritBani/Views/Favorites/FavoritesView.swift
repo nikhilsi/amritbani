@@ -25,7 +25,7 @@ struct FavoritesView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 List {
-                    ForEach(settings.favoriteLines, id: \.self) { id in
+                    ForEach(settings.favoriteLines.filter { dataService.line(id: $0) != nil }, id: \.self) { id in
                         if dataService.index?.locate(id) != nil {
                             NavigationLink(value: Route.line(id)) {
                                 LineRow(lineId: id, dataService: dataService, settings: settings, theme: theme)

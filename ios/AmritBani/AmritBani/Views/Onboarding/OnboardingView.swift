@@ -63,7 +63,7 @@ struct OnboardingView: View {
                     .frame(maxWidth: .infinity)
                     .padding()
                     .background(gold)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(.black)      // white on this gold failed contrast (breaker finding 9)
                     .cornerRadius(14)
             }
             .padding(.horizontal, 24)
@@ -90,8 +90,10 @@ struct OnboardingPageView: View {
     let tint: Color
 
     var body: some View {
+        // Scrolls, so the words aren't cut off at the largest text sizes (breaker finding 8).
+        ScrollView {
         VStack(spacing: 20) {
-            Spacer()
+            Spacer(minLength: 24)
             Image(systemName: page.icon)
                 .font(.system(size: 64))
                 .foregroundStyle(tint)
@@ -107,9 +109,11 @@ struct OnboardingPageView: View {
                 .lineSpacing(5)
                 .frame(maxWidth: 560)
                 .padding(.horizontal, 24)
-            Spacer()
-            Spacer()
+            Spacer(minLength: 24)
         }
         .padding()
+        .frame(maxWidth: .infinity)
+        }
+        .scrollBounceBehavior(.basedOnSize)
     }
 }

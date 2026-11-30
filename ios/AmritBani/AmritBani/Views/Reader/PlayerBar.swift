@@ -4,6 +4,8 @@ import SwiftUI
 /// (and bani, in a set), the position, the speed, the voice with a picker when there's more than one,
 /// and the Follow switch that keeps the lit line in view. The lock screen keeps 15-second skips.
 struct PlayerBar: View {
+    /// The Play button follows the text size, up to 64 pt (breaker finding 8).
+    @ScaledMetric(relativeTo: .title2) private var playSize: CGFloat = 48
     @Bindable var playback: PlaybackService
     let theme: AppTheme
     /// This bani's recording is the one loaded in the player.
@@ -66,7 +68,7 @@ struct PlayerBar: View {
                 } label: {
                     ZStack {
                         Image(systemName: isLoaded && playback.isPlaying ? "pause.circle.fill" : "play.circle.fill")
-                            .font(.system(size: 48))
+                            .font(.system(size: min(playSize, 64)))
                         if isLoaded && playback.isWaiting {
                             ProgressView().tint(.white)
                         }

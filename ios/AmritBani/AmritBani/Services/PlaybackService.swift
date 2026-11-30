@@ -1,5 +1,6 @@
 import AVFoundation
 import MediaPlayer
+import UIKit
 
 /// Plays a bani's recording, or a set's recordings back to back, with their line timings (spec 3.3,
 /// 3.5, 5). The playlist lives here in plain Swift; the AVQueuePlayer holds only the recording playing
@@ -586,12 +587,17 @@ final class PlaybackService {
     /// The lock screen's title, voice, duration, position and rate. Set on every change of state, speed
     /// or buffering, so the elapsed time stays right (spec 3.5): iOS moves the clock between updates by
     /// the rate, which is 0 while paused or buffering.
+    /// The app icon on the lock screen (breaker finding 13).
+    private static let artwork: MPMediaItemArtwork? = UIImage(named: "NowPlayingArt").map { image in
+        MPMediaItemArtwork(boundsSize: image.size) { _ in image }
+    }
+
     private func updateNowPlaying() {
         guard let now else {
             MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
             return
         }
-        MPNowPlayingInfoCenter.default().nowPlayingInfo = [
+        var info: [String: Any] = [
             MPMediaItemPropertyTitle: (isBook ? bookTitle : nil) ?? now.title,
             MPMediaItemPropertyArtist: now.track.voice,
             MPMediaItemPropertyAlbumTitle: setName ?? "AmritBani",
@@ -600,6 +606,8 @@ final class PlaybackService {
             MPNowPlayingInfoPropertyPlaybackRate: isPlaying && !isWaiting ? Double(speed) : 0,
             MPNowPlayingInfoPropertyDefaultPlaybackRate: Double(speed),
         ]
+        if let artwork = Self.artwork { info[MPMediaItemPropertyArtwork] = artwork }
+        MPNowPlayingInfoCenter.default().nowPlayingInfo = info
     }
 }
 

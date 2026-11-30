@@ -72,3 +72,15 @@ extension AppTheme {
         all.first { $0.name == name } ?? .parchment
     }
 }
+
+extension AppTheme {
+    /// Text drawn on the accent color: black or white, whichever has more contrast with it. White on the
+    /// accent failed in Dusk, Parchment and Lotus (breaker finding 9).
+    var onAccentColor: Color {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        UIColor(accentColor).getRed(&r, green: &g, blue: &b, alpha: &a)
+        func lin(_ c: CGFloat) -> CGFloat { c <= 0.03928 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4) }
+        let luminance = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+        return luminance > 0.179 ? .black : .white
+    }
+}

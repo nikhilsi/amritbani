@@ -23,7 +23,7 @@ struct LineRow: View {
                 }
             }
             if let place {
-                Text(place.source == "G" ? "Ang \(place.page)" : "Dasam Granth, page \(place.page)")
+                Text(verbatim: place.source == "G" ? "Ang \(place.page)" : "Dasam Granth, page \(place.page)")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(theme.accentColor)
             }
@@ -31,7 +31,7 @@ struct LineRow: View {
         .padding(.vertical, 2)
         // VoiceOver reads the Roman letters and the place, as in the readers (spec 3.2).
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel([line?.r ?? "", place.map { $0.source == "G" ? "Ang \($0.page)" : "Dasam Granth, page \($0.page)" } ?? ""]
+        .accessibilityLabel([line?.r ?? "", place.map { $0.source == "G" ? "Ang \(String($0.page))" : "Dasam Granth, page \(String($0.page))" } ?? ""]
             .filter { !$0.isEmpty }.joined(separator: ". "))
     }
 }

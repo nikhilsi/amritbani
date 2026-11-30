@@ -154,19 +154,8 @@ struct BaniReaderView: View {
             }
             }
         }
-        .onChange(of: recording?.track) { _, _ in
-            // The voice or length changed while this bani was playing on its own: carry on in the new
-            // recording from the same line, or pause when none has that length (spec 3.4, 3.6). A set's
-            // playlist is rebuilt by ContentView, for the banis after this one too.
-            guard playback.setKey == nil, playback.now?.baniId == baniId, playback.now?.track.track != recording?.track else { return }
-            let wasPlaying = playback.isPlaying
-            playback.saveNow()
-            if recording != nil {
-                if wasPlaying { start(resume: true) }
-            } else {
-                playback.stop()     // keeps the place; the lock screen can't resume the old length
-            }
-        }
+        // A voice or length change while this bani plays is handled in ContentView.refreshPlaying, so it
+        // works from any screen (breaker finding 7).
         .sheet(item: $sharing) { ShareSheet(item: $0) }       // unused when a set's player hosts it
         .onChange(of: keepAwake) { _, awake in ScreenAwake.set(awake, for: awakeHolder) }
         .onAppear { ScreenAwake.set(keepAwake, for: awakeHolder) }

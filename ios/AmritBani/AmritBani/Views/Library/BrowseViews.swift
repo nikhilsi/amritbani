@@ -327,7 +327,7 @@ struct PageGrid: View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: cellWidth), spacing: 10)], spacing: 10) {
             ForEach(Array(range), id: \.self) { n in
                 NavigationLink(value: Route.page(source, n)) {
-                    Text("\(n)")
+                    Text(verbatim: String(n))
                         .font(.body.monospacedDigit())
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
@@ -336,7 +336,7 @@ struct PageGrid: View {
                         .foregroundStyle(theme.primaryTextColor)
                         .cornerRadius(8)
                 }
-                .accessibilityLabel(source == "G" ? "Ang \(n)" : "Page \(n)")
+                .accessibilityLabel(source == "G" ? "Ang \(String(n))" : "Page \(String(n))")
             }
         }
     }
@@ -397,7 +397,7 @@ struct DasamView: View {
                         }
                     }
                 } header: {
-                    Text("\(further.name), page \(further.page)")
+                    Text(verbatim: "\(further.name), page \(further.page)")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(theme.accentColor)
                         .textCase(nil)

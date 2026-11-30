@@ -62,6 +62,7 @@ struct GurbaniLineView: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel([line.r, translation ?? ""].filter { !$0.isEmpty }.joined(separator: ". "))
+        .accessibilityHidden(line.r.isEmpty && (translation ?? "").isEmpty)    // the ❁ separators (breaker finding 13)
         .accessibilityAddTraits(item.heading ? .isHeader : [])
         .accessibilityAddTraits(lit || marked ? .isSelected : [])
     }

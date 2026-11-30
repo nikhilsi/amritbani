@@ -10,6 +10,8 @@ struct DownloadsView: View {
     let theme: AppTheme
 
     @State private var shortOfSpace: String?
+    /// "iPhone" or "iPad", so the words fit the device (breaker finding 12).
+    private var device: String { UIDevice.current.model }
     @State private var removing: Group?
     /// Built once when the screen opens: a whole book is 1,430 recordings (downloads review, finding 4).
     @State private var banis: [Group] = []
@@ -65,7 +67,7 @@ struct DownloadsView: View {
             }
             Section {
             } footer: {
-                Text("Downloads wait for Wi-Fi. They keep going when the phone is locked. Free space on this iPhone: \(size(free)).")
+                Text("Downloads wait for Wi-Fi. They keep going when the phone is locked. Free space on this \(device): \(size(free)).")
             }
         }
         .scrollContentBackground(.hidden)
@@ -77,7 +79,7 @@ struct DownloadsView: View {
         } message: {
             Text(shortOfSpace ?? "")
         }
-        .confirmationDialog(removing.map { "Remove \($0.title) (\($0.detail)) from this iPhone?" } ?? "",
+        .confirmationDialog(removing.map { "Remove \($0.title) (\($0.detail)) from this \(device)?" } ?? "",
                             isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }),
                             titleVisibility: .visible) {
             Button("Remove", role: .destructive) {
@@ -146,11 +148,11 @@ struct DownloadsView: View {
                         .font(.caption)
                         .foregroundStyle(theme.accentColor)
                 } else if stored == g.total {
-                    Text("On this iPhone")
+                    Text("On this \(device)")
                         .font(.caption)
                         .foregroundStyle(theme.accentColor)
                 } else if stored > 0 {
-                    Text("\(size(Int64(stored))) of \(size(Int64(g.total))) on this iPhone")
+                    Text("\(size(Int64(stored))) of \(size(Int64(g.total))) on this \(device)")
                         .font(.caption)
                         .foregroundStyle(theme.secondaryTextColor)
                 }
@@ -183,7 +185,7 @@ struct DownloadsView: View {
         let needed = Int64(g.total - stored)
         let room = DownloadStore.freeBytes - Int64(downloads.queuedBytes) - 300_000_000
         guard room >= needed else {
-            shortOfSpace = "\(g.title) (\(g.detail)) needs \(size(needed)). There's room for \(size(max(0, room))). That counts what's already downloading. It also leaves 300 MB free for the iPhone."
+            shortOfSpace = "\(g.title) (\(g.detail)) needs \(size(needed)). There's room for \(size(max(0, room))). That counts what's already downloading. It also leaves 300 MB free for the \(device)."
             return
         }
         downloads.downloadAll(g.tracks, baseURL: audio.baseUrl)

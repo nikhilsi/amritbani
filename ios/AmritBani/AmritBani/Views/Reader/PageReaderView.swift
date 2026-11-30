@@ -26,6 +26,9 @@ struct PageReaderView: View {
     /// Opened at a line (search, favorites, the Hukamnama): the line is marked, and Follow holds still
     /// until you play or tap, so a book playing elsewhere doesn't pull the page away (review, finding 15).
     @State private var holdFollow = false
+    /// Play from a page whose first line is dark starts a line early, on the page before. Follow doesn't
+    /// turn back to that page; it waits until the recitation reaches this one (breaker finding 4).
+    @State private var earliestPage: Int?
 
     init(source: String, start: Int, library: LibraryData, dataService: DataService, theme: AppTheme,
          settings: AppSettings, playback: PlaybackService, focusLine: Int? = nil) {
@@ -139,7 +142,12 @@ struct PageReaderView: View {
             .onChange(of: playback.playingLineId) { _, id in
                 // The line playing, lit or not: a dark line keeps the shabad in view (spec 3.3).
                 guard follow, !holdFollow, isLoaded, let id else { return }
-                if let place = dataService.index?.locate(id), place.source == source, place.page != number {
+                let place = dataService.index?.locate(id)
+                if let earliest = earliestPage, let page = place?.page {
+                    if page < earliest { return }
+                    earliestPage = nil
+                }
+                if let place, place.source == source, place.page != number {
                     number = place.page         // turn the page with the recitation
                 } else {
                     // Reduce Motion: jump instead of gliding (spec 3.2).
@@ -235,6 +243,7 @@ struct PageReaderView: View {
     /// Load the whole book and play from a point in it. False when the point can't be placed.
     @discardableResult
     private func start(_ point: StartPoint) -> Bool {
+        if case .page = point { earliestPage = number } else { earliestPage = nil }
         holdFollow = false
         guard let book, let audio = dataService.audio else { return false }
         let loader: (Int) -> [TimingEntry] = { [dataService] in dataService.timing(track: $0) }

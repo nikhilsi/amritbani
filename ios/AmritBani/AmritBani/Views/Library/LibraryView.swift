@@ -52,7 +52,7 @@ struct LibraryView: View {
                                     Text("Continue")
                                         .font(.caption.weight(.semibold))
                                         .foregroundStyle(theme.accentColor)
-                                    Text(book.source == "G" ? "Sri Guru Granth Sahib Ji, Ang \(book.page)" : "Dasam Granth, page \(book.page)")
+                                    Text(verbatim: book.source == "G" ? "Sri Guru Granth Sahib Ji, Ang \(book.page)" : "Dasam Granth, page \(book.page)")
                                         .font(.headline)
                                         .foregroundStyle(theme.primaryTextColor)
                                     Text(book.line.r.isEmpty ? ReaderLogic.displayGurmukhi(book.line.g) : book.line.r)

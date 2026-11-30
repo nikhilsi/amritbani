@@ -26,7 +26,7 @@ struct HukamnamaView: View {
                         .font(.title2.weight(.semibold))
                         .foregroundStyle(theme.primaryTextColor)
                     if !hukamnama.dateMatches(HukamnamaService.amritsarToday()) {
-                        Text(fetchFailed ? "This is the newest one AmritBani has. A new one comes when the iPhone is online."
+                        Text(fetchFailed ? "This is the newest one AmritBani has. A new one comes when the \(UIDevice.current.model) is online."
                                          : "Today's hasn't been posted in Amritsar yet. This is the one before.")
                             .font(.footnote)
                             .foregroundStyle(theme.secondaryTextColor)
@@ -44,7 +44,7 @@ struct HukamnamaView: View {
 
                 if let place {
                     NavigationLink(value: Route.line(hukamnama.lineIds[0])) {
-                        Label(place.source == "G" ? "Open Ang \(place.page)" : "Open page \(place.page)", systemImage: "book")
+                        Label(place.source == "G" ? "Open Ang \(String(place.page))" : "Open page \(String(place.page))", systemImage: "book")
                             .font(.subheadline.weight(.medium))
                             .foregroundStyle(theme.accentColor)
                     }

@@ -101,10 +101,10 @@ struct ContentView: View {
         .onChange(of: dynamicTypeBase) { _, newValue in
             settings.dynamicTypeScale = newValue / 16.0
         }
-        // The voice or length changed while a set is loaded: rebuild its playlist, for the bani playing
-        // and the ones after it (step 6 review, finding 4).
-        .onChange(of: settings.traditionLength) { _, _ in refreshSetPlaylist() }
-        .onChange(of: settings.preferredVoices) { _, _ in refreshSetPlaylist() }
+        // The voice or length changed while something is loaded: a set rebuilds its playlist (step 6 review,
+        // finding 4); a single bani moves to its new recording. From any screen (breaker finding 7).
+        .onChange(of: settings.traditionLength) { _, _ in refreshPlaying() }
+        .onChange(of: settings.preferredVoices) { _, _ in refreshPlaying() }
         #if DEBUG
         .onChange(of: dataService.isLoaded) { _, loaded in
             // Test aid for debug builds: launch with "-ABOpen <screen>" to open a screen, for screenshots.
@@ -179,6 +179,35 @@ struct ContentView: View {
                 readingDestination(route, library: library)
             }
         }
+    }
+
+    private func refreshPlaying() {
+        guard playback.setKey == nil else {
+            refreshSetPlaylist()
+            return
+        }
+        refreshSingleBani()
+    }
+
+    /// A bani playing on its own carries on in the recording for the new voice or length, from the same
+    /// line. Paused, it loads the new one paused, so the lock screen's Play can't resume the old length.
+    /// When no reciter has the new length, it stops and keeps the place (spec 3.4, 3.6).
+    private func refreshSingleBani() {
+        guard let now = playback.now, now.baniId != 0, let audio = dataService.audio else { return }
+        let next = dataService.recording(forBani: now.baniId, length: settings.traditionLength,
+                                         preferredVoice: settings.voice(forBani: now.baniId))?.track
+        guard next?.track != now.track.track else { return }
+        let wasPlaying = playback.isPlaying
+        playback.saveNow()
+        guard let next else {
+            playback.stop()
+            return
+        }
+        let timing = dataService.timing(track: next.track)
+        let startAt = playback.places.place(forBani: now.baniId)
+            .map { PlaybackLogic.resumeTime(place: $0, track: next.track, entries: timing) } ?? 0
+        playback.load(track: next, baseURL: audio.baseUrl, timing: timing, baniId: now.baniId, title: now.title,
+                      startAt: startAt, autoplay: wasPlaying)
     }
 
     private func refreshSetPlaylist() {
