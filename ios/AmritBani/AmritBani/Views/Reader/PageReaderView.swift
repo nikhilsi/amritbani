@@ -29,6 +29,7 @@ struct PageReaderView: View {
     /// Play from a page whose first line is dark starts a line early, on the page before. Follow doesn't
     /// turn back to that page; it waits until the recitation reaches this one (breaker finding 4).
     @State private var earliestPage: Int?
+    @State private var lineNote: String?
 
     init(source: String, start: Int, library: LibraryData, dataService: DataService, theme: AppTheme,
          settings: AppSettings, playback: PlaybackService, focusLine: Int? = nil) {
@@ -168,6 +169,14 @@ struct PageReaderView: View {
                 if otherPlaying {
                     PlayingElsewhereStrip(playback: playback, theme: theme)
                 }
+                if let lineNote {
+                    Text(lineNote)
+                        .font(.footnote)
+                        .foregroundStyle(theme.primaryTextColor)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 8)
+                        .background(theme.cardBackgroundColor)
+                }
                 if let book {
                     PlayerBar(playback: playback, theme: theme, isLoaded: isLoaded, voice: book.voice,
                               voices: voices, onChooseVoice: { settings.preferredVoices[bookKey] = $0 },
@@ -256,6 +265,15 @@ struct PageReaderView: View {
             at = savedPlace.flatMap { PlaybackLogic.resume(place: $0, in: book, entries: loader) }
         case .line(let id):
             at = lineStart(id, in: book, loader)
+            if at == nil {
+                // No recording has this line, such as the Dasam Granth's last 94 (breaker finding 11).
+                lineNote = "This line has no recording."
+                Task { @MainActor in
+                    try? await Task.sleep(for: .seconds(4))
+                    lineNote = nil
+                }
+                return false
+            }
         }
         guard let at = at ?? PlaybackLogic.start(ofPage: number, in: book) else { return false }
         // Picking up where the Sehaj Paath stopped (from the home screen's Continue) carries it on; any other

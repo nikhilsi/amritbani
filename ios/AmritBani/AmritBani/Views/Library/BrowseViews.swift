@@ -44,6 +44,13 @@ struct SetView: View {
                 .font(.headline)
                 .foregroundStyle(theme.accentColor)
                 .listRowBackground(theme.cardBackgroundColor)
+            } else if dataService.audio != nil {
+                // No reciter has this set at the chosen length (breaker finding 5).
+                Section {
+                    Text("No recording at this length")
+                        .foregroundStyle(theme.secondaryTextColor)
+                }
+                .listRowBackground(theme.cardBackgroundColor)
             }
             Section {
                 ForEach(set.banis, id: \.self) { id in
@@ -472,6 +479,9 @@ struct BookPlaySection: View {
     private func pageName(_ n: Int) -> String { source == "G" ? "Ang \(n)" : "page \(n)" }
     private var bookName: String { source == "G" ? "Sri Guru Granth Sahib Ji" : "Dasam Granth" }
 
+    @State private var confirmRestart = false
+    @State private var restartFrom = 1
+
     var body: some View {
         if book != nil {
             Section {
@@ -485,7 +495,16 @@ struct BookPlaySection: View {
                     Button { play(fromPlace: true, page: n) } label: {
                         Label("Continue Sehaj Paath: \(pageName(n))", systemImage: "play.circle.fill")
                     }
-                    Button { play(fromPlace: false, page: 1) } label: {
+                    Button {
+                        // Ask first: one tap would move a weeks-long Sehaj Paath back to the start (breaker
+                        // finding 3, Nikhil's OK).
+                        if n > 1 {
+                            restartFrom = n
+                            confirmRestart = true
+                        } else {
+                            play(fromPlace: false, page: 1)
+                        }
+                    } label: {
                         Label("Play from \(pageName(1))", systemImage: "arrow.counterclockwise")
                     }
                 } else {
@@ -497,6 +516,12 @@ struct BookPlaySection: View {
             .font(.headline)
             .foregroundStyle(theme.accentColor)
             .listRowBackground(theme.cardBackgroundColor)
+            .confirmationDialog("Start again from \(pageName(1))?", isPresented: $confirmRestart, titleVisibility: .visible) {
+                Button("Start from \(pageName(1))") { play(fromPlace: false, page: 1) }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Your Sehaj Paath is at \(pageName(restartFrom)). This moves it to \(pageName(1)).")
+            }
         }
     }
 

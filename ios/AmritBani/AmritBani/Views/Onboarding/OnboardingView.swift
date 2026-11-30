@@ -26,7 +26,7 @@ struct OnboardingView: View {
         OnboardingPage(
             icon: "drop.fill",
             title: "AmritBani",
-            description: "Read Gurbani while the paath plays. The line being recited is highlighted. Sri Guru Granth Sahib Ji and the Dasam Granth are both on your phone and work without internet. It's free. There are no ads and no sign\u{2011}in."
+            description: "Read Gurbani while the paath plays. The line being recited is highlighted. Sri Guru Granth Sahib Ji and the Dasam Granth are both on your phone. Reading works without internet. It's free. There are no ads and no sign\u{2011}in."
         ),
         OnboardingPage(
             icon: "play.circle.fill",

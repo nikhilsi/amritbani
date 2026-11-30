@@ -41,6 +41,10 @@ struct PlayerBar: View {
                     .font(.footnote)
                     .foregroundStyle(theme.primaryTextColor)
                     .multilineTextAlignment(.center)
+            } else if isLoaded, playback.stalled {
+                Text("Waiting for the internet.")
+                    .font(.footnote)
+                    .foregroundStyle(theme.primaryTextColor)
             }
             if isLoaded {
                 position

@@ -46,8 +46,25 @@ final class PlaybackService {
     private(set) var jumps = 0
     private(set) var isPlaying = false
     /// The stream is buffering.
+    /// True once the player has waited 15 seconds for the stream: the player says it's waiting for the
+    /// internet (breaker finding 6).
+    private(set) var stalled = false
+    @ObservationIgnored private var stallTask: Task<Void, Never>?
     private(set) var isWaiting = false {
-        didSet { if isWaiting != oldValue { updateNowPlaying() } }
+        didSet {
+            if isWaiting != oldValue { updateNowPlaying() }
+            if isWaiting && !oldValue {
+                stallTask?.cancel()
+                stallTask = Task { @MainActor [weak self] in
+                    try? await Task.sleep(for: .seconds(15))
+                    guard !Task.isCancelled, let self, self.isWaiting else { return }
+                    self.stalled = true
+                }
+            } else if !isWaiting {
+                stallTask?.cancel()
+                stalled = false
+            }
+        }
     }
     private(set) var time: Double = 0
     private(set) var duration: Double = 0

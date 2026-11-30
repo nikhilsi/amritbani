@@ -80,7 +80,7 @@ struct BaniReaderView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
                 header
-                if lengthVaries && !hasSeenLengthNote {
+                if lengthVaries && !hasSeenLengthNote && settings.traditionLength != .buddhaDal {   // nothing longer to recite (breaker finding 5)
                     lengthNote
                 }
                 if loadFailed {
