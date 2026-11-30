@@ -53,7 +53,7 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 - The library file's English names, groups and Dasam Granth start pages get checked by a Gurmukhi reader in the friend's family before launch.
 - `docs/data-notes.md` lists BaniDB and Khalis data issues to report.
 - Audio tools on this Mac (not in the app): ffmpeg, the Swift transcriber (built from `scripts/tools/transcribe.swift`), and whisper.cpp (`brew install whisper-cpp`, model `ggml-large-v3-turbo.bin` in `data/raw/tools/`). Step 7 uses Apple's recognizer first and whisper where Apple's check fails (`data/timings/calibration.json`).
-- Raw data backup (a private R2 archive bucket) is task #648, P3.
+- Raw data backup (done Nov 29, #648): the private repo nikhilsi/amritbani-backup holds the BaniDB snapshot, the original recordings and the transcripts, with audio in Git LFS. Run `python3 -I scripts/archive_raw.py push` after changing data/raw. The account's Git LFS budget is $5 a month.
 
 ## Tests
 
