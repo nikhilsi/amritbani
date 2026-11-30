@@ -209,7 +209,7 @@ class DataService {
     /// "Ang 123" or "Dasam Granth, page 45" for a book line, for the lock screen.
     func pageTitle(line id: Int) -> String? {
         guard let place = index?.locate(id) else { return nil }
-        return place.source == "G" ? "Ang \(place.page)" : String(localized: "Dasam Granth, page \(place.page)")
+        return place.source == "G" ? String(localized: "Ang \(String(place.page))") : String(localized: "Dasam Granth, page \(String(place.page))")
     }
 
     func baniSummary(id: Int) -> BaniSummary? {

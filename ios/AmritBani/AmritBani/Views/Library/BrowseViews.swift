@@ -162,7 +162,7 @@ struct BaniListView: View {
                         }
                     }
                 } header: {
-                    Text(group.name)
+                    Text(localizedName(group.name))
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(theme.accentColor)
                         .textCase(nil)
@@ -425,11 +425,11 @@ struct DasamView: View {
 }
 
 func pagesLabel(_ range: ClosedRange<Int>) -> String {
-    range.lowerBound == range.upperBound ? "Page \(range.lowerBound)" : String(localized: "Pages \(range.lowerBound) to \(range.upperBound)")
+    range.lowerBound == range.upperBound ? String(localized: "Page \(String(range.lowerBound))") : String(localized: "Pages \(String(range.lowerBound)) to \(String(range.upperBound))")
 }
 
 func angsLabel(_ range: ClosedRange<Int>) -> String {
-    range.lowerBound == range.upperBound ? "Ang \(range.lowerBound)" : String(localized: "Angs \(range.lowerBound) to \(range.upperBound)")
+    range.lowerBound == range.upperBound ? String(localized: "Ang \(String(range.lowerBound))") : String(localized: "Angs \(String(range.lowerBound)) to \(String(range.upperBound))")
 }
 
 /// Asks for an ang or page number and opens it.
@@ -480,7 +480,7 @@ struct BookPlaySection: View {
     /// The Sehaj Paath's place, kept apart from the book's (Nikhil, Nov 29).
     private var place: Place? { playback.places.place(forSet: PlaybackLogic.sehajKey(source: source))?.place }
     private func page(ofLine id: Int?) -> Int? { id.flatMap { dataService.index?.locate($0)?.page } }
-    private func pageName(_ n: Int) -> String { source == "G" ? "Ang \(n)" : String(localized: "page \(n)") }
+    private func pageName(_ n: Int) -> String { source == "G" ? String(localized: "Ang \(String(n))") : String(localized: "page \(String(n))") }
     private var bookName: String { source == "G" ? String(localized: "Sri Guru Granth Sahib Ji") : String(localized: "Dasam Granth") }
 
     @State private var confirmRestart = false

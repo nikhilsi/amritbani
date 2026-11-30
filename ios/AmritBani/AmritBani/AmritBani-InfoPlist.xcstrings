@@ -1,0 +1,36 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "shouldTranslate" : false
+    },
+    "CFBundleName" : {
+      "shouldTranslate" : false
+    },
+    "NSPhotoLibraryAddUsageDescription" : {
+      "comment" : "Privacy - Photo Library Additions Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "AmritBani saves a line's card to your photos when you choose Save Image."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जब आप तस्वीर सेव करना चुनते हैं, अमृत बाणी ऐप पंक्ति का कार्ड आपकी फ़ोटो में रखता है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜਦੋਂ ਤੁਸੀਂ ਤਸਵੀਰ ਸੇਵ ਕਰਨਾ ਚੁਣਦੇ ਹੋ, ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਐਪ ਤੁਕ ਦਾ ਕਾਰਡ ਤੁਹਾਡੀਆਂ ਫ਼ੋਟੋਆਂ ਵਿੱਚ ਰੱਖਦੀ ਹੈ।"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}

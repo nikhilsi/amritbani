@@ -52,10 +52,10 @@ struct LibraryView: View {
                                     Text("Continue")
                                         .font(.caption.weight(.semibold))
                                         .foregroundStyle(theme.accentColor)
-                                    Text(verbatim: book.source == "G" ? String(localized: "Sri Guru Granth Sahib Ji, Ang \(book.page)") : String(localized: "Dasam Granth, page \(book.page)"))
+                                    Text(verbatim: book.source == "G" ? String(localized: "Sri Guru Granth Sahib Ji, Ang \(String(book.page))") : String(localized: "Dasam Granth, page \(String(book.page))"))
                                         .font(.headline)
                                         .foregroundStyle(theme.primaryTextColor)
-                                    Text(book.line.r.isEmpty ? ReaderLogic.displayGurmukhi(book.line.g) : book.line.r)
+                                    Text(book.line.shortText)
                                         .font(.footnote)
                                         .foregroundStyle(theme.secondaryTextColor)
                                         .lineLimit(1)
@@ -77,7 +77,7 @@ struct LibraryView: View {
                                         .font(.headline)
                                         .foregroundStyle(theme.primaryTextColor)
                                     if let lineId = playback.places.place(forBani: id)?.lineId, let line = dataService.line(id: lineId) {
-                                        Text(line.r.isEmpty ? ReaderLogic.displayGurmukhi(line.g) : line.r)
+                                        Text(line.shortText)
                                             .font(.footnote)
                                             .foregroundStyle(theme.secondaryTextColor)
                                             .lineLimit(1)
@@ -324,7 +324,7 @@ struct LibraryView: View {
 
     /// The set the last thing played belonged to, by name, for the Continue row.
     private var continueSetName: String? {
-        playback.lastSet.flatMap { key in library.sets.first { $0.key == key }?.name }
+        playback.lastSet.flatMap { key in library.sets.first { $0.key == key }?.displayName }
     }
 
     /// Continue opens the set's player when the last thing played was in a set, else the bani.
@@ -367,8 +367,8 @@ struct LibraryView: View {
     /// neither squeezes the other (final pass, finding 1).
     @ViewBuilder
     private func labelRow(title: String, detail: String) -> some View {
-        let name = Text(LocalizedStringKey(title)).font(.headline).foregroundStyle(theme.primaryTextColor)
-        let info = Text(LocalizedStringKey(detail)).font(.caption).foregroundStyle(theme.secondaryTextColor)
+        let name = Text(verbatim: title).font(.headline).foregroundStyle(theme.primaryTextColor)
+        let info = Text(verbatim: detail).font(.caption).foregroundStyle(theme.secondaryTextColor)
         if typeSize.isAccessibilitySize {
             VStack(alignment: .leading, spacing: 2) {
                 name

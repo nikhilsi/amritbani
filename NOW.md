@@ -31,11 +31,11 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 - The first cut is the full app. iPhone first, iOS 17 minimum with Learn on iOS 27, as in GitaVani. Downloads at run time are fine.
 - Text from BaniDB only. Audio from Khalis Foundation first. Licensing is Nikhil's call.
 - Two kinds of text: Gurbani lines in Gurmukhi first; names and menus in English first, with the Gurmukhi beside them (spec 3.1).
-- App language in English, Punjabi and Hindi through iOS's per-app language. Names follow it. Translations come just before TestFlight, checked by native readers (spec 3.1).
+- App language in English, Punjabi and Hindi through iOS's per-app language. Names follow it (spec 3.1). The translations went in on Nov 29 (#657), moved up from P4 because the friend's following is largely Punjabi. No native reader checks them first: the testers' feedback is the check (Nikhil, Nov 29).
 - The spec's nine open questions are answered (spec section 8).
 - Nikhil asks the friend about his recordings once a beta is in his hands.
 - Website (Nov 29): GitHub Pages like gitavani.app, repo omsparkllc/amritbani-site, DNS in the OmSpark Cloudflare account, Google Analytics property amritbani.app, OmSpark LLC as publisher.
-- TestFlight (Nov 29): the first build goes out in English; the app's own words in Punjabi and Hindi are P4 (#657). Learn comes after TestFlight. Testers: Ravi, Preeti and Kaira first, then Jyotika and Kapil (emails from Ravi).
+- TestFlight (Nov 29): builds 1 and 2 are English only; build 3 adds Punjabi and Hindi (#657). Learn comes after TestFlight. Testers: Ravi, Preeti and Kaira first, then Jyotika and Kapil (emails from Ravi).
 - Downloads (Nov 29): whole downloads use Wi-Fi only, and each daily-bani voice downloads as a whole, not bani by bani, for now.
 
 ## Approvals (Nikhil, Nov 28)
@@ -46,7 +46,7 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 
 ## Notes for later steps
 
-- The String Catalog (`Localizable.xcstrings`) is in the app but empty: command-line builds don't write extracted strings back into it. Fill it from Xcode (or `xcstringstool`) before the Punjabi and Hindi translations.
+- The String Catalog (`Localizable.xcstrings`) holds English, Punjabi and Hindi. Command-line builds don't write new keys into it: `xcodebuild -exportLocalizations` does. A new key needs its Punjabi and Hindi before a build goes out. Names from the data (sets, groups, reciters, translators, Dasam Granth compositions, raags) are manual keys.
 - App text for new screens gets drafted for Nikhil's OK (CenterEye writing-rules, rule 28). Steps 5 and 6's text and the drafted Help entries are listed in [docs/app-text-for-review.md](docs/app-text-for-review.md).
 - Every step gets an independent review before Nikhil tests it; findings and answers go in `docs/reviews/`.
 - Keep CenterEye tasks, this file and checkpoints current as each piece of work lands (Nikhil, Nov 28).

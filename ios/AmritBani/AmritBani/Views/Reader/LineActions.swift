@@ -42,11 +42,11 @@ struct ShareItem: Identifiable {
 
     @MainActor
     static func make(line: Line, place: String, library: LibraryData, settings: AppSettings, theme: AppTheme) -> ShareItem {
-        let language = settings.translationLanguage
-        let translation = language.isEmpty ? nil : ReaderLogic.translation(
-            in: line, language: language, preferred: settings.preferredTranslators[language],
-            order: library.translatorOptions(language).map(\.key))
-        let translator = translation.flatMap { t in library.translatorOptions(language).first { $0.key == t.key }?.name }
+        let translation = ReaderLogic.shownTranslation(in: line, language: settings.translationLanguage,
+                                                       preferred: settings.preferredTranslators,
+                                                       order: { library.translatorOptions($0).map(\.key) })
+        let translator = translation.flatMap { t in library.translatorOptions(t.language).first { $0.key == t.key }?.name }
+            .map(localizedName)
         let card = ShareCardView(line: line, place: place, translation: translation?.text, translator: translator,
                                  showRoman: settings.showRoman, theme: theme)
         let renderer = ImageRenderer(content: card)

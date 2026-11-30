@@ -34,7 +34,7 @@ struct HelpView: View {
         ),
         HelpItem(
             icon: "speedometer",
-            title: "Speed",
+            title: String(localized: "Speed"),
             description: String(localized: "Tap 1x in the player. Choose any speed from 0.25x to 2x. The voice keeps its pitch.")
         ),
         HelpItem(
@@ -44,7 +44,7 @@ struct HelpView: View {
         ),
         HelpItem(
             icon: "pause.circle",
-            title: "Pause marks",
+            title: String(localized: "Pause marks"),
             description: String(localized: "Small marks in the Gurmukhi show where to pause when reading aloud. You can hide them with the gear.")
         ),
         HelpItem(
@@ -79,8 +79,8 @@ struct HelpView: View {
         ),
         HelpItem(
             icon: "bookmark",
-            title: "Continue",
-            description: "AmritBani remembers your place in each bani, set and book. The home screen shows the last one under Continue."
+            title: String(localized: "Continue"),
+            description: String(localized: "AmritBani remembers your place in each bani, set and book. The home screen shows the last one under Continue.")
         ),
         HelpItem(
             icon: "house",

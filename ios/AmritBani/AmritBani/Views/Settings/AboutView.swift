@@ -66,10 +66,10 @@ struct AboutView: View {
 
     private func section(_ title: String, _ text: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(LocalizedStringKey(title))
+            Text(verbatim: title)
                 .font(.headline)
                 .foregroundStyle(theme.primaryTextColor)
-            Text(LocalizedStringKey(text))
+            Text(verbatim: text)
                 .font(.subheadline)
                 .foregroundStyle(theme.secondaryTextColor)
                 .lineSpacing(3)
@@ -79,7 +79,7 @@ struct AboutView: View {
     private func linkRow(_ title: String, url: String) -> some View {
         Link(destination: URL(string: url)!) {
             HStack {
-                Text(LocalizedStringKey(title))
+                Text(verbatim: title)
                     .font(.subheadline)
                     .foregroundStyle(theme.accentColor)
                 Spacer()

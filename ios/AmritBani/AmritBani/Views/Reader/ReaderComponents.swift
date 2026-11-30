@@ -89,11 +89,9 @@ struct GurbaniLineView: View {
     }
 
     private var translation: String? {
-        let language = settings.translationLanguage
-        guard !language.isEmpty else { return nil }
-        return ReaderLogic.translation(in: line, language: language,
-                                       preferred: settings.preferredTranslators[language],
-                                       order: library.translatorOptions(language).map(\.key))?.text
+        ReaderLogic.shownTranslation(in: line, language: settings.translationLanguage,
+                                     preferred: settings.preferredTranslators,
+                                     order: { library.translatorOptions($0).map(\.key) })?.text
     }
 }
 

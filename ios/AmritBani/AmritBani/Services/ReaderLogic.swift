@@ -32,6 +32,19 @@ nonisolated enum ReaderLogic {
         return (key, options[key] ?? "")
     }
 
+    /// The translation a reader sees: in the chosen language, or in English on a line that has none in it
+    /// (BaniDB has no Hindi on the Dasam Granth, Jaap Sahib among it). Nil when the reader chose none.
+    static func shownTranslation(in line: Line, language: String, preferred: [String: String],
+                                 order: (String) -> [String]) -> (language: String, key: String, text: String)? {
+        guard !language.isEmpty else { return nil }
+        for lang in language == "en" ? ["en"] : [language, "en"] {
+            if let t = translation(in: line, language: lang, preferred: preferred[lang], order: order(lang)) {
+                return (lang, t.key, t.text)
+            }
+        }
+        return nil
+    }
+
     // MARK: Pause marks (spec 3.2)
 
     enum Pause: Equatable { case main, light }

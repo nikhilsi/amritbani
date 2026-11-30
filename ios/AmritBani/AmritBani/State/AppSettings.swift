@@ -80,9 +80,9 @@ class AppSettings {
         let defaults = UserDefaults.standard
         let defaultFontSize: Double = UIDevice.current.userInterfaceIdiom == .pad ? 24.0 : 20.0
         fontSize = defaults.object(forKey: "fontSize") as? Double ?? defaultFontSize
-        showRoman = defaults.object(forKey: "showRoman") as? Bool ?? true
-        showHindi = defaults.object(forKey: "showHindi") as? Bool ?? false
-        translationLanguage = defaults.string(forKey: "translationLanguage") ?? "en"
+        showRoman = defaults.object(forKey: "showRoman") as? Bool ?? AppLanguage.showsRomanByDefault
+        showHindi = defaults.object(forKey: "showHindi") as? Bool ?? AppLanguage.isHindi
+        translationLanguage = defaults.string(forKey: "translationLanguage") ?? AppLanguage.defaultTranslation
         preferredTranslators = defaults.dictionary(forKey: "preferredTranslators") as? [String: String] ?? [:]
         showVisraam = defaults.object(forKey: "showVisraam") as? Bool ?? true
         showWordMeanings = defaults.object(forKey: "showWordMeanings") as? Bool ?? false

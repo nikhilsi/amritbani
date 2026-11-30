@@ -51,6 +51,18 @@ final class ReaderLogicTests: XCTestCase {
         XCTAssertNil(ReaderLogic.translation(in: l, language: "hi", preferred: nil, order: []))
     }
 
+    func testShownTranslationFallsBackToEnglishLineByLine() throws {
+        let order: (String) -> [String] = { _ in [] }
+        // No Hindi on this line (as on the Dasam Granth) and an empty Punjabi one: English shows instead.
+        let l = try line(t: #"{"en":{"bdb":"E"},"pu":{"ss":""}}"#)
+        XCTAssertEqual(ReaderLogic.shownTranslation(in: l, language: "hi", preferred: [:], order: order)?.language, "en")
+        XCTAssertEqual(ReaderLogic.shownTranslation(in: l, language: "pu", preferred: [:], order: order)?.text, "E")
+        XCTAssertNil(ReaderLogic.shownTranslation(in: l, language: "", preferred: [:], order: order))
+        // A line with Hindi keeps it.
+        let h = try line(t: #"{"en":{"bdb":"E"},"hi":{"ss":"H"}}"#)
+        XCTAssertEqual(ReaderLogic.shownTranslation(in: h, language: "hi", preferred: [:], order: order)?.text, "H")
+    }
+
     // MARK: Tradition length
 
     func testLengthFilterKeepsLinesFlaggedForThatLength() throws {

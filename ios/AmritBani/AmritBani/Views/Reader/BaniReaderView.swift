@@ -223,7 +223,7 @@ struct BaniReaderView: View {
         }
     }
 
-    /// The saved line's Roman letters, for "Continue from".
+    /// The saved line in the reader's letters, for "Continue from".
     private var continueLine: String? {
         guard let place = playback.places.place(forBani: baniId) else { return nil }
         if !timed || (place.row == nil && place.lineId == nil) {
@@ -234,7 +234,7 @@ struct BaniReaderView: View {
             return s > 0 ? String(format: "%d:%02d", s / 60, s % 60) : nil
         }
         let item = items.first { place.row != nil && $0.baniRow == place.row } ?? items.first { $0.line.id == place.lineId }
-        return item.map { $0.line.r.isEmpty ? ReaderLogic.displayGurmukhi($0.line.g) : $0.line.r }
+        return item.map { $0.line.shortText }
     }
 
     /// Load this bani's recording and play: from a row, from the saved place (by time, or by row after a
@@ -280,13 +280,20 @@ struct BaniReaderView: View {
 
     private var header: some View {
         VStack(spacing: 6) {
-            Text(name)
-                .font(.title2.weight(.semibold))
-                .foregroundStyle(theme.primaryTextColor)
-            if let gurmukhi = summary?.g {
+            if AppLanguage.isPunjabi, let gurmukhi = summary?.g, !gurmukhi.isEmpty {
+                // In Punjabi the name is already Gurmukhi: show it once, in Sant Lipi.
                 Text(ReaderLogic.displayGurmukhi(gurmukhi))
-                    .font(GurmukhiFont.font(size: 22 * settings.dynamicTypeScale))
-                    .foregroundStyle(theme.secondaryTextColor)
+                    .font(GurmukhiFont.font(size: 26 * settings.dynamicTypeScale))
+                    .foregroundStyle(theme.primaryTextColor)
+            } else {
+                Text(name)
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(theme.primaryTextColor)
+                if let gurmukhi = summary?.g {
+                    Text(ReaderLogic.displayGurmukhi(gurmukhi))
+                        .font(GurmukhiFont.font(size: 22 * settings.dynamicTypeScale))
+                        .foregroundStyle(theme.secondaryTextColor)
+                }
             }
             if lengthVaries {
                 Button {

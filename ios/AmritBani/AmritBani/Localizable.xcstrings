@@ -1,14 +1,24 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "" : {
-
-    },
+    "" : {},
     "%@  %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
+            "value" : "%1$@  %2$@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@  %2$@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
             "value" : "%1$@  %2$@"
           }
         }
@@ -21,11 +31,102 @@
             "state" : "new",
             "value" : "%1$@ · %2$@"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ · %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$lld of %3$lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %3$lld में से %2$lld"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %3$lld ਵਿੱਚੋਂ %2$lld"
+          }
+        }
+      }
+    },
+    "%@ (%@) needs %@. There's room for %@. That counts what's already downloading. It also leaves 300 MB free for the %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@) needs %3$@. There's room for %4$@. That counts what's already downloading. It also leaves 300 MB free for the %5$@."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%2$@) के लिए %3$@ चाहिए। खाली जगह %4$@ है। इसमें वह भी गिना गया है जो अभी डाउनलोड हो रहा है। %5$@ के लिए 300 MB भी खाली छोड़े जाते हैं।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%2$@) ਲਈ %3$@ ਚਾਹੀਦੇ ਹਨ। ਖ਼ਾਲੀ ਥਾਂ %4$@ ਹੈ। ਇਸ ਵਿੱਚ ਉਹ ਵੀ ਗਿਣਿਆ ਗਿਆ ਹੈ ਜੋ ਹੁਣ ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ। %5$@ ਲਈ 300 MB ਵੀ ਖ਼ਾਲੀ ਛੱਡੇ ਜਾਂਦੇ ਹਨ।"
+          }
+        }
+      }
+    },
+    "%@ at %@ length" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ at %2$@ length"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (लंबाई: %2$@)"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (ਲੰਬਾਈ: %2$@)"
+          }
         }
       }
     },
     "%@ length · Change" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लंबाई: %@ · बदलें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਲੰਬਾਈ: %@ · ਬਦਲੋ"
+          }
+        }
+      }
     },
     "%@ of %@ on this %@" : {
       "localizations" : {
@@ -34,15 +135,87 @@
             "state" : "new",
             "value" : "%1$@ of %2$@ on this %3$@"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ में से %1$@ इस %3$@ में"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ ਵਿੱਚੋਂ %1$@ ਇਸ %3$@ ਵਿੱਚ"
+          }
         }
       }
     },
-    "%@ theme%@" : {
+    "%@ theme" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ थीम"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ਥੀਮ"
+          }
+        }
+      }
+    },
+    "%@ theme, selected" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ थीम, चुनी हुई"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ਥੀਮ, ਚੁਣੀ ਹੋਈ"
+          }
+        }
+      }
+    },
+    "%@, page %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "%1$@ theme%2$@"
+            "value" : "%1$@, page %2$@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, पन्ना %2$@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, ਪੰਨਾ %2$@"
+          }
+        }
+      }
+    },
+    "%@. Opens iOS Settings, where you can choose English, ਪੰਜਾਬੀ or हिन्दी." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@। iOS सेटिंग्स खुलेंगी। वहाँ आप English, ਪੰਜਾਬੀ या हिन्दी चुन सकते हैं।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@। iOS ਸੈਟਿੰਗਾਂ ਖੁੱਲ੍ਹਣਗੀਆਂ। ਉੱਥੇ ਤੁਸੀਂ English, ਪੰਜਾਬੀ ਜਾਂ हिन्दी ਚੁਣ ਸਕਦੇ ਹੋ।"
           }
         }
       }
@@ -54,77 +227,692 @@
             "state" : "new",
             "value" : "%1$lld %2$@ in the text. Rarest first. Each line below the character is where it first appears."
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पाठ में %1$lld %2$@। सबसे कम वाले पहले। हर अक्षर के नीचे की पंक्ति वह है जहाँ यह पहली बार आता है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਲਿਖਤ ਵਿੱਚ %1$lld %2$@। ਸਭ ਤੋਂ ਘੱਟ ਵਾਲੇ ਪਹਿਲਾਂ। ਹਰ ਅੱਖਰ ਹੇਠਲੀ ਤੁਕ ਉਹ ਹੈ ਜਿੱਥੇ ਇਹ ਪਹਿਲੀ ਵਾਰ ਆਉਂਦਾ ਹੈ।"
+          }
+        }
+      }
+    },
+    "%lld banis" : {
+      "localizations" : {
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld बाणी"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld बाणियाँ"
+                }
+              }
+            }
+          }
+        },
+        "pa" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ਬਾਣੀ"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ਬਾਣੀਆਂ"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld bani"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld banis"
+                }
+              }
+            }
+          }
         }
       }
     },
     "%lld points" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld पॉइंट"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ਪੁਆਇੰਟ"
+          }
+        }
+      }
     },
     "%lld uses" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld बार"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ਵਾਰ"
+          }
+        }
+      }
     },
     "1 to %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 से %@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 ਤੋਂ %@"
+          }
+        }
+      }
     },
     "1 use" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 बार"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 ਵਾਰ"
+          }
+        }
+      }
+    },
+    "1428 pages" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1428 पन्ने"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1428 ਪੰਨੇ"
+          }
+        }
+      }
+    },
+    "1430 angs" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1430 अंग"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1430 ਅੰਗ"
+          }
+        }
+      }
+    },
+    "A recording is kept on your phone after it first plays. It then plays without the internet. Downloads in Settings keeps a reciter or a whole book." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिकॉर्डिंग पहली बार चलने के बाद आपके फ़ोन में रहती है। फिर वह इंटरनेट के बिना चलती है। सेटिंग्स में “डाउनलोड” से किसी पाठी की सभी रिकॉर्डिंग या पूरा ग्रंथ फ़ोन में रख सकते हैं।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਿਕਾਰਡਿੰਗ ਪਹਿਲੀ ਵਾਰ ਚੱਲਣ ਤੋਂ ਬਾਅਦ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ। ਫਿਰ ਉਹ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਚੱਲਦੀ ਹੈ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ “ਡਾਊਨਲੋਡ” ਨਾਲ ਕਿਸੇ ਪਾਠੀ ਦੀਆਂ ਸਾਰੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਜਾਂ ਪੂਰਾ ਗ੍ਰੰਥ ਫ਼ੋਨ ਵਿੱਚ ਰੱਖ ਸਕਦੇ ਹੋ।"
+          }
+        }
+      }
     },
     "About" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जानकारी"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜਾਣਕਾਰੀ"
+          }
+        }
+      }
+    },
+    "About AmritBani" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अमृत बाणी के बारे में"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਬਾਰੇ"
+          }
+        }
+      }
     },
     "Add to Favorites" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पसंदीदा में जोड़ें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮਨਪਸੰਦ ਵਿੱਚ ਜੋੜੋ"
+          }
+        }
+      }
+    },
+    "All banis" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी बाणियाँ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਾਰੀਆਂ ਬਾਣੀਆਂ"
+          }
+        }
+      }
     },
     "All settings" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी सेटिंग्स"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਾਰੀਆਂ ਸੈਟਿੰਗਾਂ"
+          }
+        }
+      }
     },
     "AmritBani" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AmritBani"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AmritBani"
+          }
+        }
+      }
+    },
+    "AmritBani does not collect anything about you. Your settings and your place in each bani stay on your phone. The app uses the internet for two things only: recordings and today's Hukamnama." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अमृत बाणी ऐप आपके बारे में कुछ भी इकट्ठा नहीं करता। आपकी सेटिंग्स और हर बाणी में आपकी जगह आपके फ़ोन में ही रहती हैं। ऐप इंटरनेट सिर्फ़ दो कामों के लिए इस्तेमाल करता है: रिकॉर्डिंग और आज का हुकमनामा।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਐਪ ਤੁਹਾਡੇ ਬਾਰੇ ਕੁਝ ਵੀ ਇਕੱਠਾ ਨਹੀਂ ਕਰਦੀ। ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ ਅਤੇ ਹਰ ਬਾਣੀ ਵਿੱਚ ਤੁਹਾਡੀ ਥਾਂ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ। ਐਪ ਇੰਟਰਨੈੱਟ ਸਿਰਫ਼ ਦੋ ਕੰਮਾਂ ਲਈ ਵਰਤਦੀ ਹੈ: ਰਿਕਾਰਡਿੰਗਾਂ ਅਤੇ ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ।"
+          }
+        }
+      }
+    },
+    "AmritBani is a free app for reading Gurbani while the paath plays. It has Sri Guru Granth Sahib Ji, the Dasam Granth and the daily banis. The line being recited is highlighted. There are no ads and no sign‑in. The app doesn't track you." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अमृत बाणी पाठ सुनते हुए गुरबाणी पढ़ने के लिए एक मुफ़्त ऐप है। इसमें श्री गुरु ग्रंथ साहिब जी, दसम ग्रंथ और रोज़ की बाणियाँ हैं। जिस पंक्ति का पाठ हो रहा हो, वह उभरकर दिखती है। कोई विज्ञापन नहीं, कोई साइन-इन नहीं। ऐप आप पर नज़र नहीं रखता।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਪਾਠ ਸੁਣਦਿਆਂ ਗੁਰਬਾਣੀ ਪੜ੍ਹਨ ਲਈ ਇੱਕ ਮੁਫ਼ਤ ਐਪ ਹੈ। ਇਸ ਵਿੱਚ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ, ਦਸਮ ਗ੍ਰੰਥ ਅਤੇ ਨਿੱਤ ਦੀਆਂ ਬਾਣੀਆਂ ਹਨ। ਜਿਸ ਤੁਕ ਦਾ ਪਾਠ ਹੋ ਰਿਹਾ ਹੋਵੇ, ਉਹ ਉੱਭਰ ਕੇ ਦਿਸਦੀ ਹੈ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ, ਕੋਈ ਸਾਈਨ-ਇਨ ਨਹੀਂ। ਐਪ ਤੁਹਾਡੇ ਉੱਤੇ ਨਜ਼ਰ ਨਹੀਂ ਰੱਖਦੀ।"
+          }
+        }
+      }
+    },
+    "AmritBani remembers your place in each bani, set and book. The home screen shows the last one under Continue." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप हर बाणी, सेट और ग्रंथ में आपकी जगह याद रखता है। मुख्य पृष्ठ पर “जारी रखें” के नीचे आपका आख़िरी पाठ दिखता है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਐਪ ਹਰ ਬਾਣੀ, ਸੈੱਟ ਅਤੇ ਗ੍ਰੰਥ ਵਿੱਚ ਤੁਹਾਡੀ ਥਾਂ ਯਾਦ ਰੱਖਦੀ ਹੈ। ਮੁੱਖ ਪੰਨੇ ਉੱਤੇ “ਜਾਰੀ ਰੱਖੋ” ਹੇਠਾਂ ਤੁਹਾਡਾ ਆਖ਼ਰੀ ਪਾਠ ਦਿਸਦਾ ਹੈ।"
+          }
+        }
+      }
     },
     "Ang %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अंग %@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੰਗ %@"
+          }
+        }
+      }
+    },
+    "Angs %@ to %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Angs %1$@ to %2$@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अंग %1$@ से %2$@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੰਗ %1$@ ਤੋਂ %2$@"
+          }
+        }
+      }
     },
     "Back 15 seconds" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15 सेकंड पीछे"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15 ਸਕਿੰਟ ਪਿੱਛੇ"
+          }
+        }
+      }
+    },
+    "Bani" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बाणी"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਬਾਣੀ"
+          }
+        }
+      }
+    },
+    "BaniDB" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BaniDB"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BaniDB"
+          }
+        }
+      }
     },
     "Banis" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बाणियाँ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਬਾਣੀਆਂ"
+          }
+        }
+      }
+    },
+    "Bhai Rajinderpal Singh, Bhai Jarnail Singh, Bibi Indermohan Kaur and Giani Gurdev Singh recite the daily banis. Their recordings come from the Khalis Foundation. Master Darshan Singh Ji recites both books. His recordings come from archive.org. Prof Satnam Singh Sethi also recites Sri Guru Granth Sahib Ji. Bhai Manjit Singh Bedi sings Dukh Bhanjani Sahib. Their recordings come from SikhNet." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भाई रजिंदरपाल सिंह, भाई जरनैल सिंह, बीबी इंदरमोहन कौर और ज्ञानी गुरदेव सिंह रोज़ की बाणियों का पाठ करते हैं। उनकी रिकॉर्डिंग ख़ालिस फ़ाउंडेशन से हैं। मास्टर दर्शन सिंह जी दोनों ग्रंथों का पाठ करते हैं। उनकी रिकॉर्डिंग archive.org से हैं। प्रो. सतनाम सिंह सेठी भी श्री गुरु ग्रंथ साहिब जी का पाठ करते हैं। भाई मनजीत सिंह बेदी दुख भंजनी साहिब का गायन करते हैं। इन दोनों की रिकॉर्डिंग SikhNet से हैं।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਭਾਈ ਰਜਿੰਦਰਪਾਲ ਸਿੰਘ, ਭਾਈ ਜਰਨੈਲ ਸਿੰਘ, ਬੀਬੀ ਇੰਦਰਮੋਹਨ ਕੌਰ ਅਤੇ ਗਿਆਨੀ ਗੁਰਦੇਵ ਸਿੰਘ ਨਿੱਤ ਦੀਆਂ ਬਾਣੀਆਂ ਦਾ ਪਾਠ ਕਰਦੇ ਹਨ। ਉਨ੍ਹਾਂ ਦੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਖ਼ਾਲਿਸ ਫ਼ਾਊਂਡੇਸ਼ਨ ਤੋਂ ਹਨ। ਮਾਸਟਰ ਦਰਸ਼ਨ ਸਿੰਘ ਜੀ ਦੋਵਾਂ ਗ੍ਰੰਥਾਂ ਦਾ ਪਾਠ ਕਰਦੇ ਹਨ। ਉਨ੍ਹਾਂ ਦੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ archive.org ਤੋਂ ਹਨ। ਪ੍ਰੋ. ਸਤਨਾਮ ਸਿੰਘ ਸੇਠੀ ਵੀ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦਾ ਪਾਠ ਕਰਦੇ ਹਨ। ਭਾਈ ਮਨਜੀਤ ਸਿੰਘ ਬੇਦੀ ਦੁਖ ਭੰਜਨੀ ਸਾਹਿਬ ਦਾ ਗਾਇਨ ਕਰਦੇ ਹਨ। ਇਨ੍ਹਾਂ ਦੋਵਾਂ ਦੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ SikhNet ਤੋਂ ਹਨ।"
+          }
+        }
+      }
+    },
+    "Buddha Dal" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बुड्ढा दल"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਬੁੱਢਾ ਦਲ"
+          }
+        }
+      }
     },
     "Cancel" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रद्द करें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰੱਦ ਕਰੋ"
+          }
+        }
+      }
     },
     "Change length" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लंबाई बदलें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਲੰਬਾਈ ਬਦਲੋ"
+          }
+        }
+      }
     },
     "Character check" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अक्षरों की जाँच"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੱਖਰਾਂ ਦੀ ਜਾਂਚ"
+          }
+        }
+      }
     },
     "Continue" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जारी रखें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜਾਰੀ ਰੱਖੋ"
+          }
+        }
+      }
     },
     "Continue %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जारी रखें: %@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜਾਰੀ ਰੱਖੋ: %@"
+          }
+        }
+      }
     },
     "Continue from: %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यहाँ से जारी रखें: %@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇੱਥੋਂ ਜਾਰੀ ਰੱਖੋ: %@"
+          }
+        }
+      }
     },
     "Continue Sehaj Paath: %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सहज पाठ जारी रखें: %@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਹਿਜ ਪਾਠ ਜਾਰੀ ਰੱਖੋ: %@"
+          }
+        }
+      }
     },
     "Continue: %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जारी रखें: %@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜਾਰੀ ਰੱਖੋ: %@"
+          }
+        }
+      }
+    },
+    "Credits, sources and privacy" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आभार, स्रोत और गोपनीयता"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਧੰਨਵਾਦ, ਸਰੋਤ ਅਤੇ ਪਰਦੇਦਾਰੀ"
+          }
+        }
+      }
     },
     "Daily banis" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रोज़ की बाणियाँ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਨਿੱਤ ਦੀਆਂ ਬਾਣੀਆਂ"
+          }
+        }
+      }
     },
     "Dasam Granth" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दसम ग्रंथ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਦਸਮ ਗ੍ਰੰਥ"
+          }
+        }
+      }
+    },
+    "Dasam Granth, page %@" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दसम ग्रंथ, पन्ना %@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਦਸਮ ਗ੍ਰੰਥ, ਪੰਨਾ %@"
+          }
+        }
+      }
     },
     "Done" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हो गया"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਹੋ ਗਿਆ"
+          }
+        }
+      }
     },
     "Download" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डाउनलोड"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਡਾਊਨਲੋਡ"
+          }
+        }
+      }
     },
     "Downloading: %@ of %@" : {
       "localizations" : {
@@ -133,11 +921,36 @@
             "state" : "new",
             "value" : "Downloading: %1$@ of %2$@"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डाउनलोड हो रहा है: %2$@ में से %1$@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ: %2$@ ਵਿੱਚੋਂ %1$@"
+          }
         }
       }
     },
     "Downloads" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डाउनलोड"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਡਾਊਨਲੋਡ"
+          }
+        }
+      }
     },
     "Downloads wait for Wi-Fi. They keep going when the %@ is locked. Free space on this %@: %@." : {
       "localizations" : {
@@ -146,161 +959,1418 @@
             "state" : "new",
             "value" : "Downloads wait for Wi-Fi. They keep going when the %1$@ is locked. Free space on this %2$@: %3$@."
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डाउनलोड वाई-फ़ाई का इंतज़ार करते हैं। %1$@ लॉक होने पर भी चलते रहते हैं। इस %2$@ में खाली जगह: %3$@।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਡਾਊਨਲੋਡ ਵਾਈ-ਫਾਈ ਦੀ ਉਡੀਕ ਕਰਦੇ ਹਨ। %1$@ ਲਾਕ ਹੋਣ ਉੱਤੇ ਵੀ ਚੱਲਦੇ ਰਹਿੰਦੇ ਹਨ। ਇਸ %2$@ ਵਿੱਚ ਖ਼ਾਲੀ ਥਾਂ: %3$@।"
+          }
+        }
+      }
+    },
+    "Dusk" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "संध्या"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸੰਝ"
+          }
         }
       }
     },
     "English" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अंग्रेज़ी"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੰਗਰੇਜ਼ੀ"
+          }
+        }
+      }
+    },
+    "English words" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अंग्रेज़ी शब्द"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੰਗਰੇਜ਼ੀ ਸ਼ਬਦ"
+          }
+        }
+      }
     },
     "Favorites" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पसंदीदा"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮਨਪਸੰਦ"
+          }
+        }
+      }
+    },
+    "Favorites and sharing" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पसंदीदा और शेयर करना"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮਨਪਸੰਦ ਅਤੇ ਸਾਂਝਾ ਕਰਨਾ"
+          }
+        }
+      }
     },
     "First letters" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पहले अक्षर"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਹਿਲੇ ਅੱਖਰ"
+          }
+        }
+      }
+    },
+    "First letters, like ਸਸਨਹ or ssnh" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पहले अक्षर, जैसे ਸਸਨਹ या ssnh"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਹਿਲੇ ਅੱਖਰ, ਜਿਵੇਂ ਸਸਨਹ ਜਾਂ ssnh"
+          }
+        }
+      }
     },
     "Follow" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "साथ चलें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਨਾਲ ਚੱਲੋ"
+          }
+        }
+      }
     },
     "Follow along" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पाठ के साथ चलें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਾਠ ਦੇ ਨਾਲ ਚੱਲੋ"
+          }
+        }
+      }
+    },
+    "Following along" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पाठ के साथ-साथ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਾਠ ਦੇ ਨਾਲ-ਨਾਲ"
+          }
+        }
+      }
+    },
+    "Font" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ॉन्ट"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਫ਼ੌਂਟ"
+          }
+        }
+      }
     },
     "Font size" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अक्षरों का आकार"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ"
+          }
+        }
+      }
     },
     "Forward 15 seconds" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15 सेकंड आगे"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15 ਸਕਿੰਟ ਅੱਗੇ"
+          }
+        }
+      }
     },
     "Get started" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शुरू करें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸ਼ੁਰੂ ਕਰੋ"
+          }
+        }
+      }
     },
     "Go to a page" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पन्ने पर जाएँ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪੰਨੇ ਉੱਤੇ ਜਾਓ"
+          }
+        }
+      }
     },
     "Go to an ang" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अंग पर जाएँ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੰਗ ਉੱਤੇ ਜਾਓ"
+          }
+        }
+      }
+    },
+    "Going home" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मुख्य पृष्ठ पर जाना"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮੁੱਖ ਪੰਨੇ ਉੱਤੇ ਜਾਣਾ"
+          }
+        }
+      }
+    },
+    "Gurbani in Hindi letters" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गुरबाणी हिंदी अक्षरों में"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਗੁਰਬਾਣੀ ਹਿੰਦੀ ਅੱਖਰਾਂ ਵਿੱਚ"
+          }
+        }
+      }
+    },
+    "Gurbani in Roman letters" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गुरबाणी रोमन अक्षरों में"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਗੁਰਬਾਣੀ ਰੋਮਨ ਅੱਖਰਾਂ ਵਿੱਚ"
+          }
+        }
+      }
+    },
+    "Gurbani is set in Sant Lipi. Shabad OS made this font for Gurbani and shares it under the SIL Open Font License." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गुरबाणी संत लिपि फ़ॉन्ट में है। Shabad OS ने यह फ़ॉन्ट गुरबाणी के लिए बनाया है और SIL Open Font License के तहत साझा किया है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਗੁਰਬਾਣੀ ਸੰਤ ਲਿਪੀ ਫ਼ੌਂਟ ਵਿੱਚ ਹੈ। Shabad OS ਨੇ ਇਹ ਫ਼ੌਂਟ ਗੁਰਬਾਣੀ ਲਈ ਬਣਾਇਆ ਹੈ ਅਤੇ SIL Open Font License ਹੇਠ ਸਾਂਝਾ ਕੀਤਾ ਹੈ।"
+          }
+        }
+      }
+    },
+    "Gurbani text" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गुरबाणी का लिखित रूप"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਗੁਰਬਾਣੀ ਦੀ ਲਿਖਤ"
+          }
+        }
+      }
     },
     "Help" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मदद"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮਦਦ"
+          }
+        }
+      }
     },
     "Hindi" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हिंदी"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਹਿੰਦੀ"
+          }
+        }
+      }
     },
     "Hindi letters" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हिंदी अक्षर"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਹਿੰਦੀ ਅੱਖਰ"
+          }
+        }
+      }
     },
     "Home" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मुख्य पृष्ठ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮੁੱਖ ਪੰਨਾ"
+          }
+        }
+      }
     },
     "How AmritBani works" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अमृत बाणी ऐप कैसे काम करता है"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਐਪ ਕਿਵੇਂ ਕੰਮ ਕਰਦੀ ਹੈ"
+          }
+        }
+      }
+    },
+    "How each part of the app works" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप का हर हिस्सा कैसे काम करता है"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਐਪ ਦਾ ਹਰ ਹਿੱਸਾ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ"
+          }
+        }
+      }
     },
     "Hukamnama" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हुकमनामा"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਹੁਕਮਨਾਮਾ"
+          }
+        }
+      }
     },
     "Hukamnama · %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हुकमनामा · %@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਹੁਕਮਨਾਮਾ · %@"
+          }
+        }
+      }
     },
     "Hukamnama from Sri Harmandir Sahib" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "श्री हरिमंदिर साहिब से हुकमनामा"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ ਤੋਂ ਹੁਕਮਨਾਮਾ"
+          }
+        }
+      }
     },
     "It will play from the internet again. You can download it here again." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ये रिकॉर्डिंग फिर इंटरनेट से चलेंगी। आप इन्हें यहाँ से फिर डाउनलोड कर सकते हैं।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇਹ ਰਿਕਾਰਡਿੰਗਾਂ ਫਿਰ ਇੰਟਰਨੈੱਟ ਤੋਂ ਚੱਲਣਗੀਆਂ। ਤੁਸੀਂ ਇਨ੍ਹਾਂ ਨੂੰ ਇੱਥੋਂ ਫਿਰ ਡਾਊਨਲੋਡ ਕਰ ਸਕਦੇ ਹੋ।"
+          }
+        }
+      }
+    },
+    "Keep reciters and whole books on this %@" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पाठियों की रिकॉर्डिंग और पूरे ग्रंथ इस %@ में रखें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਾਠੀਆਂ ਦੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਅਤੇ ਪੂਰੇ ਗ੍ਰੰਥ ਇਸ %@ ਵਿੱਚ ਰੱਖੋ"
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भाषा"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਭਾਸ਼ਾ"
+          }
+        }
+      }
     },
     "Larger" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बड़ा"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਵੱਡਾ"
+          }
+        }
+      }
     },
     "Length" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लंबाई"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਲੰਬਾਈ"
+          }
+        }
+      }
+    },
+    "Letters and translations" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अक्षर और अनुवाद"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੱਖਰ ਅਤੇ ਅਨੁਵਾਦ"
+          }
+        }
+      }
     },
     "Loading…" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लोड हो रहा है…"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…"
+          }
+        }
+      }
+    },
+    "Longest. Most common in the Buddha Dal." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सबसे लंबी। बुड्ढा दल में सबसे ज़्यादा पढ़ी जाती है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਭ ਤੋਂ ਲੰਮੀ। ਬੁੱਢਾ ਦਲ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਪੜ੍ਹੀ ਜਾਂਦੀ ਹੈ।"
+          }
+        }
+      }
+    },
+    "Lotus" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कमल"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕੰਵਲ"
+          }
+        }
+      }
+    },
+    "Marks that show where to pause" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "निशान जो बताते हैं कि कहाँ रुकना है"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਨਿਸ਼ਾਨ ਜੋ ਦੱਸਦੇ ਹਨ ਕਿ ਕਿੱਥੇ ਰੁਕਣਾ ਹੈ"
+          }
+        }
+      }
+    },
+    "Medium" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मध्यम"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਦਰਮਿਆਨੀ"
+          }
+        }
+      }
+    },
+    "Morning plays Japji Sahib, Jaap Sahib, Tav-Prasad Savaiye, Chaupai Sahib and Anand Sahib one after another. Evening is Rehras Sahib. Night is Kirtan Sohila. For hard times has Dukh Bhanjani Sahib. For peace has Sukhmani Sahib." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“सुबह” में जपुजी साहिब, जापु साहिब, त्व प्रसादि सवय्ये, चौपई साहिब और अनंदु साहिब एक के बाद एक चलती हैं। “शाम” में रहरासि साहिब है। “रात” में सोहिला साहिब है। “मुश्किल समय के लिए” में दुख भंजनी साहिब है। “मन की शांति के लिए” में सुखमनी साहिब है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“ਸਵੇਰ” ਵਿੱਚ ਜਪੁਜੀ ਸਾਹਿਬ, ਜਾਪੁ ਸਾਹਿਬ, ਤ੍ਵ ਪ੍ਰਸਾਦਿ ਸਵੱਯੇ, ਚੌਪਈ ਸਾਹਿਬ ਅਤੇ ਅਨੰਦੁ ਸਾਹਿਬ ਇੱਕ ਤੋਂ ਬਾਅਦ ਇੱਕ ਚੱਲਦੀਆਂ ਹਨ। “ਸ਼ਾਮ” ਵਿੱਚ ਰਹਰਾਸਿ ਸਾਹਿਬ ਹੈ। “ਰਾਤ” ਵਿੱਚ ਸੋਹਿਲਾ ਸਾਹਿਬ ਹੈ। “ਔਖੇ ਵੇਲੇ ਲਈ” ਵਿੱਚ ਦੁਖ ਭੰਜਨੀ ਸਾਹਿਬ ਹੈ। “ਮਨ ਦੀ ਸ਼ਾਂਤੀ ਲਈ” ਵਿੱਚ ਸੁਖਮਨੀ ਸਾਹਿਬ ਹੈ।"
+          }
+        }
+      }
     },
     "Next" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आगे"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੱਗੇ"
+          }
+        }
+      }
     },
     "Next line" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अगली पंक्ति"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅਗਲੀ ਤੁਕ"
+          }
+        }
+      }
+    },
+    "Nitnem" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नितनेम"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਨਿਤਨੇਮ"
+          }
+        }
+      }
     },
     "No favorites yet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी कोई पसंदीदा नहीं"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅਜੇ ਕੋਈ ਮਨਪਸੰਦ ਨਹੀਂ"
+          }
+        }
+      }
     },
     "No lines found" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई पंक्ति नहीं मिली"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕੋਈ ਤੁਕ ਨਹੀਂ ਮਿਲੀ"
+          }
+        }
+      }
     },
     "No recording at this length" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस लंबाई की कोई रिकॉर्डिंग नहीं"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇਸ ਲੰਬਾਈ ਦੀ ਕੋਈ ਰਿਕਾਰਡਿੰਗ ਨਹੀਂ"
+          }
+        }
+      }
     },
     "None" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई नहीं"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕੋਈ ਨਹੀਂ"
+          }
+        }
+      }
     },
     "Not enough space" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जगह काफ़ी नहीं"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਥਾਂ ਕਾਫ਼ੀ ਨਹੀਂ"
+          }
+        }
+      }
     },
     "Off" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बंद"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਬੰਦ"
+          }
+        }
+      }
+    },
+    "Often read by Damdami Taksal and others." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अक्सर दमदमी टकसाल और दूसरों द्वारा पढ़ी जाती है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅਕਸਰ ਦਮਦਮੀ ਟਕਸਾਲ ਅਤੇ ਹੋਰਾਂ ਵੱਲੋਂ ਪੜ੍ਹੀ ਜਾਂਦੀ ਹੈ।"
+          }
+        }
+      }
+    },
+    "Often read by the Akhand Kirtani Jatha and others." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अक्सर अखंड कीर्तनी जत्था और दूसरों द्वारा पढ़ी जाती है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅਕਸਰ ਅਖੰਡ ਕੀਰਤਨੀ ਜਥਾ ਅਤੇ ਹੋਰਾਂ ਵੱਲੋਂ ਪੜ੍ਹੀ ਜਾਂਦੀ ਹੈ।"
+          }
+        }
+      }
     },
     "OK" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ठीक है"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਠੀਕ ਹੈ"
+          }
+        }
+      }
     },
     "On" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चालू"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਚਾਲੂ"
+          }
+        }
+      }
+    },
+    "On an ang or a Dasam Granth page, swipe sideways. You can also use the buttons at the bottom." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अंग या दसम ग्रंथ के पन्ने पर उँगली दाएँ-बाएँ सरकाएँ। नीचे वाले बटन भी इस्तेमाल कर सकते हैं।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੰਗ ਜਾਂ ਦਸਮ ਗ੍ਰੰਥ ਦੇ ਪੰਨੇ ਉੱਤੇ ਉਂਗਲ ਸੱਜੇ-ਖੱਬੇ ਸਰਕਾਓ। ਹੇਠਾਂ ਵਾਲੇ ਬਟਨ ਵੀ ਵਰਤ ਸਕਦੇ ਹੋ।"
+          }
+        }
+      }
     },
     "On this %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस %@ में"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇਸ %@ ਵਿੱਚ"
+          }
+        }
+      }
     },
     "Open" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खोलें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਖੋਲ੍ਹੋ"
+          }
+        }
+      }
+    },
+    "Open a bani or an ang and tap Play. The line being recited is highlighted. The page moves with it. Tap any line to play from there. Turn off Follow to read ahead." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई बाणी या अंग खोलें और “चलाएँ” दबाएँ। जिस पंक्ति का पाठ हो रहा हो, वह उभरकर दिखती है। पन्ना पाठ के साथ चलता है। किसी भी पंक्ति को दबाएँ, पाठ वहीं से चलेगा। आगे पढ़ने के लिए “साथ चलें” बंद करें।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕੋਈ ਬਾਣੀ ਜਾਂ ਅੰਗ ਖੋਲ੍ਹੋ ਅਤੇ “ਚਲਾਓ” ਦਬਾਓ। ਜਿਸ ਤੁਕ ਦਾ ਪਾਠ ਹੋ ਰਿਹਾ ਹੋਵੇ, ਉਹ ਉੱਭਰ ਕੇ ਦਿਸਦੀ ਹੈ। ਪੰਨਾ ਪਾਠ ਦੇ ਨਾਲ ਚੱਲਦਾ ਹੈ। ਕਿਸੇ ਵੀ ਤੁਕ ਨੂੰ ਦਬਾਓ, ਪਾਠ ਉੱਥੋਂ ਚੱਲੇਗਾ। ਅੱਗੇ ਪੜ੍ਹਨ ਲਈ “ਨਾਲ ਚੱਲੋ” ਬੰਦ ਕਰੋ।"
+          }
+        }
+      }
     },
     "Open Ang %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अंग %@ खोलें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੰਗ %@ ਖੋਲ੍ਹੋ"
+          }
+        }
+      }
     },
     "Open page %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पन्ना %@ खोलें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪੰਨਾ %@ ਖੋਲ੍ਹੋ"
+          }
+        }
+      }
     },
     "Options" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विकल्प"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਚੋਣਾਂ"
+          }
+        }
+      }
+    },
+    "page %@" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पन्ना %@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪੰਨਾ %@"
+          }
+        }
+      }
     },
     "Page %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पन्ना %@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪੰਨਾ %@"
+          }
+        }
+      }
+    },
+    "Pages %@ to %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Pages %1$@ to %2$@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पन्ने %1$@ से %2$@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪੰਨੇ %1$@ ਤੋਂ %2$@"
+          }
+        }
+      }
+    },
+    "Parchment" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कागज़"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕਾਗਜ਼"
+          }
+        }
+      }
     },
     "Pause" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रोकें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰੋਕੋ"
+          }
+        }
+      }
     },
     "Pause marks" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विश्राम चिह्न"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਵਿਸਰਾਮ ਚਿੰਨ੍ਹ"
+          }
+        }
+      }
     },
     "Play" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चलाएँ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਚਲਾਓ"
+          }
+        }
+      }
     },
     "Play all" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी चलाएँ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਾਰੇ ਚਲਾਓ"
+          }
+        }
+      }
+    },
+    "Play all on Sri Guru Granth Sahib Ji or the Dasam Granth starts a Sehaj Paath. Continue picks up at your ang and line. On any ang, Play starts from there. The page turns with the paath." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "श्री गुरु ग्रंथ साहिब जी या दसम ग्रंथ पर “सभी चलाएँ” से सहज पाठ शुरू होता है। “जारी रखें” आपके अंग और पंक्ति से पाठ आगे बढ़ाता है। किसी भी अंग पर “चलाएँ” वहीं से पाठ शुरू करता है। पाठ के साथ अंग या पन्ना अपने आप बदलता है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਜਾਂ ਦਸਮ ਗ੍ਰੰਥ ਉੱਤੇ “ਸਾਰੇ ਚਲਾਓ” ਨਾਲ ਸਹਿਜ ਪਾਠ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ। “ਜਾਰੀ ਰੱਖੋ” ਤੁਹਾਡੇ ਅੰਗ ਅਤੇ ਤੁਕ ਤੋਂ ਪਾਠ ਅੱਗੇ ਤੋਰਦਾ ਹੈ। ਕਿਸੇ ਵੀ ਅੰਗ ਉੱਤੇ “ਚਲਾਓ” ਉੱਥੋਂ ਪਾਠ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ। ਪਾਠ ਦੇ ਨਾਲ ਅੰਗ ਜਾਂ ਪੰਨਾ ਆਪੇ ਬਦਲਦਾ ਹੈ।"
+          }
+        }
+      }
     },
     "Play from %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ से चलाएँ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ਤੋਂ ਚਲਾਓ"
+          }
+        }
+      }
     },
     "Play from this line" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस पंक्ति से चलाएँ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇਸ ਤੁਕ ਤੋਂ ਚਲਾਓ"
+          }
+        }
+      }
     },
     "Playing: %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चल रहा है: %@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਚੱਲ ਰਿਹਾ ਹੈ: %@"
+          }
+        }
+      }
     },
     "Position" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिकॉर्डिंग में जगह"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਿਕਾਰਡਿੰਗ ਵਿੱਚ ਥਾਂ"
+          }
+        }
+      }
     },
     "Preview at %lld points" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld पॉइंट पर झलक"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ਪੁਆਇੰਟ ਉੱਤੇ ਝਲਕ"
+          }
+        }
+      }
     },
     "Previous line" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पिछली पंक्ति"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਿਛਲੀ ਤੁਕ"
+          }
+        }
+      }
+    },
+    "Privacy" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गोपनीयता"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਰਦੇਦਾਰੀ"
+          }
+        }
+      }
     },
     "Punjabi" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पंजाबी"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪੰਜਾਬੀ"
+          }
+        }
+      }
+    },
+    "Punjabi meanings of each word" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर शब्द के पंजाबी अर्थ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਹਰ ਸ਼ਬਦ ਦੇ ਪੰਜਾਬੀ ਅਰਥ"
+          }
+        }
+      }
+    },
+    "Questions" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सवाल"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਵਾਲ"
+          }
+        }
+      }
+    },
+    "Raag" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "राग"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗ"
+          }
+        }
+      }
+    },
+    "Read Gurbani while the paath plays. The line being recited is highlighted. Sri Guru Granth Sahib Ji and the Dasam Granth are both on your phone. Reading works without internet. It's free. There are no ads and no sign‑in." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पाठ सुनते हुए गुरबाणी पढ़ें। जिस पंक्ति का पाठ हो रहा हो, वह उभरकर दिखती है। श्री गुरु ग्रंथ साहिब जी और दसम ग्रंथ दोनों आपके फ़ोन में हैं। पढ़ने के लिए इंटरनेट की ज़रूरत नहीं। यह मुफ़्त है। कोई विज्ञापन नहीं, कोई साइन-इन नहीं।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਾਠ ਸੁਣਦੇ ਹੋਏ ਗੁਰਬਾਣੀ ਪੜ੍ਹੋ। ਜਿਸ ਤੁਕ ਦਾ ਪਾਠ ਹੋ ਰਿਹਾ ਹੋਵੇ, ਉਹ ਉੱਭਰ ਕੇ ਦਿਸਦੀ ਹੈ। ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਅਤੇ ਦਸਮ ਗ੍ਰੰਥ ਦੋਵੇਂ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਹਨ। ਪੜ੍ਹਨ ਲਈ ਇੰਟਰਨੈੱਟ ਦੀ ਲੋੜ ਨਹੀਂ। ਇਹ ਮੁਫ਼ਤ ਹੈ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ, ਕੋਈ ਸਾਈਨ-ਇਨ ਨਹੀਂ।"
+          }
+        }
+      }
+    },
+    "Recitations" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पाठ की रिकॉर्डिंग"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਾਠ ਦੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ"
+          }
+        }
+      }
+    },
+    "Reciters" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पाठी"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਾਠੀ"
+          }
+        }
+      }
     },
     "Rehras Sahib, Chaupai Sahib, Kirtan Sohila and Aarti are read at different lengths in different traditions. This sets both the text and the recording." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अलग-अलग मर्यादाओं में रहरासि साहिब, चौपई साहिब, सोहिला साहिब और आरती का पाठ अलग-अलग लंबाई का होता है। इससे लिखित पाठ और रिकॉर्डिंग दोनों बदलते हैं।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਵੱਖ-ਵੱਖ ਮਰਯਾਦਾਵਾਂ ਵਿੱਚ ਰਹਰਾਸਿ ਸਾਹਿਬ, ਚੌਪਈ ਸਾਹਿਬ, ਸੋਹਿਲਾ ਸਾਹਿਬ ਅਤੇ ਆਰਤੀ ਦਾ ਪਾਠ ਵੱਖ-ਵੱਖ ਲੰਬਾਈ ਦਾ ਹੁੰਦਾ ਹੈ। ਇਸ ਨਾਲ ਲਿਖਤ ਅਤੇ ਰਿਕਾਰਡਿੰਗ ਦੋਵੇਂ ਬਦਲਦੀਆਂ ਹਨ।"
+          }
+        }
+      }
     },
     "Remove" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हटाएँ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਹਟਾਓ"
+          }
+        }
+      }
     },
     "Remove %@ (%@) from this %@?" : {
       "localizations" : {
@@ -309,68 +2379,756 @@
             "state" : "new",
             "value" : "Remove %1$@ (%2$@) from this %3$@?"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्या %1$@ (%2$@) इस %3$@ से हटाना है?"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕੀ %1$@ (%2$@) ਇਸ %3$@ ਵਿੱਚੋਂ ਹਟਾਉਣਾ ਹੈ?"
+          }
         }
       }
     },
     "Remove from Favorites" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पसंदीदा से हटाएँ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮਨਪਸੰਦ ਵਿੱਚੋਂ ਹਟਾਓ"
+          }
+        }
+      }
     },
     "Roman" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रोमन"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰੋਮਨ"
+          }
+        }
+      }
     },
     "Roman letters" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रोमन अक्षर"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰੋਮਨ ਅੱਖਰ"
+          }
+        }
+      }
+    },
+    "Sattva" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सत्त्व"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸੱਤਵ"
+          }
+        }
+      }
+    },
+    "Search" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खोजें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਖੋਜੋ"
+          }
+        }
+      }
     },
     "Search by" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कैसे खोजें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕਿਵੇਂ ਖੋਜਣਾ ਹੈ"
+          }
+        }
+      }
     },
     "Search isn't available in this build." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस बिल्ड में खोज नहीं है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇਸ ਬਿਲਡ ਵਿੱਚ ਖੋਜ ਨਹੀਂ ਹੈ।"
+          }
+        }
+      }
+    },
+    "Sets" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बाणियों के सेट"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਬਾਣੀਆਂ ਦੇ ਸੈੱਟ"
+          }
+        }
+      }
     },
     "Settings" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेटिंग्स"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸੈਟਿੰਗਾਂ"
+          }
+        }
+      }
+    },
+    "SGPC" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शिरोमणि कमेटी"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸ਼੍ਰੋਮਣੀ ਕਮੇਟੀ"
+          }
+        }
+      }
     },
     "Share" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शेयर करें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਾਂਝਾ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "Shared from AmritBani" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AmritBani ऐप से शेयर किया"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AmritBani ਐਪ ਤੋਂ ਸਾਂਝਾ ਕੀਤਾ"
+          }
+        }
+      }
     },
     "Skip" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "छोड़ें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਛੱਡੋ"
+          }
+        }
+      }
+    },
+    "Small marks in the Gurmukhi show where to pause when reading aloud. You can hide them with the gear." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गुरमुखी में छोटे निशान बताते हैं कि ऊँची आवाज़ में पाठ करते समय कहाँ रुकना है। गियर वाले बटन से आप इन्हें छिपा सकते हैं।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਗੁਰਮੁਖੀ ਵਿੱਚ ਛੋਟੇ ਨਿਸ਼ਾਨ ਦੱਸਦੇ ਹਨ ਕਿ ਉੱਚੀ ਪਾਠ ਕਰਦਿਆਂ ਕਿੱਥੇ ਰੁਕਣਾ ਹੈ। ਗਰਾਰੀ ਵਾਲੇ ਬਟਨ ਨਾਲ ਤੁਸੀਂ ਇਨ੍ਹਾਂ ਨੂੰ ਲੁਕਾ ਸਕਦੇ ਹੋ।"
+          }
+        }
+      }
     },
     "Smaller" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "छोटा"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਛੋਟਾ"
+          }
+        }
+      }
     },
     "Speed" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रफ़्तार"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਫ਼ਤਾਰ"
+          }
+        }
+      }
     },
     "Sri Guru Granth Sahib Ji" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "श्री गुरु ग्रंथ साहिब जी"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ"
+          }
+        }
+      }
     },
     "Sri Guru Granth Sahib Ji has 1430 angs." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "श्री गुरु ग्रंथ साहिब जी के 1430 अंग हैं।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦੇ 1430 ਅੰਗ ਹਨ।"
+          }
+        }
+      }
+    },
+    "Sri Guru Granth Sahib Ji, Ang %@" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "श्री गुरु ग्रंथ साहिब जी, अंग %@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ, ਅੰਗ %@"
+          }
+        }
+      }
+    },
+    "ssnh finds sochai soch na hoviee" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ssnh से sochai soch na hoviee मिलती है"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਸਨਹ ਨਾਲ “ਸੋਚੈ ਸੋਚਿ ਨ ਹੋਵਈ” ਮਿਲਦੀ ਹੈ"
+          }
+        }
+      }
     },
     "Start again from %@?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्या %@ से फिर से शुरू करना है?"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕੀ %@ ਤੋਂ ਮੁੜ ਸ਼ੁਰੂ ਕਰਨਾ ਹੈ?"
+          }
+        }
+      }
     },
     "Start from %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ से शुरू करें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ"
+          }
+        }
+      }
     },
     "Start over" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फिर से शुरू करें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ"
+          }
+        }
+      }
     },
     "Stop" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बंद करें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਬੰਦ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "Taksal" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टकसाल"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਟਕਸਾਲ"
+          }
+        }
+      }
+    },
+    "Tap 1x in the player. Choose any speed from 0.25x to 2x. The voice keeps its pitch." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्लेयर में 1x दबाएँ। 0.25x से 2x तक कोई भी रफ़्तार चुनें। आवाज़ का सुर नहीं बदलता।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਲੇਅਰ ਵਿੱਚ 1x ਦਬਾਓ। 0.25x ਤੋਂ 2x ਤੱਕ ਕੋਈ ਵੀ ਰਫ਼ਤਾਰ ਚੁਣੋ। ਆਵਾਜ਼ ਦੀ ਸੁਰ ਨਹੀਂ ਬਦਲਦੀ।"
+          }
+        }
+      }
+    },
+    "Tap Morning and then Play all. It plays from Japji Sahib through Anand Sahib. You can lock your phone while it plays. Next time it starts where you stopped." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“सुबह” दबाएँ, फिर “सभी चलाएँ”। पाठ जपुजी साहिब से अनंदु साहिब तक चलता है। पाठ चलते समय आप फ़ोन लॉक कर सकते हैं। अगली बार पाठ वहीं से शुरू होता है जहाँ आप रुके थे।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“ਸਵੇਰ” ਦਬਾਓ, ਫਿਰ “ਸਾਰੇ ਚਲਾਓ”। ਪਾਠ ਜਪੁਜੀ ਸਾਹਿਬ ਤੋਂ ਅਨੰਦੁ ਸਾਹਿਬ ਤੱਕ ਚੱਲਦਾ ਹੈ। ਪਾਠ ਚੱਲਦਿਆਂ ਤੁਸੀਂ ਫ਼ੋਨ ਲਾਕ ਕਰ ਸਕਦੇ ਹੋ। ਅਗਲੀ ਵਾਰ ਪਾਠ ਉੱਥੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ ਜਿੱਥੇ ਤੁਸੀਂ ਰੁਕੇ ਸੀ।"
+          }
+        }
+      }
+    },
+    "Tap the house at the top left of any screen." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किसी भी स्क्रीन पर ऊपर बाईं ओर घर वाला बटन दबाएँ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕਿਸੇ ਵੀ ਸਕਰੀਨ ਉੱਤੇ ਉੱਪਰ ਖੱਬੇ ਪਾਸੇ ਘਰ ਵਾਲਾ ਬਟਨ ਦਬਾਓ।"
+          }
+        }
+      }
+    },
+    "Tap the search bar on the home screen. Type the first letter of each word, like ssnh. You can also search Roman words or English. Search works without the internet." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मुख्य पृष्ठ पर खोज वाली पट्टी दबाएँ। हर शब्द का पहला अक्षर लिखें, जैसे ssnh। आप रोमन शब्दों या अंग्रेज़ी में भी खोज सकते हैं। खोज इंटरनेट के बिना भी चलती है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮੁੱਖ ਪੰਨੇ ਉੱਤੇ ਖੋਜ ਵਾਲੀ ਪੱਟੀ ਦਬਾਓ। ਹਰ ਸ਼ਬਦ ਦਾ ਪਹਿਲਾ ਅੱਖਰ ਲਿਖੋ, ਜਿਵੇਂ ਸਸਨਹ ਜਾਂ ssnh। ਤੁਸੀਂ ਰੋਮਨ ਸ਼ਬਦਾਂ ਜਾਂ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਵੀ ਖੋਜ ਸਕਦੇ ਹੋ। ਖੋਜ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਵੀ ਚੱਲਦੀ ਹੈ।"
+          }
+        }
+      }
+    },
+    "Tap Voice under the player to choose another reciter. The gear at the top right has the same choice. AmritBani remembers it for each bani." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई और पाठी चुनने के लिए प्लेयर के नीचे “आवाज़” दबाएँ। ऊपर दाईं ओर गियर वाले बटन में भी यही विकल्प है। ऐप हर बाणी के लिए आपकी पसंद याद रखता है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕੋਈ ਹੋਰ ਪਾਠੀ ਚੁਣਨ ਲਈ ਪਲੇਅਰ ਹੇਠਾਂ “ਆਵਾਜ਼” ਦਬਾਓ। ਉੱਪਰ ਸੱਜੇ ਪਾਸੇ ਗਰਾਰੀ ਵਾਲੇ ਬਟਨ ਵਿੱਚ ਵੀ ਇਹੀ ਚੋਣ ਹੈ। ਐਪ ਹਰ ਬਾਣੀ ਲਈ ਤੁਹਾਡੀ ਚੋਣ ਯਾਦ ਰੱਖਦੀ ਹੈ।"
+          }
+        }
+      }
     },
     "Text size" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अक्षरों का आकार"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ"
+          }
+        }
+      }
+    },
+    "The Akal Takht (SGPC) standard." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "श्री अकाल तख़्त साहिब की मर्यादा।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸ੍ਰੀ ਅਕਾਲ ਤਖ਼ਤ ਸਾਹਿਬ ਦੀ ਮਰਯਾਦਾ।"
+          }
+        }
+      }
     },
     "The Dasam Granth has 1428 pages." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दसम ग्रंथ के 1428 पन्ने हैं।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਦਸਮ ਗ੍ਰੰਥ ਦੇ 1428 ਪੰਨੇ ਹਨ।"
+          }
+        }
+      }
+    },
+    "The gear at the top right of a bani holds your choices. Pick a reciter and a translation in English, Hindi or Punjabi. Set your tradition's length for Rehras Sahib and other banis. Text size and themes are in Settings on the home screen." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बाणी के ऊपर दाईं ओर गियर वाले बटन में आपके विकल्प हैं। पाठी और अनुवाद चुनें। अनुवाद अंग्रेज़ी, हिंदी या पंजाबी में है। रहरासि साहिब और दूसरी बाणियों के लिए अपनी मर्यादा की लंबाई चुनें। अक्षरों का आकार और थीम मुख्य पृष्ठ की सेटिंग्स में हैं।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਬਾਣੀ ਦੇ ਉੱਪਰ ਸੱਜੇ ਪਾਸੇ ਗਰਾਰੀ ਵਾਲੇ ਬਟਨ ਵਿੱਚ ਤੁਹਾਡੀਆਂ ਚੋਣਾਂ ਹਨ। ਪਾਠੀ ਅਤੇ ਅਨੁਵਾਦ ਚੁਣੋ। ਅਨੁਵਾਦ ਅੰਗਰੇਜ਼ੀ, ਹਿੰਦੀ ਜਾਂ ਪੰਜਾਬੀ ਵਿੱਚ ਹੈ। ਰਹਰਾਸਿ ਸਾਹਿਬ ਅਤੇ ਹੋਰ ਬਾਣੀਆਂ ਲਈ ਆਪਣੀ ਮਰਯਾਦਾ ਦੀ ਲੰਬਾਈ ਚੁਣੋ। ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ ਅਤੇ ਥੀਮ ਮੁੱਖ ਪੰਨੇ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਹਨ।"
+          }
+        }
+      }
+    },
+    "The gear on any bani or ang turns on Roman letters, Hindi letters and Punjabi word meanings. It also picks the translation. The choices are English, Hindi, Punjabi or none." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किसी भी बाणी या अंग पर गियर वाले बटन से रोमन अक्षर, हिंदी अक्षर और पंजाबी शब्दार्थ चालू होते हैं। वहीं अनुवाद भी चुना जाता है: अंग्रेज़ी, हिंदी, पंजाबी या कोई नहीं।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕਿਸੇ ਵੀ ਬਾਣੀ ਜਾਂ ਅੰਗ ਉੱਤੇ ਗਰਾਰੀ ਵਾਲੇ ਬਟਨ ਨਾਲ ਰੋਮਨ ਅੱਖਰ, ਹਿੰਦੀ ਅੱਖਰ ਅਤੇ ਪੰਜਾਬੀ ਪਦ ਅਰਥ ਚਾਲੂ ਹੁੰਦੇ ਹਨ। ਉੱਥੇ ਅਨੁਵਾਦ ਵੀ ਚੁਣਿਆ ਜਾਂਦਾ ਹੈ: ਅੰਗਰੇਜ਼ੀ, ਹਿੰਦੀ, ਪੰਜਾਬੀ ਜਾਂ ਕੋਈ ਨਹੀਂ।"
+          }
+        }
+      }
+    },
+    "The Gurbani data couldn't be read: %@" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गुरबाणी का डेटा खुल नहीं सका: %@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਗੁਰਬਾਣੀ ਦਾ ਡਾਟਾ ਖੁੱਲ੍ਹ ਨਹੀਂ ਸਕਿਆ: %@"
+          }
+        }
+      }
+    },
+    "The Gurbani data is missing from this build." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस बिल्ड में गुरबाणी का डेटा नहीं है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇਸ ਬਿਲਡ ਵਿੱਚ ਗੁਰਬਾਣੀ ਦਾ ਡਾਟਾ ਨਹੀਂ ਹੈ।"
+          }
+        }
+      }
+    },
+    "The Gurbani text comes from BaniDB. So do the Roman and Hindi letters, the translations and the pause marks. BaniDB is the Khalis Foundation's Gurbani database. AmritBani keeps the text exactly as BaniDB has it. Some lines in BaniDB type a vowel mark in an older order. The app draws those marks where the font needs them. The text itself doesn't change." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गुरबाणी का लिखित रूप BaniDB से है। रोमन और हिंदी अक्षर, अनुवाद और विश्राम चिह्न भी वहीं से हैं। BaniDB ख़ालिस फ़ाउंडेशन का गुरबाणी डेटाबेस है। अमृत बाणी ऐप लिखित रूप को बिल्कुल वैसे ही रखता है जैसे BaniDB में है। BaniDB की कुछ पंक्तियों में मात्रा पुराने क्रम में लिखी गई है। ऐप वे मात्राएँ वहाँ दिखाता है जहाँ फ़ॉन्ट को ज़रूरत है। लिखा हुआ पाठ नहीं बदलता।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਗੁਰਬਾਣੀ ਦੀ ਲਿਖਤ BaniDB ਤੋਂ ਹੈ। ਰੋਮਨ ਅਤੇ ਹਿੰਦੀ ਅੱਖਰ, ਅਨੁਵਾਦ ਅਤੇ ਵਿਸਰਾਮ ਚਿੰਨ੍ਹ ਵੀ ਉੱਥੋਂ ਹੀ ਹਨ। BaniDB ਖ਼ਾਲਿਸ ਫ਼ਾਊਂਡੇਸ਼ਨ ਦਾ ਗੁਰਬਾਣੀ ਡਾਟਾਬੇਸ ਹੈ। ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਐਪ ਲਿਖਤ ਨੂੰ ਬਿਲਕੁਲ ਉਵੇਂ ਹੀ ਰੱਖਦੀ ਹੈ ਜਿਵੇਂ BaniDB ਵਿੱਚ ਹੈ। BaniDB ਦੀਆਂ ਕੁਝ ਤੁਕਾਂ ਵਿੱਚ ਲਗ-ਮਾਤਰ ਪੁਰਾਣੇ ਕ੍ਰਮ ਵਿੱਚ ਲਿਖੀ ਹੋਈ ਹੈ। ਐਪ ਉਹ ਲਗ-ਮਾਤਰ ਉੱਥੇ ਦਿਖਾਉਂਦੀ ਹੈ ਜਿੱਥੇ ਫ਼ੌਂਟ ਨੂੰ ਲੋੜ ਹੈ। ਲਿਖਤ ਆਪ ਨਹੀਂ ਬਦਲਦੀ।"
+          }
+        }
+      }
+    },
+    "The home screen shows today's Hukamnama from Sri Harmandir Sahib. It follows the date in Amritsar. AmritBani keeps the last one. It shows without the internet too." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मुख्य पृष्ठ पर श्री हरिमंदिर साहिब से आज का हुकमनामा होता है। तारीख़ अमृतसर की मानी जाती है। ऐप पिछला हुकमनामा सँभालकर रखता है। वह इंटरनेट के बिना भी दिखता है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮੁੱਖ ਪੰਨੇ ਉੱਤੇ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ ਤੋਂ ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਹੁੰਦਾ ਹੈ। ਤਾਰੀਖ਼ ਅੰਮ੍ਰਿਤਸਰ ਦੀ ਮੰਨੀ ਜਾਂਦੀ ਹੈ। ਐਪ ਪਿਛਲਾ ਹੁਕਮਨਾਮਾ ਸਾਂਭ ਕੇ ਰੱਖਦੀ ਹੈ। ਉਹ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਵੀ ਦਿਸਦਾ ਹੈ।"
+          }
+        }
+      }
+    },
+    "The recording couldn't play. Check your internet connection. Then tap Play to try again." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिकॉर्डिंग चल नहीं सकी। अपना इंटरनेट कनेक्शन देखें। फिर दोबारा कोशिश करने के लिए “चलाएँ” दबाएँ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਿਕਾਰਡਿੰਗ ਚੱਲ ਨਹੀਂ ਸਕੀ। ਆਪਣਾ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਦੇਖੋ। ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ “ਚਲਾਓ” ਦਬਾਓ।"
+          }
+        }
+      }
+    },
+    "The whole books" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पूरे ग्रंथ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪੂਰੇ ਗ੍ਰੰਥ"
+          }
+        }
+      }
     },
     "Theme" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "थीम"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਥੀਮ"
+          }
+        }
+      }
+    },
+    "Themes and text size" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "थीम और अक्षरों का आकार"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਥੀਮ ਅਤੇ ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ"
+          }
+        }
+      }
+    },
+    "There are four themes. They are Sattva (light), Parchment (warm), Dusk (dark) and Lotus (saffron). Set the text size in Settings or with the gear. AmritBani also follows your phone's text size." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चार थीम हैं: सत्त्व (हल्के रंग), कागज़ (गरम रंग), संध्या (गहरे रंग) और कमल (केसरिया)। अक्षरों का आकार सेटिंग्स में या गियर वाले बटन से बदलें। ऐप आपके फ़ोन के अक्षरों का आकार भी मानता है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਚਾਰ ਥੀਮ ਹਨ: ਸੱਤਵ (ਹਲਕੇ ਰੰਗ), ਕਾਗਜ਼ (ਨਿੱਘੇ ਰੰਗ), ਸੰਝ (ਗੂੜ੍ਹੇ ਰੰਗ) ਅਤੇ ਕੰਵਲ (ਕੇਸਰੀ)। ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਜਾਂ ਗਰਾਰੀ ਵਾਲੇ ਬਟਨ ਨਾਲ ਬਦਲੋ। ਐਪ ਤੁਹਾਡੇ ਫ਼ੋਨ ਦੇ ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ ਵੀ ਮੰਨਦੀ ਹੈ।"
+          }
+        }
+      }
     },
     "This bani couldn't be read." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह बाणी खुल नहीं सकी।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇਹ ਬਾਣੀ ਖੁੱਲ੍ਹ ਨਹੀਂ ਸਕੀ।"
+          }
+        }
+      }
+    },
+    "This copy was fetched on %@." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह कॉपी %@ को ली गई थी।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇਹ ਕਾਪੀ %@ ਨੂੰ ਲਈ ਗਈ ਸੀ।"
+          }
+        }
+      }
     },
     "This is the %@ length. Your tradition may recite more of %@." : {
       "localizations" : {
@@ -379,35 +3137,292 @@
             "state" : "new",
             "value" : "This is the %1$@ length. Your tradition may recite more of %2$@."
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लंबाई: %1$@। हो सकता है आपकी मर्यादा में %2$@ का और पाठ होता हो।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਲੰਬਾਈ: %1$@। ਹੋ ਸਕਦਾ ਹੈ ਤੁਹਾਡੀ ਮਰਯਾਦਾ ਵਿੱਚ %2$@ ਦਾ ਹੋਰ ਪਾਠ ਹੁੰਦਾ ਹੋਵੇ।"
+          }
         }
       }
     },
     "This is the newest one AmritBani has. A new one comes when the %@ is online." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप के पास यही सबसे नया हुकमनामा है। %@ के इंटरनेट से जुड़ने पर नया आएगा।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਐਪ ਕੋਲ ਇਹੀ ਸਭ ਤੋਂ ਨਵਾਂ ਹੁਕਮਨਾਮਾ ਹੈ। %@ ਇੰਟਰਨੈੱਟ ਨਾਲ ਜੁੜਨ ਉੱਤੇ ਨਵਾਂ ਆਵੇਗਾ।"
+          }
+        }
+      }
+    },
+    "This line has no recording." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस पंक्ति की कोई रिकॉर्डिंग नहीं।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇਸ ਤੁਕ ਦੀ ਕੋਈ ਰਿਕਾਰਡਿੰਗ ਨਹੀਂ।"
+          }
+        }
+      }
+    },
+    "This recording is missing from the app." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह रिकॉर्डिंग ऐप में नहीं है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇਹ ਰਿਕਾਰਡਿੰਗ ਐਪ ਵਿੱਚ ਨਹੀਂ ਹੈ।"
+          }
+        }
+      }
     },
     "Today's hasn't been posted in Amritsar yet. This is the one before." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अमृतसर से आज का हुकमनामा अभी नहीं आया। यह पिछला है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੰਮ੍ਰਿਤਸਰ ਤੋਂ ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ ਅਜੇ ਨਹੀਂ ਆਇਆ। ਇਹ ਪਿਛਲਾ ਹੈ।"
+          }
+        }
+      }
+    },
+    "Today's Hukamnama" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आज का हुकमनामा"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ"
+          }
+        }
+      }
+    },
+    "Top of the ang" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अंग की शुरुआत से"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੰਗ ਦੇ ਸ਼ੁਰੂ ਤੋਂ"
+          }
+        }
+      }
+    },
+    "Top of the page" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पन्ने की शुरुआत से"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪੰਨੇ ਦੇ ਸ਼ੁਰੂ ਤੋਂ"
+          }
+        }
+      }
+    },
+    "Touch and hold any line. Add it to Favorites or share it as a picture. The heart at the top right opens your Favorites." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किसी भी पंक्ति को दबाकर रखें। उसे पसंदीदा में जोड़ें या तस्वीर बनाकर शेयर करें। ऊपर दाईं ओर दिल वाला बटन आपकी पसंदीदा पंक्तियाँ खोलता है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕਿਸੇ ਵੀ ਤੁਕ ਨੂੰ ਦਬਾ ਕੇ ਰੱਖੋ। ਉਸ ਨੂੰ ਮਨਪਸੰਦ ਵਿੱਚ ਜੋੜੋ ਜਾਂ ਤਸਵੀਰ ਬਣਾ ਕੇ ਸਾਂਝੀ ਕਰੋ। ਉੱਪਰ ਸੱਜੇ ਪਾਸੇ ਦਿਲ ਵਾਲਾ ਬਟਨ ਤੁਹਾਡੇ ਮਨਪਸੰਦ ਖੋਲ੍ਹਦਾ ਹੈ।"
+          }
+        }
+      }
     },
     "Touch and hold any line. Then tap Add to Favorites." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किसी भी पंक्ति को दबाकर रखें। फिर “पसंदीदा में जोड़ें” दबाएँ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕਿਸੇ ਵੀ ਤੁਕ ਨੂੰ ਦਬਾ ਕੇ ਰੱਖੋ। ਫਿਰ “ਮਨਪਸੰਦ ਵਿੱਚ ਜੋੜੋ” ਦਬਾਓ।"
+          }
+        }
+      }
     },
     "Tradition length" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मर्यादा की लंबाई"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮਰਯਾਦਾ ਦੀ ਲੰਬਾਈ"
+          }
+        }
+      }
+    },
+    "Traditions recite Rehras Sahib, Chaupai Sahib, Kirtan Sohila and Aarti at different lengths. AmritBani starts with the SGPC length. Change it with the gear on the bani or in Settings." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अलग-अलग मर्यादाओं में रहरासि साहिब, चौपई साहिब, सोहिला साहिब और आरती का पाठ अलग-अलग लंबाई का होता है। ऐप शिरोमणि कमेटी की लंबाई से शुरू होता है। इसे बाणी पर गियर वाले बटन से या सेटिंग्स में बदलें।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਵੱਖ-ਵੱਖ ਮਰਯਾਦਾਵਾਂ ਵਿੱਚ ਰਹਰਾਸਿ ਸਾਹਿਬ, ਚੌਪਈ ਸਾਹਿਬ, ਸੋਹਿਲਾ ਸਾਹਿਬ ਅਤੇ ਆਰਤੀ ਦਾ ਪਾਠ ਵੱਖ-ਵੱਖ ਲੰਬਾਈ ਦਾ ਹੁੰਦਾ ਹੈ। ਐਪ ਸ਼੍ਰੋਮਣੀ ਕਮੇਟੀ ਦੀ ਲੰਬਾਈ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ। ਇਸ ਨੂੰ ਬਾਣੀ ਉੱਤੇ ਗਰਾਰੀ ਵਾਲੇ ਬਟਨ ਨਾਲ ਜਾਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਬਦਲੋ।"
+          }
+        }
+      }
     },
     "Traditions recite Rehras Sahib, Chaupai Sahib, Kirtan Sohila and Aarti at different lengths. Your choice changes both the text and the recording." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अलग-अलग मर्यादाओं में रहरासि साहिब, चौपई साहिब, सोहिला साहिब और आरती का पाठ अलग-अलग लंबाई का होता है। आपका चुनाव लिखित पाठ और रिकॉर्डिंग दोनों बदलता है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਵੱਖ-ਵੱਖ ਮਰਯਾਦਾਵਾਂ ਵਿੱਚ ਰਹਰਾਸਿ ਸਾਹਿਬ, ਚੌਪਈ ਸਾਹਿਬ, ਸੋਹਿਲਾ ਸਾਹਿਬ ਅਤੇ ਆਰਤੀ ਦਾ ਪਾਠ ਵੱਖ-ਵੱਖ ਲੰਬਾਈ ਦਾ ਹੁੰਦਾ ਹੈ। ਤੁਹਾਡੀ ਚੋਣ ਲਿਖਤ ਅਤੇ ਰਿਕਾਰਡਿੰਗ ਦੋਵੇਂ ਬਦਲਦੀ ਹੈ।"
+          }
+        }
+      }
     },
     "Translation" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुवाद"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅਨੁਵਾਦ"
+          }
+        }
+      }
     },
     "Translator" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनुवादक"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅਨੁਵਾਦਕ"
+          }
+        }
+      }
+    },
+    "Turning pages" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अंग और पन्ने बदलना"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੰਗ ਅਤੇ ਪੰਨੇ ਬਦਲਣਾ"
+          }
+        }
+      }
     },
     "Unable to load" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खुल नहीं सका"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਖੁੱਲ੍ਹ ਨਹੀਂ ਸਕਿਆ"
+          }
+        }
+      }
     },
     "Under each line" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर पंक्ति के नीचे"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਹਰ ਤੁਕ ਦੇ ਹੇਠਾਂ"
+          }
+        }
+      }
     },
     "Version %@ (%@)" : {
       "localizations" : {
@@ -416,17 +3431,68 @@
             "state" : "new",
             "value" : "Version %1$@ (%2$@)"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वर्ज़न %1$@ (%2$@)"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਵਰਜਨ %1$@ (%2$@)"
+          }
         }
       }
     },
     "Voice" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आवाज़"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਆਵਾਜ਼"
+          }
+        }
+      }
     },
     "Voice: %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आवाज़: %@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਆਵਾਜ਼: %@"
+          }
+        }
+      }
     },
     "Waiting for the internet." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इंटरनेट का इंतज़ार है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇੰਟਰਨੈੱਟ ਦੀ ਉਡੀਕ ਹੈ।"
+          }
+        }
+      }
     },
     "Waiting for Wi-Fi: %@ of %@" : {
       "localizations" : {
@@ -435,14 +3501,164 @@
             "state" : "new",
             "value" : "Waiting for Wi-Fi: %1$@ of %2$@"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वाई-फ़ाई का इंतज़ार: %2$@ में से %1$@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਵਾਈ-ਫਾਈ ਦੀ ਉਡੀਕ: %2$@ ਵਿੱਚੋਂ %1$@"
+          }
         }
       }
     },
     "Whole books" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पूरे ग्रंथ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪੂਰੇ ਗ੍ਰੰਥ"
+          }
+        }
+      }
+    },
+    "Without the internet" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इंटरनेट के बिना"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ"
+          }
+        }
+      }
+    },
+    "Word meanings" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शब्दार्थ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਦ ਅਰਥ"
+          }
+        }
+      }
     },
     "Word meanings (Punjabi)" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शब्दार्थ (पंजाबी)"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਦ ਅਰਥ (ਪੰਜਾਬੀ)"
+          }
+        }
+      }
+    },
+    "Words as they sound, like waheguru or sat naam" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रोमन में शब्द, जैसे waheguru या sat naam"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰੋਮਨ ਵਿੱਚ ਸ਼ਬਦ, ਜਿਵੇਂ waheguru ਜਾਂ sat naam"
+          }
+        }
+      }
+    },
+    "Words from the translation, like true name" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अंग्रेज़ी अनुवाद के शब्द, जैसे true name"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੰਗਰੇਜ਼ੀ ਅਨੁਵਾਦ ਦੇ ਸ਼ਬਦ, ਜਿਵੇਂ true name"
+          }
+        }
+      }
+    },
+    "Words in Roman letters" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रोमन अक्षरों में शब्द"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰੋਮਨ ਅੱਖਰਾਂ ਵਿੱਚ ਸ਼ਬਦ"
+          }
+        }
+      }
+    },
+    "Write to support@amritbani.app." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "support@amritbani.app पर लिखें।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "support@amritbani.app ਉੱਤੇ ਲਿਖੋ।"
+          }
+        }
+      }
+    },
+    "Write to us: support@amritbani.app" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हमें लिखें: support@amritbani.app"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਾਨੂੰ ਲਿਖੋ: support@amritbani.app"
+          }
+        }
+      }
     },
     "Your Sehaj Paath is at %@. This moves it to %@." : {
       "localizations" : {
@@ -451,20 +3667,1595 @@
             "state" : "new",
             "value" : "Your Sehaj Paath is at %1$@. This moves it to %2$@."
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका सहज पाठ %1$@ पर है। इससे यह %2$@ पर चला जाएगा।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਤੁਹਾਡਾ ਸਹਿਜ ਪਾਠ %1$@ ਉੱਤੇ ਹੈ। ਇਸ ਨਾਲ ਇਹ %2$@ ਉੱਤੇ ਚਲਾ ਜਾਵੇਗਾ।"
+          }
+        }
+      }
+    },
+    "Your tradition's length" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी मर्यादा की लंबाई"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਤੁਹਾਡੀ ਮਰਯਾਦਾ ਦੀ ਲੰਬਾਈ"
+          }
         }
       }
     },
     "ੴ" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ੴ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ੴ"
+          }
+        }
+      }
     },
     "ੳ" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ੳ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ੳ"
+          }
+        }
+      }
     },
     "ਅੰਮ੍ਰਿਤ ਬਾਣੀ" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ"
+          }
+        }
+      }
     },
     "ਆਦਿ ਸਚੁ ਜੁਗਾਦਿ ਸਚੁ ॥" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਆਦਿ ਸਚੁ ਜੁਗਾਦਿ ਸਚੁ ॥"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਆਦਿ ਸਚੁ ਜੁਗਾਦਿ ਸਚੁ ॥"
+          }
+        }
+      }
+    },
+    "Morning" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਵੇਰ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सुबह"
+          }
+        }
+      }
+    },
+    "Evening" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸ਼ਾਮ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शाम"
+          }
+        }
+      }
+    },
+    "Night" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਤ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रात"
+          }
+        }
+      }
+    },
+    "For hard times" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਔਖੇ ਵੇਲੇ ਲਈ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मुश्किल समय के लिए"
+          }
+        }
+      }
+    },
+    "For peace" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮਨ ਦੀ ਸ਼ਾਂਤੀ ਲਈ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मन की शांति के लिए"
+          }
+        }
+      }
+    },
+    "Often read" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅਕਸਰ ਪੜ੍ਹੀਆਂ ਜਾਂਦੀਆਂ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अक्सर पढ़ी जाने वाली"
+          }
+        }
+      }
+    },
+    "From Sri Guru Granth Sahib Ji" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਵਿੱਚੋਂ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "श्री गुरु ग्रंथ साहिब जी से"
+          }
+        }
+      }
+    },
+    "Saloks and Savaiye" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਲੋਕ ਅਤੇ ਸਵਈਏ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सलोक और सवईए"
+          }
+        }
+      }
+    },
+    "Vaars" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਵਾਰਾਂ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वारें"
+          }
+        }
+      }
+    },
+    "Bhagat Bani by raag" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗ ਅਨੁਸਾਰ ਭਗਤ ਬਾਣੀ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "राग अनुसार भगत बाणी"
+          }
+        }
+      }
+    },
+    "From the Dasam Granth" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਦਸਮ ਗ੍ਰੰਥ ਵਿੱਚੋਂ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दसम ग्रंथ से"
+          }
+        }
+      }
+    },
+    "Bhai Rajinderpal Singh" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਭਾਈ ਰਜਿੰਦਰਪਾਲ ਸਿੰਘ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भाई रजिंदरपाल सिंह"
+          }
+        }
+      }
+    },
+    "Bhai Jarnail Singh" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਭਾਈ ਜਰਨੈਲ ਸਿੰਘ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भाई जरनैल सिंह"
+          }
+        }
+      }
+    },
+    "Bibi Indermohan Kaur" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਬੀਬੀ ਇੰਦਰਮੋਹਨ ਕੌਰ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बीबी इंदरमोहन कौर"
+          }
+        }
+      }
+    },
+    "Giani Gurdev Singh" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਗਿਆਨੀ ਗੁਰਦੇਵ ਸਿੰਘ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ज्ञानी गुरदेव सिंह"
+          }
+        }
+      }
+    },
+    "Bhai Manjit Singh Bedi" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਭਾਈ ਮਨਜੀਤ ਸਿੰਘ ਬੇਦੀ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भाई मनजीत सिंह बेदी"
+          }
+        }
+      }
+    },
+    "Master Darshan Singh Ji" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮਾਸਟਰ ਦਰਸ਼ਨ ਸਿੰਘ ਜੀ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मास्टर दर्शन सिंह जी"
+          }
+        }
+      }
+    },
+    "Prof Satnam Singh Sethi" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪ੍ਰੋ. ਸਤਨਾਮ ਸਿੰਘ ਸੇਠੀ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रो. सतनाम सिंह सेठी"
+          }
+        }
+      }
+    },
+    "BaniDB (based on Dr. Sant Singh Khalsa)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BaniDB (ਡਾ. ਸੰਤ ਸਿੰਘ ਖ਼ਾਲਸਾ ਦੇ ਆਧਾਰ ਉੱਤੇ)"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BaniDB (डॉ. संत सिंह ख़ालसा के आधार पर)"
+          }
+        }
+      }
+    },
+    "Bhai Manmohan Singh" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਭਾਈ ਮਨਮੋਹਨ ਸਿੰਘ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भाई मनमोहन सिंह"
+          }
+        }
+      }
+    },
+    "Prof. Sahib Singh" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪ੍ਰੋ. ਸਾਹਿਬ ਸਿੰਘ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रो. साहिब सिंह"
+          }
+        }
+      }
+    },
+    "Sant Singh" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸੰਤ ਸਿੰਘ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "संत सिंह"
+          }
+        }
+      }
+    },
+    "Faridkot Teeka" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਫ਼ਰੀਦਕੋਟ ਟੀਕਾ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़रीदकोट टीका"
+          }
+        }
+      }
+    },
+    "Jaap Sahib" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜਾਪੁ ਸਾਹਿਬ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जापु साहिब"
+          }
+        }
+      }
+    },
+    "Akal Ustat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅਕਾਲ ਉਸਤਤ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अकाल उसतत"
+          }
+        }
+      }
+    },
+    "Bachitar Natak" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਬਚਿਤ੍ਰ ਨਾਟਕ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बचित्र नाटक"
+          }
+        }
+      }
+    },
+    "Chandi Charitar Ukti Bilas" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਚੰਡੀ ਚਰਿਤ੍ਰ ਉਕਤਿ ਬਿਲਾਸ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चंडी चरित्र उकति बिलास"
+          }
+        }
+      }
+    },
+    "Chandi Charitar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਚੰਡੀ ਚਰਿਤ੍ਰ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चंडी चरित्र"
+          }
+        }
+      }
+    },
+    "Chandi di Var" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਚੰਡੀ ਦੀ ਵਾਰ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चंडी दी वार"
+          }
+        }
+      }
+    },
+    "Gian Prabodh" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਗਿਆਨ ਪ੍ਰਬੋਧ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गिआन प्रबोध"
+          }
+        }
+      }
+    },
+    "Chaubis Avtar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਚਉਬੀਸ ਅਵਤਾਰ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चउबीस अवतार"
+          }
+        }
+      }
+    },
+    "Brahma Avtar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਬ੍ਰਹਮਾ ਅਵਤਾਰ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ब्रहमा अवतार"
+          }
+        }
+      }
+    },
+    "Rudra Avtar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰੁਦ੍ਰ ਅਵਤਾਰ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रुद्र अवतार"
+          }
+        }
+      }
+    },
+    "Shabad Hazare Patshahi 10" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸ਼ਬਦ ਹਜ਼ਾਰੇ ਪਾਤਿਸ਼ਾਹੀ ੧੦"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स़बद हज़ारे पातिस़ाही १०"
+          }
+        }
+      }
+    },
+    "33 Savaiye" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "੩੩ ਸਵੈਯੇ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "३३ सवैये"
+          }
+        }
+      }
+    },
+    "Khalsa Mahima" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਖ਼ਾਲਸਾ ਮਹਿਮਾ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ख़ालसा महिमा"
+          }
+        }
+      }
+    },
+    "Shastar Naam Mala" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸ਼ਸਤ੍ਰ ਨਾਮ ਮਾਲਾ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स़सत्र नाम माला"
+          }
+        }
+      }
+    },
+    "Charitropakhyan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਚਰਿਤ੍ਰੋਪਾਖਿਆਨ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चरित्रोपाखिआन"
+          }
+        }
+      }
+    },
+    "Zafarnama" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜ਼ਫ਼ਰਨਾਮਾ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ज़फ़रनामा"
+          }
+        }
+      }
+    },
+    "Hikayats" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਹਿਕਾਇਤਾਂ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हिकाइताँ"
+          }
+        }
+      }
+    },
+    "Further compositions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਹੋਰ ਰਚਨਾਵਾਂ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अन्य रचनाएँ"
+          }
+        }
+      }
+    },
+    "Japji Sahib" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜਪ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जप"
+          }
+        }
+      }
+    },
+    "So Dar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸੋ ਦਰ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सो दर"
+          }
+        }
+      }
+    },
+    "So Purakh" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸੋ ਪੁਰਖ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सो पुरख"
+          }
+        }
+      }
+    },
+    "Kirtan Sohila" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸੋਹਿਲਾ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सोहिला"
+          }
+        }
+      }
+    },
+    "Sri Raag" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਿਰੀ ਰਾਗੁ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिरी रागु"
+          }
+        }
+      }
+    },
+    "Raag Maajh" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਮਾਝ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु माझ"
+          }
+        }
+      }
+    },
+    "Raag Gauri" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਗਉੜੀ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु गउड़ी"
+          }
+        }
+      }
+    },
+    "Raag Asa" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਆਸਾ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु आसा"
+          }
+        }
+      }
+    },
+    "Raag Gujri" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਗੂਜਰੀ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु गूजरी"
+          }
+        }
+      }
+    },
+    "Raag Dev Gandhari" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਦੇਵਗੰਧਾਰੀ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु देवगंधारी"
+          }
+        }
+      }
+    },
+    "Raag Bihagra" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਬਿਹਾਗੜਾ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु बिहागड़ा"
+          }
+        }
+      }
+    },
+    "Raag Vadhans" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਵਡਹੰਸੁ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु वडहंसु"
+          }
+        }
+      }
+    },
+    "Raag Sorath" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਸੋਰਠਿ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु सोरठि"
+          }
+        }
+      }
+    },
+    "Raag Dhanasari" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਧਨਾਸਰੀ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु धनासरी"
+          }
+        }
+      }
+    },
+    "Raag Jaitsari" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਜੈਤਸਰੀ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु जैतसरी"
+          }
+        }
+      }
+    },
+    "Raag Todi" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਟੋਡੀ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु टोडी"
+          }
+        }
+      }
+    },
+    "Raag Bairari" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਬੈਰਾੜੀ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु बैराड़ी"
+          }
+        }
+      }
+    },
+    "Raag Tilang" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਤਿਲੰਗ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु तिलंग"
+          }
+        }
+      }
+    },
+    "Raag Suhi" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਸੂਹੀ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु सूही"
+          }
+        }
+      }
+    },
+    "Raag Bilaval" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਬਿਲਾਵਲ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु बिलावल"
+          }
+        }
+      }
+    },
+    "Raag Gond" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਗੋਂਡ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु गोंड"
+          }
+        }
+      }
+    },
+    "Raag Ramkali" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਰਾਮਕਲੀ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु रामकली"
+          }
+        }
+      }
+    },
+    "Raag Nat Narayan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਨਟ ਨਾਰਾਇਨ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु नट नाराइन"
+          }
+        }
+      }
+    },
+    "Raag Mali Gaura" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਮਾਲੀ ਗਉੜਾ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु माली गउड़ा"
+          }
+        }
+      }
+    },
+    "Raag Maru" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਮਾਰੂ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु मारू"
+          }
+        }
+      }
+    },
+    "Raag Tukhari" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਤੁਖਾਰੀ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु तुखारी"
+          }
+        }
+      }
+    },
+    "Raag Kedara" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਕੇਦਾਰਾ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु केदारा"
+          }
+        }
+      }
+    },
+    "Raag Bhairo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਭੈਰਉ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु भैरउ"
+          }
+        }
+      }
+    },
+    "Raag Basant" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਬਸੰਤ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु बसंत"
+          }
+        }
+      }
+    },
+    "Raag Sarang" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਸਾਰੰਗ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु सारंग"
+          }
+        }
+      }
+    },
+    "Raag Malar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਮਲਾਰ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु मलार"
+          }
+        }
+      }
+    },
+    "Raag Kanra" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਕਾਨੜਾ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु कानड़ा"
+          }
+        }
+      }
+    },
+    "Raag Kalyan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਕਲਿਆਨ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु कलिआन"
+          }
+        }
+      }
+    },
+    "Raag Prabhati" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਪ੍ਰਭਾਤੀ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु प्रभाती"
+          }
+        }
+      }
+    },
+    "Raag Jaijavanti" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗੁ ਜੈਜਾਵੰਤੀ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रागु जैजावंती"
+          }
+        }
+      }
+    },
+    "Salok Sahaskriti" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਲੋਕ ਸਹਸਕ੍ਰਿਤੀ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सलोक सहसक्रिती"
+          }
+        }
+      }
+    },
+    "Gatha Mahala 5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮਹਲਾ ੫ ਗਾਥਾ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "महला ५ गाथा"
+          }
+        }
+      }
+    },
+    "Phunhe Mahala 5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਫੁਨਹੇ ਮਹਲਾ ੫"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फुनहे महला ५"
+          }
+        }
+      }
+    },
+    "Chaubole Mahala 5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਚਉਬੋਲੇ ਮਹਲਾ ੫"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चउबोले महला ५"
+          }
+        }
+      }
+    },
+    "Salok Kabir Ji" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਲੋਕ ਭਗਤ ਕਬੀਰ ਜੀਉ ਕੇ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सलोक भगत कबीर जीउ के"
+          }
+        }
+      }
+    },
+    "Salok Farid Ji" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਲੋਕ ਸੇਖ ਫਰੀਦ ਕੇ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सलोक सेख फरीद के"
+          }
+        }
+      }
+    },
+    "Savaiye" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਵਯੇ ਸ੍ਰੀ ਮੁਖ ਬਾਕ ਮਹਲਾ ੫"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सवये स्री मुख बाक महला ५"
+          }
+        }
+      }
+    },
+    "Salok Vaaran te Vadheek" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਲੋਕ ਵਾਰਾਂ ਤੇ ਵਧੀਕ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सलोक वाराँ ते वधीक"
+          }
+        }
+      }
+    },
+    "Salok Mahala 9" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਲੋਕ ਮਹਲਾ ੯"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सलोक महला ९"
+          }
+        }
+      }
+    },
+    "Mundavani Mahala 5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮੁੰਦਾਵਣੀ ਮਹਲਾ ੫"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मुंदावणी महला ५"
+          }
+        }
+      }
+    },
+    "Raag Mala" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਾਗ ਮਾਲਾ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "राग माला"
+          }
+        }
+      }
+    },
+    "Every character in the text, drawn in Sant Lipi" : {
+      "localizations" : {
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਲਿਖਤ ਦਾ ਹਰ ਅੱਖਰ, ਸੰਤ ਲਿਪੀ ਵਿੱਚ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लिखित रूप का हर अक्षर, संत लिपि में"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

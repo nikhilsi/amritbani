@@ -33,10 +33,10 @@ struct SettingsView: View {
                         .font(.headline)
                         .foregroundStyle(theme.primaryTextColor)
                     HStack(spacing: 0) {
-                        segment("en", label: "English")
-                        segment("hi", label: "Hindi")
-                        segment("pu", label: "Punjabi")
-                        segment("", label: "None")
+                        segment("en", label: String(localized: "English"))
+                        segment("hi", label: String(localized: "Hindi"))
+                        segment("pu", label: String(localized: "Punjabi"))
+                        segment("", label: String(localized: "None"))
                     }
                     .background(theme.cardBackgroundColor)
                     .cornerRadius(8)
@@ -101,10 +101,10 @@ struct SettingsView: View {
     private func toggleRow(_ title: String, detail: String, isOn: Binding<Bool>) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                Text(LocalizedStringKey(title))
+                Text(verbatim: title)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(theme.primaryTextColor)
-                Text(LocalizedStringKey(detail))
+                Text(verbatim: detail)
                     .font(.caption)
                     .foregroundStyle(theme.secondaryTextColor)
             }
@@ -168,10 +168,10 @@ struct SettingsView: View {
         NavigationLink(value: route) {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(LocalizedStringKey(title))
+                    Text(verbatim: title)
                         .font(.headline)
                         .foregroundStyle(theme.primaryTextColor)
-                    Text(LocalizedStringKey(detail))
+                    Text(verbatim: detail)
                         .font(.caption)
                         .foregroundStyle(theme.secondaryTextColor)
                 }

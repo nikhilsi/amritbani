@@ -21,7 +21,7 @@ struct PlayerBar: View {
     let onPlay: () -> Void
     let onStartOver: () -> Void
     /// A book's page says "Top of the ang": it plays the page from its top, not the book from the start.
-    var startOverLabel = "Start over"
+    var startOverLabel = String(localized: "Start over")
     /// False for a recording with no line timings (spec 3.3): Previous and Next skip 15 seconds, and
     /// Follow is hidden.
     var timed = true
@@ -222,7 +222,7 @@ struct VoiceButton: View, Equatable {
                 .padding(.vertical, 4)              // a 44-point tap area with the padding
             }
             .accessibilityLabel("Voice")
-            .accessibilityValue(voice)
+            .accessibilityValue(localizedName(voice))
         } else {
             Text(localizedName(voice))
                 .font(.caption)

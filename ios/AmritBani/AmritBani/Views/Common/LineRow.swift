@@ -15,15 +15,15 @@ struct LineRow: View {
                 Text(ReaderLogic.keepingDandasAttached(ReaderLogic.displayGurmukhi(line.g)))
                     .font(GurmukhiFont.font(size: 19 * settings.dynamicTypeScale))
                     .foregroundStyle(theme.primaryTextColor)
-                if !line.r.isEmpty {
-                    Text(line.r)
+                if let under = line.lettersUnder {
+                    Text(under)
                         .font(.footnote)
                         .foregroundStyle(theme.secondaryTextColor)
                         .lineLimit(2)
                 }
             }
             if let place {
-                Text(verbatim: place.source == "G" ? "Ang \(place.page)" : String(localized: "Dasam Granth, page \(place.page)"))
+                Text(verbatim: place.source == "G" ? String(localized: "Ang \(String(place.page))") : String(localized: "Dasam Granth, page \(String(place.page))"))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(theme.accentColor)
             }

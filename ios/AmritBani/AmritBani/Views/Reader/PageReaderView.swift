@@ -55,9 +55,9 @@ struct PageReaderView: View {
     /// Raag names on this ang, or the Dasam Granth composition this page belongs to.
     private var context: String {
         if isGranth {
-            return ReaderLogic.raags(forAng: number, in: library.raags).compactMap(\.e).joined(separator: " · ")
+            return ReaderLogic.raags(forAng: number, in: library.raags).map(\.name).filter { !$0.isEmpty }.joined(separator: " · ")
         }
-        return ReaderLogic.composition(forPage: number, in: library.dasamCompositions)?.name ?? ""
+        return ReaderLogic.composition(forPage: number, in: library.dasamCompositions)?.displayName ?? ""
     }
 
     private var title: String { isGranth ? String(localized: "Ang \(String(number))") : String(localized: "Page \(String(number))") }
@@ -113,7 +113,7 @@ struct PageReaderView: View {
                             .id(lineAnchor(item.line.id))
                             .contentShape(Rectangle())
                             .onTapGesture { playFrom(item) }
-                            .modifier(LineMenu(line: item.line, place: isGranth ? String(localized: "Sri Guru Granth Sahib Ji, Ang \(number)") : String(localized: "Dasam Granth, page \(number)"),
+                            .modifier(LineMenu(line: item.line, place: isGranth ? String(localized: "Sri Guru Granth Sahib Ji, Ang \(String(number))") : String(localized: "Dasam Granth, page \(String(number))"),
                                                library: library, settings: settings,
                                                theme: theme, onPlay: book == nil ? nil : { playFrom(item) }, sharing: $sharing))
                             .accessibilityActions {
@@ -191,7 +191,7 @@ struct PageReaderView: View {
                     PlayerBar(playback: playback, theme: theme, isLoaded: isLoaded, voice: book.voice,
                               voices: voices, onChooseVoice: { settings.preferredVoices[bookKey] = $0 },
                               fallbackNote: nil,
-                              continueLine: isLoaded ? nil : savedLineHere.map { $0.r.isEmpty ? ReaderLogic.displayGurmukhi($0.g) : $0.r },
+                              continueLine: isLoaded ? nil : savedLineHere.map(\.shortText),
                               onPlay: { start(savedLineHere != nil ? .resume : .page) },
                               onStartOver: { start(.page) },
                               startOverLabel: isGranth ? String(localized: "Top of the ang") : String(localized: "Top of the page"),

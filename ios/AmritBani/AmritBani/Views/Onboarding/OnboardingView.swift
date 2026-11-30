@@ -35,7 +35,7 @@ struct OnboardingView: View {
         ),
         OnboardingPage(
             icon: "gearshape.fill",
-            title: "Settings",
+            title: String(localized: "Settings"),
             description: String(localized: "The gear at the top right of a bani holds your choices. Pick a reciter and a translation in English, Hindi or Punjabi. Set your tradition's length for Rehras Sahib and other banis. Text size and themes are in Settings on the home screen.")
         )
     ]
