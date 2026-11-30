@@ -440,7 +440,7 @@ private struct GoToPageAlert: ViewModifier {
 
     func body(content: Content) -> some View {
         content.alert(source == "G" ? "Go to an ang" : "Go to a page", isPresented: $isPresented) {
-            TextField("1 to \(last)", text: $text)
+            TextField("1 to \(String(last))", text: $text)
                 .keyboardType(.numberPad)
             Button("Open") {
                 if let n = Int(text.trimmingCharacters(in: .whitespaces)), (1...last).contains(n) {

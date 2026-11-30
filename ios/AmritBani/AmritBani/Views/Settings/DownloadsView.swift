@@ -67,7 +67,7 @@ struct DownloadsView: View {
             }
             Section {
             } footer: {
-                Text("Downloads wait for Wi-Fi. They keep going when the phone is locked. Free space on this \(device): \(size(free)).")
+                Text("Downloads wait for Wi-Fi. They keep going when the \(device) is locked. Free space on this \(device): \(size(free)).")
             }
         }
         .scrollContentBackground(.hidden)

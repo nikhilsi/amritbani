@@ -30,6 +30,9 @@ struct PageReaderView: View {
     /// turn back to that page; it waits until the recitation reaches this one (breaker finding 4).
     @State private var earliestPage: Int?
     @State private var lineNote: String?
+    @State private var lineNoteTask: Task<Void, Never>?
+    /// The row playing when the early-start hold began: moving back past it ends the hold.
+    @State private var earlyStartRow: Int?
 
     init(source: String, start: Int, library: LibraryData, dataService: DataService, theme: AppTheme,
          settings: AppSettings, playback: PlaybackService, focusLine: Int? = nil) {
@@ -145,8 +148,15 @@ struct PageReaderView: View {
                 guard follow, !holdFollow, isLoaded, let id else { return }
                 let place = dataService.index?.locate(id)
                 if let earliest = earliestPage, let page = place?.page {
-                    if page < earliest { return }
+                    // Hold only while the recitation moves on from where it started. Moving it back (a tap,
+                    // the slider, Previous, the lock screen) ends the hold (fixes review finding 1).
+                    let row = playback.playingRow ?? 0
+                    if page < earliest && row >= (earlyStartRow ?? row) {
+                        earlyStartRow = earlyStartRow ?? row
+                        return
+                    }
                     earliestPage = nil
+                    earlyStartRow = nil
                 }
                 if let place, place.source == source, place.page != number {
                     number = place.page         // turn the page with the recitation
@@ -252,8 +262,8 @@ struct PageReaderView: View {
     /// Load the whole book and play from a point in it. False when the point can't be placed.
     @discardableResult
     private func start(_ point: StartPoint) -> Bool {
-        if case .page = point { earliestPage = number } else { earliestPage = nil }
-        holdFollow = false
+        earliestPage = nil
+        earlyStartRow = nil
         guard let book, let audio = dataService.audio else { return false }
         let loader: (Int) -> [TimingEntry] = { [dataService] in dataService.timing(track: $0) }
         var at: (index: Int, seconds: Double)?
@@ -267,11 +277,7 @@ struct PageReaderView: View {
             at = lineStart(id, in: book, loader)
             if at == nil {
                 // No recording has this line, such as the Dasam Granth's last 94 (breaker finding 11).
-                lineNote = "This line has no recording."
-                Task { @MainActor in
-                    try? await Task.sleep(for: .seconds(4))
-                    lineNote = nil
-                }
+                showLineNote("This line has no recording.")
                 return false
             }
         }
@@ -283,6 +289,8 @@ struct PageReaderView: View {
            let r = savedPlace, s.track == r.track, abs(s.seconds - r.seconds) < 10 {
             sehaj = true
         }
+        holdFollow = false
+        if case .page = point { earliestPage = number }      // only once the load is sure (review finding 1)
         playback.load(items: dataService.bookPlaylist(book), at: at.index, setKey: bookKey, setName: bookName,
                       baseURL: audio.baseUrl, startAt: at.seconds, autoplay: true, timing: loader, sehaj: sehaj)
         return true
@@ -301,15 +309,29 @@ struct PageReaderView: View {
         return nil
     }
 
+    /// A short note above the player, read out by VoiceOver, gone after 4 seconds (review finding 8).
+    private func showLineNote(_ note: String) {
+        lineNoteTask?.cancel()
+        lineNote = note
+        AccessibilityNotification.Announcement(note).post()
+        lineNoteTask = Task { @MainActor in
+            try? await Task.sleep(for: .seconds(4))
+            guard !Task.isCancelled else { return }
+            lineNote = nil
+        }
+    }
+
     /// Tap-to-play (spec 3.3).
     private func playFrom(_ item: ReaderItem) {
         guard book != nil else { return }
-        holdFollow = false
-        playback.leaveSehaj()           // a tapped line is looking something up (Nikhil, Nov 29)
+        // A tapped line is looking something up, so it leaves the Sehaj Paath (Nikhil, Nov 29). Only when
+        // something plays: a line with no recording changes nothing (review finding 3).
         if isLoaded, let entry = playback.entries.first(where: { $0.lineId == item.line.id }), playback.playRow(entry.row) {
+            holdFollow = false
+            playback.leaveSehaj()
             return
         }
-        start(.line(item.line.id))
+        if start(.line(item.line.id)) { playback.leaveSehaj() }
     }
 
     // MARK: Turning pages

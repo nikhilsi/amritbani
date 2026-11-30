@@ -50,6 +50,18 @@ final class PlaybackService {
     /// internet (breaker finding 6).
     private(set) var stalled = false
     @ObservationIgnored private var stallTask: Task<Void, Never>?
+    /// A new recording starts its 15 seconds afresh, even if the player was already waiting (review finding 4).
+    private func restartStallTimer() {
+        stalled = false
+        stallTask?.cancel()
+        guard isWaiting else { return }
+        stallTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(15))
+            guard !Task.isCancelled, let self, self.isWaiting else { return }
+            self.stalled = true
+        }
+    }
+
     private(set) var isWaiting = false {
         didSet {
             if isWaiting != oldValue { updateNowPlaying() }
@@ -156,6 +168,7 @@ final class PlaybackService {
         setKey = key
         setName = name
         finished = false
+        restartStallTimer()
         guard !items.isEmpty, makeItems(at: startAt) else { return }
         downloadAhead()
         updateRemoteCommands()
@@ -304,6 +317,7 @@ final class PlaybackService {
         index = newIndex
         finished = false
         jumps += 1
+        restartStallTimer()
         guard makeItems(at: seconds) else { return }
         downloadAhead()
         updateRemoteCommands()

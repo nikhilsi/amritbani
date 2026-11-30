@@ -6,9 +6,12 @@ struct FavoritesView: View {
     @Bindable var settings: AppSettings
     let theme: AppTheme
 
+    /// The favorites whose lines are in the data.
+    private var shownFavorites: [Int] { settings.favoriteLines.filter { dataService.line(id: $0) != nil } }
+
     var body: some View {
         Group {
-            if settings.favoriteLines.isEmpty {
+            if shownFavorites.isEmpty {
                 VStack(spacing: 14) {
                     Image(systemName: "heart")
                         .font(.system(size: 44))
@@ -25,7 +28,7 @@ struct FavoritesView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 List {
-                    ForEach(settings.favoriteLines.filter { dataService.line(id: $0) != nil }, id: \.self) { id in
+                    ForEach(shownFavorites, id: \.self) { id in
                         if dataService.index?.locate(id) != nil {
                             NavigationLink(value: Route.line(id)) {
                                 LineRow(lineId: id, dataService: dataService, settings: settings, theme: theme)
@@ -35,7 +38,11 @@ struct FavoritesView: View {
                             LineRow(lineId: id, dataService: dataService, settings: settings, theme: theme)
                         }
                     }
-                    .onDelete { settings.favoriteLines.remove(atOffsets: $0) }
+                    .onDelete { offsets in
+                        // By line, not by place: the list shown can skip lines missing from the data (review finding 2).
+                        let gone = Set(offsets.map { shownFavorites[$0] })
+                        settings.favoriteLines.removeAll { gone.contains($0) }
+                    }
                     .listRowBackground(theme.cardBackgroundColor)
                 }
                 .scrollContentBackground(.hidden)

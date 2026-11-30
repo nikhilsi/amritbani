@@ -40,4 +40,25 @@ It confirmed:
 - Landscape, VoiceOver in use, and iOS 17 and 18.
 - An actual upload.
 
-An independent review of these fixes ran next. The first TestFlight build is 1.0 (1).
+## Review of the fixes
+
+An independent agent (Claude Opus) reviewed the two fix commits. It built Release and Debug and checked the privacy manifest against the Release binary's symbols. It confirmed:
+- the permissions, the length handling and the restart dialog;
+- the waiting message and the empty-set message;
+- the early-page hold, on the simulator.
+
+9 findings, all fixed in build 1.0 (2):
+
+1. **Medium: Follow could stay stuck after Play from an early page.** It happened if you then moved playback back by a tap, the slider, Previous or the lock screen. *Fixed:* the hold lasts only while the recitation moves on from where it started. It's set only once the load is sure.
+2. **Medium: swipe-to-delete in Favorites could remove the wrong one when a favorite's line was missing from the data.** *Fixed:* it deletes by line, and an all-missing list shows "No favorites yet".
+3. **Low-medium: tapping a line with no recording still left the Sehaj Paath.** *Fixed:* it leaves only when something new plays.
+4. **Low: "Waiting for the internet." could carry over to a new recording.** *Fixed:* each load or jump restarts the 15 seconds.
+5. **Low: the go-to field showed "1 to 1,430".** *Fixed.*
+6. **Low: two iPad wordings were missed.** *Fixed:* the Downloads row in Settings, and "when the iPad is locked".
+7. **Low: the spinner on the Play button was faint.** *Fixed:* it uses the same contrast choice as the text.
+8. **Low: the line note's timers overlapped, and VoiceOver didn't hear it.** *Fixed:* one timer, and the note is announced.
+9. **Low: the welcome screens sat higher at normal sizes.** *Fixed:* at least a page tall, with the text about a third of the way down. *Checked* on the simulator.
+
+Also from the review, for later: one Sri Guru Granth Sahib Ji line on Ang 788 (33462) has no timing in Master Darshan Singh Ji's recording 50032, though he very likely recites it. Six single closing lines on Dasam Granth pages have none either. A data fix for a later build.
+
+The first TestFlight build is 1.0 (1), in beta review. Build 1.0 (2) carries these fixes.

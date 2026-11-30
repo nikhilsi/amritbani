@@ -90,7 +90,9 @@ struct OnboardingPageView: View {
     let tint: Color
 
     var body: some View {
-        // Scrolls, so the words aren't cut off at the largest text sizes (breaker finding 8).
+        // Scrolls, so the words aren't cut off at the largest text sizes (breaker finding 8). At least a page
+        // tall, so at normal sizes it sits where it did, not at the top (review finding 9).
+        GeometryReader { proxy in
         ScrollView {
         VStack(spacing: 20) {
             Spacer(minLength: 24)
@@ -110,10 +112,12 @@ struct OnboardingPageView: View {
                 .frame(maxWidth: 560)
                 .padding(.horizontal, 24)
             Spacer(minLength: 24)
+            Spacer(minLength: 0)       // two below, one above: the text sits about a third of the way down
         }
         .padding()
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, minHeight: proxy.size.height)
         }
         .scrollBounceBehavior(.basedOnSize)
+        }
     }
 }

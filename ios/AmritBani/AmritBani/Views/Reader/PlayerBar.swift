@@ -74,7 +74,7 @@ struct PlayerBar: View {
                         Image(systemName: isLoaded && playback.isPlaying ? "pause.circle.fill" : "play.circle.fill")
                             .font(.system(size: min(playSize, 64)))
                         if isLoaded && playback.isWaiting {
-                            ProgressView().tint(.white)
+                            ProgressView().tint(theme.onAccentColor)
                         }
                     }
                 }
