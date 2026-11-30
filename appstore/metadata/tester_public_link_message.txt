@@ -1,0 +1,9 @@
+During the Thanksgiving break, I built a free iPhone app called AmritBani. You can read Gurbani while the paath plays. The line being recited is highlighted. It's in English, Punjabi and Hindi.
+
+It's still being tested. Could you try it for a few days and tell me what feels wrong?
+
+1. Install TestFlight from the App Store. It's Apple's app for trying new apps.
+2. Open this link on your iPhone: https://testflight.apple.com/join/FqUsqSbP
+3. Tap Accept and then Install.
+
+Reply here with anything you notice. A screenshot helps.

@@ -2,7 +2,7 @@
 
 **Last Updated:** November 30, 2026
 
-## Phase: TestFlight build 3 (English, Punjabi and Hindi) is approved and the invites are out; Learn comes after
+## Phase: the TestFlight beta is with Ravi and his family; feedback next, then Learn
 
 Nikhil tests on his iPhone one card at a time ([results](docs/phone-tests/results.md)); fixes go in between rounds.
 
@@ -21,14 +21,13 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 | 9 (#644) | The rest of the library: search, favorites, share card, Hukamnama, Downloads, Dukh Bhanjani Sahib | Done Nov 29: reviewed ([answers](docs/reviews/2026-11-29-library-review.md)); passed round 4; getting around reworked after it ([answers](docs/reviews/2026-11-29-navigation-review.md)); rounds 5 to 9 passed, including the Hukamnama offline |
 | 10 (#645) | Learn | Spec section drafted Nov 29 for Nikhil ([docs/learn-spec.md](docs/learn-spec.md)); the iPhone trial comes before any screen |
 | 11 (#646) | Website at amritbani.app | Done Nov 29: live on GitHub Pages (omsparkllc/amritbani-site) with HTTPS enforced; text approved by Nikhil |
-| 12 (#647) | TestFlight | Doing: build 1.0 (3), with Punjabi and Hindi (#657), passed Beta App Review at 6:36 AM on Nov 30. All four Family Testers were invited that day and the public link is open (0 of 100). Builds 1 and 2 never reached testers. App Store Connect app AmritBani (Apple ID 6840794868, bundle com.nikhilsi.AmritBani) |
+| 12 (#647) | TestFlight | Done Nov 30: build 1.0 (3), with Punjabi and Hindi (#657), passed Beta App Review at 6:36 AM. All four Family Testers were invited that day. At 7:37 AM Nikhil sent Ravi the tester message with the public link to share with his network ([text](appstore/metadata/tester_public_link_message.txt)). The link takes up to 100 people. Builds 1 and 2 never reached testers. App Store Connect app AmritBani (Apple ID 6840794868, bundle com.nikhilsi.AmritBani) |
 
 ## Next (Nov 30)
 
-1. Nikhil shares the WhatsApp message and the link. Then #647 closes.
-2. Tester feedback, above all on the Punjabi and Hindi words (#657). Wording fixes go in the String Catalog and ship in the next build.
-3. The next build also gives the app's Language row the same hint as the tester note: add Punjabi or Hindi to the iPhone first. Its wording gets Nikhil's OK and its Punjabi and Hindi before the build.
-4. Then Learn (#645).
+1. Tester feedback, above all on the Punjabi and Hindi words (#657). Wording fixes go in the String Catalog and ship in the next build. Nikhil may send the tester message to more people in small groups.
+2. The next build also gives the app's Language row the same hint as the tester note: add Punjabi or Hindi to the iPhone first. Its wording gets Nikhil's OK and its Punjabi and Hindi before the build.
+3. Then Learn (#645).
 
 Done Nov 30: Nikhil checked Punjabi and Hindi on his iPhone after adding both languages to the phone ("it works and looks beautiful"). iOS shows an app's Language choice only when the phone has more than one preferred language. The tester note on build 3 now says to add Punjabi or Hindi first (saved in App Store Connect, and in `appstore/metadata/testflight_what_to_test.txt`).
 
