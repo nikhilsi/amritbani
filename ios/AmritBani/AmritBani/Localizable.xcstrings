@@ -3008,22 +3008,6 @@
         }
       }
     },
-    "Tap the microphone in the search bar while kirtan is playing near you. After a few seconds AmritBani shows the shabads it may be. Tap the one being sung to open it. The first time, it downloads 128 MB over Wi-Fi." : {
-      "localizations" : {
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "जब आपके पास कीर्तन चल रहा हो, खोज में माइक्रोफ़ोन दबाएँ। कुछ सेकंड बाद अमृत बाणी वे शबद दिखाती है जो हो सकते हैं। जो शबद गाया जा रहा है, उसे दबाकर खोलें। पहली बार यह वाई-फ़ाई से 128 MB डाउनलोड करती है।"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਜਦੋਂ ਤੁਹਾਡੇ ਨੇੜੇ ਕੀਰਤਨ ਚੱਲ ਰਿਹਾ ਹੋਵੇ, ਖੋਜ ਵਿੱਚ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦਬਾਓ। ਕੁਝ ਸਕਿੰਟਾਂ ਬਾਅਦ ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਉਹ ਸ਼ਬਦ ਦਿਖਾਉਂਦੀ ਹੈ ਜੋ ਹੋ ਸਕਦੇ ਹਨ। ਜੋ ਸ਼ਬਦ ਗਾਇਆ ਜਾ ਰਿਹਾ ਹੈ, ਉਸ ਨੂੰ ਦਬਾ ਕੇ ਖੋਲ੍ਹੋ। ਪਹਿਲੀ ਵਾਰ ਇਹ ਵਾਈ-ਫਾਈ ਰਾਹੀਂ 128 MB ਡਾਊਨਲੋਡ ਕਰਦੀ ਹੈ।"
-          }
-        }
-      }
-    },
     "Tap the search bar on the home screen. Type the first letter of each word, like ssnh. You can also search Roman words or English. Search works without the internet." : {
       "localizations" : {
         "hi" : {
@@ -3036,6 +3020,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਮੁੱਖ ਪੰਨੇ ਉੱਤੇ ਖੋਜ ਵਾਲੀ ਪੱਟੀ ਦਬਾਓ। ਹਰ ਸ਼ਬਦ ਦਾ ਪਹਿਲਾ ਅੱਖਰ ਲਿਖੋ, ਜਿਵੇਂ ਸਸਨਹ ਜਾਂ ssnh। ਤੁਸੀਂ ਰੋਮਨ ਸ਼ਬਦਾਂ ਜਾਂ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਵੀ ਖੋਜ ਸਕਦੇ ਹੋ। ਖੋਜ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਵੀ ਚੱਲਦੀ ਹੈ।"
+          }
+        }
+      }
+    },
+    "Tap the search bar, then the microphone, while kirtan is playing near you. After a few seconds AmritBani shows the shabads it may be. Tap the one being sung to open it. The first time, it downloads 128 MB over Wi-Fi." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जब आपके पास कीर्तन चल रहा हो, खोज पट्टी दबाएँ, फिर माइक्रोफ़ोन। कुछ सेकंड बाद अमृत बाणी वे शबद दिखाती है जो हो सकते हैं। जो शबद गाया जा रहा है, उसे दबाकर खोलें। पहली बार यह वाई-फ़ाई से 128 MB डाउनलोड करती है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜਦੋਂ ਤੁਹਾਡੇ ਨੇੜੇ ਕੀਰਤਨ ਚੱਲ ਰਿਹਾ ਹੋਵੇ, ਖੋਜ ਪੱਟੀ ਦਬਾਓ, ਫਿਰ ਮਾਈਕ੍ਰੋਫ਼ੋਨ। ਕੁਝ ਸਕਿੰਟਾਂ ਬਾਅਦ ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਉਹ ਸ਼ਬਦ ਦਿਖਾਉਂਦੀ ਹੈ ਜੋ ਹੋ ਸਕਦੇ ਹਨ। ਜੋ ਸ਼ਬਦ ਗਾਇਆ ਜਾ ਰਿਹਾ ਹੈ, ਉਸ ਨੂੰ ਦਬਾ ਕੇ ਖੋਲ੍ਹੋ। ਪਹਿਲੀ ਵਾਰ ਇਹ ਵਾਈ-ਫਾਈ ਰਾਹੀਂ 128 MB ਡਾਊਨਲੋਡ ਕਰਦੀ ਹੈ।"
           }
         }
       }

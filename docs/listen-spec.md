@@ -45,7 +45,7 @@
 | S1 | **The listener taps the shabad.** The app never opens one on its own, even when it's likely. Decided by Nikhil, Dec 1: "yes, always tap." | The search can be sure and wrong when the kirtan includes lines from outside the two books. The paper's iPhone app shows candidates for the same reason. |
 | S2 | **Both books are searched.** Bhai Gurdas Ji's vaaran and Bhai Nand Lal Ji's bani are left for later. | They would cut the sure-but-wrong case, but they're new data for the app. |
 | S3 | **The microphone permission line covers Listen and recording paath (#667):** "AmritBani uses the microphone to find the shabad from kirtan near you, and to record paath when you choose. The sound stays on your iPhone." | One line for both uses. It replaces the kirtan-only line approved Dec 1. The speech recognition line isn't needed. |
-| S4 | **The screen's words** (the download prompt, Listening, Likely, the not-found message) get drafted for Nikhil's OK before they're built. | writing-rules rule 28. |
+| S4 | **The screen's words** (the download prompt, Listening, Likely, the not-found message) get drafted for Nikhil's OK before they're built. Approved by Nikhil, Dec 1, all of them: the title "Find by listening" (he asked for something more specific than "Listen"), "This couldn't start. Try again." for a failure, and the Help entry starting "Tap the search bar, then the microphone, while kirtan is playing near you." S3's microphone line is approved too. | writing-rules rule 28. |
 
 ## Not settled here
 
