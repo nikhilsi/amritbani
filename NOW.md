@@ -27,10 +27,10 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 
 The friend's first feedback came in on Nov 30. Nikhil set the order on Dec 1:
 
-1. Word-by-word highlight: the word being recited lights up inside the lit line (#673).
-2. Kirtan recognition: hold the phone near kirtan and the app opens the shabad (#674). It starts with a Mac trial on a few kirtan clips. If the trial fails, build 4 goes out without it.
-3. Build 4 to TestFlight (#660), with the Language row hint: add Punjabi or Hindi to the iPhone first. Its wording gets Nikhil's OK, then its Punjabi and Hindi. Wording fixes from testers ride along.
-4. A family member's paath as the voice (#667): record or import it, the phone times it, and it plays in the voice picker. It reuses the phone recognizer that kirtan recognition builds.
+1. Word-by-word highlight (#673): built, reviewed and pushed Dec 1. The word being recited lights up inside the lit line, in every voice, the books included (90.3% of lit lines have word times). The review's findings are answered ([answers](docs/reviews/2026-12-01-word-highlight-review.md)). Left: Nikhil's by-ear check on his iPhone, and his OK on two new lines of app text.
+2. Kirtan recognition (#674): the Mac trial on Dec 1 showed Apple's on-device recognizer can't hear sung kirtan ([write-up](scripts/trials/2026-12-01-kirtan/README.md)). whisper.cpp can, but it would bring an outside package and a model download into the app. That route is idea #689, Nikhil's call. Build 4 goes out without it.
+3. Build 4 to TestFlight (#660): word-by-word and the Language row hint, which now always shows under the Language row (the app can't tell when it's needed). The tester note gets drafted for Nikhil's OK. Wording fixes from testers ride along.
+4. A family member's paath as the voice (#667): record or import it, the phone times it, and it plays in the voice picker. The kirtan trial changes one thing: Apple's recognizer is still the plan for timing a recited paath (it hears recitation well, as the line timings show), but her recording is the test.
 
 Also open:
 
