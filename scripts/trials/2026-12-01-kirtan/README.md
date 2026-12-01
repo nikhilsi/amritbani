@@ -76,13 +76,38 @@ The question: can the app run the model with Core ML, Apple's built-in engine, s
 
 So the model can run in the app on Apple's own engine, at 128 MB. Still to measure: its speed on an iPhone. That needs the Swift side: the microphone, the model, the decoding, and the search ported to Swift.
 
+## Part 4: the "sure" rule on 27 recordings it wasn't tuned on
+
+(`sure.py`, `sure.json`.) Thirty more kirtan tracks of 2.5 to 12 minutes from the same archive.org collection, each titled with its shabad. Most are by two jathas, since that's what the collection holds. The answer key was found by search and checked by hand. Three tracks aren't scored because their title doesn't settle the shabad. The app's way of listening was used, with the 8-bit Core ML model: from the start, a third and two thirds in, every 5 seconds over the last 30 seconds. That gave 5,747 checks.
+
+| Bar (lead over the second shabad) | Sure checks | Of those, the title's shabad |
+|---|---|---|
+| 0.08 | 2,867 (50%) | 92.5% |
+| 0.10 | 2,630 (46%) | 93.3% |
+| 0.12 | 2,401 (42%) | 94.1% |
+| 0.15 | 2,107 (37%) | 94.7% |
+| 0.20 | 1,523 (27%) | 95.5% |
+
+At 0.10, 176 sure answers named another shabad. The six biggest groups were checked against what the model heard:
+- Five were right. The raagi sang that line, between the title shabad's own lines:
+  - the Farid salok before "Pir Dekhan Ki Aas" (20 checks)
+  - "ਕਿਆ ਮੁਹੁ ਲੈ ਬੋਲਹ ਗੁਣ ਬਿਹੂਨ..." (22)
+  - "ਨਾਨਕ ਜਿਸੁ ਪਿੰਜਰ ਮਹਿ ਬਿਰਹਾ ਨਹੀ..." (17)
+  - "ਕਾਹੇ ਨ ਖੰਡਸਿ ਅਵਗਨੁ ਮੇਰਾ" (17)
+  - "ਹਮ ਬੈਠੇ ਤੁਮ ਦੇਹੁ ਅਸੀਸਾ" (12)
+- One was wrong (41 checks). The raagi sang lines that are in neither book ("ਧੰਨੁ ਗੁਰ ਗੋਬਿੰਦ ਸਾਹਿਬ..."), and the search was sure of a Dasam Granth kabit anyway.
+
+So at the 0.10 bar, about 97% of sure answers name a shabad the raagi was singing: 2,542 of 2,630 confirmed, with 47 small groups not checked. The danger is text from outside the two books, such as Bhai Gurdas Ji's vaaran or other poetry sung in kirtan. There the search can be sure and wrong. Two ways to meet it:
+- Show the top few shabads for the listener to tap, as the paper's iPhone app does, instead of opening one alone.
+- Add the other texts BaniDB carries, such as Bhai Gurdas Ji's vaaran and Bhai Nand Lal Ji's bani, so a line from them is found as itself.
+
 ## What it means now
 
 - With a model trained on kirtan (184 MB, MIT) and Kirtan Saathi's search, the phone can find the shabad from kirtan playing nearby. On the benchmark that took about 10 to 30 seconds of listening, on three recordings of four.
 - Still to settle before any app code:
   - Running it on Apple's own engine: done on the Mac (part 3), 128 MB, as accurate as the original. Its speed on an iPhone is still to measure.
   - Where the 128 MB download comes from: Apple-hosted asset packs or our R2.
-  - The "sure" rule, checked on more recordings.
+  - The "sure" rule: checked on 27 more recordings (part 4). About 97% of sure answers are right. Lines from outside the two books can still fool it.
 
 ## Files
 
@@ -92,4 +117,5 @@ So the model can run in the app on Apple's own engine, at 128 MB. Still to measu
 - `kirtan_model.py`: runs the kirtan-trained model on the clips. Needs onnxruntime and numpy in data/raw/tools/venv (Mac only).
 - `search.py`: the alignment search, scored on the clips. Writes `search.json`.
 - `coreml_convert.py`: converts the model to Core ML and checks it against the original. Writes the .mlpackage files into data/raw/tools/kirtan-model (not committed).
-- `bench.py`: the model and the search on the public benchmark. Writes `bench.json`, or `bench-coreml.json` with `--coreml`. The benchmark and its audio are fetched into data/raw/kirtan-bench (not committed).
+- `bench.py`: the model and the search on the public benchmark. Writes `bench.json`, or `bench-coreml.json` with `--coreml`.
+- `sure.py`: the sure rule on 27 more titled tracks (data/raw/kirtan-trial2, not committed). Writes `sure.json`. The benchmark and its audio are fetched into data/raw/kirtan-bench (not committed).
