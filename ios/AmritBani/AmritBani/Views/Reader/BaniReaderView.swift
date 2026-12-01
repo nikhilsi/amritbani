@@ -93,9 +93,11 @@ struct BaniReaderView: View {
                         .padding(.top, 40)
                 }
                 ForEach(items) { item in
+                    let lit = isLoaded && item.baniRow != nil && playback.litRow == item.baniRow
                     GurbaniLineView(item: item, library: library, settings: settings, theme: theme,
-                                    lit: isLoaded && item.baniRow != nil && playback.litRow == item.baniRow,
-                                    marked: isLoaded && item.baniRow != nil && playback.litRow == nil && playback.playingRow == item.baniRow)
+                                    lit: lit,
+                                    marked: isLoaded && item.baniRow != nil && playback.litRow == nil && playback.playingRow == item.baniRow,
+                                    playback: lit ? playback : nil)
                         .padding(.top, item.shabadBreak ? size * 1.3 : size * 0.7)
                         .id(item.id)
                         .contentShape(Rectangle())
@@ -175,6 +177,12 @@ struct BaniReaderView: View {
         .task {
             // Test aid: launch with "-ABOptions" to open the options panel, for screenshots.
             if ProcessInfo.processInfo.arguments.contains("-ABOptions") { optionsBinding.wrappedValue = currentOptions }
+            // Test aid: launch with "-ABPlayRow <row>" to play this bani from that row once its lines load.
+            let args = ProcessInfo.processInfo.arguments
+            if let i = args.firstIndex(of: "-ABPlayRow"), i + 1 < args.count, let row = Int(args[i + 1]) {
+                for _ in 0..<50 where items.isEmpty { try? await Task.sleep(for: .milliseconds(100)) }
+                start(resume: false, atRow: row)
+            }
         }
         #endif
         .task(id: settings.traditionLength) {

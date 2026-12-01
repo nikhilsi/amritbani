@@ -279,15 +279,19 @@ nonisolated struct TrackTiming: Decodable {
     let track: Int?
     /// The bani, for a daily recording; a whole book's recordings have none.
     let bani: Int?
-    /// [line ID, start seconds, end seconds, flag, row]: flag 0 passed the check, 1 failed and isn't lit.
-    /// Row is the line's place in the bani, since a bani can hold the same line twice; for a whole book,
-    /// its place in the book's line order.
+    /// [line ID, start seconds, end seconds, flag, row, then the start of each word after the first]:
+    /// flag 0 passed the check, 1 failed and isn't lit. Row is the line's place in the bani, since a bani
+    /// can hold the same line twice; for a whole book, its place in the book's line order. The word starts
+    /// (#673, scripts/word_timings.py) come only on lit lines whose words were heard; one per spoken word
+    /// after the first (ReaderLogic.spokenWordIndices).
     let lines: [[Double]]
 
     var entries: [TimingEntry] {
         lines.compactMap { row in
             guard row.count >= 5 else { return nil }
-            return TimingEntry(lineId: Int(row[0]), start: row[1], end: row[2], passed: row[3] == 0, row: Int(row[4]))
+            let words = row.count > 5 ? [row[1]] + row[5...] : []
+            return TimingEntry(lineId: Int(row[0]), start: row[1], end: row[2], passed: row[3] == 0, row: Int(row[4]),
+                               wordStarts: words)
         }
     }
 }
@@ -299,4 +303,6 @@ nonisolated struct TimingEntry: Equatable {
     let passed: Bool
     /// The line's place in the bani's full list of lines (all lengths), as in data/app/banis.
     let row: Int
+    /// When each spoken word starts, the first at `start`; empty when the line lights as a whole (#673).
+    var wordStarts: [Double] = []
 }

@@ -13,6 +13,9 @@ struct GurbaniLineView: View {
     /// The line playing when its timing didn't pass the check (spec 3.3): no highlight, only a muted bar
     /// in the margin, so the place stays in view without claiming more than the timing knows.
     var marked = false
+    /// The player, passed to the lit line only: the word being recited lights up inside it (#673). Only
+    /// this view reads the word, so a new word redraws this one line, not the whole reader.
+    var playback: PlaybackService? = nil
 
     private var size: CGFloat { CGFloat(settings.scaledFontSize) }
     private var line: Line { item.line }
@@ -26,12 +29,12 @@ struct GurbaniLineView: View {
                 .foregroundStyle(theme.primaryTextColor)
                 .lineSpacing(size * 0.15)
             if settings.showRoman, !line.r.isEmpty {
-                Text(line.r)
+                Text(underLine(line.r, script: .roman))
                     .font(.system(size: size * 0.7))
                     .foregroundStyle(theme.secondaryTextColor)
             }
             if settings.showHindi, !line.h.isEmpty {
-                Text(line.h)
+                Text(underLine(line.h, script: .hindi))
                     .font(.system(size: size * 0.72))
                     .foregroundStyle(theme.secondaryTextColor)
             }
@@ -69,23 +72,60 @@ struct GurbaniLineView: View {
 
     /// The Gurmukhi with pause marks: the word before a main pause in the darker accent, the word before a
     /// light pause in the secondary text color. Both pass contrast in every theme (check_theme_contrast.py),
-    /// and they stay distinct where a theme's bar color is its accent.
+    /// and they stay distinct where a theme's bar color is its accent. The word being recited is drawn in
+    /// the page's color on the bar's color (#673).
     private var gurmukhi: AttributedString {
         let g = ReaderLogic.displayGurmukhi(line.g)
-        guard settings.showVisraam, line.v != nil else { return AttributedString(ReaderLogic.keepingDandasAttached(g)) }
-        let words = ReaderLogic.words(g, visraam: line.v)
+        let visraam = settings.showVisraam && line.v != nil
+        let words = ReaderLogic.words(g, visraam: visraam ? line.v : nil)
+        let litAt = litPosition(words.map(\.text), script: .gurmukhi)
+        guard visraam || litAt != nil else { return AttributedString(ReaderLogic.keepingDandasAttached(g)) }
         var text = AttributedString()
         for (i, word) in words.enumerated() {
             var piece = AttributedString(ReaderLogic.unbroken(word.text))
-            switch word.pause {
-            case .main: piece.foregroundColor = theme.highlightBarColor
-            case .light: piece.foregroundColor = theme.secondaryTextColor
-            case nil: break
+            if i == litAt {
+                litStyle(&piece)
+            } else {
+                switch word.pause {
+                case .main: piece.foregroundColor = theme.highlightBarColor
+                case .light: piece.foregroundColor = theme.secondaryTextColor
+                case nil: break
+                }
             }
             text += piece
             if i < words.count - 1 { text += AttributedString(ReaderLogic.space(before: words[i + 1].text)) }
         }
         return text
+    }
+
+    /// The Roman or Hindi letters under the line, with the word being recited lit when its words line up
+    /// with the Gurmukhi's.
+    private func underLine(_ s: String, script: ReaderLogic.Script) -> AttributedString {
+        let words = s.split(separator: " ").map(String.init)
+        guard let litAt = litPosition(words, script: script) else { return AttributedString(s) }
+        var text = AttributedString()
+        for (i, word) in words.enumerated() {
+            var piece = AttributedString(word)
+            if i == litAt { litStyle(&piece) }
+            text += piece
+            if i < words.count - 1 { text += AttributedString(" ") }
+        }
+        return text
+    }
+
+    /// Which of these words to light, or nil: only on the lit line, with the setting on, and when this
+    /// script's spoken words line up with the Gurmukhi's (the word times count those).
+    private func litPosition(_ words: [String], script: ReaderLogic.Script) -> Int? {
+        guard lit, settings.highlightWords, let spoken = playback?.litWord else { return nil }
+        let count = ReaderLogic.spokenWordIndices(line.g.split(separator: " ").map(String.init), script: .gurmukhi).count
+        return ReaderLogic.litWordPosition(words, script: script, spoken: spoken, count: count)
+    }
+
+    /// The word being recited: the page's color on the margin bar's color, at least 4.5:1 in every theme
+    /// (check_theme_contrast.py).
+    private func litStyle(_ piece: inout AttributedString) {
+        piece.foregroundColor = theme.backgroundColor
+        piece.backgroundColor = theme.highlightBarColor
     }
 
     private var translation: String? {

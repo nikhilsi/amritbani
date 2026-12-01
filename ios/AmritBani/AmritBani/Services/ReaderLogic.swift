@@ -74,6 +74,40 @@ nonisolated enum ReaderLogic {
         return gurmukhi.split(separator: " ").enumerated().map { Word(text: String($1), pause: pauses[$0]) }
     }
 
+    // MARK: The word being recited (#673)
+
+    enum Script { case gurmukhi, roman, hindi }
+
+    /// The spoken words of a line, as indexes into its space-separated words: those with a letter in them.
+    /// Dandas and verse numbers aren't spoken. scripts/word_timings.py counts Gurmukhi and Roman words the
+    /// same way, and gives word times only when the two counts agree, so the n-th word time is the n-th
+    /// spoken word in either script. Hindi letters are converted from the Gurmukhi letter by letter, and
+    /// keep ੴ as it is.
+    static func spokenWordIndices(_ words: [String], script: Script) -> [Int] {
+        words.indices.filter { i in
+            words[i].unicodeScalars.contains { c in
+                let v = c.value
+                switch script {
+                case .gurmukhi:
+                    return (0x0A05...0x0A39).contains(v) || (0x0A59...0x0A5E).contains(v) || (0x0A72...0x0A74).contains(v)
+                case .roman:
+                    return (0x41...0x5A).contains(v) || (0x61...0x7A).contains(v)
+                case .hindi:
+                    return (0x0904...0x0939).contains(v) || (0x0950...0x0950).contains(v) || (0x0958...0x0961).contains(v)
+                        || (0x0972...0x097F).contains(v) || v == 0x0A74
+                }
+            }
+        }
+    }
+
+    /// Which of a line's space-separated words to light for the spoken word `spoken` (counting from 0), or
+    /// nil when this script's words don't line up with the word times (`count` spoken words).
+    static func litWordPosition(_ words: [String], script: Script, spoken: Int, count: Int) -> Int? {
+        let indices = spokenWordIndices(words, script: script)
+        guard indices.count == count, indices.indices.contains(spoken) else { return nil }
+        return indices[spoken]
+    }
+
     // MARK: Layout
 
     /// Pages in each book: Sri Guru Granth Sahib Ji's angs and the Dasam Granth's pages.

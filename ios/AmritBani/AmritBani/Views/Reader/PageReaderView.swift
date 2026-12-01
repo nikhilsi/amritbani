@@ -105,10 +105,12 @@ struct PageReaderView: View {
                     .id("top")
 
                     ForEach(items) { item in
+                        let lit = isLoaded && playback.litLineId == item.line.id
                         GurbaniLineView(item: item, library: library, settings: settings, theme: theme,
-                                        lit: isLoaded && playback.litLineId == item.line.id,
+                                        lit: lit,
                                         marked: (isLoaded && playback.litLineId == nil && playback.playingLineId == item.line.id)
-                                            || (holdFollow && item.line.id == focusLine))
+                                            || (holdFollow && item.line.id == focusLine),
+                                        playback: lit ? playback : nil)
                             .padding(.top, item.shabadBreak ? size * 1.3 : size * 0.7)
                             .id(lineAnchor(item.line.id))
                             .contentShape(Rectangle())

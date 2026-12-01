@@ -25,7 +25,7 @@ its large-v3-turbo model in data/raw/tools/).
 
 Writes data/timings/<track>.json for the app, and data/timings/tracks.json with each track's voice,
 lengths, size, pass rate and untimed lines. Both are committed; build_app_data.py copies them into
-the app.
+the app. Run word_timings.py after this one: its rows have no word times until then (#673).
 
 Usage:
     python3 scripts/import_timings.py              # every track

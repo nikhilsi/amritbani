@@ -23,6 +23,16 @@ The validator's character list showed U+00EE (î) 11 times and U+0167 (ŧ) once 
 
 To report: BaniDB takes corrections from partners (banidb.com). Nikhil's partner form went in on Nov 28, 2026.
 
+## A space before a vowel sign in three Dasam Granth lines (found Dec 1, 2026, data version 2026-11-29)
+
+Found while timing words (#673). Each line has a space between a letter and its vowel sign, so the sign stands alone. On screen the app keeps the space and the sign together as one word, and the word step does the same (`app_words` in scripts/word_timings.py). These lines light as whole lines.
+
+| Page | Line ID | Text |
+|---|---|---|
+| D 35 | 75906 | ਦਾਮਨੀ ਪ੍ਰਹਾਸੇ ਸੁਕ ਸਰ ਨਾਸੇ ਸ ੁਬ੍ਰਿਤ ਸੁਬਾਸੇ ਦੁਸਟ ਗ੍ਰਸੇ ॥ |
+| D 77 | 78178 | ਚੰਡ ਕੋਪ ਕਰਿ ਚੰਡਿਕ ਾ ਏ ਆਯੁਧ ਕਰਿ ਲੀਨ ॥ |
+| D 1138 | 127190 | ਸੁਨਹੁ ਮਿਤ੍ਰਨੀ ਆਜ ੁ ਜੁਗਨਿ ਮੈ ਹੋਇ ਹੌ ॥ |
+
 ## English translations out of step at the start of the Hikayats (found Nov 28, 2026)
 
 On Dasam Granth page 1394, lines 20 to 26 (the closing lines of Zafarnama's praise, just before the first Hikayat), the English translations belong to later lines. Line 21, "ਅਰਾਗੋ ਅਰੂਪੋ ਅਰੇਖੋ ਅਰੰਗ ॥", a line about the formless Lord, carries "The King had four sons,". To check how far the shift runs, then report.

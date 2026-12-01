@@ -66,6 +66,23 @@ nonisolated enum PlaybackLogic {
         return entries[i].row
     }
 
+    /// The word being recited in an entry (#673): the last spoken word whose start has passed, counting
+    /// from 0. Nil when the entry isn't lit or has no word times, so it lights as a whole line.
+    static func wordIndex(at time: Double, in entry: TimingEntry) -> Int? {
+        guard entry.passed, !entry.wordStarts.isEmpty else { return nil }
+        var low = 0, high = entry.wordStarts.count - 1, found = 0
+        while low <= high {
+            let mid = (low + high) / 2
+            if entry.wordStarts[mid] <= time {
+                found = mid
+                low = mid + 1
+            } else {
+                high = mid - 1
+            }
+        }
+        return found
+    }
+
     /// Where a row starts in a recording, or else the next row in the bani that the recording times
     /// (a row whose timing failed, or one this length doesn't recite). Rows count every length, so a
     /// place from another length still finds its spot.

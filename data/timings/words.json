@@ -1,0 +1,80 @@
+{
+ "note": "Word timings (#673, scripts/word_timings.py). share: lit lines with word times. recognizers_agree: where both recognizers matched a word, how far apart their starts are.",
+ "total": {
+  "lit_lines": 193946,
+  "with_word_times": 176900,
+  "share": 0.9121,
+  "too_few_words_heard": 4538,
+  "words_dont_line_up": 7179,
+  "one_word": 5329,
+  "apple_used": 120906,
+  "whisper_used": 55994,
+  "recognizers_agree": {
+   "words": 805886,
+   "median_seconds": 0.25,
+   "within_0_25s": 0.5057
+  }
+ },
+ "by_group": {
+  "daily": {
+   "lit_lines": 9534,
+   "with_word_times": 8278,
+   "share": 0.8683,
+   "too_few_words_heard": 923,
+   "words_dont_line_up": 65,
+   "one_word": 268,
+   "apple_used": 5357,
+   "whisper_used": 2921,
+   "recognizers_agree": {
+    "words": 25715,
+    "median_seconds": 0.22,
+    "within_0_25s": 0.554
+   }
+  },
+  "sggs-dgs": {
+   "lit_lines": 59408,
+   "with_word_times": 54477,
+   "share": 0.917,
+   "too_few_words_heard": 790,
+   "words_dont_line_up": 3562,
+   "one_word": 579,
+   "apple_used": 39050,
+   "whisper_used": 15427,
+   "recognizers_agree": {
+    "words": 257961,
+    "median_seconds": 0.24,
+    "within_0_25s": 0.5288
+   }
+  },
+  "sggs-sethi": {
+   "lit_lines": 59459,
+   "with_word_times": 54077,
+   "share": 0.9095,
+   "too_few_words_heard": 1129,
+   "words_dont_line_up": 3550,
+   "one_word": 703,
+   "apple_used": 36363,
+   "whisper_used": 17714,
+   "recognizers_agree": {
+    "words": 264148,
+    "median_seconds": 0.28,
+    "within_0_25s": 0.4526
+   }
+  },
+  "dasam-dgs": {
+   "lit_lines": 65545,
+   "with_word_times": 60068,
+   "share": 0.9164,
+   "too_few_words_heard": 1696,
+   "words_dont_line_up": 2,
+   "one_word": 3779,
+   "apple_used": 40136,
+   "whisper_used": 19932,
+   "recognizers_agree": {
+    "words": 258062,
+    "median_seconds": 0.24,
+    "within_0_25s": 0.5322
+   }
+  }
+ }
+}

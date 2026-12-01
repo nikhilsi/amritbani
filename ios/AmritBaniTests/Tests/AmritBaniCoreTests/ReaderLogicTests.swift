@@ -167,4 +167,30 @@ final class DandaSpacingTests: XCTestCase {
         XCTAssertEqual(ReaderLogic.unbroken("॥੧॥"), "॥\u{2060}੧॥", "no break after the first danda")
         XCTAssertEqual(ReaderLogic.unbroken("ਨਾਨਕ"), "ਨਾਨਕ")
     }
+
+    // MARK: The word being recited (#673)
+
+    private func split(_ s: String) -> [String] { s.split(separator: " ").map(String.init) }
+
+    func testSpokenWordsSkipDandasAndVerseNumbers() {
+        // Japji Sahib's first pauri ends "ਜੇ ਲਾਇ ਰਹਾ ਲਿਵ ਤਾਰ ॥੧॥": the verse mark isn't a word.
+        let g = split("ਚੁਪੈ ਚੁਪ ਨ ਹੋਵਈ ਜੇ ਲਾਇ ਰਹਾ ਲਿਵ ਤਾਰ ॥")
+        XCTAssertEqual(ReaderLogic.spokenWordIndices(g, script: .gurmukhi), Array(0..<9))
+        XCTAssertEqual(ReaderLogic.spokenWordIndices(split("ਸੋਚੈ ਸੋਚਿ ਨ ਹੋਵਈ ਜੇ ਸੋਚੀ ਲਖ ਵਾਰ ॥੧॥"), script: .gurmukhi).count, 8)
+        XCTAssertEqual(ReaderLogic.spokenWordIndices(split("ੴ ਸਤਿ ਨਾਮੁ ॥"), script: .gurmukhi), [0, 1, 2], "ੴ is a word")
+        XCTAssertEqual(ReaderLogic.spokenWordIndices(split("chupai chup na hoviee je lai rahaa liv taar ||"), script: .roman), Array(0..<9))
+        XCTAssertEqual(ReaderLogic.spokenWordIndices(split("ੴ सति नामु ॥"), script: .hindi), [0, 1, 2], "the Hindi line keeps ੴ")
+        XCTAssertEqual(ReaderLogic.spokenWordIndices(split("ma(n)tr ||1||"), script: .roman), [0])
+        // A space before a vowel sign (BaniDB's Dasam Granth page 35) joins it to the word, as
+        // scripts/word_timings.py's app_words splits it.
+        XCTAssertEqual(split("ਨਾਸੇ ਸ ੁਬ੍ਰਿਤ ਸੁਬਾਸੇ").count, 3)
+    }
+
+    func testTheLitWordFindsItsPlaceInEachScript() {
+        let g = split("ਸਤਿ ਨਾਮੁ ॥ ਕਰਤਾ")
+        XCTAssertEqual(ReaderLogic.litWordPosition(g, script: .gurmukhi, spoken: 2, count: 3), 3, "past the danda")
+        XCTAssertNil(ReaderLogic.litWordPosition(g, script: .gurmukhi, spoken: 3, count: 3), "no fourth word")
+        XCTAssertNil(ReaderLogic.litWordPosition(split("aasaa mahalaa pehilaa"), script: .roman, spoken: 0, count: 2),
+                     "words that don't line up with the Gurmukhi light nothing")
+    }
 }

@@ -37,6 +37,11 @@ class AppSettings {
         didSet { UserDefaults.standard.set(showVisraam, forKey: "showVisraam") }
     }
 
+    /// While a recording plays, the word being recited lights up inside the lit line (#673). On by default.
+    var highlightWords: Bool {
+        didSet { UserDefaults.standard.set(highlightWords, forKey: "highlightWords") }
+    }
+
     /// The tradition length for Rehras, Chaupai, Kirtan Sohila and Aarti (spec 3.6). SGPC by default.
     var traditionLength: TraditionLength {
         didSet { UserDefaults.standard.set(traditionLength.rawValue, forKey: "traditionLength") }
@@ -85,6 +90,7 @@ class AppSettings {
         translationLanguage = defaults.string(forKey: "translationLanguage") ?? AppLanguage.defaultTranslation
         preferredTranslators = defaults.dictionary(forKey: "preferredTranslators") as? [String: String] ?? [:]
         showVisraam = defaults.object(forKey: "showVisraam") as? Bool ?? true
+        highlightWords = defaults.object(forKey: "highlightWords") as? Bool ?? true
         showWordMeanings = defaults.object(forKey: "showWordMeanings") as? Bool ?? false
         preferredVoices = defaults.dictionary(forKey: "preferredVoices") as? [String: Int] ?? [:]
         favoriteLines = defaults.array(forKey: "favoriteLines") as? [Int] ?? []

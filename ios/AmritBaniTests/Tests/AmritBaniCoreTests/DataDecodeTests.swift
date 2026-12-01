@@ -128,9 +128,41 @@ final class DataDecodeTests: XCTestCase {
             XCTAssertEqual(rehras.first { $0.lineId == lineId }.map { ($0.start * 10).rounded() / 10 }, near, "Rehras line \(lineId)")
         }
         XCTAssertNil(rehras.first { $0.lineId == 39134 && $0.start < 1000 }, "an Anand Sahib line lit inside the Savaiya")
+        // Word times (#673): every word time has its spoken Gurmukhi word, and the times run in order
+        // inside the line.
+        try checkWordTimes(dir, tracks: catalog.tracks.filter(\.isTimed).map(\.track) + (catalog.books ?? []).flatMap { b in
+            try DataFile.decode(BookAudio.self, at: dir.appendingPathComponent("books/\(b.key).json")).recordings.map(\.track)
+        })
         // Japji Sahib in the default voice, the first milestone (spec 6, step 5).
         let japji = PlaybackLogic.track(forBani: 2, length: "sgpc", preferredVoice: nil, in: catalog.tracks)
         XCTAssertEqual(japji?.track.voiceId, PlaybackLogic.defaultVoiceId)
+    }
+
+    private func checkWordTimes(_ dir: URL, tracks: [Int]) throws {
+        var gurmukhi: [Int: String] = [:]
+        for (source, count) in ReaderLogic.pageCount {
+            for n in 1...count {
+                for line in try DataFile.decode(Page.self, at: pageURL(dir, source, n)).lines { gurmukhi[line.id] = line.g }
+            }
+        }
+        for (id, line) in try DataFile.decode([String: Line].self, at: dir.appendingPathComponent("bani_only.json")) {
+            gurmukhi[Int(id) ?? 0] = line.g
+        }
+        var lit = 0, worded = 0
+        for track in tracks {
+            let entries = try DataFile.decode(TrackTiming.self, at: dir.appendingPathComponent("timings/\(track).json")).entries
+            for e in entries where e.passed {
+                lit += 1
+                guard !e.wordStarts.isEmpty else { continue }
+                worded += 1
+                let words = (gurmukhi[e.lineId] ?? "").split(separator: " ").map(String.init)
+                XCTAssertEqual(ReaderLogic.spokenWordIndices(words, script: .gurmukhi).count, e.wordStarts.count,
+                               "track \(track) line \(e.lineId): word times don't match its spoken words")
+                XCTAssertEqual(e.wordStarts, e.wordStarts.sorted(), "track \(track) line \(e.lineId): word times out of order")
+                XCTAssertLessThanOrEqual(e.wordStarts.last ?? 0, e.end + 0.01, "track \(track) line \(e.lineId): a word past the line's end")
+            }
+        }
+        XCTAssertGreaterThan(Double(worded) / Double(max(lit, 1)), 0.85, "most lit lines have word times")
     }
 
     /// Spec 3.6: four banis vary by tradition length, and Buddha Dal is the longest in each.

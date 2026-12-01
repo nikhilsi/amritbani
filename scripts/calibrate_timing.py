@@ -43,7 +43,7 @@ def track_rows(t, got, recognizer):
     allowed = [l for l in lines if any(l["len"][imp.FLAG[x]] for x in t["lengths"])]
     timing = at.load_json(os.path.join(imp.OUT, "%d.json" % t["track"]))
     khalis_start = {}                       # by bani row: a bani can hold the same line twice
-    for _line_id, start, _end, flag, row in timing["lines"]:
+    for _line_id, start, _end, flag, row in (r[:5] for r in timing["lines"]):
         if flag == 0:
             khalis_start.setdefault(row, start)
     ours = at.line_starts([l["roman"] for l in allowed], got)

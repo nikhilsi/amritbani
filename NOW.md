@@ -76,6 +76,7 @@ BaniDB approved the use of its public API for this project on Dec 1 (spec 4.1).
 
 - `python3 -m unittest discover -s scripts/tests`: the audio pipeline (18 tests), including reruns of the real mapping on the cached transcripts.
 
+- `python3 -I scripts/word_timings.py` after any change to line timings (import_timings.py or align_book_audio.py), then build_app_data.py. The validator fails a recording with lit lines and no word times.
 - `python3 scripts/validate_app_data.py` after every data build.
 - `cd ios/AmritBaniTests && swift test`: the app's models decode every bundled file, every bani resolves at every length, the reader rules (including the English fallback for a missing translation) and the launch clean-up's list (54 tests).
 - `python3 scripts/check_theme_contrast.py`: text, highlight and pause-mark colors in all four themes.

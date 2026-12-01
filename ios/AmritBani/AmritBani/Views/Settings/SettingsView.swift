@@ -16,6 +16,8 @@ struct SettingsView: View {
                 divider
                 FontSizeView(settings: settings, theme: theme)
                 divider
+                toggleRow(String(localized: "Highlight each word"), detail: String(localized: "While the paath plays"), isOn: $settings.highlightWords)
+                divider
 
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Under each line")
@@ -149,6 +151,13 @@ struct SettingsView: View {
                     Text("\(languageName). Opens iOS Settings, where you can choose English, ਪੰਜਾਬੀ or हिन्दी.")
                         .font(.caption)
                         .foregroundStyle(theme.secondaryTextColor)
+                    // iOS shows an app's Language choice only when the phone has more than one preferred
+                    // language (#660). Read when Settings opens: the phone's list changes only outside the app.
+                    if Locale.preferredLanguages.count < 2 {
+                        Text("To see Punjabi or Hindi here, add it to your iPhone first. Open the iPhone's Settings and go to General, then Language & Region. Tap Add Language. Keep your current language when the iPhone asks.")
+                            .font(.caption)
+                            .foregroundStyle(theme.secondaryTextColor)
+                    }
                 }
                 Spacer()
                 Image(systemName: "arrow.up.forward.app")

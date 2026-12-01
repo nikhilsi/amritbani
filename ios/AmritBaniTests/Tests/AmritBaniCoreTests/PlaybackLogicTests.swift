@@ -136,4 +136,29 @@ final class StepAndSetTests: XCTestCase {
         XCTAssertEqual(c?.fromPlace, false)
         XCTAssertNil(PlaybackLogic.continueIndex(savedBani: 10, setBanis: [2, 9, 10], playlistBanis: [2, 9]), "nothing after it")
     }
+
+    // MARK: The word being recited (#673)
+
+    func testTheWordLitIsTheLastToStart() {
+        let e = TimingEntry(lineId: 1, start: 10.0, end: 14.0, passed: true, row: 0, wordStarts: [10.0, 10.8, 11.5, 13.0])
+        XCTAssertEqual(PlaybackLogic.wordIndex(at: 10.0, in: e), 0, "the first word lights with the line")
+        XCTAssertEqual(PlaybackLogic.wordIndex(at: 10.79, in: e), 0)
+        XCTAssertEqual(PlaybackLogic.wordIndex(at: 10.8, in: e), 1)
+        XCTAssertEqual(PlaybackLogic.wordIndex(at: 12.9, in: e), 2)
+        XCTAssertEqual(PlaybackLogic.wordIndex(at: 13.9, in: e), 3, "the last word stays lit to the line's end")
+        XCTAssertEqual(PlaybackLogic.wordIndex(at: 9.0, in: e), 0, "before the line, the caller has no entry; the first word is the floor")
+    }
+
+    func testNoWordWithoutWordTimesOrOnADarkLine() {
+        XCTAssertNil(PlaybackLogic.wordIndex(at: 9.0, in: entries[0]), "a row with no word times lights as a whole line")
+        let dark = TimingEntry(lineId: 3, start: 18.6, end: 21.3, passed: false, row: 2, wordStarts: [18.6, 19.5])
+        XCTAssertNil(PlaybackLogic.wordIndex(at: 19.6, in: dark))
+    }
+
+    func testRowsDecodeWithAndWithoutWordTimes() throws {
+        let json = #"{"track":1,"lines":[[1,2.0,5.0,0,0,2.6,3.1],[2,5.0,7.0,0,1],[3,7.0,9.0,1,2]]}"#
+        let entries = try JSONDecoder().decode(TrackTiming.self, from: Data(json.utf8)).entries
+        XCTAssertEqual(entries.map(\.wordStarts), [[2.0, 2.6, 3.1], [], []])
+        XCTAssertEqual(entries.map(\.row), [0, 1, 2], "the first five values read as before")
+    }
 }

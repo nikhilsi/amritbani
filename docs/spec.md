@@ -57,6 +57,7 @@ Also on the home screen:
 - **Gurmukhi first,** large, in Sant Lipi, a Unicode font made for Gurbani (Shabad OS, SIL Open Font License). It ships inside the app as a resource. The text uses rarer marks such as udaat (U+0A51) and yakash (U+0A75), so the validator lists every character in the data. Step 2 checks they all render.
 - **Under each line, optional:** Roman letters, Hindi letters, and one translation (English, Hindi or Punjabi, with a translator picker where BaniDB has more than one).
 - **Pause marks (visraam),** shown lightly from one scheme: BaniDB's `sttm`. A setting hides them.
+- **The word being recited** lights up inside the lit line while a recording plays (#673, added Dec 1 from a tester's request). It is drawn in the page's color on the margin bar's color, in the Gurmukhi and in the Roman and Hindi letters when they're shown. A line without word times (4.4) lights as a whole, as before. "Highlight each word" in Settings turns it off; it's on by default.
 - **Font size,** the four GitaVani themes (Sattva, Parchment, Dusk, Lotus) and Dynamic Type. Each theme gains a highlight color, checked for contrast in all four.
 - **Pauri and shabad breaks** get extra space, as in the Nov 28 trial page. In a bani, a break goes before a heading, a new shabad or a new BaniDB paragraph (pauri, verse or stanza); on a page, before a new shabad.
 - **Accessibility.**
@@ -241,7 +242,7 @@ Prof Sethi (SikhNet) is the alternate voice for Sri Guru Granth Sahib Ji: 1,430 
 
 ### 4.4 Line timings
 
-**The app's format.** One list per track. Each entry has a line ID, a start and an end. An entry can repeat when the reciter repeats a line, and the highlight and tap-to-play use the first occurrence. Each entry is marked as passed, or failed and not shown (3.3). Guessed lines are marked as guessed.
+**The app's format.** One list per track. Each entry has a line ID, a start and an end, and on most lit lines the start of each word (word times, below). An entry can repeat when the reciter repeats a line, and the highlight and tap-to-play use the first occurrence. Each entry is marked as passed, or failed and not shown (3.3). Guessed lines are marked as guessed.
 
 **Khalis's timing files.** Each entry's `text` is a position in Khalis's own copy of the full bani. It is not a BaniDB ID.
 
@@ -283,6 +284,13 @@ Prof Sethi (SikhNet) is the alternate voice for Sri Guru Granth Sahib Ji: 1,430 
 | Bhai Manjit Singh Bedi, Dukh Bhanjani Sahib (sung) | 19% | 10 of 301 |
 
 The reviewer's cautions on the trial check are taken as design inputs. A start one or two words late can still pass. The check uses the same recognizer as the alignment. Repeated refrains weaken the neighbor test. That is why the bar is calibrated against Khalis's timings and weak lines fail.
+
+**Word times (#673, Dec 1).** `scripts/word_timings.py` adds when each word starts to every lit line it can, in every recording, the books included. It runs after the step that wrote the line timings (`import_timings.py` or `align_book_audio.py`), which write rows without them; the validator fails a recording with lit lines and no word times.
+
+- A row becomes [line ID, start, end, flag, row, then the start of each word after the first]. The first word starts with the line. A build made before this reads the first five values and ignores the rest.
+- The words are BaniDB's Roman letters, the ones the line timings were aligned on. A line gets word times only when its Roman words and its spoken Gurmukhi words (those with a letter, split the way the app splits them) are the same in number, so the n-th time belongs to the n-th word on screen. Headings like "ਆਸਾ ਮਹਲਾ ੧" spell the number out in Roman letters and light whole.
+- Each recognizer's saved transcript gives the words heard during the line. They're aligned to its words, and the recognizer that matched more is used (Apple on a tie). A line needs at least half its words matched. A matched word starts where it was heard. A word that wasn't heard, or would start out of order, goes between its neighbors by its length in letters.
+- Results (Dec 1, `data/timings/words.json`): 91.2% of lit lines have word times (86.8% in the daily banis, about 91% in each book voice). There's no hand-made answer for words. Where both recognizers matched a word, their starts differ by a median of 0.22 to 0.28 seconds by recording group, about the line rule's own error (0.22 s). The phone check is by ear.
 
 **Step 7 results (Nov 29).** Done: every ang and every Dasam Granth page has an audio start in every voice, and each recording's pass rate is recorded in `data/timings/books/`. `validate_app_data.py` passes.
 

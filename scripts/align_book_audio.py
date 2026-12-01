@@ -18,6 +18,7 @@ Writes, committed:
   start as (recording, seconds);
 - data/timings/books/<book>/<track>.json: one recording's timings in the daily banis' form,
   {"lines": [[line ID, start, end, flag, line's index in the book]]}, so the app reads both the same way.
+  Run word_timings.py after this one: its rows have no word times until then (#673).
 
 Usage:
     python3 scripts/align_book_audio.py sggs-sethi [first last]   # e.g. angs 1 to 13
@@ -437,7 +438,7 @@ def align(book, first=None, last=None):
     page_starts = {}
     for r in recordings:
         last_lit = 0.0
-        for line_id, start, _e, flag, i in timings[r["track"]]:
+        for line_id, start, _e, flag, i in (row[:5] for row in timings[r["track"]]):
             p = lines[i]["page"]
             if p not in page_starts:
                 page_starts[p] = (r["track"], start, 0) if flag == 0 else (r["track"], last_lit, 1)

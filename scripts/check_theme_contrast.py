@@ -5,7 +5,8 @@ Check the contrast of AmritBani's theme colors (spec 3.2), using the WCAG 2.x fo
 Reads ios/AmritBani/AmritBani/Theme/AppTheme.swift and prints, for each theme:
   - primary text on the background, and secondary text on the background,
   - primary text on the highlight (the line being recited),
-  - the margin bar against the highlight (a non-text mark: WCAG asks 3:1).
+  - the margin bar against the highlight (a non-text mark: WCAG asks 3:1),
+  - the word being recited: the background color on the bar color (#673).
 Exits 1 when any text pair falls below 4.5:1, or the bar or a pause-mark color below 3:1.
 
 Usage:
@@ -47,6 +48,10 @@ def main():
             # Pause marks color Gurbani words, which are large text (20 points and up): 3:1. Light pauses use
             # the secondary text color, checked above.
             ("main pause on background", ratio(col["highlightBarColor"], col["backgroundColor"]), 3.0),
+            # The word being recited (#673): the page's color on the bar's color, in the Gurmukhi and in the
+            # smaller Roman and Hindi letters, so 4.5:1.
+            # Its fill against the line's highlight around it is the bar on the highlight, checked above.
+            ("lit word", ratio(col["backgroundColor"], col["highlightBarColor"]), 4.5),
         ]
         line = ", ".join("%s %.1f:1%s" % (label, r, "" if r >= need else " (BELOW %.1f)" % need) for label, r, need in checks)
         print("%-9s %s" % (name, line))

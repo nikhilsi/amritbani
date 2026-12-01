@@ -20,6 +20,7 @@ import glob
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import unicodedata
@@ -30,6 +31,47 @@ LIB_SRC = os.path.join(ROOT, "scripts", "data", "library.json")
 PAGES = {"G": 1430, "D": 1428}
 
 failures, notes = [], []
+
+# A spoken Gurmukhi word has a letter in it, as scripts/word_timings.py and the app's
+# ReaderLogic.spokenWordIndices count them (#673).
+GURMUKHI_LETTER = re.compile("[\u0a05-\u0a14\u0a15-\u0a39\u0a59-\u0a5e\u0a72-\u0a74]")
+
+
+def app_words(s):
+    """A line's words as the app splits them (Swift's split on " "): at each space, except a space followed
+    by a vowel sign or other combining mark. Swift keeps that space and mark together as one character, so
+    a BaniDB typo like "ਸ ੁਬ੍ਰਿਤ" stays one word on screen."""
+    out, cur = [], ""
+    for i, ch in enumerate(s):
+        nxt = s[i + 1] if i + 1 < len(s) else ""
+        if ch == " " and not (nxt and (unicodedata.category(nxt) in ("Mn", "Mc", "Me") or nxt == "\u200d")):
+            out.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    out.append(cur)
+    return [w for w in out if w]
+
+
+def spoken_count(gurmukhi):
+    """How many words of a line are spoken: the app's words with a Gurmukhi letter. The app counts them
+    the same way (ReaderLogic.spokenWordIndices)."""
+    return sum(1 for w in app_words(gurmukhi) if GURMUKHI_LETTER.search(w))
+
+
+def check_words(name, line, r, words):
+    """A row's word starts (#673): only on a lit line, one per spoken word after the first, in order, inside
+    the entry. Returns 1 when the row has them."""
+    if not words:
+        return 0
+    start, end, flag = r[1], r[2], r[3]
+    if flag != 0:
+        fail("%s: line %d isn't lit but has word times" % (name, r[0]))
+    elif line is None or len(words) != spoken_count(line["g"]) - 1:
+        fail("%s: line %d has %d word times for %s spoken words" % (name, r[0], len(words) + 1, spoken_count(line["g"]) if line else "?"))
+    elif any(b < a for a, b in zip([start] + words, words)) or words[-1] > end + 0.01:
+        fail("%s: line %d's word times run out of order or past its end: %s to %s, %s" % (name, r[0], start, end, words))
+    return 1
 
 
 def fail(msg):
@@ -173,6 +215,7 @@ def main():
             fail("untimed track %d has bad lengths %s" % (t["track"], t["lengths"]))
         if not (t.get("duration") or 0) > 0 or not (t.get("bytes") or 0) > 0:
             fail("untimed track %d has no duration or size" % t["track"])
+    words_lit = [0, 0]          # lit lines, and those with word times (#673)
     for t in tracks:
         path = os.path.join(APP, "timings", "%d.json" % t["track"])
         if not os.path.exists(path):
@@ -181,7 +224,11 @@ def main():
         bani_lines_here = [l["id"] for l in load(os.path.join(APP, "banis", "%03d.json" % t["bani"]))["lines"]]
         rows = load(path)["lines"]
         last_start, last_end = -1.0, -1.0
-        for line_id, start, end, flag, row in rows:
+        lit = worded = 0
+        for r in rows:
+            line_id, start, end, flag, row = r[:5]
+            lit += flag == 0
+            worded += check_words("track %d" % t["track"], book.get(line_id) or bani_only.get(str(line_id)), r, r[5:])
             timed.add(line_id)
             if line_id not in book and str(line_id) not in bani_only:
                 fail("track %d points at unknown line %d" % (t["track"], line_id))
@@ -194,6 +241,10 @@ def main():
             last_start, last_end = start, end
         if not rows:
             fail("track %d has an empty timing file" % t["track"])
+        elif lit and not worded:
+            fail("track %d has no word times; run scripts/word_timings.py after its timings" % t["track"])
+        words_lit[0] += lit
+        words_lit[1] += worded
     if tracks:
         note("%d tracks, %d timed lines, lowest pass rate %.1f%%; %d untimed: %s" % (len(tracks), len(timed), 100 * min(t["pass_rate"] for t in tracks),
                                                                          len(untimed), [t["voice"] for t in untimed]))
@@ -211,7 +262,11 @@ def main():
                 continue
             rows = load(path)["lines"]
             last_start, last_end = -1.0, None
-            for line_id, start, end, flag, row in rows:
+            lit = worded = 0
+            for r_ in rows:
+                line_id, start, end, flag, row = r_[:5]
+                lit += flag == 0
+                worded += check_words("%s recording %d" % (entry["key"], r["track"]), book.get(line_id), r_, r_[5:])
                 timed.add(line_id)
                 if not 0 <= row < len(ids) or ids[row] != line_id:
                     fail("%s recording %d: row %d isn't line %d" % (entry["key"], r["track"], row, line_id))
@@ -220,6 +275,10 @@ def main():
                 if last_end is not None and abs(start - last_end) > 0.05 and last_end - last_start < 119.9:
                     fail("%s recording %d: line %d starts at %s, not where the one before ends (%s)" % (entry["key"], r["track"], line_id, start, last_end))
                 last_start, last_end = start, end
+            if lit and not worded:
+                fail("%s recording %d has no word times; run scripts/word_timings.py after its timings" % (entry["key"], r["track"]))
+            words_lit[0] += lit
+            words_lit[1] += worded
         # Coverage: every line in some recording, a recording's first and last lines matching its rows,
         # and page starts inside their recording. For Prof Sethi, every line in exactly one recording;
         # Master Darshan Singh Ji may repeat a line across a part's edge (downloads review, finding 9).
@@ -245,6 +304,8 @@ def main():
         if no_start:
             fail("%s: %d pages have no start, first %s" % (entry["key"], len(no_start), no_start[:10]))
         note("%s: %d recordings, %.1f%% of lines lit, %d page starts a line early" % (entry["key"], len(b["recordings"]), 100 * entry["pass_rate"], early))
+    if words_lit[0]:
+        note("word times on %d of %d lit lines (%.1f%%)" % (words_lit[1], words_lit[0], 100 * words_lit[1] / words_lit[0]))
 
     print("7. characters")
     chars, example = {}, {}

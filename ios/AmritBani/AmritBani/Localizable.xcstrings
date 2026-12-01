@@ -1326,6 +1326,22 @@
         }
       }
     },
+    "Highlight each word" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर शब्द उभारकर दिखाएँ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਹਰ ਪਦ ਉਭਾਰ ਕੇ ਦਿਖਾਓ"
+          }
+        }
+      }
+    },
     "Hindi" : {
       "localizations" : {
         "hi" : {
@@ -3200,6 +3216,22 @@
         }
       }
     },
+    "To see Punjabi or Hindi here, add it to your iPhone first. Open the iPhone's Settings and go to General, then Language & Region. Tap Add Language. Keep your current language when the iPhone asks." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यहाँ पंजाबी या हिंदी देखने के लिए, पहले इसे अपने आईफ़ोन में जोड़ें। आईफ़ोन की सेटिंग्स खोलें और General, फिर Language & Region में जाएँ। Add Language दबाएँ। जब आईफ़ोन पूछे, अपनी मौजूदा भाषा ही रखें।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇੱਥੇ ਪੰਜਾਬੀ ਜਾਂ ਹਿੰਦੀ ਦੇਖਣ ਲਈ, ਪਹਿਲਾਂ ਇਸ ਨੂੰ ਆਪਣੇ ਆਈਫ਼ੋਨ ਵਿੱਚ ਜੋੜੋ। ਆਈਫ਼ੋਨ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ ਅਤੇ General, ਫਿਰ Language & Region ਵਿੱਚ ਜਾਓ। Add Language ਦਬਾਓ। ਜਦੋਂ ਆਈਫ਼ੋਨ ਪੁੱਛੇ, ਆਪਣੀ ਮੌਜੂਦਾ ਭਾਸ਼ਾ ਹੀ ਰੱਖੋ।"
+          }
+        }
+      }
+    },
     "Today's hasn't been posted in Amritsar yet. This is the one before." : {
       "localizations" : {
         "hi" : {
@@ -3512,6 +3544,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਵਾਈ-ਫਾਈ ਦੀ ਉਡੀਕ: %2$@ ਵਿੱਚੋਂ %1$@"
+          }
+        }
+      }
+    },
+    "While the paath plays" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जब पाठ चल रहा हो"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜਦੋਂ ਪਾਠ ਚੱਲ ਰਿਹਾ ਹੋਵੇ"
+          }
+        }
+      }
+    },
+    "While the paath plays, the word being recited is highlighted inside its line. You can turn this off in Settings." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पाठ चलते समय, जिस शब्द का पाठ हो रहा हो, वह अपनी पंक्ति में उभरकर दिखता है। इसे सेटिंग्स में बंद कर सकते हैं।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਾਠ ਚੱਲਦਿਆਂ, ਜਿਸ ਪਦ ਦਾ ਪਾਠ ਹੋ ਰਿਹਾ ਹੋਵੇ, ਉਹ ਆਪਣੀ ਤੁਕ ਵਿੱਚ ਉੱਭਰ ਕੇ ਦਿਸਦਾ ਹੈ। ਇਸ ਨੂੰ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।"
           }
         }
       }

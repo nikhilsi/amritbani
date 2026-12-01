@@ -15,6 +15,8 @@ sys.path.insert(0, os.path.join(HERE, ".."))
 import audio_tools as at  # noqa: E402
 import import_timings as imp  # noqa: E402
 import align_book_audio as ab  # noqa: E402
+import word_timings as wt  # noqa: E402
+import validate_app_data as va  # noqa: E402
 
 ROOT = os.path.join(HERE, "..", "..")
 TIMINGS = os.path.join(ROOT, "data", "timings")
@@ -221,7 +223,7 @@ class LiveMappingTests(unittest.TestCase):
         t = [x for x in at.load_json(os.path.join(TIMINGS, "tracks.json")) if x["track"] == 4031][0]
         allowed = [l for l in imp.bani_lines(31) if any(l["len"][imp.FLAG[x]] for x in t["lengths"])]
         truth = {}
-        for _lid, start, _end, flag, row in at.load_json(os.path.join(TIMINGS, "4031.json"))["lines"]:
+        for _lid, start, _end, flag, row in (r[:5] for r in at.load_json(os.path.join(TIMINGS, "4031.json"))["lines"]):
             if flag == 0:
                 truth.setdefault(row, start)
         got = at.read_transcript(os.path.join(imp.TRANSCRIPTS, "4031.txt"))
@@ -249,7 +251,7 @@ class BookAlignmentTests(unittest.TestCase):
         t = [x for x in at.load_json(os.path.join(TIMINGS, "tracks.json")) if x["track"] == 4031][0]
         gots = [at.read_transcript(os.path.join(d, "4031.txt")) for d in (imp.TRANSCRIPTS, imp.WHISPER_TRANSCRIPTS)]
         truth = {}
-        for line_id, start, _end, flag, _row in at.load_json(os.path.join(TIMINGS, "4031.json"))["lines"]:
+        for line_id, start, _end, flag, _row in (r[:5] for r in at.load_json(os.path.join(TIMINGS, "4031.json"))["lines"]):
             if flag == 0:
                 truth.setdefault(line_id, start)
         true_start = min(l["i"] for l in lines if l["id"] in truth)
@@ -280,3 +282,76 @@ class AppDataTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def heard(*words):
+    """A hand-made transcript: (word, start) pairs, each word 0.3 s long."""
+    return [(at.key_of(w), t, t + 0.3, w) for w, t in words]
+
+
+class WordTimingTests(unittest.TestCase):
+    """word_timings.py (#673) on hand-made lines and transcripts."""
+
+    WORDS = ["sochai", "soch", "na", "hoviee"]
+
+    def test_matched_words_start_where_they_were_heard(self):
+        got = heard(("soch", 10.1), ("soch", 10.9), ("na", 11.4), ("hoe", 11.7))
+        starts, used, _ = wt.time_entry(self.WORDS, 10.0, 12.5, [got, []])
+        self.assertEqual(used, 0)
+        self.assertEqual(starts[0], 10.0, "the first word starts with the line")
+        self.assertEqual(starts[1:3], [10.9, 11.4])
+
+    def test_an_unheard_word_goes_between_its_neighbors_by_length(self):
+        # "na" has no heard start: it sits between "soch" (10.9) and "hoviee" (11.8), after soch's 4 letters.
+        starts = wt.place_words(self.WORDS, [10.0, 10.9, None, 11.8], 10.0, 12.5)
+        self.assertAlmostEqual(starts[2], 10.9 + 0.9 * 4 / 6)
+        self.assertEqual(starts[3], 11.8)
+
+    def test_two_words_heard_as_one_start_together_in_order(self):
+        # The recognizer heard "na hoviee" as one word: the aligner gives it to both. The first takes its
+        # start and the second is placed after it, before the line ends.
+        got = heard(("sochai", 10.0), ("soch", 10.9), ("hoviee", 11.8))
+        starts, _, per = wt.time_entry(self.WORDS, 10.0, 12.5, [got])
+        self.assertEqual(per[0][2:], [11.8, None])
+        self.assertEqual(starts, sorted(starts))
+        self.assertLess(starts[3], 12.5)
+
+    def test_too_few_words_heard_lights_the_whole_line(self):
+        got = heard(("sochai", 10.0))
+        starts, _, _ = wt.time_entry(self.WORDS, 10.0, 12.5, [got])
+        self.assertIsNone(starts, "one of four words is under half")
+
+    def test_the_recognizer_that_heard_more_wins(self):
+        apple = heard(("sochai", 10.0), ("soch", 10.9))
+        whisper = heard(("sochai", 10.0), ("soch", 10.8), ("na", 11.3), ("hoviee", 11.7))
+        _, used, _ = wt.time_entry(self.WORDS, 10.0, 12.5, [apple, whisper])
+        self.assertEqual(used, 1)
+
+    def test_out_of_order_or_outside_the_line_is_placed_instead(self):
+        got = heard(("sochai", 10.0), ("soch", 10.9), ("na", 10.2), ("hoviee", 13.0))
+        starts = wt.place_words(self.WORDS, [10.0, 10.9, 10.2, 13.0], 10.0, 12.5)
+        self.assertEqual(starts, sorted(starts))
+        self.assertLess(starts[3], 12.5)
+        self.assertGreater(starts[2], 10.9)
+
+    def test_spoken_words_skip_dandas_and_numbers(self):
+        self.assertEqual(wt.spoken_count("ਚੁਪੈ ਚੁਪ ਨ ਹੋਵਈ ਜੇ ਲਾਇ ਰਹਾ ਲਿਵ ਤਾਰ ॥੧॥"), 9)
+        self.assertEqual(wt.spoken_count("ੴ ਸਤਿ ਨਾਮੁ ॥"), 3)
+        self.assertEqual(wt.spoken_roman("ma(n)tr ||1||"), ["mantr"])
+        self.assertEqual(wt.spoken_count("ਆਸਾ ਮਹਲਾ ੧ ॥"), 2, "the number isn't counted, so a heading like this lights whole")
+
+    def test_words_split_as_the_app_splits_them(self):
+        # A space before a vowel sign (a BaniDB typo on Dasam Granth page 35) stays inside one word, as Swift
+        # keeps the space and the sign together as one character.
+        self.assertEqual(wt.app_words("ਨਾਸੇ ਸ ੁਬ੍ਰਿਤ ਸੁਬਾਸੇ"), ["ਨਾਸੇ", "ਸ ੁਬ੍ਰਿਤ", "ਸੁਬਾਸੇ"])
+        self.assertEqual(wt.app_words("ਸਤਿ  ਨਾਮੁ ॥"), ["ਸਤਿ", "ਨਾਮੁ", "॥"], "a double space gives no empty word")
+
+
+@unittest.skipUnless(os.path.exists(os.path.join(APP, "library.json")), "data/app isn't built")
+class WordTimingDataTests(unittest.TestCase):
+    """The validator and the word step count spoken words the same way on every line."""
+
+    def test_the_two_counts_agree_on_every_line(self):
+        lines = wt.all_lines()
+        differ = [i for i, l in lines.items() if wt.spoken_count(l["g"]) != va.spoken_count(l["g"])]
+        self.assertEqual(differ, [])
