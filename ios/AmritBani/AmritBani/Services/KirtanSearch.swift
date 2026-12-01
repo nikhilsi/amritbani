@@ -20,7 +20,8 @@ nonisolated struct KirtanIndexFile: Decodable {
 ///    than 48 lines is checked on the 8 lines around each candidate line.
 /// 4. A shabad scores the share of what was heard that its text explains.
 /// Plain Swift, so the tests can run it against the Python's answers.
-nonisolated final class KirtanSearch {
+/// Immutable once built, so Listen can search off the main thread.
+nonisolated final class KirtanSearch: @unchecked Sendable {
     struct Result: Equatable {
         let shabad: Int
         let score: Double

@@ -43,10 +43,16 @@ final class KirtanSearchTests: XCTestCase {
         guard FileManager.default.fileExists(atPath: url.path) else {
             throw XCTSkip("data/app isn't built. Run scripts/build_app_data.py first.")
         }
-        let search = KirtanSearch(try JSONDecoder().decode(KirtanIndexFile.self, from: Data(contentsOf: url)))
+        let t0 = Date()
+        let file = try JSONDecoder().decode(KirtanIndexFile.self, from: Data(contentsOf: url))
+        let t1 = Date()
+        let search = KirtanSearch(file)
+        print("[kirtan] decode \(String(format: "%.2f", t1.timeIntervalSince(t0))) s, index \(String(format: "%.2f", Date().timeIntervalSince(t1))) s")
         var firstSame = 0, cases = 0
         for c in try fixture().cases {
+            let tf = Date()
             let got = search.find(c.keys)
+            if cases == 0 { print("[kirtan] one search \(String(format: "%.3f", Date().timeIntervalSince(tf))) s") }
             cases += 1
             XCTAssertEqual(got.map(\.shabad), c.top.map { Int($0[0]) }, "\(c.clip): top three differ")
             for (g, want) in zip(got, c.top) {

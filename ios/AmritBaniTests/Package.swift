@@ -7,7 +7,7 @@ import PackageDescription
 
 let package = Package(
     name: "AmritBaniTests",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS(.v15)],   // Core ML reads 16-bit output from macOS 15 (KirtanModel)
     targets: [
         .target(name: "AmritBaniCore", path: "Sources/AmritBaniCore"),
         .testTarget(name: "AmritBaniCoreTests", dependencies: ["AmritBaniCore"], path: "Tests/AmritBaniCoreTests"),

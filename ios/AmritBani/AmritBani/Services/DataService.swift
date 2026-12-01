@@ -20,6 +20,7 @@ class DataService {
     private var baniOnlyCache: [String: Line]?
     @ObservationIgnored private var bookCache: [String: BookAudio] = [:]
     @ObservationIgnored private var searchTask: Task<SearchLogic?, Never>?
+    @ObservationIgnored private var kirtanTask: Task<KirtanSearch?, Never>?
     /// Book indexes that couldn't be read, so they aren't read again on every screen update.
     @ObservationIgnored private var unreadableBooks: Set<String> = []
 
@@ -160,6 +161,18 @@ class DataService {
             (try? DataService.decode(SearchIndex.self, at: dir.appendingPathComponent("search.json"))).map(SearchLogic.init)
         }
         searchTask = task
+        return await task.value
+    }
+
+    /// Listen's search over both books (#689), built once off the main thread from kirtan.json: about half a
+    /// second on a Mac in an optimized build. Nil when the file can't be read.
+    func kirtanSearch() async -> KirtanSearch? {
+        if let kirtanTask { return await kirtanTask.value }
+        guard let dir = dataURL else { return nil }
+        let task = Task.detached(priority: .userInitiated) { () -> KirtanSearch? in
+            (try? DataService.decode(KirtanIndexFile.self, at: dir.appendingPathComponent("kirtan.json"))).map(KirtanSearch.init)
+        }
+        kirtanTask = task
         return await task.value
     }
 
