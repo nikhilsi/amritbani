@@ -26,6 +26,8 @@ struct PlayerBar: View {
     /// Follow is hidden.
     var timed = true
     @Binding var follow: Bool
+    /// Family voices (#667): the voice menu's Add a family voice, on a bani's player.
+    var onAddFamilyVoice: (() -> Void)? = nil
 
     /// The slider's own value: it follows the clock while you're not touching it. A binding rebuilt with
     /// the bar ten times a second during play lost the drag, so letting go never moved the audio (phone
@@ -129,7 +131,7 @@ struct PlayerBar: View {
                     .foregroundStyle(theme.secondaryTextColor)
                     .lineLimit(1)
             }
-            VoiceButton(voice: voice, voices: voices, onChoose: onChooseVoice, theme: theme)
+            VoiceButton(voice: voice, voices: voices, onChoose: onChooseVoice, onAdd: onAddFamilyVoice, theme: theme)
                 .equatable()
         }
     }
@@ -196,16 +198,22 @@ struct VoiceButton: View, Equatable {
     let voice: String
     let voices: [VoiceChoice]
     let onChoose: (Int) -> Void
+    /// Family voices (#667): a bani's menu ends with Add a family voice. Nil for the whole books.
+    var onAdd: (() -> Void)? = nil
     let theme: AppTheme
 
     static func == (a: VoiceButton, b: VoiceButton) -> Bool {
-        a.voice == b.voice && a.voices == b.voices && a.theme.name == b.theme.name
+        a.voice == b.voice && a.voices == b.voices && a.theme.name == b.theme.name && (a.onAdd == nil) == (b.onAdd == nil)
     }
 
     var body: some View {
-        if voices.count > 1 {
+        if voices.count > 1 || onAdd != nil {
             Menu {
                 VoiceChoices(voice: voice, voices: voices, onChoose: onChoose)
+                if let onAdd {
+                    Divider()
+                    Button { onAdd() } label: { Label("Add a family voice", systemImage: "plus") }
+                }
             } label: {
                 HStack(spacing: 6) {
                     Text("Voice: \(localizedName(voice))")

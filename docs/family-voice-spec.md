@@ -1,6 +1,6 @@
 # Family voices: AmritBani's spec section, draft
 
-**Status:** The plan was agreed by Nikhil on Dec 1, 2026 ("more evolved than i had imagined. but good yes"). The screen's words below await his OK. Task #667. It ships in build 4 (#660), with word-by-word, Find by listening and Learn, in one drop.
+**Status:** The plan was agreed by Nikhil on Dec 1, 2026 ("more evolved than i had imagined. but good yes"), and the screen's words below the same day ("yes good for now"). Built Dec 1. Task #667. It ships in build 4 (#660), with word-by-word, Find by listening and Learn, in one drop.
 
 **Why:** a friend asked to record his mother's paath and have her be the voice in the app: "It would be a great way to pass generations down with prayers." With Learn (#645), a child can then learn a line in a grandparent's voice and practice it.
 
@@ -36,7 +36,10 @@
 - The Swift port gives what the Python gives on Japji Sahib (PaathTimingTests): sound keys, line places from both aligners, pass marks and word starts.
 - End to end in AmritBani's own Simulator (an optimized build, Dec 1): Khalis's Japji Sahib by Bhai Jarnail Singh (16 minutes) brought in as a family voice and timed on the phone. 321 of 385 lines light (83%), 295 of them word by word. Against Khalis's hand-made starts, the median line start is 0.19 s off, and 92% are within a second (the Mac trial: 0.23 s and 87%). It took 87 seconds. It then played as the voice "Test", the line and the word lit.
 
-## The screen's words, for Nikhil's OK
+## The screen's words (approved Dec 1)
+
+Two small reuses and one addition, flagged for Nikhil: the Settings row's second line, "Recordings your family made", is new; the microphone-denied message and "This couldn't start. Try again." are Find by listening's approved lines, reused.
+
 
 - Voice choice entry: **Add a family voice**
 - Sheet title: **Add a family voice**

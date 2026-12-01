@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Where a tap in the app leads.
 enum Route: Hashable {
-    case settings, help, about, characterCheck, downloads, favorites, hukamnama
+    case settings, help, about, characterCheck, downloads, favorites, hukamnama, familyVoices
     /// A book line: its page, scrolled to it (from search, favorites or the Hukamnama).
     case line(Int)
     case set(String)
@@ -126,6 +126,7 @@ struct ContentView: View {
             case "help": .help
             case "about": .about
             case "downloads": .downloads
+            case "family-voices": .familyVoices
             case "favorites": .favorites
             case "hukamnama": .hukamnama
             case "line" where parts.count == 2: Int(parts[1]).map { .line($0) }
@@ -165,6 +166,9 @@ struct ContentView: View {
                 .appToolbar()
         case .downloads:
             DownloadsView(dataService: dataService, downloads: playback.downloads, theme: theme)
+                .appToolbar()
+        case .familyVoices:
+            FamilyVoicesView(dataService: dataService, playback: playback, theme: theme)
                 .appToolbar()
         case .favorites:
             FavoritesView(dataService: dataService, settings: settings, theme: theme)

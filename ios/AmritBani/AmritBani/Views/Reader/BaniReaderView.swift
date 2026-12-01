@@ -31,16 +31,20 @@ struct BaniReaderView: View {
     @State private var awakeHolder = UUID()
     @State private var sharing: ShareItem?
     @State private var options: ReadingOptions?
+    /// Family voices (#667): the Add a family voice sheet.
+    @State private var addingFamilyVoice = false
 
     private var summary: BaniSummary? { dataService.baniSummary(id: baniId) }
 
     private var optionsBinding: Binding<ReadingOptions?> { optionsHost ?? $options }
 
     private var currentOptions: ReadingOptions {
-        ReadingOptions(lines: items.map(\.line), voice: recording?.voice ?? "",
-                       voices: voices.map { VoiceChoice(id: $0.voiceId, name: $0.voice) },
-                       onChooseVoice: { [baniId, settings] in settings.preferredVoices[String(baniId)] = $0 },
-                       showsLength: lengthVaries)
+        let adding = $addingFamilyVoice
+        return ReadingOptions(lines: items.map(\.line), voice: recording?.voice ?? "",
+                              voices: voices.map { VoiceChoice(id: $0.voiceId, name: $0.voice) },
+                              onChooseVoice: { [baniId, settings] in settings.preferredVoices[String(baniId)] = $0 },
+                              showsLength: lengthVaries,
+                              onAddFamilyVoice: { adding.wrappedValue = true })
     }
 
     /// What the Options panel shows changes when this does.
@@ -145,7 +149,8 @@ struct BaniReaderView: View {
                               start(resume: false)
                           },
                           timed: timed,
-                          follow: $follow)
+                          follow: $follow,
+                          onAddFamilyVoice: { addingFamilyVoice = true })
             } else if hasRecordingsElsewhere {
                 Text("No recording at this length")
                     .font(.footnote)
@@ -169,6 +174,10 @@ struct BaniReaderView: View {
         .toolbarBackground(.visible, for: .navigationBar)
         .appToolbar(gear: .options { optionsBinding.wrappedValue = currentOptions })
         .sheet(item: $options) { ReadingOptionsSheet(library: library, settings: settings, options: $0, theme: theme) }  // unused when a set's player hosts it
+        .sheet(isPresented: $addingFamilyVoice) {
+            AddFamilyVoiceView(baniId: baniId, baniName: name, dataService: dataService, playback: playback, settings: settings,
+                               theme: theme) { [baniId, settings] voiceId in settings.preferredVoices[String(baniId)] = voiceId }
+        }
         // An open panel follows what's on screen: lines loading, another voice, the set moving on.
         .onChange(of: optionsKey, initial: true) {
             if optionsBinding.wrappedValue != nil { optionsBinding.wrappedValue = currentOptions }
@@ -177,6 +186,8 @@ struct BaniReaderView: View {
         .task {
             // Test aid: launch with "-ABOptions" to open the options panel, for screenshots.
             if ProcessInfo.processInfo.arguments.contains("-ABOptions") { optionsBinding.wrappedValue = currentOptions }
+            // Test aid: launch with "-ABAddVoice" to open Add a family voice, for screenshots.
+            if ProcessInfo.processInfo.arguments.contains("-ABAddVoice") { addingFamilyVoice = true }
             // Test aid: launch with "-ABPlayRow <row>" to play this bani from that row once its lines load.
             let args = ProcessInfo.processInfo.arguments
             if let i = args.firstIndex(of: "-ABPlayRow"), i + 1 < args.count, let row = Int(args[i + 1]) {

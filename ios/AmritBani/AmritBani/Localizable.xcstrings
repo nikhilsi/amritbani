@@ -24,6 +24,28 @@
         }
       }
     },
+    "%@ already has a recording of %@. Replace it?" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ की %2$@ की रिकॉर्डिंग पहले से है। क्या इसे बदलना है?"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ ਦੀ %2$@ ਦੀ ਰਿਕਾਰਡਿੰਗ ਪਹਿਲਾਂ ਹੀ ਹੈ। ਕੀ ਇਸ ਨੂੰ ਬਦਲਣਾ ਹੈ?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ already has a recording of %2$@. Replace it?"
+          }
+        }
+      }
+    },
     "%@ · %@" : {
       "localizations" : {
         "en" : {
@@ -444,6 +466,22 @@
         }
       }
     },
+    "Add a family voice" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "परिवार की आवाज़ जोड़ें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਰਿਵਾਰ ਦੀ ਆਵਾਜ਼ ਜੋੜੋ"
+          }
+        }
+      }
+    },
     "Add to Favorites" : {
       "localizations" : {
         "hi" : {
@@ -504,6 +542,44 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AmritBani"
+          }
+        }
+      }
+    },
+    "AmritBani can't open this recording. Try one from Voice Memos." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अमृत बाणी यह रिकॉर्डिंग नहीं खोल सकती। वॉइस मेमो से कोई रिकॉर्डिंग आज़माएँ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਇਹ ਰਿਕਾਰਡਿੰਗ ਨਹੀਂ ਖੋਲ੍ਹ ਸਕਦੀ। ਵੌਇਸ ਮੈਮੋਜ਼ ਵਿੱਚੋਂ ਕੋਈ ਰਿਕਾਰਡਿੰਗ ਅਜ਼ਮਾਓ।"
+          }
+        }
+      }
+    },
+    "AmritBani could follow %lld of %lld lines. The others won't light up, but the whole recording plays." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अमृत बाणी %2$lld में से %1$lld पंक्तियों के साथ चल पाई। बाकी उभरकर नहीं दिखेंगी, पर पूरी रिकॉर्डिंग चलती है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ %2$lld ਵਿੱਚੋਂ %1$lld ਤੁਕਾਂ ਨਾਲ ਚੱਲ ਸਕੀ। ਬਾਕੀ ਉੱਭਰ ਕੇ ਨਹੀਂ ਦਿਸਣਗੀਆਂ, ਪਰ ਪੂਰੀ ਰਿਕਾਰਡਿੰਗ ਚੱਲਦੀ ਹੈ।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "AmritBani could follow %1$lld of %2$lld lines. The others won't light up, but the whole recording plays."
           }
         }
       }
@@ -750,6 +826,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਅੱਖਰਾਂ ਦੀ ਜਾਂਚ"
+          }
+        }
+      }
+    },
+    "Choose a recording" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिकॉर्डिंग चुनें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਿਕਾਰਡਿੰਗ ਚੁਣੋ"
           }
         }
       }
@@ -1076,6 +1168,38 @@
         }
       }
     },
+    "Family voices" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "परिवार की आवाज़ें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਰਿਵਾਰ ਦੀਆਂ ਆਵਾਜ਼ਾਂ"
+          }
+        }
+      }
+    },
+    "Family voices stay on this %@ and in its iCloud backup." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "परिवार की आवाज़ें इस %@ पर और इसके iCloud बैकअप में रहती हैं।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਰਿਵਾਰ ਦੀਆਂ ਆਵਾਜ਼ਾਂ ਇਸ %@ ਉੱਤੇ ਅਤੇ ਇਸ ਦੇ iCloud ਬੈਕਅੱਪ ਵਿੱਚ ਰਹਿੰਦੀਆਂ ਹਨ।"
+          }
+        }
+      }
+    },
     "Favorites" : {
       "localizations" : {
         "hi" : {
@@ -1142,6 +1266,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਸੁਣ ਕੇ ਲੱਭੋ ਲਈ %1$@ ਚਾਹੀਦੇ ਹਨ। ਖ਼ਾਲੀ ਥਾਂ %2$@ ਹੈ, %3$@ ਲਈ 300 MB ਖ਼ਾਲੀ ਛੱਡ ਕੇ।"
+          }
+        }
+      }
+    },
+    "Finish" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पूरा करें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮੁਕੰਮਲ"
           }
         }
       }
@@ -1286,6 +1426,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਸ਼ੁਰੂ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "Getting the lines ready needs a one-time download of 128 MB, the same one Find by listening uses. The download uses Wi-Fi." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पंक्तियाँ तैयार करने के लिए 128 MB का एक बार का डाउनलोड चाहिए, वही जो “सुनकर खोजें” इस्तेमाल करता है। डाउनलोड वाई-फ़ाई इस्तेमाल करता है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਤੁਕਾਂ ਤਿਆਰ ਕਰਨ ਲਈ 128 MB ਦਾ ਇੱਕ ਵਾਰ ਦਾ ਡਾਊਨਲੋਡ ਚਾਹੀਦਾ ਹੈ, ਉਹੀ ਜੋ “ਸੁਣ ਕੇ ਲੱਭੋ” ਵਰਤਦਾ ਹੈ। ਡਾਊਨਲੋਡ ਵਾਈ-ਫਾਈ ਵਰਤਦਾ ਹੈ।"
+          }
+        }
+      }
+    },
+    "Getting the lines ready. This takes about a minute, longer for a long bani." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पंक्तियाँ तैयार हो रही हैं। इसमें लगभग एक मिनट लगता है, लंबी बाणी के लिए ज़्यादा।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਤੁਕਾਂ ਤਿਆਰ ਹੋ ਰਹੀਆਂ ਹਨ। ਇਸ ਵਿੱਚ ਲਗਭਗ ਇੱਕ ਮਿੰਟ ਲੱਗਦਾ ਹੈ, ਲੰਮੀ ਬਾਣੀ ਲਈ ਵੱਧ।"
           }
         }
       }
@@ -1562,6 +1734,22 @@
         }
       }
     },
+    "In a bani, tap the voice name and choose Add a family voice. Record someone in your family, or choose a recording you have. AmritBani lights up each line as they recite." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किसी बाणी में आवाज़ का नाम दबाएँ और “परिवार की आवाज़ जोड़ें” चुनें। अपने परिवार में किसी को रिकॉर्ड करें, या अपनी कोई रिकॉर्डिंग चुनें। जैसे-जैसे वे पाठ करते हैं, हर पंक्ति उभरकर दिखती है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕਿਸੇ ਬਾਣੀ ਵਿੱਚ ਆਵਾਜ਼ ਦਾ ਨਾਮ ਦਬਾਓ ਅਤੇ “ਪਰਿਵਾਰ ਦੀ ਆਵਾਜ਼ ਜੋੜੋ” ਚੁਣੋ। ਆਪਣੇ ਪਰਿਵਾਰ ਵਿੱਚੋਂ ਕਿਸੇ ਨੂੰ ਰਿਕਾਰਡ ਕਰੋ, ਜਾਂ ਆਪਣੀ ਕੋਈ ਰਿਕਾਰਡਿੰਗ ਚੁਣੋ। ਜਿਵੇਂ-ਜਿਵੇਂ ਉਹ ਪਾਠ ਕਰਦੇ ਹਨ, ਹਰ ਤੁਕ ਉੱਭਰ ਕੇ ਦਿਸਦੀ ਹੈ।"
+          }
+        }
+      }
+    },
     "It will play from the internet again. You can download it here again." : {
       "localizations" : {
         "hi" : {
@@ -1782,6 +1970,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“ਸਵੇਰ” ਵਿੱਚ ਜਪੁਜੀ ਸਾਹਿਬ, ਜਾਪੁ ਸਾਹਿਬ, ਤ੍ਵ ਪ੍ਰਸਾਦਿ ਸਵੱਯੇ, ਚੌਪਈ ਸਾਹਿਬ ਅਤੇ ਅਨੰਦੁ ਸਾਹਿਬ ਇੱਕ ਤੋਂ ਬਾਅਦ ਇੱਕ ਚੱਲਦੀਆਂ ਹਨ। “ਸ਼ਾਮ” ਵਿੱਚ ਰਹਰਾਸਿ ਸਾਹਿਬ ਹੈ। “ਰਾਤ” ਵਿੱਚ ਸੋਹਿਲਾ ਸਾਹਿਬ ਹੈ। “ਔਖੇ ਵੇਲੇ ਲਈ” ਵਿੱਚ ਦੁਖ ਭੰਜਨੀ ਸਾਹਿਬ ਹੈ। “ਮਨ ਦੀ ਸ਼ਾਂਤੀ ਲਈ” ਵਿੱਚ ਸੁਖਮਨੀ ਸਾਹਿਬ ਹੈ।"
+          }
+        }
+      }
+    },
+    "Name, like Mataji" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नाम, जैसे माता जी"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਨਾਮ, ਜਿਵੇਂ ਮਾਤਾ ਜੀ"
           }
         }
       }
@@ -2496,6 +2700,28 @@
         }
       }
     },
+    "Ready. %lld of %lld lines will light up as %@ recites." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तैयार। जैसे-जैसे %3$@ पाठ करते हैं, %2$lld में से %1$lld पंक्तियाँ उभरकर दिखेंगी।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਤਿਆਰ। ਜਿਵੇਂ-ਜਿਵੇਂ %3$@ ਪਾਠ ਕਰਦੇ ਹਨ, %2$lld ਵਿੱਚੋਂ %1$lld ਤੁਕਾਂ ਉੱਭਰ ਕੇ ਦਿਸਣਗੀਆਂ।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Ready. %1$lld of %2$lld lines will light up as %3$@ recites."
+          }
+        }
+      }
+    },
     "Recitations" : {
       "localizations" : {
         "hi" : {
@@ -2524,6 +2750,60 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਪਾਠੀ"
+          }
+        }
+      }
+    },
+    "Record now" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी रिकॉर्ड करें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਹੁਣੇ ਰਿਕਾਰਡ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "Record someone in your family reciting %@, or choose a recording you already have. AmritBani lights up each line as they recite it. The recording stays on this %@ and in its iCloud backup." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपने परिवार में किसी को %1$@ का पाठ करते हुए रिकॉर्ड करें, या पहले की कोई रिकॉर्डिंग चुनें। जैसे-जैसे वे पाठ करते हैं, हर पंक्ति उभरकर दिखती है। रिकॉर्डिंग इस %2$@ पर और इसके iCloud बैकअप में रहती है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਆਪਣੇ ਪਰਿਵਾਰ ਵਿੱਚੋਂ ਕਿਸੇ ਨੂੰ %1$@ ਦਾ ਪਾਠ ਕਰਦਿਆਂ ਰਿਕਾਰਡ ਕਰੋ, ਜਾਂ ਪਹਿਲਾਂ ਦੀ ਕੋਈ ਰਿਕਾਰਡਿੰਗ ਚੁਣੋ। ਜਿਵੇਂ-ਜਿਵੇਂ ਉਹ ਪਾਠ ਕਰਦੇ ਹਨ, ਹਰ ਤੁਕ ਉੱਭਰ ਕੇ ਦਿਸਦੀ ਹੈ। ਰਿਕਾਰਡਿੰਗ ਇਸ %2$@ ਉੱਤੇ ਅਤੇ ਇਸ ਦੇ iCloud ਬੈਕਅੱਪ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Record someone in your family reciting %1$@, or choose a recording you already have. AmritBani lights up each line as they recite it. The recording stays on this %2$@ and in its iCloud backup."
+          }
+        }
+      }
+    },
+    "Recordings your family made" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके परिवार की रिकॉर्डिंग"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਦੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ"
           }
         }
       }
@@ -2582,6 +2862,28 @@
         }
       }
     },
+    "Remove %@'s recording of %@? It's deleted from this %@." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्या %1$@ की %2$@ की रिकॉर्डिंग हटानी है? यह इस %3$@ से मिट जाती है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕੀ %1$@ ਦੀ %2$@ ਦੀ ਰਿਕਾਰਡਿੰਗ ਹਟਾਉਣੀ ਹੈ? ਇਹ ਇਸ %3$@ ਤੋਂ ਮਿਟ ਜਾਂਦੀ ਹੈ।"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Remove %1$@'s recording of %2$@? It's deleted from this %3$@."
+          }
+        }
+      }
+    },
     "Remove from Favorites" : {
       "localizations" : {
         "hi" : {
@@ -2594,6 +2896,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਮਨਪਸੰਦ ਵਿੱਚੋਂ ਹਟਾਓ"
+          }
+        }
+      }
+    },
+    "Replace" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बदलें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਬਦਲੋ"
+          }
+        }
+      }
+    },
+    "Resume" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जारी रखें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜਾਰੀ ਰੱਖੋ"
           }
         }
       }
@@ -2690,6 +3024,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਇਸ ਬਿਲਡ ਵਿੱਚ ਖੋਜ ਨਹੀਂ ਹੈ।"
+          }
+        }
+      }
+    },
+    "Send to Nikhil" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "निखिल को भेजें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਨਿਖਿਲ ਨੂੰ ਭੇਜੋ"
           }
         }
       }
@@ -2902,6 +3252,22 @@
         }
       }
     },
+    "Start" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शुरू"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸ਼ੁਰੂ"
+          }
+        }
+      }
+    },
     "Start again from %@?" : {
       "localizations" : {
         "hi" : {
@@ -3010,6 +3376,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“ਸਵੇਰ” ਦਬਾਓ, ਫਿਰ “ਸਾਰੇ ਚਲਾਓ”। ਪਾਠ ਜਪੁਜੀ ਸਾਹਿਬ ਤੋਂ ਅਨੰਦੁ ਸਾਹਿਬ ਤੱਕ ਚੱਲਦਾ ਹੈ। ਪਾਠ ਚੱਲਦਿਆਂ ਤੁਸੀਂ ਫ਼ੋਨ ਲਾਕ ਕਰ ਸਕਦੇ ਹੋ। ਅਗਲੀ ਵਾਰ ਪਾਠ ਉੱਥੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ ਜਿੱਥੇ ਤੁਸੀਂ ਰੁਕੇ ਸੀ।"
+          }
+        }
+      }
+    },
+    "Tap Start, then recite from the text below. Tap Finish at the end." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“शुरू” दबाएँ, फिर नीचे दी बाणी से पाठ करें। अंत में “पूरा करें” दबाएँ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“ਸ਼ੁਰੂ” ਦਬਾਓ, ਫਿਰ ਹੇਠਾਂ ਦਿੱਤੀ ਬਾਣੀ ਤੋਂ ਪਾਠ ਕਰੋ। ਅੰਤ ਵਿੱਚ “ਮੁਕੰਮਲ” ਦਬਾਓ।"
           }
         }
       }
@@ -3844,6 +4226,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਪਾਠ ਚੱਲਦਿਆਂ, ਜਿਸ ਪਦ ਦਾ ਪਾਠ ਹੋ ਰਿਹਾ ਹੋਵੇ, ਉਹ ਆਪਣੀ ਤੁਕ ਵਿੱਚ ਉੱਭਰ ਕੇ ਦਿਸਦਾ ਹੈ। ਇਸ ਨੂੰ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।"
+          }
+        }
+      }
+    },
+    "Who is reciting?" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पाठ कौन कर रहा है?"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਾਠ ਕੌਣ ਕਰ ਰਿਹਾ ਹੈ?"
           }
         }
       }

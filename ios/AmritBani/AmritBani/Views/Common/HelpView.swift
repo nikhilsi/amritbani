@@ -23,6 +23,12 @@ struct HelpView: View {
             title: String(localized: "Find by listening"),
             description: String(localized: "Tap the search bar, then the microphone, while kirtan is playing near you. After a few seconds AmritBani shows the shabads it may be. Tap the one being sung to open it. The first time, it downloads 128 MB over Wi-Fi.")
         ),
+        // #667: Nikhil approved this text on Dec 1, 2026.
+        HelpItem(
+            icon: "person.wave.2",
+            title: String(localized: "Family voices"),
+            description: String(localized: "In a bani, tap the voice name and choose Add a family voice. Record someone in your family, or choose a recording you have. AmritBani lights up each line as they recite.")
+        ),
         // #673: Nikhil approved this text on Dec 1, 2026.
         HelpItem(
             icon: "text.word.spacing",

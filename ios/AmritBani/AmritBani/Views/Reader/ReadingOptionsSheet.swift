@@ -10,6 +10,8 @@ struct ReadingOptions: Identifiable {
     var voices: [VoiceChoice] = []
     var onChooseVoice: (Int) -> Void = { _ in }
     var showsLength = false
+    /// Family voices (#667): Add a family voice, on a bani. It works on banis with no recording too.
+    var onAddFamilyVoice: (() -> Void)? = nil
 }
 
 /// A reading screen's options in one place, under the gear (Nikhil, phone test round 4: one gear for
@@ -23,6 +25,8 @@ struct ReadingOptionsSheet: View {
     let theme: AppTheme
     @Environment(\.dismiss) private var dismiss
     @Environment(\.navigateTo) private var navigateTo
+    /// Add a family voice was tapped: it opens once this panel has closed.
+    @State private var addAfterClose = false
 
     private var translators: [(key: String, name: String)] {
         let present = ReaderLogic.translatorKeys(in: options.lines, language: settings.translationLanguage)
@@ -38,10 +42,21 @@ struct ReadingOptionsSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                if options.voices.count > 1 {
+                if options.voices.count > 1 || options.onAddFamilyVoice != nil {
                     Section("Voice") {
-                        ForEach(options.voices) { v in
-                            checkRow(localizedName(v.name), checked: v.name == options.voice) { options.onChooseVoice(v.id) }
+                        if options.voices.count > 1 {
+                            ForEach(options.voices) { v in
+                                checkRow(localizedName(v.name), checked: v.name == options.voice) { options.onChooseVoice(v.id) }
+                            }
+                        }
+                        if options.onAddFamilyVoice != nil {
+                            Button {
+                                addAfterClose = true
+                                dismiss()
+                            } label: {
+                                Label("Add a family voice", systemImage: "plus")
+                            }
+                            .tint(theme.accentColor)
                         }
                     }
                 }
@@ -100,6 +115,7 @@ struct ReadingOptionsSheet: View {
         }
         .tint(theme.accentColor)
         .presentationDetents([.medium, .large])
+        .onDisappear { if addAfterClose { options.onAddFamilyVoice?() } }
     }
 
     private func checkRow(_ title: String, checked: Bool, action: @escaping () -> Void) -> some View {

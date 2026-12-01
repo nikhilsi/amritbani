@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct SettingsView: View {
+    @Environment(FamilyVoiceStore.self) private var familyVoices
     let themeManager: ThemeManager
     @Bindable var settings: AppSettings
     let library: LibraryData?
@@ -58,6 +59,10 @@ struct SettingsView: View {
                 divider
 
                 navRow(String(localized: "Downloads"), detail: String(localized: "Keep reciters and whole books on this \(UIDevice.current.model)"), route: .downloads)
+                // Family voices (#667): shown once there's one; they're added from a bani's voice choice.
+                if !familyVoices.recordings.isEmpty {
+                    navRow(String(localized: "Family voices"), detail: String(localized: "Recordings your family made"), route: .familyVoices)
+                }
                 navRow(String(localized: "About AmritBani"), detail: String(localized: "Credits, sources and privacy"), route: .about)
                 navRow(String(localized: "Help"), detail: String(localized: "How each part of the app works"), route: .help)
                 #if DEBUG
