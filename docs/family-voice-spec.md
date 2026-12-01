@@ -1,0 +1,60 @@
+# Family voices: AmritBani's spec section, draft
+
+**Status:** The plan was agreed by Nikhil on Dec 1, 2026 ("more evolved than i had imagined. but good yes"). The screen's words below await his OK. Task #667. It ships in build 4 (#660), with word-by-word, Find by listening and Learn, in one drop.
+
+**Why:** a friend asked to record his mother's paath and have her be the voice in the app: "It would be a great way to pass generations down with prayers." With Learn (#645), a child can then learn a line in a grandparent's voice and practice it.
+
+## What the listener sees
+
+1. **In a bani's voice choice** (the voice name in the player, and in the reading options), a new last entry: **Add a family voice**. It's there for every bani, not for the whole books.
+2. **Who's reciting:** pick a family voice already added, or type a new name ("Mataji"). One person is one voice across all their banis.
+3. **Record or choose a recording:**
+   - **Record now** shows the bani's text, with Start, Pause and Finish, so the reciter can read from the screen.
+   - **Choose a recording** opens Files, for a recording made earlier: a voice memo saved to Files, or an audio file.
+4. **Getting the lines ready:** the phone works out when each line starts, in about a minute, the words too where it can. The first time, this needs the same one-time 128 MB download as Find by listening.
+5. **Ready:** the new voice is chosen and plays like any other: the line lights up, the words too, with the lock screen, Continue, speed and sets. It says how many lines will light. Lines it couldn't follow stay dark, and the whole recording still plays.
+6. **Settings, Family voices** lists every recording with its voice and bani. Each has:
+   - **Share:** sends the recording through WhatsApp, text or email, for family.
+   - **Send to Nikhil:** in TestFlight builds only. It sends the recording with a short note (the bani, how many lines lit, the app version) through the same share sheet, so Nikhil can see how the timing went. Nothing is sent without the listener sending it.
+   - **Remove**, after asking.
+
+## Proposed decisions
+
+| # | Decision | Why |
+|---|---|---|
+| F1 | **Timing on the phone with the kirtan model** (Find by listening's), and the pipeline's own aligner and word step, ported to Swift (`PaathTiming`, checked against the Python). The whole-recording aligner up to 25 minutes, the windowed one beyond, as the pipeline chose. | Trial part 5: the kirtan model times recited paath about as well as Apple's recognizer (69.4% of lines pass, 95.1% of those within a second of Khalis's), and runs on iOS 17. Apple's recognizer needs iOS 27. |
+| F2 | **Aligned against every line of the bani**, all lengths. A family voice is offered at every length. Lines the reciter didn't say never light. | We can't know which tradition's length a family recites. The aligner skips lines that weren't said. |
+| F3 | **Several family voices, any number.** Each person is one voice. A second recording of the same bani by the same person replaces the first, after asking. | One voice name per person keeps the voice choice clear. Two recordings of one bani by one person would show twice under one name. |
+| F4 | **Recordings stay on the phone, in iCloud backup**, unlike downloads. Saved as AAC, mono, 64 kbps: about 30 MB an hour. Kept in Application Support/Voices, apart from the downloaded recordings, so the launch clean-up never touches them. | They can't be downloaded again. |
+| F5 | **What can be imported:** whatever iOS's own audio engine opens: m4a (Voice Memos), mp3, wav, aac, caf. WhatsApp's voice notes are Ogg Opus files, which iOS can't open without an outside library, so they aren't offered. A recording played into Voice Memos, or sent as an audio file, works. | The app stays free of outside packages. |
+| F6 | **Send to Nikhil shows only in TestFlight builds.** | It's for the beta. The App Store version has Share. |
+| F7 | **Playback is the catalog's:** a family recording is one more track in the one list the voice choice, sets and Continue read; timing and file come from Voices instead of the bundle and R2; downloads skip it. Its numbers start at 900001, after every catalog number, so it never becomes another bani's default voice. | One player, one set of rules. The code map found five seams, and these use them. |
+| F8 | **Learn uses family voices** once Learn is built: a lesson can play the line in a family voice. | Nikhil, Dec 1: "listen and learn in grandma's voice and then practice. love that." |
+
+## The screen's words, for Nikhil's OK
+
+- Voice choice entry: **Add a family voice**
+- Sheet title: **Add a family voice**
+- Intro: "Record someone in your family reciting {bani}, or choose a recording you already have. AmritBani lights up each line as they recite it. The recording stays on this iPhone and in its iCloud backup."
+- "Who is reciting?" Name field: "Name, like Mataji"
+- Buttons: **Record now**, **Choose a recording**
+- Recording: "Tap Start, then recite from the text below. Tap Finish at the end." Buttons: **Start**, **Pause**, **Resume**, **Finish**
+- Replacing: "{name} already has a recording of {bani}. Replace it?" Buttons: **Replace**, **Cancel**
+- Model needed: "Getting the lines ready needs a one-time download of 128 MB, the same one Find by listening uses. The download uses Wi-Fi." Button: **Download**
+- Working: "Getting the lines ready. This takes about a minute."
+- Ready: "Ready. {n} of {total} lines will light up as {name} recites."
+- Few lines: "AmritBani could follow {n} of {total} lines. The others won't light up, but the whole recording plays."
+- Can't open: "AmritBani can't open this recording. Try one from Voice Memos."
+- Settings row and screen title: **Family voices**
+- Row actions: **Share**, **Send to Nikhil** (TestFlight builds), **Remove**
+- Remove: "Remove {name}'s recording of {bani}? It's deleted from this iPhone."
+- Screen footer: "Family voices stay on this iPhone and in its iCloud backup."
+- Help entry, **Family voices**: "In a bani, tap the voice name and choose Add a family voice. Record someone in your family, or choose a recording you have. AmritBani lights up each line as they recite."
+- The Send to Nikhil note: "AmritBani family voice: {bani}, {name}, {minutes} min. {n} of {total} lines lit. App {version}, iOS {version}."
+
+The microphone permission line already says the app records paath when you choose (approved for Find by listening).
+
+## Not settled here
+
+- The website's privacy page gets one update for the microphone and family recordings before build 4 (drafted for Nikhil's OK).
+- Learn's own questions (docs/learn-spec.md) come when Learn starts.
