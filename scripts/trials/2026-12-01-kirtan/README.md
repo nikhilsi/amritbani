@@ -62,12 +62,26 @@ Nikhil approved two Mac steps: test a compressed large model, and make the searc
 - Bibi Simarjeet Kaur's track runs 30 minutes, likely several shabads. The search's lead stayed under 0.10 almost everywhere, so it would have said "not sure". The one time it led by more, it named the title shabad.
 - On Bhai Nirmal Singh's track it was sure, at 2.5 minutes, of the salok that follows the title salok. The raagi sings both, but the key counted it wrong.
 
+## Part 3: the kirtan model on Apple's own engine (Core ML)
+
+The question: can the app run the model with Core ML, Apple's built-in engine, so the app needs no outside code? (`coreml_convert.py`)
+
+- The model's page has its full-precision ONNX file (480 MB) but not its training checkpoint, and Apple's converter no longer reads ONNX. So the route was ONNX to PyTorch (onnx2torch), then PyTorch to Core ML (coremltools 9), for a fixed 30-second window. Shorter audio is padded with silence, and its true length is passed in.
+- Two small fixes were needed:
+  - Two operations in the model's preprocessing leave an optional upper limit blank, which onnx2torch can't read. The blank was dropped, which means the same thing.
+  - coremltools has no rule for one product operation, used once on a shape. Core ML has the operation, so the rule was added.
+- The PyTorch copy matched onnxruntime to within 0.00013 on the letter scores.
+- Core ML sizes: 254 MB with 16-bit weights, 128 MB with weights compressed to 8 bits. The 8-bit copy runs a 30-second window in 0.16 s on the Mac.
+- On the benchmark, run the same way as above (`bench.py --coreml`, `bench-coreml.json`), the 8-bit Core ML copy put the right shabad first in 536 of 662 checks (81%), against 542 (82%) for the ONNX model. Top three: 547 against 548. The highest lead on a wrong answer was 0.115.
+
+So the model can run in the app on Apple's own engine, at 128 MB. Still to measure: its speed on an iPhone. That needs the Swift side: the microphone, the model, the decoding, and the search ported to Swift.
+
 ## What it means now
 
 - With a model trained on kirtan (184 MB, MIT) and Kirtan Saathi's search, the phone can find the shabad from kirtan playing nearby. On the benchmark that took about 10 to 30 seconds of listening, on three recordings of four.
 - Still to settle before any app code:
-  - Running it on the iPhone with Apple's own engine (Core ML). That needs a conversion of the model, not yet tried.
-  - Where the 184 MB download comes from: Apple-hosted asset packs or our R2.
+  - Running it on Apple's own engine: done on the Mac (part 3), 128 MB, as accurate as the original. Its speed on an iPhone is still to measure.
+  - Where the 128 MB download comes from: Apple-hosted asset packs or our R2.
   - The "sure" rule, checked on more recordings.
 
 ## Files
@@ -77,4 +91,5 @@ Nikhil approved two Mac steps: test a compressed large model, and make the searc
 - `isolate.swift`: runs a recording through Apple's sound isolation unit, offline (`swiftc -O -parse-as-library isolate.swift -o data/raw/tools/isolate`).
 - `kirtan_model.py`: runs the kirtan-trained model on the clips. Needs onnxruntime and numpy in data/raw/tools/venv (Mac only).
 - `search.py`: the alignment search, scored on the clips. Writes `search.json`.
-- `bench.py`: the model and the search on the public benchmark. Writes `bench.json`. The benchmark and its audio are fetched into data/raw/kirtan-bench (not committed).
+- `coreml_convert.py`: converts the model to Core ML and checks it against the original. Writes the .mlpackage files into data/raw/tools/kirtan-model (not committed).
+- `bench.py`: the model and the search on the public benchmark. Writes `bench.json`, or `bench-coreml.json` with `--coreml`. The benchmark and its audio are fetched into data/raw/kirtan-bench (not committed).

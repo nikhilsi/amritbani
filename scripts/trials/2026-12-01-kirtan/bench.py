@@ -14,7 +14,9 @@ kirtan model (kirtan_model.py) and the search. Not committed: the audio, in data
 
 Writes, committed: scripts/trials/2026-12-01-kirtan/bench.json (numbers only).
 
-Usage: data/raw/tools/venv/bin/python -I scripts/trials/2026-12-01-kirtan/bench.py
+Usage: data/raw/tools/venv/bin/python -I scripts/trials/2026-12-01-kirtan/bench.py [--coreml]
+       --coreml runs the 8-bit Core ML copy of the model (coreml_convert.py) instead of onnxruntime and
+       writes bench-coreml.json.
 """
 import glob
 import json
@@ -41,9 +43,50 @@ def heard_keys(words):
     return [k for k in (at.key_of(w) for w, _s, _e in words) if k]
 
 
+def coreml_transcriber(vocab):
+    """The 8-bit Core ML model, as a function from samples to words, decoded as kirtan_model does."""
+    import coremltools as ct
+    import numpy as np
+    model = ct.models.MLModel(os.path.join(km.MODEL_DIR, "kirtan-int8.mlpackage"))
+    samples_max = 30 * 16000
+
+    def run(samples):
+        x = np.zeros(samples_max, dtype=np.float32)
+        n = min(len(samples), samples_max)
+        x[:n] = samples[:n]
+        out = model.predict({"audio": x[None, :], "audio_len": np.array([n], dtype=np.int32)})
+        lp = out["log_probs"][0]
+        frames = int(np.array(out["out_len"]).reshape(-1)[0])
+        frame_sec = (n / 16000) / frames if frames else 0.04
+        blank = lp.shape[1] - 1
+        best = lp[:frames].argmax(axis=1)
+        words, cur, start, prev = [], "", None, -1
+        for t, v in enumerate(best):
+            if v != prev and v != blank:
+                piece = vocab[v]
+                if piece.startswith("\u2581"):
+                    if cur:
+                        words.append((cur, start, t * frame_sec))
+                    cur, start = piece[1:], t * frame_sec
+                else:
+                    if start is None:
+                        start = t * frame_sec
+                    cur += piece
+            prev = v
+        if cur:
+            words.append((cur, start, frames * frame_sec))
+        return [w for w in words if w[0]]
+    return run
+
+
 def main():
-    session = ort.InferenceSession(km.check("model.int8.onnx"), providers=["CPUExecutionProvider"])
+    coreml = "--coreml" in sys.argv[1:]
     vocab = _json.load(open(km.check("edge-vocab.json"), encoding="utf-8"))
+    if coreml:
+        transcribe = coreml_transcriber(vocab)
+    else:
+        session = ort.InferenceSession(km.check("model.int8.onnx"), providers=["CPUExecutionProvider"])
+        transcribe = lambda samples: km.transcribe(session, vocab, samples)  # noqa: E731
     lines = tr.book_lines()
     search = sr.Search(lines)
     report = {"note": "Listening as the app would: every %ds, the last %ds of audio (at least %ds heard). first: the "
@@ -60,7 +103,7 @@ def main():
         t = start + MIN_HEARD
         while t <= end:
             a = max(start, t - WINDOW)
-            words = km.transcribe(session, vocab, audio[int(a * 16000):int(t * 16000)])
+            words = transcribe(audio[int(a * 16000):int(t * 16000)])
             ranked = search.find(heard_keys(words))
             names = [s for _, s in ranked]
             margin = ranked[0][0] - ranked[1][0] if len(ranked) > 1 else 0.0
@@ -91,7 +134,7 @@ def main():
     print("total: first %d of %d (%.0f%%), top three %d (%.0f%%); highest margin on a wrong first %.3f, right above it %d"
           % (tt["first"], tt["steps"], 100 * tt["first"] / tt["steps"], tt["top3"], 100 * tt["top3"] / tt["steps"],
              safe, tt["right_and_above_it"]))
-    with open(OUT, "w", encoding="utf-8") as fh:
+    with open(OUT.replace(".json", "-coreml.json") if coreml else OUT, "w", encoding="utf-8") as fh:
         json.dump(report, fh, indent=1)
         fh.write("\n")
 
