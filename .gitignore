@@ -31,3 +31,6 @@ data/app/
 # Swift test package build output
 ios/AmritBaniTests/.build/
 ios/AmritBaniTests/.swiftpm/
+
+# Claude Code personal settings for this Mac
+.claude/settings.local.json

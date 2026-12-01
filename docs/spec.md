@@ -157,7 +157,7 @@ BaniDB (Khalis Foundation) is the only text source. Checked Nov 28 through its p
 - 104 banis, each as its list of lines, with flags on every line for the four tradition lengths (SGPC, Medium, Taksal, Buddha Dal),
 - the daily Hukamnama, as shabad IDs that point at book lines.
 
-The text is used exactly as BaniDB has it. Nothing is ever hand-edited. Nikhil submitted the BaniDB partner form on Nov 28 and decided not to wait for the reply.
+The text is used exactly as BaniDB has it. Nothing is ever hand-edited. Nikhil submitted the BaniDB partner form on Nov 28 and decided not to wait for the reply. BaniDB replied on Dec 1: it reviewed the request and approved the use of its public API for this project.
 
 Size:
 

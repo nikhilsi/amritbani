@@ -1,8 +1,8 @@
 # Now
 
-**Last Updated:** November 30, 2026
+**Last Updated:** December 1, 2026
 
-## Phase: the TestFlight beta is with the first testers; feedback next, then Learn
+## Phase: the first testers' feedback, built into build 4
 
 Nikhil tests on his iPhone one card at a time ([results](docs/phone-tests/results.md)); fixes go in between rounds.
 
@@ -23,15 +23,22 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 | 11 (#646) | Website at amritbani.app | Done Nov 29: live on GitHub Pages (omsparkllc/amritbani-site) with HTTPS enforced; text approved by Nikhil |
 | 12 (#647) | TestFlight | Done Nov 30: build 1.0 (3), with Punjabi and Hindi (#657), passed Beta App Review at 6:36 AM. All four Family Testers were invited that day. At 7:37 AM Nikhil sent the friend the tester message with the public link to share with his network. He also texted it to a few more people that morning ([text](appstore/metadata/tester_public_link_message.txt)). The link takes up to 100 people. Builds 1 and 2 never reached testers. App Store Connect app AmritBani (Apple ID 6840794868, bundle com.nikhilsi.AmritBani) |
 
-## Next (Nov 30)
+## Next (Dec 1)
 
-1. Tester feedback, above all on the Punjabi and Hindi words. Nikhil may send the tester message to more people in small groups.
-2. The next build (idea #660): wording fixes from that feedback go in the String Catalog. The app's Language row also gets the same hint as the tester note: add Punjabi or Hindi to the iPhone first. Its wording gets Nikhil's OK and its Punjabi and Hindi before the build.
+The friend's first feedback came in on Nov 30. Nikhil set the order on Dec 1:
 
-The app's words in Punjabi and Hindi (#657) are done: they shipped in build 3 and Nikhil checked them on his iPhone (closed Nov 30).
-3. Then Learn (#645).
+1. Word-by-word highlight: the word being recited lights up inside the lit line (#673).
+2. Kirtan recognition: hold the phone near kirtan and the app opens the shabad (#674). It starts with a Mac trial on a few kirtan clips. If the trial fails, build 4 goes out without it.
+3. Build 4 to TestFlight (#660), with the Language row hint: add Punjabi or Hindi to the iPhone first. Its wording gets Nikhil's OK, then its Punjabi and Hindi. Wording fixes from testers ride along.
+4. A family member's paath as the voice (#667): record or import it, the phone times it, and it plays in the voice picker. It reuses the phone recognizer that kirtan recognition builds.
 
-Done Nov 30: Nikhil checked Punjabi and Hindi on his iPhone after adding both languages to the phone ("it works and looks beautiful"). iOS shows an app's Language choice only when the phone has more than one preferred language. The tester note on build 3 now says to add Punjabi or Hindi first (saved in App Store Connect, and in `appstore/metadata/testflight_what_to_test.txt`).
+Also open:
+
+- The translation a tester flagged (#676). Nikhil asked for a screenshot of the line on Dec 1. The Gurbani translations come from BaniDB under named translators; only the app's menus and labels were drafted by AI.
+- Android is an idea (#675), after the iPhone beta as decided Nov 28.
+- Learn (#645) comes after these.
+
+BaniDB approved the use of its public API for this project on Dec 1 (spec 4.1).
 
 ## Decided (Nov 28)
 
