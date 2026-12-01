@@ -17,6 +17,14 @@
    "control_share": 0.161,
    "clips_with_3_or_more": 24
   },
+  "whisper turbo 5-bit": {
+   "clips": 50,
+   "heard_words": 363,
+   "in_the_shabad": 151,
+   "share": 0.416,
+   "control_share": 0.102,
+   "clips_with_3_or_more": 19
+  },
   "whisper small": {
    "clips": 50,
    "heard_words": 389,

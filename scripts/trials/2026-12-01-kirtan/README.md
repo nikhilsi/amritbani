@@ -10,6 +10,7 @@ The question: can the phone hear a few seconds of kirtan and open the shabad bei
 - Recognizers:
   - Apple's on-device recognizer (hi-IN, the one the phone has; pa-IN gives the same)
   - whisper.cpp large-v3-turbo (1.6 GB, Mac only)
+  - large-v3-turbo compressed to 5 bits (574 MB), 1.5 s per 30-second clip on the Mac
   - two phone-sized whisper models, small (190 MB) and base (60 MB), both 5-bit
 - Apple's sound isolation audio unit (`isolate.swift`, AUSoundIsolation, public on iOS 16 and later) was tried in front of Apple's recognizer, to turn the harmonium and tabla down.
 
@@ -23,6 +24,7 @@ The question: can the phone hear a few seconds of kirtan and open the shabad bei
 |---|---|---|---|---|---|
 | Apple | on the phone | 28 | 2 (7%) | 0% | 0 of 50 |
 | whisper large-v3-turbo | 1.6 GB | 386 | 179 (46%) | 16% | 24 of 50 |
+| whisper large-v3-turbo, 5-bit | 574 MB | 363 | 151 (42%) | 10% | 19 of 50 |
 | whisper small | 190 MB | 389 | 86 (22%) | 6% | 11 of 50 |
 | whisper base | 60 MB | 222 | 31 (14%) | 3% | 2 of 50 |
 
@@ -35,6 +37,8 @@ The question: can the phone hear a few seconds of kirtan and open the shabad bei
 
 - With the recognizer the app may use today, the feature can't work.
 - Whisper can hear kirtan. Shipping it would bring an outside package (whisper.cpp) into an app that has none, and a model download. Even then, a phone-sized model heard enough of the shabad on about 1 clip in 5. The large model managed about 1 in 2, and the search would need its own work.
+
+Others are working on this too, with speech models trained on kirtan: [docs/research/2026-12-01-kirtan-recognition.md](../../../docs/research/2026-12-01-kirtan-recognition.md).
 
 ## Files
 
