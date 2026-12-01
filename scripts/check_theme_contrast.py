@@ -49,8 +49,10 @@ def main():
             # the secondary text color, checked above.
             ("main pause on background", ratio(col["highlightBarColor"], col["backgroundColor"]), 3.0),
             # The word being recited (#673): the page's color on the bar's color, in the Gurmukhi and in the
-            # smaller Roman and Hindi letters, so 4.5:1.
-            # Its fill against the line's highlight around it is the bar on the highlight, checked above.
+            # smaller Roman and Hindi letters, so 4.5:1. Its fill against the line's highlight around it is
+            # the bar on the highlight, checked above. On the lit line the Roman and Hindi letters and the
+            # word meanings take the primary color (primary on highlight, above): the secondary color on the
+            # highlight is under 4.5:1 in Parchment, Dusk and Lotus (word highlight review, finding 5).
             ("lit word", ratio(col["backgroundColor"], col["highlightBarColor"]), 4.5),
         ]
         line = ", ".join("%s %.1f:1%s" % (label, r, "" if r >= need else " (BELOW %.1f)" % need) for label, r, need in checks)

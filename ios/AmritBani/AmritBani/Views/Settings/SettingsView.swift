@@ -152,12 +152,13 @@ struct SettingsView: View {
                         .font(.caption)
                         .foregroundStyle(theme.secondaryTextColor)
                     // iOS shows an app's Language choice only when the phone has more than one preferred
-                    // language (#660). Read when Settings opens: the phone's list changes only outside the app.
-                    if Locale.preferredLanguages.count < 2 {
-                        Text("To see Punjabi or Hindi here, add it to your iPhone first. Open the iPhone's Settings and go to General, then Language & Region. Tap Add Language. Keep your current language when the iPhone asks.")
-                            .font(.caption)
-                            .foregroundStyle(theme.secondaryTextColor)
-                    }
+                    // language (#660). The hint always shows: a language picked for AmritBani alone narrows
+                    // Locale.preferredLanguages to that one, and iOS lets the app read neither its own
+                    // choice nor the phone's list, so the app can't tell when the hint is needed (checked in
+                    // the Simulator, Dec 1, word highlight review finding 9).
+                    Text("To see Punjabi or Hindi here, add it to your iPhone first. Open the iPhone's Settings and go to General, then Language & Region. Tap Add Language. Keep your current language when the iPhone asks.")
+                        .font(.caption)
+                        .foregroundStyle(theme.secondaryTextColor)
                 }
                 Spacer()
                 Image(systemName: "arrow.up.forward.app")

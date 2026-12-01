@@ -84,9 +84,10 @@ final class PlaybackService {
     private(set) var litRow: Int?
     /// The line lit now, by ID: how a page of a whole book finds it (step 8).
     private(set) var litLineId: Int?
-    /// The word being recited in the lit line, counting its spoken words from 0 (#673). Nil when the line
-    /// lights as a whole. Only the lit line's view reads it, so a new word redraws that one line.
-    private(set) var litWord: Int?
+    /// The word being recited in the lit line, counting its spoken words from 0, with its entry's word
+    /// count (#673). Nil when the line lights as a whole. Only the lit line's view reads it, so a new word
+    /// redraws that one line.
+    private(set) var litWord: PlaybackLogic.LitWord?
     /// The entry playing now, lit or not, by bani row and by line ID: the screen keeps it in view, and
     /// marks it when it isn't lit (spec 3.3).
     private(set) var playingRow: Int?
@@ -431,7 +432,9 @@ final class PlaybackService {
         if row != litRow { litRow = row }
         let line = currentEntry.flatMap { entries[$0].passed ? entries[$0].lineId : nil }
         if line != litLineId { litLineId = line }
-        let word = currentEntry.flatMap { PlaybackLogic.wordIndex(at: seconds, in: entries[$0]) }
+        let word = currentEntry.flatMap { i in
+            PlaybackLogic.wordIndex(at: seconds, in: entries[i]).map { PlaybackLogic.LitWord(index: $0, count: entries[i].wordStarts.count) }
+        }
         if word != litWord { litWord = word }
         let playing = currentEntry.map { entries[$0] }
         if playing?.row != playingRow { playingRow = playing?.row }

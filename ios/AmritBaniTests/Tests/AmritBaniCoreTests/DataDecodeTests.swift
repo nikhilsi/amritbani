@@ -139,15 +139,16 @@ final class DataDecodeTests: XCTestCase {
     }
 
     private func checkWordTimes(_ dir: URL, tracks: [Int]) throws {
-        var gurmukhi: [Int: String] = [:]
+        var text: [Int: (g: String, r: String)] = [:]
         for (source, count) in ReaderLogic.pageCount {
             for n in 1...count {
-                for line in try DataFile.decode(Page.self, at: pageURL(dir, source, n)).lines { gurmukhi[line.id] = line.g }
+                for line in try DataFile.decode(Page.self, at: pageURL(dir, source, n)).lines { text[line.id] = (line.g, line.r) }
             }
         }
         for (id, line) in try DataFile.decode([String: Line].self, at: dir.appendingPathComponent("bani_only.json")) {
-            gurmukhi[Int(id) ?? 0] = line.g
+            text[Int(id) ?? 0] = (line.g, line.r)
         }
+        func split(_ s: String) -> [String] { s.split(separator: " ").map(String.init) }
         var lit = 0, worded = 0
         for track in tracks {
             let entries = try DataFile.decode(TrackTiming.self, at: dir.appendingPathComponent("timings/\(track).json")).entries
@@ -155,11 +156,15 @@ final class DataDecodeTests: XCTestCase {
                 lit += 1
                 guard !e.wordStarts.isEmpty else { continue }
                 worded += 1
-                let words = (gurmukhi[e.lineId] ?? "").split(separator: " ").map(String.init)
-                XCTAssertEqual(ReaderLogic.spokenWordIndices(words, script: .gurmukhi).count, e.wordStarts.count,
-                               "track \(track) line \(e.lineId): word times don't match its spoken words")
-                XCTAssertEqual(e.wordStarts, e.wordStarts.sorted(), "track \(track) line \(e.lineId): word times out of order")
-                XCTAssertLessThanOrEqual(e.wordStarts.last ?? 0, e.end + 0.01, "track \(track) line \(e.lineId): a word past the line's end")
+                let line = text[e.lineId] ?? ("", "")
+                // Swift's own split, against the counts the Python word step used (review finding 7).
+                XCTAssertEqual(ReaderLogic.spokenWordIndices(split(line.g), script: .gurmukhi).count, e.wordStarts.count,
+                               "track \(track) line \(e.lineId): word times don't match its spoken Gurmukhi words")
+                XCTAssertEqual(ReaderLogic.spokenWordIndices(split(line.r), script: .roman).count, e.wordStarts.count,
+                               "track \(track) line \(e.lineId): word times don't match its Roman words")
+                // Each word lit at least a tick of the app's 0.1 s clock, the last before the line ends.
+                let gaps = zip(e.wordStarts, e.wordStarts.dropFirst() + [e.end]).map { $1 - $0 }
+                XCTAssertTrue(gaps.allSatisfy { $0 >= 0.099 }, "track \(track) line \(e.lineId): a word lit under 0.1 s: \(e.wordStarts)")
             }
         }
         XCTAssertGreaterThan(Double(worded) / Double(max(lit, 1)), 0.85, "most lit lines have word times")

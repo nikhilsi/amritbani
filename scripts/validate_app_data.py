@@ -20,7 +20,6 @@ import glob
 import hashlib
 import json
 import os
-import re
 import subprocess
 import sys
 import unicodedata
@@ -32,36 +31,18 @@ PAGES = {"G": 1430, "D": 1428}
 
 failures, notes = [], []
 
-# A spoken Gurmukhi word has a letter in it, as scripts/word_timings.py and the app's
-# ReaderLogic.spokenWordIndices count them (#673).
-GURMUKHI_LETTER = re.compile("[\u0a05-\u0a14\u0a15-\u0a39\u0a59-\u0a5e\u0a72-\u0a74]")
+# Word times (#673): counted the way scripts/word_timings.py and the app's ReaderLogic.spokenWordIndices
+# count words, from the word step itself so the two can't drift apart.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from word_timings import spoken_count, spoken_roman  # noqa: E402
 
-
-def app_words(s):
-    """A line's words as the app splits them (Swift's split on " "): at each space, except a space followed
-    by a vowel sign or other combining mark. Swift keeps that space and mark together as one character, so
-    a BaniDB typo like "ਸ ੁਬ੍ਰਿਤ" stays one word on screen."""
-    out, cur = [], ""
-    for i, ch in enumerate(s):
-        nxt = s[i + 1] if i + 1 < len(s) else ""
-        if ch == " " and not (nxt and (unicodedata.category(nxt) in ("Mn", "Mc", "Me") or nxt == "\u200d")):
-            out.append(cur)
-            cur = ""
-        else:
-            cur += ch
-    out.append(cur)
-    return [w for w in out if w]
-
-
-def spoken_count(gurmukhi):
-    """How many words of a line are spoken: the app's words with a Gurmukhi letter. The app counts them
-    the same way (ReaderLogic.spokenWordIndices)."""
-    return sum(1 for w in app_words(gurmukhi) if GURMUKHI_LETTER.search(w))
+SHORTEST_WORD = 0.1     # the app's clock ticks every 0.1 s; a word lit for less may never show
 
 
 def check_words(name, line, r, words):
-    """A row's word starts (#673): only on a lit line, one per spoken word after the first, in order, inside
-    the entry. Returns 1 when the row has them."""
+    """A row's word starts (#673): only on a lit line whose Roman and Gurmukhi words agree in number, one
+    per spoken word after the first, each word lit at least SHORTEST_WORD, the last before the line ends.
+    Returns 1 when the row has them."""
     if not words:
         return 0
     start, end, flag = r[1], r[2], r[3]
@@ -69,8 +50,10 @@ def check_words(name, line, r, words):
         fail("%s: line %d isn't lit but has word times" % (name, r[0]))
     elif line is None or len(words) != spoken_count(line["g"]) - 1:
         fail("%s: line %d has %d word times for %s spoken words" % (name, r[0], len(words) + 1, spoken_count(line["g"]) if line else "?"))
-    elif any(b < a for a, b in zip([start] + words, words)) or words[-1] > end + 0.01:
-        fail("%s: line %d's word times run out of order or past its end: %s to %s, %s" % (name, r[0], start, end, words))
+    elif len(spoken_roman(line["r"])) != spoken_count(line["g"]):
+        fail("%s: line %d has word times but its Roman and Gurmukhi words differ in number" % (name, r[0]))
+    elif any(b - a < SHORTEST_WORD - 0.001 for a, b in zip([start] + words, words + [end])):
+        fail("%s: line %d has a word lit under %s s or out of order: %s to %s, %s" % (name, r[0], SHORTEST_WORD, start, end, words))
     return 1
 
 

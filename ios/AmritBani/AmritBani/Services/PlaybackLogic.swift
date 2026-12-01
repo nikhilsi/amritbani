@@ -66,6 +66,14 @@ nonisolated enum PlaybackLogic {
         return entries[i].row
     }
 
+    /// The word being recited, and how many word times its entry has: the line checks that count against
+    /// its own spoken words before lighting one, so timings that don't fit the text light nothing (#673,
+    /// review finding 1).
+    struct LitWord: Equatable {
+        let index: Int
+        let count: Int
+    }
+
     /// The word being recited in an entry (#673): the last spoken word whose start has passed, counting
     /// from 0. Nil when the entry isn't lit or has no word times, so it lights as a whole line.
     static func wordIndex(at time: Double, in entry: TimingEntry) -> Int? {

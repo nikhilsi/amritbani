@@ -16,7 +16,6 @@ import audio_tools as at  # noqa: E402
 import import_timings as imp  # noqa: E402
 import align_book_audio as ab  # noqa: E402
 import word_timings as wt  # noqa: E402
-import validate_app_data as va  # noqa: E402
 
 ROOT = os.path.join(HERE, "..", "..")
 TIMINGS = os.path.join(ROOT, "data", "timings")
@@ -294,7 +293,7 @@ class WordTimingTests(unittest.TestCase):
 
     WORDS = ["sochai", "soch", "na", "hoviee"]
 
-    def test_matched_words_start_where_they_were_heard(self):
+    def test_heard_words_start_where_they_were_heard(self):
         got = heard(("soch", 10.1), ("soch", 10.9), ("na", 11.4), ("hoe", 11.7))
         starts, used, _ = wt.time_entry(self.WORDS, 10.0, 12.5, [got, []])
         self.assertEqual(used, 0)
@@ -303,9 +302,10 @@ class WordTimingTests(unittest.TestCase):
 
     def test_an_unheard_word_goes_between_its_neighbors_by_length(self):
         # "na" has no heard start: it sits between "soch" (10.9) and "hoviee" (11.8), after soch's 4 letters.
-        starts = wt.place_words(self.WORDS, [10.0, 10.9, None, 11.8], 10.0, 12.5)
+        starts, heard_count = wt.place_words(self.WORDS, [10.0, 10.9, None, 11.8], 10.0, 12.5)
         self.assertAlmostEqual(starts[2], 10.9 + 0.9 * 4 / 6)
         self.assertEqual(starts[3], 11.8)
+        self.assertEqual(heard_count, 2, "word 1 doesn't count")
 
     def test_two_words_heard_as_one_start_together_in_order(self):
         # The recognizer heard "na hoviee" as one word: the aligner gives it to both. The first takes its
@@ -316,23 +316,34 @@ class WordTimingTests(unittest.TestCase):
         self.assertEqual(starts, sorted(starts))
         self.assertLess(starts[3], 12.5)
 
-    def test_too_few_words_heard_lights_the_whole_line(self):
+    def test_only_word_one_heard_lights_the_whole_line(self):
+        # Word 1 always starts with the line, so hearing it says nothing about the others (review finding 2).
         got = heard(("sochai", 10.0))
         starts, _, _ = wt.time_entry(self.WORDS, 10.0, 12.5, [got])
-        self.assertIsNone(starts, "one of four words is under half")
+        self.assertIsNone(starts)
 
-    def test_the_recognizer_that_heard_more_wins(self):
-        apple = heard(("sochai", 10.0), ("soch", 10.9))
+    def test_words_heard_at_one_instant_dont_count_as_heard(self):
+        # A recognizer that stamps several words with the same start heard nothing to place them by.
+        got = [(at.key_of(w), 10.5, 10.5, w) for w in self.WORDS]
+        starts, _, _ = wt.time_entry(self.WORDS, 10.0, 12.5, [got])
+        self.assertIsNone(starts)
+
+    def test_apple_first_whisper_when_apple_falls_short(self):
+        apple = heard(("sochai", 10.0), ("na", 11.4), ("hoviee", 11.8))
         whisper = heard(("sochai", 10.0), ("soch", 10.8), ("na", 11.3), ("hoviee", 11.7))
         _, used, _ = wt.time_entry(self.WORDS, 10.0, 12.5, [apple, whisper])
+        self.assertEqual(used, 0, "Apple heard 2 of words 2 to 4: enough, so it's used though whisper heard more")
+        _, used, _ = wt.time_entry(self.WORDS, 10.0, 12.5, [heard(("sochai", 10.0)), whisper])
         self.assertEqual(used, 1)
 
-    def test_out_of_order_or_outside_the_line_is_placed_instead(self):
-        got = heard(("sochai", 10.0), ("soch", 10.9), ("na", 10.2), ("hoviee", 13.0))
-        starts = wt.place_words(self.WORDS, [10.0, 10.9, 10.2, 13.0], 10.0, 12.5)
-        self.assertEqual(starts, sorted(starts))
-        self.assertLess(starts[3], 12.5)
-        self.assertGreater(starts[2], 10.9)
+    def test_every_word_stays_lit_long_enough_to_show(self):
+        # Words crowded at 10.0, 10.02 and 10.05 spread to at least MIN_WORD apart; the last keeps room before
+        # the line's end (review finding 3).
+        starts = wt.spread([10.0, 10.02, 10.05, 10.5], 10.9)
+        gaps = [b - a for a, b in zip(starts, starts[1:] + [10.9])]
+        self.assertTrue(all(g >= wt.MIN_WORD - 1e-9 for g in gaps), gaps)
+        self.assertEqual(starts[0], 10.0)
+        self.assertIsNone(wt.spread([10.0, 10.1, 10.2, 10.3], 10.5), "four words can't each have 0.15 s in 0.5 s")
 
     def test_spoken_words_skip_dandas_and_numbers(self):
         self.assertEqual(wt.spoken_count("ਚੁਪੈ ਚੁਪ ਨ ਹੋਵਈ ਜੇ ਲਾਇ ਰਹਾ ਲਿਵ ਤਾਰ ॥੧॥"), 9)
@@ -342,16 +353,7 @@ class WordTimingTests(unittest.TestCase):
 
     def test_words_split_as_the_app_splits_them(self):
         # A space before a vowel sign (a BaniDB typo on Dasam Granth page 35) stays inside one word, as Swift
-        # keeps the space and the sign together as one character.
+        # keeps the space and the sign together as one character. So do the zero-width joiners.
         self.assertEqual(wt.app_words("ਨਾਸੇ ਸ ੁਬ੍ਰਿਤ ਸੁਬਾਸੇ"), ["ਨਾਸੇ", "ਸ ੁਬ੍ਰਿਤ", "ਸੁਬਾਸੇ"])
         self.assertEqual(wt.app_words("ਸਤਿ  ਨਾਮੁ ॥"), ["ਸਤਿ", "ਨਾਮੁ", "॥"], "a double space gives no empty word")
-
-
-@unittest.skipUnless(os.path.exists(os.path.join(APP, "library.json")), "data/app isn't built")
-class WordTimingDataTests(unittest.TestCase):
-    """The validator and the word step count spoken words the same way on every line."""
-
-    def test_the_two_counts_agree_on_every_line(self):
-        lines = wt.all_lines()
-        differ = [i for i, l in lines.items() if wt.spoken_count(l["g"]) != va.spoken_count(l["g"])]
-        self.assertEqual(differ, [])
+        self.assertEqual(wt.app_words("ਕ \u200cਖ"), ["ਕ \u200cਖ"])

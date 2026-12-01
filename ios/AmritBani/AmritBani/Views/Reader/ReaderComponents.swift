@@ -18,6 +18,10 @@ struct GurbaniLineView: View {
     var playback: PlaybackService? = nil
 
     private var size: CGFloat { CGFloat(settings.scaledFontSize) }
+    /// The Roman and Hindi letters and the word meanings: the secondary text color, except on the lit line,
+    /// where it falls below 4.5:1 against the highlight in three themes; there they take the primary color
+    /// (review finding 5, check_theme_contrast.py).
+    private var underColor: Color { lit ? theme.primaryTextColor : theme.secondaryTextColor }
     private var line: Line { item.line }
     private var alignment: HorizontalAlignment { item.heading ? .center : .leading }
     private var textAlignment: TextAlignment { item.heading ? .center : .leading }
@@ -31,12 +35,12 @@ struct GurbaniLineView: View {
             if settings.showRoman, !line.r.isEmpty {
                 Text(underLine(line.r, script: .roman))
                     .font(.system(size: size * 0.7))
-                    .foregroundStyle(theme.secondaryTextColor)
+                    .foregroundStyle(underColor)
             }
             if settings.showHindi, !line.h.isEmpty {
                 Text(underLine(line.h, script: .hindi))
                     .font(.system(size: size * 0.72))
-                    .foregroundStyle(theme.secondaryTextColor)
+                    .foregroundStyle(underColor)
             }
             if let translation {
                 Text(ReaderLogic.displayGurmukhi(translation))     // Punjabi translations carry the same marks
@@ -47,7 +51,7 @@ struct GurbaniLineView: View {
             if settings.showWordMeanings, let meanings = line.pm, !meanings.isEmpty {
                 Text(ReaderLogic.displayGurmukhi(meanings))
                     .font(GurmukhiFont.font(size: size * 0.66))
-                    .foregroundStyle(theme.secondaryTextColor)
+                    .foregroundStyle(underColor)
             }
         }
         .multilineTextAlignment(textAlignment)
@@ -113,12 +117,14 @@ struct GurbaniLineView: View {
         return text
     }
 
-    /// Which of these words to light, or nil: only on the lit line, with the setting on, and when this
-    /// script's spoken words line up with the Gurmukhi's (the word times count those).
+    /// Which of these words to light, or nil: only on the lit line, with the setting on, when the entry's
+    /// word times are as many as the line's spoken Gurmukhi words, and when this script's spoken words
+    /// line up with them too.
     private func litPosition(_ words: [String], script: ReaderLogic.Script) -> Int? {
-        guard lit, settings.highlightWords, let spoken = playback?.litWord else { return nil }
-        let count = ReaderLogic.spokenWordIndices(line.g.split(separator: " ").map(String.init), script: .gurmukhi).count
-        return ReaderLogic.litWordPosition(words, script: script, spoken: spoken, count: count)
+        guard lit, settings.highlightWords, let word = playback?.litWord else { return nil }
+        let gurmukhi = ReaderLogic.spokenWordIndices(line.g.split(separator: " ").map(String.init), script: .gurmukhi).count
+        guard word.count == gurmukhi else { return nil }
+        return ReaderLogic.litWordPosition(words, script: script, spoken: word.index, count: word.count)
     }
 
     /// The word being recited: the page's color on the margin bar's color, at least 4.5:1 in every theme

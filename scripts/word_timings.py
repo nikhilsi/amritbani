@@ -21,21 +21,30 @@ How a line's words are timed:
   qualify and light as whole lines.
 - Each recognizer's saved transcript (Apple's, then whisper's) gives the words heard in the entry's time,
   a quarter second either side. They're aligned to the line's words (audio_tools.align_words), and a word
-  matches at audio_tools.GOOD_WORD or better. The recognizer that matched more words is used. Apple wins
-  a tie, as in the line rule.
-- A line gets word times only when at least half its words matched, the line rule's own bar.
+  matches at audio_tools.GOOD_WORD or better.
 - A matched word starts where it was heard, if that's inside the entry and after the word before it.
-  Two words matched to one heard word share it: the second is placed as unmatched. A word that didn't
-  match, or would start out of order, is placed between its neighbors by its length in letters.
+  Two words matched to one heard word, or to two heard words with the same start, share it: the second
+  is placed as unheard. A word that wasn't heard, or would start out of order, is placed between its
+  neighbors by its length in letters.
+- Apple's times are used when at least half of words 2 to n were placed from what it heard (word 1
+  always starts with the line, so it doesn't count). Else whisper's, by the same bar. Else the line
+  lights as a whole. This is the line rule's order: Apple's line starts were the closer ones in
+  calibration (data/timings/calibration.json).
+- Every word stays lit at least MIN_WORD seconds, so the app's clock (it ticks every 0.1 s) shows it:
+  where words crowd, the later ones move later, and where the last ones would run past the line's end,
+  they move earlier. A line too short to give each word that long lights as a whole.
 
 Writes, committed:
-- the timing files above, in place. Running it again gives the same result.
+- the timing files above, in place, each through a temporary file so a stopped run never leaves half a
+  file. Every transcript is checked for before anything is written. Running it again gives the same
+  result.
 - data/timings/words.json: how many lit lines got word times, per recording and in total, and how
   closely the two recognizers agree on a word's start where both matched it (a check on the word times,
   since there's no hand-made answer for words).
 
-Usage (after import_timings.py or align_book_audio.py, which write rows without word times; then
-build_app_data.py copies the files into the app):
+Usage: after import_timings.py or align_book_audio.py, which write rows without word times. It reads the
+line text from data/app, so after a new BaniDB fetch the order is build_app_data.py, then this, then
+build_app_data.py again, which copies the files into the app.
     python3 -I scripts/word_timings.py            # every recording
     python3 -I scripts/word_timings.py --check    # report only, write nothing
 """
@@ -59,8 +68,9 @@ REPORT = os.path.join(TIMINGS, "words.json")
 BOOKS = ("sggs-dgs", "sggs-sethi", "dasam-dgs")
 
 PAD = 0.25          # seconds either side of an entry whose heard words are aligned to it
-MIN_SHARE = 0.5     # a line gets word times when at least this share of its words matched
-MIN_GAP = 0.05      # a matched word must start at least this long after the word before it
+MIN_SHARE = 0.5     # a line gets word times when at least this share of words 2 to n were placed from hearing
+MIN_GAP = 0.05      # a heard start counts only this long or more after the word before it
+MIN_WORD = 0.15     # each word stays lit at least this long; the app's clock ticks every 0.1 s
 
 # A spoken Gurmukhi word has a letter: the vowels, the consonants, the nukta consonants, and ੲ ੳ ੴ.
 GURMUKHI_LETTER = re.compile("[ਅ-ਔਕ-ਹਖ਼-ਫ਼ੲ-ੴ]")
@@ -70,11 +80,12 @@ ROMAN_LETTER = re.compile("[A-Za-z]")
 def app_words(s):
     """A line's words as the app splits them (Swift's split on " "): at each space, except a space followed
     by a vowel sign or other combining mark. Swift keeps that space and mark together as one character, so
-    a BaniDB typo like "ਸ ੁਬ੍ਰਿਤ" stays one word on screen."""
+    a BaniDB typo like "ਸ ੁਬ੍ਰਿਤ" stays one word on screen. The zero-width joiner and non-joiner join the
+    same way."""
     out, cur = [], ""
     for i, ch in enumerate(s):
         nxt = s[i + 1] if i + 1 < len(s) else ""
-        if ch == " " and not (nxt and (unicodedata.category(nxt) in ("Mn", "Mc", "Me") or nxt == "\u200d")):
+        if ch == " " and not (nxt and (unicodedata.category(nxt) in ("Mn", "Mc", "Me") or nxt in "\u200c\u200d")):
             out.append(cur)
             cur = ""
         else:
@@ -129,17 +140,20 @@ def match_words(words, heard):
 
 
 def place_words(words, heard_starts, start, end):
-    """Every word's start: word 1 at the line's start, a matched word where it was heard when that's in
-    order and inside the entry, the rest between their neighbors by length in letters."""
+    """Every word's start, and how many of words 2 to n were placed from hearing: word 1 at the line's
+    start, a matched word where it was heard when that's in order and inside the entry, the rest between
+    their neighbors by length in letters."""
     n = len(words)
     known = [None] * n
     known[0] = start
     prev = start
+    heard = 0
     for k in range(1, n):
         s = heard_starts[k]
         if s is not None and prev + MIN_GAP <= s <= end - MIN_GAP:
             known[k] = s
             prev = s
+            heard += 1
     weight = [max(1, len(re.sub("[^A-Za-z]", "", w))) for w in words]
     out = list(known)
     k = 0
@@ -157,21 +171,39 @@ def place_words(words, heard_starts, start, end):
         for j in range(k, b):
             out[j] = lo + (hi - lo) * sum(weight[a:j]) / total
         k = b
+    return out, heard
+
+
+def spread(starts, end, gap=MIN_WORD):
+    """Keeps every word lit at least `gap` seconds, word 1 staying at the line's start: later words move
+    later where words crowd, then earlier where the last ones would run past the end. None when the line
+    is too short to give each word that long."""
+    n = len(starts)
+    if end - starts[0] < n * gap:
+        return None
+    out = list(starts)
+    for k in range(1, n):
+        out[k] = max(out[k], out[k - 1] + gap)
+    limit = end - gap
+    for k in range(n - 1, 0, -1):
+        out[k] = min(out[k], limit)
+        limit = out[k] - gap
     return out
 
 
 def time_entry(words, start, end, gots, index=None):
     """The word starts for one lit entry, or None when it should light as a whole line. Also returns the
     recognizer used (0 Apple, 1 whisper) and each recognizer's heard starts, for the agreement check.
-    index: each transcript's start times (heard_in)."""
+    index: each transcript's start times (heard_in). Apple's first, then whisper's (see the top)."""
     index = index or [None] * len(gots)
     per = [match_words(words, heard_in(got, start, end, starts=ix)) if got else [None] * len(words)
            for got, ix in zip(gots, index)]
-    counts = [sum(1 for s in p if s is not None) for p in per]
-    best = max(range(len(per)), key=lambda i: (counts[i], -i)) if per else 0
-    if not per or counts[best] < MIN_SHARE * len(words):
-        return None, None, per
-    return place_words(words, per[best], start, end), best, per
+    for used, heard_starts in enumerate(per):
+        placed, heard = place_words(words, heard_starts, start, end)
+        if heard >= MIN_SHARE * (len(words) - 1):
+            starts = spread(placed, end)
+            return (starts, used, per) if starts else (None, "short", per)
+    return None, None, per
 
 
 def time_file(path, lines_by_id, gots, stats):
@@ -194,7 +226,7 @@ def time_file(path, lines_by_id, gots, stats):
             continue
         starts, used, per = time_entry(words, start, end, gots, index)
         if starts is None:
-            stats["too_few"] += 1
+            stats["too_short" if used == "short" else "too_few"] += 1
             rows.append(row)
             continue
         stats["timed"] += 1
@@ -203,10 +235,7 @@ def time_file(path, lines_by_id, gots, stats):
             for a, w in zip(per[0], per[1]):
                 if a is not None and w is not None:
                     stats["agree"].append(abs(a - w))
-        out = [round(s, 2) for s in starts[1:]]
-        for i in range(1, len(out)):                 # rounding mustn't put a word before the one before it
-            out[i] = max(out[i], out[i - 1])
-        rows.append(row + out)
+        rows.append(row + [round(s, 2) for s in starts[1:]])     # MIN_WORD leaves room for rounding
     data["lines"] = rows
     return data
 
@@ -231,21 +260,25 @@ def recordings():
         paths = [os.path.join(imp.TRANSCRIPTS, "%d.txt" % n), os.path.join(imp.WHISPER_TRANSCRIPTS, "%d.txt" % n)]
         yield "daily", os.path.join(TIMINGS, "%d.json" % n), lambda p=paths: [at.read_transcript(x) if os.path.exists(x) else [] for x in p]
     for book in BOOKS:
+        # Only the recordings the book lists: a part left out of the book (Asfotak Chhand in the Dasam
+        # Granth) keeps a timing file from its run but never reaches the app.
+        listed = {r["track"] for r in at.load_json(os.path.join(ab.OUT, book + ".json"))["recordings"]}
         for track, f in ab.recording_files(book):
             path = os.path.join(ab.OUT, book, "%d.json" % track)
-            if os.path.exists(path):
+            if track in listed and os.path.exists(path):
                 yield book, path, lambda f=f: ab.transcripts(f)
 
 
 def new_stats():
-    return {"lit": 0, "timed": 0, "too_few": 0, "not_words": 0, "one_word": 0, "by": [0, 0], "agree": []}
+    return {"lit": 0, "timed": 0, "too_few": 0, "too_short": 0, "not_words": 0, "one_word": 0, "by": [0, 0], "agree": []}
 
 
 def summary(s):
     agree = s["agree"]
     return {"lit_lines": s["lit"], "with_word_times": s["timed"],
             "share": round(s["timed"] / max(1, s["lit"]), 4),
-            "too_few_words_heard": s["too_few"], "words_dont_line_up": s["not_words"], "one_word": s["one_word"],
+            "too_few_words_heard": s["too_few"], "too_short_for_its_words": s["too_short"],
+            "words_dont_line_up": s["not_words"], "one_word": s["one_word"],
             "apple_used": s["by"][0], "whisper_used": s["by"][1],
             "recognizers_agree": {"words": len(agree),
                                   "median_seconds": round(statistics.median(agree), 3) if agree else None,
@@ -255,19 +288,21 @@ def summary(s):
 def main():
     check = "--check" in sys.argv[1:]
     lines_by_id = all_lines()
+    todo = list(recordings())
+    missing = [path for _, path, load_gots in todo if not any(load_gots())]
+    if missing:
+        sys.exit("no transcript for %d recordings, first %s; run the step that made their timings first" % (len(missing), missing[0]))
     groups = {}
-    for group, path, load_gots in recordings():
+    for group, path, load_gots in todo:
         s = groups.setdefault(group, new_stats())
-        gots = load_gots()
-        if not any(gots):
-            sys.exit("no transcript for %s; run the step that made its timings first" % path)
-        data = time_file(path, lines_by_id, gots, s)
+        data = time_file(path, lines_by_id, load_gots(), s)
         if not check:
-            with open(path, "w", encoding="utf-8") as fh:
+            with open(path + ".part", "w", encoding="utf-8") as fh:
                 json.dump(data, fh, separators=(",", ":"), ensure_ascii=False)
+            os.replace(path + ".part", path)
     total = new_stats()
     for s in groups.values():
-        for k in ("lit", "timed", "too_few", "not_words", "one_word"):
+        for k in ("lit", "timed", "too_few", "too_short", "not_words", "one_word"):
             total[k] += s[k]
         total["by"] = [a + b for a, b in zip(total["by"], s["by"])]
         total["agree"] += s["agree"]
