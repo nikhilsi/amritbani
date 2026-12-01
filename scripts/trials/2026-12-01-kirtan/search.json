@@ -33,7 +33,7 @@
   },
   "kirtan-model 30s": {
    "clips": 60,
-   "first": 15,
+   "first": 16,
    "top3": 18,
    "highest_margin_on_a_wrong_answer": 0.347,
    "right_and_above_it": 0,
@@ -41,7 +41,7 @@
     "jamendo-371102": "4/10",
     "jamendo-391305": "1/10",
     "jamendo-386534": "3/10",
-    "jamendo-390059": "1/10",
+    "jamendo-390059": "2/10",
     "jamendo-360751": "1/10",
     "jamendo-350249": "5/10"
    }
@@ -78,7 +78,7 @@
   },
   "whisper 30s": {
    "clips": 60,
-   "first": 15,
+   "first": 16,
    "top3": 16,
    "highest_margin_on_a_wrong_answer": 0.3,
    "right_and_above_it": 0,
@@ -88,7 +88,7 @@
     "jamendo-386534": "5/10",
     "jamendo-390059": "0/10",
     "jamendo-360751": "0/10",
-    "jamendo-350249": "5/10"
+    "jamendo-350249": "6/10"
    }
   },
   "apple 10s": {
@@ -265,8 +265,8 @@
    "length": 10,
    "first": false,
    "top3": false,
-   "score": 0.732,
-   "margin": 0.012
+   "score": 0.72,
+   "margin": 0.02
   },
   {
    "track": "jamendo-391305",
@@ -755,7 +755,7 @@
    "length": 20,
    "first": true,
    "top3": true,
-   "score": 0.687,
+   "score": 0.688,
    "margin": 0.18
   },
   {
@@ -1106,7 +1106,7 @@
    "first": false,
    "top3": false,
    "score": 0.536,
-   "margin": 0.028
+   "margin": 0.027
   },
   {
    "track": "jamendo-390059",
@@ -1375,7 +1375,7 @@
    "length": 30,
    "first": false,
    "top3": false,
-   "score": 0.513,
+   "score": 0.512,
    "margin": 0.005
   },
   {
@@ -1673,7 +1673,7 @@
    "clip": "jamendo-390059-333-30",
    "recognizer": "kirtan-model",
    "length": 30,
-   "first": false,
+   "first": true,
    "top3": true,
    "score": 0.595,
    "margin": 0.0
@@ -2075,7 +2075,7 @@
    "length": 30,
    "first": false,
    "top3": false,
-   "score": 0.408,
+   "score": 0.407,
    "margin": 0.005
   },
   {
@@ -2513,7 +2513,7 @@
    "clip": "jamendo-350249-406-30",
    "recognizer": "whisper",
    "length": 30,
-   "first": false,
+   "first": true,
    "top3": true,
    "score": 0.811,
    "margin": 0.0

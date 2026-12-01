@@ -5,31 +5,31 @@
    "checks": 5747,
    "sure": 2867,
    "sure_right": 2651,
-   "right_overall": 3197
+   "right_overall": 3193
   },
   "0.1": {
    "checks": 5747,
    "sure": 2630,
    "sure_right": 2454,
-   "right_overall": 3197
+   "right_overall": 3193
   },
   "0.12": {
    "checks": 5747,
    "sure": 2401,
    "sure_right": 2259,
-   "right_overall": 3197
+   "right_overall": 3193
   },
   "0.15": {
    "checks": 5747,
    "sure": 2107,
    "sure_right": 1996,
-   "right_overall": 3197
+   "right_overall": 3193
   },
   "0.2": {
    "checks": 5747,
    "sure": 1523,
    "sure_right": 1455,
-   "right_overall": 3197
+   "right_overall": 3193
   }
  },
  "sure_but_other": [
@@ -1691,7 +1691,7 @@
    "heard_for": 90.0,
    "top": [
     "D",
-    8363
+    8350
    ],
    "right": false,
    "margin": 0.0
@@ -2200,7 +2200,7 @@
     1359
    ],
    "right": false,
-   "margin": 0.012
+   "margin": 0.013
   },
   {
    "track": "jamendo-390571",
@@ -2802,7 +2802,7 @@
    "heard_for": 160.0,
    "top": [
     "D",
-    9039
+    8367
    ],
    "right": false,
    "margin": 0.0
@@ -3902,7 +3902,7 @@
    "heard_for": 225.0,
    "top": [
     "G",
-    2671
+    1684
    ],
    "right": false,
    "margin": 0.0
@@ -4892,7 +4892,7 @@
    "heard_for": 185.0,
    "top": [
     "G",
-    3360
+    5479
    ],
    "right": false,
    "margin": 0.0
@@ -4994,7 +4994,7 @@
     4098
    ],
    "right": false,
-   "margin": 0.013
+   "margin": 0.012
   },
   {
    "track": "jamendo-387973",
@@ -5148,7 +5148,7 @@
     168
    ],
    "right": false,
-   "margin": 0.012
+   "margin": 0.013
   },
   {
    "track": "jamendo-387973",
@@ -6234,7 +6234,7 @@
    "heard_for": 325.0,
    "top": [
     "D",
-    7961
+    9214
    ],
    "right": false,
    "margin": 0.0
@@ -6927,7 +6927,7 @@
    "heard_for": 155.0,
    "top": [
     "G",
-    5309
+    5253
    ],
    "right": false,
    "margin": 0.0
@@ -7301,7 +7301,7 @@
    "heard_for": 325.0,
    "top": [
     "G",
-    5480
+    3431
    ],
    "right": false,
    "margin": 0.0
@@ -7642,7 +7642,7 @@
    "heard_for": 160.0,
    "top": [
     "G",
-    1674
+    158
    ],
    "right": false,
    "margin": 0.0
@@ -9709,8 +9709,8 @@
    "start": 0.33,
    "heard_for": 285.0,
    "top": [
-    "G",
-    3743
+    "D",
+    555563
    ],
    "right": false,
    "margin": 0.0
@@ -9798,7 +9798,7 @@
    "heard_for": 325.0,
    "top": [
     "G",
-    3278
+    1371
    ],
    "right": false,
    "margin": 0.0
@@ -13255,7 +13255,7 @@
     2316
    ],
    "right": true,
-   "margin": 0.238
+   "margin": 0.237
   },
   {
    "track": "jamendo-349302",
@@ -13417,7 +13417,7 @@
    "heard_for": 150.0,
    "top": [
     "D",
-    7981
+    7448
    ],
    "right": false,
    "margin": 0.0
@@ -16376,7 +16376,7 @@
    "heard_for": 60.0,
    "top": [
     "D",
-    7430
+    9460
    ],
    "right": false,
    "margin": 0.0
@@ -18840,9 +18840,9 @@
    "heard_for": 615.0,
    "top": [
     "G",
-    5433
+    2830
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -19943,7 +19943,7 @@
     2830
    ],
    "right": true,
-   "margin": 0.278
+   "margin": 0.277
   },
   {
    "track": "jamendo-377648",
@@ -20160,7 +20160,7 @@
    "heard_for": 205.0,
    "top": [
     "G",
-    881
+    619
    ],
    "right": false,
    "margin": 0.0
@@ -22392,10 +22392,10 @@
    "start": 0.0,
    "heard_for": 180.0,
    "top": [
-    "G",
-    76
+    "D",
+    12559
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -22407,7 +22407,7 @@
     76
    ],
    "right": true,
-   "margin": 0.013
+   "margin": 0.012
   },
   {
    "track": "jamendo-363938",
@@ -22869,7 +22869,7 @@
     8769
    ],
    "right": false,
-   "margin": 0.013
+   "margin": 0.012
   },
   {
    "track": "jamendo-363938",
@@ -23207,7 +23207,7 @@
    "heard_for": 550.0,
    "top": [
     "G",
-    3375
+    3406
    ],
    "right": false,
    "margin": 0.0
@@ -23438,7 +23438,7 @@
    "heard_for": 70.0,
    "top": [
     "G",
-    2198
+    3375
    ],
    "right": false,
    "margin": 0.0
@@ -24582,7 +24582,7 @@
    "heard_for": 10.0,
    "top": [
     "G",
-    4072
+    1946
    ],
    "right": false,
    "margin": 0.0
@@ -24937,7 +24937,7 @@
     2772
    ],
    "right": true,
-   "margin": 0.403
+   "margin": 0.402
   },
   {
    "track": "jamendo-377258",
@@ -25883,7 +25883,7 @@
     2772
    ],
    "right": true,
-   "margin": 0.093
+   "margin": 0.092
   },
   {
    "track": "jamendo-377258",
@@ -25935,7 +25935,7 @@
    "heard_for": 10.0,
    "top": [
     "G",
-    3850
+    2872
    ],
    "right": false,
    "margin": 0.0
@@ -26257,7 +26257,7 @@
     2772
    ],
    "right": true,
-   "margin": 0.227
+   "margin": 0.228
   },
   {
    "track": "jamendo-377258",
@@ -27885,7 +27885,7 @@
     2599
    ],
    "right": true,
-   "margin": 0.148
+   "margin": 0.147
   },
   {
    "track": "jamendo-347210",
@@ -29139,7 +29139,7 @@
     2599
    ],
    "right": true,
-   "margin": 0.123
+   "margin": 0.122
   },
   {
    "track": "jamendo-347210",
@@ -31372,7 +31372,7 @@
     8350
    ],
    "right": false,
-   "margin": 0.003
+   "margin": 0.002
   },
   {
    "track": "jamendo-360042",
@@ -31446,7 +31446,7 @@
    "heard_for": 60.0,
    "top": [
     "G",
-    380
+    2361
    ],
    "right": false,
    "margin": 0.0
@@ -32978,7 +32978,7 @@
     2593
    ],
    "right": true,
-   "margin": 0.205
+   "margin": 0.206
   },
   {
    "track": "jamendo-312360",
@@ -33385,7 +33385,7 @@
     2593
    ],
    "right": true,
-   "margin": 0.288
+   "margin": 0.287
   },
   {
    "track": "jamendo-312360",
@@ -34140,8 +34140,8 @@
    "start": 0.0,
    "heard_for": 220.0,
    "top": [
-    "G",
-    3134
+    "D",
+    8495
    ],
    "right": false,
    "margin": 0.0
@@ -36718,7 +36718,7 @@
     4581
    ],
    "right": true,
-   "margin": 0.212
+   "margin": 0.213
   },
   {
    "track": "jamendo-372530",
@@ -37023,9 +37023,9 @@
    "heard_for": 355.0,
    "top": [
     "G",
-    4581
+    1082
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -38024,9 +38024,9 @@
    "heard_for": 40.0,
    "top": [
     "G",
-    4581
+    1082
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -38376,7 +38376,7 @@
    "heard_for": 55.0,
    "top": [
     "G",
-    1622
+    2651
    ],
    "right": false,
    "margin": 0.0
@@ -38849,7 +38849,7 @@
    "heard_for": 270.0,
    "top": [
     "G",
-    132
+    2876
    ],
    "right": false,
    "margin": 0.0
@@ -39388,7 +39388,7 @@
    "heard_for": 525.0,
    "top": [
     "G",
-    1596
+    1595
    ],
    "right": false,
    "margin": 0.0
@@ -41148,9 +41148,9 @@
    "heard_for": 10.0,
    "top": [
     "G",
-    1370
+    41
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -41236,9 +41236,9 @@
    "heard_for": 50.0,
    "top": [
     "G",
-    1370
+    41
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -41247,9 +41247,9 @@
    "heard_for": 55.0,
    "top": [
     "G",
-    1370
+    41
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -41313,9 +41313,9 @@
    "heard_for": 85.0,
    "top": [
     "G",
-    1370
+    41
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -41324,9 +41324,9 @@
    "heard_for": 90.0,
    "top": [
     "G",
-    1370
+    41
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -41335,9 +41335,9 @@
    "heard_for": 95.0,
    "top": [
     "G",
-    1370
+    41
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -41346,9 +41346,9 @@
    "heard_for": 100.0,
    "top": [
     "G",
-    1370
+    41
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -41357,9 +41357,9 @@
    "heard_for": 105.0,
    "top": [
     "G",
-    1370
+    41
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -41368,9 +41368,9 @@
    "heard_for": 110.0,
    "top": [
     "G",
-    1370
+    41
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -41379,9 +41379,9 @@
    "heard_for": 115.0,
    "top": [
     "G",
-    1370
+    41
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -41412,9 +41412,9 @@
    "heard_for": 130.0,
    "top": [
     "G",
-    41
+    1370
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -41478,9 +41478,9 @@
    "heard_for": 160.0,
    "top": [
     "G",
-    41
+    1370
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -41489,9 +41489,9 @@
    "heard_for": 165.0,
    "top": [
     "G",
-    1370
+    41
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -41500,9 +41500,9 @@
    "heard_for": 170.0,
    "top": [
     "G",
-    1370
+    41
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -41511,9 +41511,9 @@
    "heard_for": 175.0,
    "top": [
     "G",
-    41
+    1370
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -41533,9 +41533,9 @@
    "heard_for": 185.0,
    "top": [
     "G",
-    41
+    1370
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -41698,9 +41698,9 @@
    "heard_for": 260.0,
    "top": [
     "G",
-    41
+    1370
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -41775,9 +41775,9 @@
    "heard_for": 295.0,
    "top": [
     "G",
-    41
+    1370
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -41786,9 +41786,9 @@
    "heard_for": 300.0,
    "top": [
     "G",
-    41
+    1370
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -41797,9 +41797,9 @@
    "heard_for": 305.0,
    "top": [
     "G",
-    41
+    1370
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -41841,9 +41841,9 @@
    "heard_for": 325.0,
    "top": [
     "G",
-    1370
+    41
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -42105,9 +42105,9 @@
    "heard_for": 445.0,
    "top": [
     "G",
-    41
+    1370
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -42204,9 +42204,9 @@
    "heard_for": 490.0,
    "top": [
     "G",
-    1370
+    41
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -42248,9 +42248,9 @@
    "heard_for": 20.0,
    "top": [
     "G",
-    41
+    1370
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -42380,9 +42380,9 @@
    "heard_for": 80.0,
    "top": [
     "G",
-    1370
+    41
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -42402,9 +42402,9 @@
    "heard_for": 90.0,
    "top": [
     "G",
-    1370
+    41
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -42490,9 +42490,9 @@
    "heard_for": 130.0,
    "top": [
     "G",
-    41
+    1370
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -42501,9 +42501,9 @@
    "heard_for": 135.0,
    "top": [
     "G",
-    41
+    1370
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -42512,9 +42512,9 @@
    "heard_for": 140.0,
    "top": [
     "G",
-    41
+    1370
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -42545,9 +42545,9 @@
    "heard_for": 155.0,
    "top": [
     "G",
-    1370
+    41
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -42779,7 +42779,7 @@
     1370
    ],
    "right": false,
-   "margin": 0.028
+   "margin": 0.027
   },
   {
    "track": "jamendo-309647",
@@ -42897,9 +42897,9 @@
    "heard_for": 315.0,
    "top": [
     "G",
-    41
+    1370
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -42919,9 +42919,9 @@
    "heard_for": 325.0,
    "top": [
     "G",
-    1370
+    41
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -42930,9 +42930,9 @@
    "heard_for": 330.0,
    "top": [
     "G",
-    1370
+    41
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -43161,9 +43161,9 @@
    "heard_for": 110.0,
    "top": [
     "G",
-    41
+    1370
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -43172,9 +43172,9 @@
    "heard_for": 115.0,
    "top": [
     "G",
-    41
+    1370
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -43282,9 +43282,9 @@
    "heard_for": 165.0,
    "top": [
     "G",
-    1370
+    41
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -43799,7 +43799,7 @@
    "heard_for": 245.0,
    "top": [
     "G",
-    2874
+    528
    ],
    "right": false,
    "margin": 0.0
@@ -44250,7 +44250,7 @@
    "heard_for": 455.0,
    "top": [
     "G",
-    1845
+    1678
    ],
    "right": false,
    "margin": 0.0
@@ -46519,7 +46519,7 @@
     180
    ],
    "right": true,
-   "margin": 0.288
+   "margin": 0.287
   },
   {
    "track": "jamendo-339142",
@@ -48748,8 +48748,8 @@
    "start": 0.0,
    "heard_for": 220.0,
    "top": [
-    "D",
-    8342
+    "G",
+    2621
    ],
    "right": false,
    "margin": 0.0
@@ -49786,7 +49786,7 @@
     8837
    ],
    "right": false,
-   "margin": 0.062
+   "margin": 0.063
   },
   {
    "track": "jamendo-381752",
@@ -50762,7 +50762,7 @@
    "heard_for": 450.0,
    "top": [
     "D",
-    10705
+    10701
    ],
    "right": false,
    "margin": 0.0
@@ -50805,8 +50805,8 @@
    "start": 0.67,
    "heard_for": 15.0,
    "top": [
-    "G",
-    2197
+    "D",
+    12789
    ],
    "right": false,
    "margin": 0.0
@@ -51271,7 +51271,7 @@
     8495
    ],
    "right": false,
-   "margin": 0.017
+   "margin": 0.018
   },
   {
    "track": "jamendo-371600",
@@ -51279,7 +51279,7 @@
    "heard_for": 10.0,
    "top": [
     "G",
-    406
+    220
    ],
    "right": false,
    "margin": 0.0
@@ -51290,7 +51290,7 @@
    "heard_for": 15.0,
    "top": [
     "G",
-    5475
+    697
    ],
    "right": false,
    "margin": 0.0
@@ -51411,7 +51411,7 @@
    "heard_for": 75.0,
    "top": [
     "G",
-    5478
+    420
    ],
    "right": false,
    "margin": 0.0
@@ -51443,8 +51443,8 @@
    "start": 0.0,
    "heard_for": 90.0,
    "top": [
-    "G",
-    4252
+    "D",
+    8446
    ],
    "right": false,
    "margin": 0.0
@@ -51488,7 +51488,7 @@
    "heard_for": 110.0,
    "top": [
     "G",
-    185
+    2144
    ],
    "right": false,
    "margin": 0.0
@@ -51499,7 +51499,7 @@
    "heard_for": 115.0,
    "top": [
     "G",
-    3712
+    485
    ],
    "right": false,
    "margin": 0.0
@@ -51950,7 +51950,7 @@
    "heard_for": 320.0,
    "top": [
     "G",
-    4887
+    3783
    ],
    "right": false,
    "margin": 0.0
@@ -52602,15 +52602,15 @@
     7740
    ],
    "right": false,
-   "margin": 0.013
+   "margin": 0.012
   },
   {
    "track": "jamendo-371600",
    "start": 0.0,
    "heard_for": 620.0,
    "top": [
-    "D",
-    7740
+    "G",
+    1642
    ],
    "right": false,
    "margin": 0.0
@@ -52621,9 +52621,9 @@
    "heard_for": 625.0,
    "top": [
     "G",
-    4876
+    2586
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -53105,7 +53105,7 @@
    "heard_for": 150.0,
    "top": [
     "D",
-    10662
+    8336
    ],
    "right": false,
    "margin": 0.0
@@ -53592,7 +53592,7 @@
     712
    ],
    "right": false,
-   "margin": 0.023
+   "margin": 0.022
   },
   {
    "track": "jamendo-371600",
@@ -54502,7 +54502,7 @@
    "heard_for": 100.0,
    "top": [
     "D",
-    12744
+    12384
    ],
    "right": false,
    "margin": 0.0
@@ -54799,9 +54799,9 @@
    "heard_for": 235.0,
    "top": [
     "G",
-    2161
+    3789
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -54810,9 +54810,9 @@
    "heard_for": 240.0,
    "top": [
     "G",
-    2161
+    3789
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -54854,9 +54854,9 @@
    "heard_for": 260.0,
    "top": [
     "G",
-    2161
+    3789
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -54865,9 +54865,9 @@
    "heard_for": 265.0,
    "top": [
     "G",
-    2161
+    3789
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -55074,9 +55074,9 @@
    "heard_for": 360.0,
    "top": [
     "G",
-    2161
+    3732
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -55118,7 +55118,7 @@
    "heard_for": 380.0,
    "top": [
     "G",
-    3627
+    636
    ],
    "right": false,
    "margin": 0.0
@@ -55514,9 +55514,9 @@
    "heard_for": 50.0,
    "top": [
     "G",
-    2161
+    308
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -55547,9 +55547,9 @@
    "heard_for": 65.0,
    "top": [
     "G",
-    2161
+    3789
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -55613,9 +55613,9 @@
    "heard_for": 95.0,
    "top": [
     "G",
-    2161
+    3789
    ],
-   "right": true,
+   "right": false,
    "margin": 0.0
   },
   {
@@ -55866,7 +55866,7 @@
    "heard_for": 210.0,
    "top": [
     "G",
-    3627
+    636
    ],
    "right": false,
    "margin": 0.0
@@ -56537,7 +56537,7 @@
    "heard_for": 15.0,
    "top": [
     "G",
-    5430
+    5428
    ],
    "right": false,
    "margin": 0.0
@@ -56991,7 +56991,7 @@
     560
    ],
    "right": true,
-   "margin": 0.258
+   "margin": 0.257
   },
   {
    "track": "jamendo-362104",
@@ -57659,7 +57659,7 @@
    "heard_for": 525.0,
    "top": [
     "G",
-    4867
+    1445
    ],
    "right": false,
    "margin": 0.0
@@ -57684,7 +57684,7 @@
     560
    ],
    "right": true,
-   "margin": 0.237
+   "margin": 0.238
   },
   {
    "track": "jamendo-362104",
@@ -58406,8 +58406,8 @@
    "start": 0.33,
    "heard_for": 345.0,
    "top": [
-    "G",
-    5435
+    "D",
+    8097
    ],
    "right": false,
    "margin": 0.0
@@ -58429,7 +58429,7 @@
    "heard_for": 15.0,
    "top": [
     "G",
-    3580
+    3127
    ],
    "right": false,
    "margin": 0.0
@@ -58440,7 +58440,7 @@
    "heard_for": 20.0,
    "top": [
     "G",
-    3580
+    3127
    ],
    "right": false,
    "margin": 0.0
@@ -58770,7 +58770,7 @@
    "heard_for": 170.0,
    "top": [
     "G",
-    4707
+    2870
    ],
    "right": false,
    "margin": 0.0
@@ -59026,7 +59026,7 @@
     78
    ],
    "right": true,
-   "margin": 0.063
+   "margin": 0.062
   },
   {
    "track": "jamendo-385044",
@@ -60926,9 +60926,9 @@
    "heard_for": 85.0,
    "top": [
     "G",
-    1607
+    78
    ],
-   "right": false,
+   "right": true,
    "margin": 0.0
   },
   {
@@ -62642,7 +62642,7 @@
    "heard_for": 140.0,
    "top": [
     "G",
-    1978
+    185
    ],
    "right": false,
    "margin": 0.0
@@ -62678,7 +62678,7 @@
     3360
    ],
    "right": false,
-   "margin": 0.003
+   "margin": 0.002
   },
   {
    "track": "jamendo-373918",
@@ -63492,7 +63492,7 @@
     4855
    ],
    "right": false,
-   "margin": 0.063
+   "margin": 0.062
   },
   {
    "track": "jamendo-373918",

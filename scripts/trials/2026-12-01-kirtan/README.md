@@ -58,7 +58,7 @@ Nikhil approved two Mac steps: test a compressed large model, and make the searc
 - One recording, zOtIpxMT9hU, was right on only 24 of 111 checks. To look into.
 - Whenever the top shabad led the second by more than 0.10, it was right; 469 right answers cleared that bar. This was found on the same data, so it's a starting point to check on new recordings, not a proven rule.
 
-**On our seven tracks** (`search.json`), the right shabad came first on 15 of 60 thirty-second clips with the kirtan model. Most misses come from the answer key, not from confident mistakes:
+**On our seven tracks** (`search.json`), the right shabad came first on 16 of 60 thirty-second clips with the kirtan model (15 before the search's tie order and 64-bit tables matched the app's Swift port; the benchmark and the sure-rule numbers didn't change). Most misses come from the answer key, not from confident mistakes:
 - Bibi Simarjeet Kaur's track runs 30 minutes, likely several shabads. The search's lead stayed under 0.10 almost everywhere, so it would have said "not sure". The one time it led by more, it named the title shabad.
 - On Bhai Nirmal Singh's track it was sure, at 2.5 minutes, of the salok that follows the title salok. The raagi sings both, but the key counted it wrong.
 

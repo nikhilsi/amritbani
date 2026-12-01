@@ -916,7 +916,7 @@
    "case": "IZOsmkdmmcg_cold33",
    "shabad": 4377,
    "steps": 60,
-   "first": 52,
+   "first": 53,
    "top3": 55,
    "first_right_after": 10.0,
    "settled_after": 300.0,
@@ -1083,12 +1083,12 @@
     },
     {
      "heard_for": 90.0,
-     "first": false,
+     "first": true,
      "top3": true,
      "margin": 0.0,
      "top": [
       "G",
-      2373
+      4377
      ]
     },
     {
@@ -1375,7 +1375,7 @@
      "heard_for": 235.0,
      "first": true,
      "top3": true,
-     "margin": 0.198,
+     "margin": 0.197,
      "top": [
       "G",
       4377
@@ -2718,7 +2718,7 @@
      "heard_for": 150.0,
      "first": true,
      "top3": true,
-     "margin": 0.183,
+     "margin": 0.182,
      "top": [
       "G",
       1821
@@ -3031,10 +3031,10 @@
    "case": "kchMJPK9Axs",
    "shabad": 1341,
    "steps": 128,
-   "first": 126,
+   "first": 125,
    "top3": 126,
    "first_right_after": 10.0,
-   "settled_after": 285.0,
+   "settled_after": 515.0,
    "timeline": [
     {
      "heard_for": 10.0,
@@ -4038,12 +4038,12 @@
     },
     {
      "heard_for": 510.0,
-     "first": true,
+     "first": false,
      "top3": true,
      "margin": 0.0,
      "top": [
       "G",
-      1341
+      2175
      ]
     },
     {
@@ -4411,7 +4411,7 @@
      "heard_for": 50.0,
      "first": true,
      "top3": true,
-     "margin": 0.273,
+     "margin": 0.272,
      "top": [
       "G",
       1341
