@@ -1,0 +1,4342 @@
+{
+ "note": "Kirtan Saathi's method over our sound keys. first: the right shabad first. top3: in the top three. margin: top score minus the second's.",
+ "results": {
+  "kirtan-model 10s": {
+   "clips": 60,
+   "first": 8,
+   "top3": 10,
+   "highest_margin_on_a_wrong_answer": 0.332,
+   "right_and_above_it": 0,
+   "by_track": {
+    "jamendo-371102": "3/10",
+    "jamendo-391305": "0/10",
+    "jamendo-386534": "1/10",
+    "jamendo-390059": "1/10",
+    "jamendo-360751": "0/10",
+    "jamendo-350249": "3/10"
+   }
+  },
+  "kirtan-model 20s": {
+   "clips": 60,
+   "first": 12,
+   "top3": 15,
+   "highest_margin_on_a_wrong_answer": 0.294,
+   "right_and_above_it": 0,
+   "by_track": {
+    "jamendo-371102": "4/10",
+    "jamendo-391305": "0/10",
+    "jamendo-386534": "2/10",
+    "jamendo-390059": "2/10",
+    "jamendo-360751": "1/10",
+    "jamendo-350249": "3/10"
+   }
+  },
+  "kirtan-model 30s": {
+   "clips": 60,
+   "first": 15,
+   "top3": 18,
+   "highest_margin_on_a_wrong_answer": 0.347,
+   "right_and_above_it": 0,
+   "by_track": {
+    "jamendo-371102": "4/10",
+    "jamendo-391305": "1/10",
+    "jamendo-386534": "3/10",
+    "jamendo-390059": "1/10",
+    "jamendo-360751": "1/10",
+    "jamendo-350249": "5/10"
+   }
+  },
+  "whisper 10s": {
+   "clips": 0,
+   "first": 0,
+   "top3": 0,
+   "highest_margin_on_a_wrong_answer": 0.0,
+   "right_and_above_it": 0,
+   "by_track": {
+    "jamendo-371102": "0/0",
+    "jamendo-391305": "0/0",
+    "jamendo-386534": "0/0",
+    "jamendo-390059": "0/0",
+    "jamendo-360751": "0/0",
+    "jamendo-350249": "0/0"
+   }
+  },
+  "whisper 20s": {
+   "clips": 0,
+   "first": 0,
+   "top3": 0,
+   "highest_margin_on_a_wrong_answer": 0.0,
+   "right_and_above_it": 0,
+   "by_track": {
+    "jamendo-371102": "0/0",
+    "jamendo-391305": "0/0",
+    "jamendo-386534": "0/0",
+    "jamendo-390059": "0/0",
+    "jamendo-360751": "0/0",
+    "jamendo-350249": "0/0"
+   }
+  },
+  "whisper 30s": {
+   "clips": 60,
+   "first": 15,
+   "top3": 16,
+   "highest_margin_on_a_wrong_answer": 0.3,
+   "right_and_above_it": 0,
+   "by_track": {
+    "jamendo-371102": "5/10",
+    "jamendo-391305": "0/10",
+    "jamendo-386534": "5/10",
+    "jamendo-390059": "0/10",
+    "jamendo-360751": "0/10",
+    "jamendo-350249": "5/10"
+   }
+  },
+  "apple 10s": {
+   "clips": 60,
+   "first": 2,
+   "top3": 3,
+   "highest_margin_on_a_wrong_answer": 0.106,
+   "right_and_above_it": 2,
+   "by_track": {
+    "jamendo-371102": "1/10",
+    "jamendo-391305": "0/10",
+    "jamendo-386534": "0/10",
+    "jamendo-390059": "0/10",
+    "jamendo-360751": "0/10",
+    "jamendo-350249": "1/10"
+   }
+  },
+  "apple 20s": {
+   "clips": 60,
+   "first": 2,
+   "top3": 2,
+   "highest_margin_on_a_wrong_answer": 0.106,
+   "right_and_above_it": 1,
+   "by_track": {
+    "jamendo-371102": "1/10",
+    "jamendo-391305": "0/10",
+    "jamendo-386534": "0/10",
+    "jamendo-390059": "0/10",
+    "jamendo-360751": "0/10",
+    "jamendo-350249": "1/10"
+   }
+  },
+  "apple 30s": {
+   "clips": 60,
+   "first": 2,
+   "top3": 2,
+   "highest_margin_on_a_wrong_answer": 0.106,
+   "right_and_above_it": 1,
+   "by_track": {
+    "jamendo-371102": "1/10",
+    "jamendo-391305": "0/10",
+    "jamendo-386534": "0/10",
+    "jamendo-390059": "0/10",
+    "jamendo-360751": "0/10",
+    "jamendo-350249": "1/10"
+   }
+  }
+ },
+ "clips": [
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-170-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.541,
+   "margin": 0.003
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-20-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.575,
+   "margin": 0.08
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-246-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.61,
+   "margin": 0.015
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-321-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-396-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-471-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.791,
+   "margin": 0.039
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-546-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.576,
+   "margin": 0.027
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-621-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": true,
+   "top3": true,
+   "score": 0.64,
+   "margin": 0.013
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-697-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": true,
+   "top3": true,
+   "score": 0.573,
+   "margin": 0.011
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-95-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": true,
+   "top3": true,
+   "score": 0.672,
+   "margin": 0.123
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-151-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-20-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.614,
+   "margin": 0.019
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-217-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.732,
+   "margin": 0.012
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-283-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.515,
+   "margin": 0.02
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-349-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.655,
+   "margin": 0.066
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-414-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-480-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.3,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-546-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.781,
+   "margin": 0.067
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-612-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-86-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.662,
+   "margin": 0.086
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-106-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.65,
+   "margin": 0.02
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-191-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.502,
+   "margin": 0.023
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-20-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.787,
+   "margin": 0.158
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-277-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.631,
+   "margin": 0.05
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-362-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-448-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.45,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-533-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.525,
+   "margin": 0.03
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-619-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.665,
+   "margin": 0.004
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-705-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": true,
+   "top3": true,
+   "score": 0.704,
+   "margin": 0.083
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-790-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-177-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.55,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-20-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.55,
+   "margin": 0.025
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-255-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-333-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": true,
+   "top3": true,
+   "score": 0.658,
+   "margin": 0.098
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-412-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-490-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-568-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.509,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-647-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.687,
+   "margin": 0.025
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-725-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-98-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1058-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": true,
+   "score": 0.798,
+   "margin": 0.057
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1206-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.726,
+   "margin": 0.148
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1354-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.66,
+   "margin": 0.07
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-168-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.25,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-20-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.71,
+   "margin": 0.03
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-316-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.639,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-465-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.529,
+   "margin": 0.068
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-613-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-761-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.5,
+   "margin": 0.035
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-909-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-117-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": true,
+   "top3": true,
+   "score": 0.659,
+   "margin": 0.019
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-165-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.56,
+   "margin": 0.06
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-20-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.863,
+   "margin": 0.332
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-213-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.714,
+   "margin": 0.005
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-261-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.617,
+   "margin": 0.004
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-310-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.616,
+   "margin": 0.016
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-358-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": true,
+   "score": 0.63,
+   "margin": 0.011
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-406-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.714,
+   "margin": 0.022
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-454-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": true,
+   "top3": true,
+   "score": 0.696,
+   "margin": 0.008
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-68-10",
+   "recognizer": "kirtan-model",
+   "length": 10,
+   "first": true,
+   "top3": true,
+   "score": 0.765,
+   "margin": 0.165
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-170-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.531,
+   "margin": 0.024
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-20-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": true,
+   "top3": true,
+   "score": 0.687,
+   "margin": 0.18
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-246-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": true,
+   "top3": true,
+   "score": 0.507,
+   "margin": 0.003
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-321-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.3,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-396-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.818,
+   "margin": 0.018
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-471-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.698,
+   "margin": 0.017
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-546-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.485,
+   "margin": 0.001
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-621-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.507,
+   "margin": 0.021
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-697-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": true,
+   "top3": true,
+   "score": 0.649,
+   "margin": 0.179
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-95-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": true,
+   "top3": true,
+   "score": 0.663,
+   "margin": 0.133
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-151-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.55,
+   "margin": 0.025
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-20-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.627,
+   "margin": 0.032
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-217-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.677,
+   "margin": 0.042
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-283-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.518,
+   "margin": 0.046
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-349-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.623,
+   "margin": 0.018
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-414-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.695,
+   "margin": 0.025
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-480-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.663,
+   "margin": 0.042
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-546-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.697,
+   "margin": 0.028
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-612-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.717,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-86-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": true,
+   "score": 0.498,
+   "margin": 0.009
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-106-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.722,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-191-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.466,
+   "margin": 0.05
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-20-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.623,
+   "margin": 0.068
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-277-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.593,
+   "margin": 0.012
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-362-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": true,
+   "top3": true,
+   "score": 0.848,
+   "margin": 0.2
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-448-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.648,
+   "margin": 0.033
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-533-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.472,
+   "margin": 0.002
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-619-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": true,
+   "score": 0.623,
+   "margin": 0.009
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-705-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": true,
+   "top3": true,
+   "score": 0.671,
+   "margin": 0.07
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-790-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-177-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 1.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-20-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.5,
+   "margin": 0.05
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-255-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.515,
+   "margin": 0.015
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-333-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": true,
+   "top3": true,
+   "score": 0.641,
+   "margin": 0.061
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-412-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": true,
+   "top3": true,
+   "score": 0.575,
+   "margin": 0.025
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-490-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.558,
+   "margin": 0.042
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-568-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.536,
+   "margin": 0.028
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-647-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.533,
+   "margin": 0.005
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-725-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-98-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.55,
+   "margin": 0.01
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1058-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": true,
+   "top3": true,
+   "score": 0.67,
+   "margin": 0.049
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1206-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.668,
+   "margin": 0.115
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1354-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.79,
+   "margin": 0.024
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-168-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.533,
+   "margin": 0.007
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-20-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.594,
+   "margin": 0.013
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-316-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.563,
+   "margin": 0.004
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-465-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.52,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-613-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.651,
+   "margin": 0.051
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-761-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.58,
+   "margin": 0.01
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-909-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.667,
+   "margin": 0.01
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-117-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": true,
+   "top3": true,
+   "score": 0.649,
+   "margin": 0.078
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-165-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.576,
+   "margin": 0.005
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-20-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.776,
+   "margin": 0.294
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-213-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.629,
+   "margin": 0.021
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-261-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.541,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-310-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.545,
+   "margin": 0.008
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-358-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": true,
+   "score": 0.58,
+   "margin": 0.016
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-406-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.561,
+   "margin": 0.002
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-454-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": true,
+   "top3": true,
+   "score": 0.667,
+   "margin": 0.069
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-68-20",
+   "recognizer": "kirtan-model",
+   "length": 20,
+   "first": true,
+   "top3": true,
+   "score": 0.672,
+   "margin": 0.12
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-170-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.584,
+   "margin": 0.036
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-20-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.652,
+   "margin": 0.061
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-246-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": true,
+   "score": 0.537,
+   "margin": 0.043
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-321-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.513,
+   "margin": 0.005
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-396-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.711,
+   "margin": 0.056
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-471-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.601,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-546-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.619,
+   "margin": 0.111
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-621-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.441,
+   "margin": 0.001
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-697-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.749,
+   "margin": 0.256
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-95-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.659,
+   "margin": 0.173
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-151-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.65,
+   "margin": 0.141
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-20-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.536,
+   "margin": 0.004
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-217-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.594,
+   "margin": 0.042
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-283-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.526,
+   "margin": 0.081
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-349-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.681,
+   "margin": 0.048
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-414-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.571,
+   "margin": 0.007
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-480-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.533,
+   "margin": 0.03
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-546-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.62,
+   "margin": 0.004
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-612-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.479,
+   "margin": 0.001
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-86-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.633,
+   "margin": 0.098
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-106-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.629,
+   "margin": 0.003
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-191-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.416,
+   "margin": 0.011
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-20-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.697,
+   "margin": 0.225
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-277-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.491,
+   "margin": 0.034
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-362-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.79,
+   "margin": 0.259
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-448-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.592,
+   "margin": 0.025
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-533-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.427,
+   "margin": 0.002
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-619-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.659,
+   "margin": 0.073
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-705-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.727,
+   "margin": 0.157
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-790-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-177-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.637,
+   "margin": 0.071
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-20-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.825,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-255-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.647,
+   "margin": 0.05
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-333-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": true,
+   "score": 0.595,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-412-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.718,
+   "margin": 0.011
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-490-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.525,
+   "margin": 0.007
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-568-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.505,
+   "margin": 0.004
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-647-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.497,
+   "margin": 0.007
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-725-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-98-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.76,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1058-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.598,
+   "margin": 0.105
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1206-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.638,
+   "margin": 0.086
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1354-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.727,
+   "margin": 0.096
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-168-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.575,
+   "margin": 0.055
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-20-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.578,
+   "margin": 0.061
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-316-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.547,
+   "margin": 0.009
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-465-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.527,
+   "margin": 0.049
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-613-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.546,
+   "margin": 0.005
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-761-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.726,
+   "margin": 0.019
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-909-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.561,
+   "margin": 0.007
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-117-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.527,
+   "margin": 0.008
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-165-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.558,
+   "margin": 0.024
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-20-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.787,
+   "margin": 0.347
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-213-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.53,
+   "margin": 0.006
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-261-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.448,
+   "margin": 0.012
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-310-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": false,
+   "top3": true,
+   "score": 0.465,
+   "margin": 0.003
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-358-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.503,
+   "margin": 0.031
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-406-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.605,
+   "margin": 0.001
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-454-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.611,
+   "margin": 0.09
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-68-30",
+   "recognizer": "kirtan-model",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.754,
+   "margin": 0.187
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-170-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.658,
+   "margin": 0.13
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-20-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.671,
+   "margin": 0.169
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-246-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.753,
+   "margin": 0.263
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-321-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.51,
+   "margin": 0.025
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-396-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.529,
+   "margin": 0.002
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-471-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.5,
+   "margin": 0.009
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-546-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.611,
+   "margin": 0.115
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-621-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.462,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-697-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.579,
+   "margin": 0.036
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-95-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.844,
+   "margin": 0.168
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-151-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.442,
+   "margin": 0.005
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-20-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.429,
+   "margin": 0.007
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-217-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.432,
+   "margin": 0.009
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-283-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.408,
+   "margin": 0.005
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-349-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.464,
+   "margin": 0.008
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-414-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.617,
+   "margin": 0.001
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-480-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.61,
+   "margin": 0.099
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-546-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.45,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-612-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.445,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-86-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.4,
+   "margin": 0.001
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-106-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.736,
+   "margin": 0.013
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-191-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.49,
+   "margin": 0.006
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-20-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.632,
+   "margin": 0.135
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-277-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.554,
+   "margin": 0.126
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-362-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.604,
+   "margin": 0.077
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-448-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.585,
+   "margin": 0.029
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-533-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.568,
+   "margin": 0.093
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-619-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.692,
+   "margin": 0.143
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-705-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.839,
+   "margin": 0.276
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-790-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-177-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.767,
+   "margin": 0.021
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-20-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.39,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-255-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.574,
+   "margin": 0.04
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-333-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.469,
+   "margin": 0.07
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-412-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.4,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-490-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.562,
+   "margin": 0.013
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-568-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.529,
+   "margin": 0.032
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-647-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.42,
+   "margin": 0.025
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-725-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-98-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.694,
+   "margin": 0.015
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1058-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.484,
+   "margin": 0.022
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1206-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.64,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1354-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-168-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.602,
+   "margin": 0.005
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-20-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.517,
+   "margin": 0.064
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-316-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.55,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-465-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.48,
+   "margin": 0.038
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-613-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.608,
+   "margin": 0.058
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-761-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.3,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-909-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.635,
+   "margin": 0.024
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-117-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.487,
+   "margin": 0.049
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-165-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.621,
+   "margin": 0.045
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-20-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.73,
+   "margin": 0.3
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-213-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.474,
+   "margin": 0.046
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-261-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.577,
+   "margin": 0.021
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-310-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.644,
+   "margin": 0.2
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-358-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.55,
+   "margin": 0.091
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-406-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": false,
+   "top3": true,
+   "score": 0.811,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-454-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.664,
+   "margin": 0.193
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-68-30",
+   "recognizer": "whisper",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.738,
+   "margin": 0.185
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-170-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-20-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-246-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.392,
+   "margin": 0.038
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-321-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-396-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-471-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.3,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-546-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-621-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-697-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": true,
+   "top3": true,
+   "score": 0.75,
+   "margin": 0.114
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-95-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-151-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-20-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-217-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.505,
+   "margin": 0.02
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-283-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-349-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.425,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-414-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-480-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-546-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-612-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-86-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-106-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-191-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-20-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.772,
+   "margin": 0.048
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-277-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-362-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-448-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.45,
+   "margin": 0.035
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-533-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-619-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-705-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-790-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-177-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-20-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-255-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-333-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-412-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-490-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-568-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-647-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-725-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-98-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1058-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1206-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.42,
+   "margin": 0.025
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1354-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-168-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-20-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-316-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.485,
+   "margin": 0.02
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-465-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-613-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-761-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-909-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.25,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-117-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-165-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-20-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.771,
+   "margin": 0.106
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-213-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-261-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-310-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": true,
+   "top3": true,
+   "score": 0.754,
+   "margin": 0.121
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-358-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-406-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-454-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-68-10",
+   "recognizer": "apple",
+   "length": 10,
+   "first": false,
+   "top3": true,
+   "score": 0.638,
+   "margin": 0.008
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-170-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.2,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-20-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-246-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.376,
+   "margin": 0.044
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-321-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.385,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-396-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-471-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.3,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-546-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-621-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-697-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": true,
+   "top3": true,
+   "score": 0.75,
+   "margin": 0.114
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-95-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-151-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-20-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-217-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.505,
+   "margin": 0.02
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-283-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-349-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.425,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-414-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-480-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-546-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-612-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-86-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-106-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-191-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-20-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.772,
+   "margin": 0.048
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-277-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-362-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-448-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.45,
+   "margin": 0.035
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-533-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-619-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-705-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-790-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-177-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-20-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-255-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-333-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-412-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-490-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.32,
+   "margin": 0.002
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-568-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-647-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-725-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-98-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1058-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.535,
+   "margin": 0.013
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1206-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.616,
+   "margin": 0.097
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1354-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-168-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-20-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-316-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.485,
+   "margin": 0.02
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-465-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-613-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-761-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-909-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.25,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-117-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-165-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-20-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.771,
+   "margin": 0.106
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-213-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-261-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-310-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.596,
+   "margin": 0.074
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-358-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-406-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-454-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": false,
+   "top3": false,
+   "score": 0.62,
+   "margin": 0.065
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-68-20",
+   "recognizer": "apple",
+   "length": 20,
+   "first": true,
+   "top3": true,
+   "score": 0.605,
+   "margin": 0.042
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-170-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.2,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-20-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-246-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.346,
+   "margin": 0.037
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-321-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-396-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-471-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.3,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-546-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-621-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-697-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.75,
+   "margin": 0.114
+  },
+  {
+   "track": "jamendo-371102",
+   "clip": "jamendo-371102-95-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-151-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-20-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-217-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.505,
+   "margin": 0.02
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-283-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-349-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.425,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-414-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-480-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-546-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-612-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-391305",
+   "clip": "jamendo-391305-86-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-106-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-191-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-20-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.772,
+   "margin": 0.048
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-277-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-362-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-448-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.45,
+   "margin": 0.035
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-533-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-619-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-705-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-386534",
+   "clip": "jamendo-386534-790-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-177-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-20-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-255-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-333-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-412-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-490-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.32,
+   "margin": 0.002
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-568-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-647-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-725-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-390059",
+   "clip": "jamendo-390059-98-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1058-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.535,
+   "margin": 0.013
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1206-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.616,
+   "margin": 0.097
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-1354-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-168-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-20-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-316-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.485,
+   "margin": 0.02
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-465-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-613-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-761-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-360751",
+   "clip": "jamendo-360751-909-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.25,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-117-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-165-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-20-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.771,
+   "margin": 0.106
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-213-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-261-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-310-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.596,
+   "margin": 0.074
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-358-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-406-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.0,
+   "margin": 0.0
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-454-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": false,
+   "top3": false,
+   "score": 0.62,
+   "margin": 0.065
+  },
+  {
+   "track": "jamendo-350249",
+   "clip": "jamendo-350249-68-30",
+   "recognizer": "apple",
+   "length": 30,
+   "first": true,
+   "top3": true,
+   "score": 0.605,
+   "margin": 0.042
+  }
+ ]
+}

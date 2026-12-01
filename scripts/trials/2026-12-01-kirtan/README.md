@@ -40,8 +40,41 @@ The question: can the phone hear a few seconds of kirtan and open the shabad bei
 
 Others are working on this too, with speech models trained on kirtan: [docs/research/2026-12-01-kirtan-recognition.md](../../../docs/research/2026-12-01-kirtan-recognition.md).
 
+## Part 2: a model trained on kirtan, and a better search (Dec 1, later)
+
+Nikhil approved two Mac steps: test a compressed large model, and make the search find the shabad most of the time. The research turned up speech models trained on kirtan itself, so those were tested too.
+
+**The kirtan model** (`kirtan_model.py`): karansea/indicconformer-stt-pa-ctc-shabad-preview (MIT), the 184 MB int8 ONNX file Kirtan Saathi ships, pinned to its Hugging Face revision and checked by SHA-256. It writes Gurmukhi directly. On the clip above it heard "ਮੇਰੋ ਸੁੰਦਰ ... ਕਾਹੁ ਮਿਲੈ". On the same 50 clips it put 3 or more of the shabad's words in 24, as many as the 1.6 GB whisper. Its chance level was lower (8% against 16%), and it ran 30 seconds of audio in 0.2 s on the Mac.
+
+| Recognizer | Size | Words heard | In the shabad | Chance | Clips with 3 or more shabad words |
+|---|---|---|---|---|---|
+| kirtan model (IndicConformer, kirtan-trained) | 184 MB | 370 | 163 (44%) | 8% | 24 of 50 |
+
+**The search** (`search.py`): Kirtan Saathi's method (MIT), written again over our sound keys. Rare letter triples pick candidate lines and shabads. Each candidate is then checked by aligning what was heard against the shabad's whole text, with jumps back to any line or word allowed, so repeats and returns to the rahao fit. A shabad scores the share of what was heard that its text explains.
+
+**On the public benchmark** (`bench.py`, `bench.json`): the four hand-marked recordings of "Live Gurbani Captioning benchmark v1", each also started a third and two thirds of the way in. It listened the way the app would: every 5 seconds, the last 30 seconds of audio through the kirtan model and the search.
+- The right shabad came first in 542 of 662 checks (82%), and in the top three in 548 (83%).
+- Three of the four recordings were right within 10 to 30 seconds of listening, from every start.
+- One recording, zOtIpxMT9hU, was right on only 24 of 111 checks. To look into.
+- Whenever the top shabad led the second by more than 0.10, it was right; 469 right answers cleared that bar. This was found on the same data, so it's a starting point to check on new recordings, not a proven rule.
+
+**On our seven tracks** (`search.json`), the right shabad came first on 15 of 60 thirty-second clips with the kirtan model. Most misses come from the answer key, not from confident mistakes:
+- Bibi Simarjeet Kaur's track runs 30 minutes, likely several shabads. The search's lead stayed under 0.10 almost everywhere, so it would have said "not sure". The one time it led by more, it named the title shabad.
+- On Bhai Nirmal Singh's track it was sure, at 2.5 minutes, of the salok that follows the title salok. The raagi sings both, but the key counted it wrong.
+
+## What it means now
+
+- With a model trained on kirtan (184 MB, MIT) and Kirtan Saathi's search, the phone can find the shabad from kirtan playing nearby. On the benchmark that took about 10 to 30 seconds of listening, on three recordings of four.
+- Still to settle before any app code:
+  - Running it on the iPhone with Apple's own engine (Core ML). That needs a conversion of the model, not yet tried.
+  - Where the 184 MB download comes from: Apple-hosted asset packs or our R2.
+  - The "sure" rule, checked on more recordings.
+
 ## Files
 
 - `trial.py`: cuts, recognizes and searches the clips. Writes `results.json`. Its notes record the first run (letter triples alone) and the second (filler dropped, in-order re-ranking).
 - `heard.py`: the per-recognizer counts in the table. Writes `heard.json`.
 - `isolate.swift`: runs a recording through Apple's sound isolation unit, offline (`swiftc -O -parse-as-library isolate.swift -o data/raw/tools/isolate`).
+- `kirtan_model.py`: runs the kirtan-trained model on the clips. Needs onnxruntime and numpy in data/raw/tools/venv (Mac only).
+- `search.py`: the alignment search, scored on the clips. Writes `search.json`.
+- `bench.py`: the model and the search on the public benchmark. Writes `bench.json`. The benchmark and its audio are fetched into data/raw/kirtan-bench (not committed).

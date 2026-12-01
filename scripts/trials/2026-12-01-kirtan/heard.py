@@ -7,7 +7,8 @@ close-match bar, CLOSE). Only words of four letters or more count: shorter ones 
 shabads at any bar. (A first cut at the pipeline's word bar, 0.45, gave chance shares of 69% to 84%: too
 loose to tell anything.)
 
-Recognizers: Apple's (hi-IN, the one the phone has), whisper.cpp large-v3-turbo (1.6 GB, Mac only), the same
+Recognizers: the kirtan-trained IndicConformer (kirtan_model.py, 184 MB int8), Apple's (hi-IN, the one the
+phone has), whisper.cpp large-v3-turbo (1.6 GB, Mac only), the same
 model compressed to 5 bits (574 MB), and two phone-sized whisper models, small (190 MB) and base (60 MB), both
 5-bit.
 
@@ -35,7 +36,7 @@ import trial as tr  # noqa: E402
 
 ANSWERS = {"jamendo-371102": 23439, "jamendo-391305": 54709, "jamendo-386534": 15729,
            "jamendo-390059": 58618, "jamendo-360751": 51575}
-RECOGNIZERS = [("apple", "apple"), ("whisper large", "whisper"), ("whisper turbo 5-bit", "whisper-turbo-q5_0"),
+RECOGNIZERS = [("kirtan model", "kirtan-model"), ("apple", "apple"), ("whisper large", "whisper"), ("whisper turbo 5-bit", "whisper-turbo-q5_0"),
                ("whisper small", "whisper-small-q5_1"), ("whisper base", "whisper-base-q5_1")]
 OUT = os.path.join(HERE, "heard.json")
 CLOSE = 0.2         # a heard word counts when its cost to a shabad word is at most this

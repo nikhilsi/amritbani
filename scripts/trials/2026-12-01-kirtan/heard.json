@@ -1,6 +1,14 @@
 {
  "note": "Per recognizer, over 30-second clips: heard words of 4 or more letters (filler removed), how many closely match a word of the shabad being sung, and the same against another shabad (chance).",
  "recognizers": {
+  "kirtan model": {
+   "clips": 50,
+   "heard_words": 370,
+   "in_the_shabad": 163,
+   "share": 0.441,
+   "control_share": 0.076,
+   "clips_with_3_or_more": 24
+  },
   "apple": {
    "clips": 50,
    "heard_words": 28,
