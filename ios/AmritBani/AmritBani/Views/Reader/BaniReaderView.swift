@@ -60,7 +60,7 @@ struct BaniReaderView: View {
     private var timed: Bool { recording?.isTimed ?? true }
     /// The voices that recite this bani at this length, for the picker.
     private var voices: [AudioTrack] {
-        dataService.audio.map { PlaybackLogic.voices(forBani: baniId, length: settings.traditionLength.rawValue, in: $0.tracks) } ?? []
+        PlaybackLogic.voices(forBani: baniId, length: settings.traditionLength.rawValue, in: dataService.tracks)
     }
     /// "Bhai Jarnail Singh at Taksal length" when the chosen voice doesn't recite this length (spec 3.6).
     private var fallbackNote: String? {
@@ -68,7 +68,7 @@ struct BaniReaderView: View {
         return String(localized: "\(localizedName(choice.track.voice)) at \(settings.traditionLength.label) length")
     }
     /// This bani has recordings, just not at the chosen length.
-    private var hasRecordingsElsewhere: Bool { recording == nil && (dataService.audio?.tracks.contains { $0.bani == baniId } ?? false) }
+    private var hasRecordingsElsewhere: Bool { recording == nil && dataService.tracks.contains { $0.bani == baniId } }
     private var isLoaded: Bool { playback.now?.baniId == baniId && playback.now?.track.track == recording?.track }
     /// Something else is playing: another bani, or this bani's recording at the length it had before.
     private var otherPlaying: Bool { playback.isPlaying && !isLoaded }

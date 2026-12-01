@@ -120,8 +120,8 @@ struct SetPlayerView: View {
         // The saved bani, or the next one with a recording when it has none at this length, as the set
         // screen's Continue plays (re-review, finding 3).
         var saved = playback.places.place(forSet: set.key)?.baniId
-        if let bani = saved, let audio = dataService.audio {
-            let playable = PlaybackLogic.playlist(banis: set.banis, length: settings.traditionLength.rawValue, voices: [:], in: audio.tracks).map(\.bani)
+        if let bani = saved {
+            let playable = PlaybackLogic.playlist(banis: set.banis, length: settings.traditionLength.rawValue, voices: [:], in: dataService.tracks).map(\.bani)
             saved = PlaybackLogic.continueIndex(savedBani: bani, setBanis: set.banis, playlistBanis: playable).map { playable[$0.index] } ?? bani
         }
         _shown = State(initialValue: startBani ?? playingHere ?? saved ?? set.banis.first ?? 0)

@@ -31,6 +31,11 @@
 | F7 | **Playback is the catalog's:** a family recording is one more track in the one list the voice choice, sets and Continue read; timing and file come from Voices instead of the bundle and R2; downloads skip it. Its numbers start at 900001, after every catalog number, so it never becomes another bani's default voice. | One player, one set of rules. The code map found five seams, and these use them. |
 | F8 | **Learn uses family voices** once Learn is built: a lesson can play the line in a family voice. | Nikhil, Dec 1: "listen and learn in grandma's voice and then practice. love that." |
 
+## Checked so far
+
+- The Swift port gives what the Python gives on Japji Sahib (PaathTimingTests): sound keys, line places from both aligners, pass marks and word starts.
+- End to end in AmritBani's own Simulator (an optimized build, Dec 1): Khalis's Japji Sahib by Bhai Jarnail Singh (16 minutes) brought in as a family voice and timed on the phone. 321 of 385 lines light (83%), 295 of them word by word. Against Khalis's hand-made starts, the median line start is 0.19 s off, and 92% are within a second (the Mac trial: 0.23 s and 87%). It took 87 seconds. It then played as the voice "Test", the line and the word lit.
+
 ## The screen's words, for Nikhil's OK
 
 - Voice choice entry: **Add a family voice**
@@ -41,7 +46,7 @@
 - Recording: "Tap Start, then recite from the text below. Tap Finish at the end." Buttons: **Start**, **Pause**, **Resume**, **Finish**
 - Replacing: "{name} already has a recording of {bani}. Replace it?" Buttons: **Replace**, **Cancel**
 - Model needed: "Getting the lines ready needs a one-time download of 128 MB, the same one Find by listening uses. The download uses Wi-Fi." Button: **Download**
-- Working: "Getting the lines ready. This takes about a minute."
+- Working: "Getting the lines ready. This takes about a minute, longer for a long bani."
 - Ready: "Ready. {n} of {total} lines will light up as {name} recites."
 - Few lines: "AmritBani could follow {n} of {total} lines. The others won't light up, but the whole recording plays."
 - Can't open: "AmritBani can't open this recording. Try one from Voice Memos."

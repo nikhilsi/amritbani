@@ -117,6 +117,8 @@ final class PlaybackService {
 
     let places = PlaceStore()
     let downloads: DownloadStore
+    /// Family voices (#667): their recordings play from Voices on the phone.
+    let family: FamilyVoiceStore
 
     private let player = AVQueuePlayer()
     private var currentItem: AVPlayerItem?
@@ -136,8 +138,9 @@ final class PlaybackService {
     /// The lock screen's title while a book plays, so it's updated only when the page changes.
     private var bookTitle: String?
 
-    init(downloads: DownloadStore) {
+    init(downloads: DownloadStore, family: FamilyVoiceStore) {
         self.downloads = downloads
+        self.family = family
         let saved = UserDefaults.standard.float(forKey: "playbackSpeed")
         speed = PlaybackLogic.speeds.contains(saved) ? saved : 1
         player.defaultRate = speed
@@ -207,10 +210,12 @@ final class PlaybackService {
         return true
     }
 
-    /// The downloaded file when there is one, else the stream from R2.
+    /// A family recording's file, else the downloaded file when there is one, else the stream from R2.
     private func playerItem(for item: Item) -> AVPlayerItem? {
         let url: URL
-        if let local = downloads.localURL(for: item.track) {
+        if let own = family.fileURL(track: item.track.track) {
+            url = own
+        } else if let local = downloads.localURL(for: item.track) {
             url = local
         } else if let remote = item.track.url(base: baseURL) {
             url = remote
@@ -241,7 +246,7 @@ final class PlaybackService {
     private func downloadAhead() {
         guard items.indices.contains(index) else { return }
         let order = isBook ? Array(items[index..<min(items.count, index + 2)]) : Array(items[index...] + items[..<index])
-        downloads.download(order.map(\.track), baseURL: baseURL)
+        downloads.download(order.map(\.track).filter { !FamilyVoiceStore.isFamily($0.track) }, baseURL: baseURL)
     }
 
     /// The voice or length changed while this playlist is loaded (spec 3.4, 3.6): take the playlist

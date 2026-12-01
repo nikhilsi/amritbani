@@ -10,6 +10,8 @@ class DataService {
     private(set) var index: LineIndex?
     /// The recordings (spec 4.3). Nil in a build made before step 4's timings existed.
     private(set) var audio: AudioCatalog?
+    /// Family voices (#667): their recordings join the catalog's in `tracks`.
+    @ObservationIgnored var family: FamilyVoiceStore?
     private(set) var loadError: String?
 
     var isLoaded: Bool { library != nil }
@@ -90,7 +92,7 @@ class DataService {
 
     /// A bani's rows at a tradition length (a `TraditionLength.flagIndex`), read off the main thread,
     /// and whether its text varies by length.
-    func readerItems(baniId: Int, lengthIndex: Int) async -> (items: [ReaderItem], lengthVaries: Bool)? {
+    func readerItems(baniId: Int, lengthIndex: Int?) async -> (items: [ReaderItem], lengthVaries: Bool)? {
         guard let dir = dataURL, let index else { return nil }
         return await Task.detached(priority: .userInitiated) { () -> ([ReaderItem], Bool)? in
             let baniURL = dir.appendingPathComponent("banis/\(String(format: "%03d", baniId)).json")
@@ -116,16 +118,31 @@ class DataService {
         }.value
     }
 
+    /// Every recording a bani can play: the catalog's, then the family voices' (family-voice-spec F7). The voice
+    /// choice, sets and Continue all read this one list.
+    var tracks: [AudioTrack] { (audio?.tracks ?? []) + (family?.tracks ?? []) }
+
     /// A recording's line timings, in time order. Empty when the file is missing.
     func timing(track: Int) -> [TimingEntry] {
+        if FamilyVoiceStore.isFamily(track) { return family?.timing(track: track) ?? [] }
         guard let dir = dataURL else { return [] }
         return (try? Self.decode(TrackTiming.self, at: dir.appendingPathComponent("timings/\(track).json")))?.entries ?? []
     }
 
+    /// A bani's every row, all lengths, as the family-voice timer takes them (family-voice-spec F2).
+    func timingLines(baniId: Int) async -> [FamilyVoiceTimer.Line]? {
+        guard let items = await readerItems(baniId: baniId, lengthIndex: nil)?.items else { return nil }
+        return items.compactMap { item in
+            item.baniRow.map { row in
+                FamilyVoiceTimer.Line(id: item.line.id, row: row, roman: item.line.r,
+                                      spokenGurmukhi: ReaderLogic.spokenWordIndices(item.line.g.split(separator: " ").map(String.init), script: .gurmukhi).count)
+            }
+        }
+    }
+
     /// The recording for a bani at a tradition length, with the voice fallback rule (spec 3.6).
     func recording(forBani id: Int, length: TraditionLength, preferredVoice: Int? = nil) -> (track: AudioTrack, fellBack: Bool)? {
-        guard let audio else { return nil }
-        return PlaybackLogic.track(forBani: id, length: length.rawValue, preferredVoice: preferredVoice, in: audio.tracks)
+        PlaybackLogic.track(forBani: id, length: length.rawValue, preferredVoice: preferredVoice, in: tracks)
     }
 
     /// One line by ID, from its page or the bani-only lines (the home screen's Continue shows it).
@@ -142,11 +159,10 @@ class DataService {
 
     /// A set's playlist at a length, with each bani's chosen voice (spec 3.3, 3.6).
     func playlist(forSet set: BaniSet, length: TraditionLength, voices: (Int) -> Int?) -> [PlaybackService.Item] {
-        guard let audio else { return [] }
-        let tracks = PlaybackLogic.playlist(banis: set.banis, length: length.rawValue,
+        let picked = PlaybackLogic.playlist(banis: set.banis, length: length.rawValue,
                                             voices: Dictionary(uniqueKeysWithValues: set.banis.compactMap { b in voices(b).map { (b, $0) } }),
-                                            in: audio.tracks)
-        return tracks.map { t in
+                                            in: tracks)
+        return picked.map { t in
             PlaybackService.Item(track: t, baniId: t.bani, title: baniSummary(id: t.bani)?.name ?? String(localized: "Bani"), entries: timing(track: t.track))
         }
     }

@@ -3,7 +3,7 @@ import SwiftUI
 @main
 struct AmritBaniApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    @State private var dataService = DataService()
+    @State private var dataService: DataService
     @State private var themeManager = ThemeManager()
     @State private var settings = AppSettings()
     @State private var downloads: DownloadStore
@@ -12,13 +12,20 @@ struct AmritBaniApp: App {
     /// Find by listening (#689): the kirtan model on the phone, and the listener that uses it.
     @State private var kirtanModel = KirtanModelStore()
     @State private var kirtanListener = KirtanListener()
+    /// Family voices (#667): recordings a family made, kept on the phone.
+    @State private var familyVoices: FamilyVoiceStore
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
         GurmukhiFont.register()
         let store = DownloadStore()
+        let family = FamilyVoiceStore()
+        let data = DataService()
+        data.family = family
         _downloads = State(initialValue: store)
-        _playback = State(initialValue: PlaybackService(downloads: store))
+        _familyVoices = State(initialValue: family)
+        _dataService = State(initialValue: data)
+        _playback = State(initialValue: PlaybackService(downloads: store, family: family))
     }
 
     var body: some Scene {
@@ -27,8 +34,12 @@ struct AmritBaniApp: App {
                         hukamnama: hukamnama)
                 .environment(kirtanModel)
                 .environment(kirtanListener)
+                .environment(familyVoices)
                 .task {
                     if let files = await dataService.listedAudioFiles() { downloads.removeUnlisted(keeping: files) }
+                    #if DEBUG
+                    await FamilyVoiceDebug.runIfAsked(data: dataService, family: familyVoices, model: kirtanModel)
+                    #endif
                 }
         }
         .onChange(of: scenePhase) { _, phase in
