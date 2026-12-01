@@ -1,0 +1,85 @@
+{
+  "id": "amritbani-phone-test-round-10",
+  "title": "AmritBani phone test, round 10",
+  "meta": "Word by word, by ear (#673). Open AmritBani (test), the new icon beside AmritBani. It's a separate copy, so your TestFlight build stays as it is. Do one card at a time, then Copy my answers and paste them to me.",
+  "sections": [
+    {
+      "kind": "cards",
+      "title": "Round 10: the word being recited",
+      "items": [
+        {
+          "id": "T41",
+          "title": "The word follows the voice",
+          "short": "Word follows",
+          "lines": [
+            "Home, Morning, Play. Japji Sahib starts in Bhai Rajinderpal Singh's voice.",
+            "Inside the lit line, the word being recited is filled in the margin bar's color. The same word is filled in the Roman letters under it.",
+            "Listen for a minute or two. Does the filled word keep up with his voice? If it runs early or late, note roughly where."
+          ],
+          "options": ["Keeps up", "A little off", "Too far off"],
+          "notePrompt": "Early, late, or jumpy? On which line?"
+        },
+        {
+          "id": "T42",
+          "title": "Faster and slower",
+          "short": "Speed",
+          "lines": [
+            "While Japji Sahib plays, tap 1x and choose 1.5x. The filled word keeps up.",
+            "Choose 0.75x. It still keeps up. Set it back to 1x."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T43",
+          "title": "Another voice",
+          "short": "Another voice",
+          "lines": [
+            "Tap the Voice button under the player and choose Bhai Jarnail Singh.",
+            "The filled word follows his voice too. Switch back to Bhai Rajinderpal Singh."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T44",
+          "title": "A whole book",
+          "short": "Whole book",
+          "lines": [
+            "Go to Ang 50 of Sri Guru Granth Sahib Ji and tap Play. It's Master Darshan Singh Ji's voice. The filled word follows him.",
+            "Change the voice to Prof Sethi. The filled word follows him too."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened? Which voice was closer?"
+        },
+        {
+          "id": "T45",
+          "title": "The switch and the Language note",
+          "short": "Switch",
+          "lines": [
+            "Open Settings. Under Font size there's Highlight each word. Turn it off, go back and play: only the line lights, as before. Turn it on again.",
+            "At the top of Settings, under Language, there's now a note on adding Punjabi or Hindi to the iPhone. It always shows."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened? Does the note read well?"
+        },
+        {
+          "id": "T46",
+          "title": "Easy to read in the dark theme",
+          "short": "Dark theme",
+          "lines": [
+            "In Settings, choose the Dusk theme and play Japji Sahib again.",
+            "The filled word and the Roman letters on the lit line are easy to read. The Roman letters on the lit line are now as bright as the Gurmukhi, so they stay readable on the highlight. Choose your usual theme after."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        }
+      ]
+    },
+    {
+      "kind": "missed",
+      "title": "Anything else you noticed",
+      "prompt": "Looks, words, sounds, anything that felt off."
+    }
+  ]
+}
