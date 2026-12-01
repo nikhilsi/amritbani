@@ -17,7 +17,7 @@ struct HelpView: View {
             title: String(localized: "Following along"),
             description: String(localized: "Open a bani or an ang and tap Play. The line being recited is highlighted. The page moves with it. Tap any line to play from there. Turn off Follow to read ahead.")
         ),
-        // #673, Dec 1, 2026: drafted for Nikhil's OK with the first screenshot.
+        // #673: Nikhil approved this text on Dec 1, 2026.
         HelpItem(
             icon: "text.word.spacing",
             title: String(localized: "Highlight each word"),
