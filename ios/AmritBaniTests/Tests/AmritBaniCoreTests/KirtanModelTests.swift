@@ -31,7 +31,7 @@ final class KirtanModelTests: XCTestCase {
 
     func testTheAppHearsWhatThePythonHeard() async throws {
         let dir = root().appendingPathComponent("data/raw/tools/kirtan-model")
-        let package = dir.appendingPathComponent("kirtan-int8.mlpackage")
+        let package = dir.appendingPathComponent("kirtan-int8-fp32.mlpackage")      // the one the app downloads
         let clips = root().appendingPathComponent("data/raw/kirtan-trial/clips")
         guard FileManager.default.fileExists(atPath: package.path), FileManager.default.fileExists(atPath: clips.path) else {
             throw XCTSkip("The Core ML model or the trial clips aren't on this Mac.")

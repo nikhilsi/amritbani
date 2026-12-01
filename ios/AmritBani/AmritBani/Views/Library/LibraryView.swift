@@ -26,6 +26,8 @@ struct LibraryView: View {
     @ScaledMetric(relativeTo: .largeTitle) private var headingSize: CGFloat = 34
     private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
     @State private var searchUnavailable = false
+    /// Find by listening (#689): opened from the microphone next to the search choices.
+    @State private var findingByListening = false
 
     var theme: AppTheme { themeManager.currentTheme }
 
@@ -163,6 +165,13 @@ struct LibraryView: View {
         .autocorrectionDisabled()
         .textInputAutocapitalization(.never)
         .task(id: searchKey) { await runSearch() }
+        #if DEBUG
+        // Test aid: launch with "-ABListen" to open Find by listening.
+        .task { if ProcessInfo.processInfo.arguments.contains("-ABListen") { findingByListening = true } }
+        #endif
+        .sheet(isPresented: $findingByListening) {
+            FindByListeningView(dataService: dataService, playback: playback, theme: theme, navigate: navigate)
+        }
         // The index loads when the search bar is tapped, not on the first letter (review finding 9).
         .task(id: searchPresented) { if searchPresented { await loadSearchIndex() } }
         .onChange(of: homeResets) {
@@ -214,12 +223,22 @@ struct LibraryView: View {
     /// The three ways to search, with an example of the one chosen (phone test round 5, Nikhil's S1).
     private var searchChoices: some View {
         VStack(spacing: 6) {
-            Picker("Search by", selection: $searchMode) {
-                Text("First letters").tag(SearchLogic.Mode.firstLetters)
-                Text("Roman").tag(SearchLogic.Mode.roman)
-                Text("English").tag(SearchLogic.Mode.english)
+            HStack(spacing: 10) {
+                Picker("Search by", selection: $searchMode) {
+                    Text("First letters").tag(SearchLogic.Mode.firstLetters)
+                    Text("Roman").tag(SearchLogic.Mode.roman)
+                    Text("English").tag(SearchLogic.Mode.english)
+                }
+                .pickerStyle(.segmented)
+                // Find by listening (#689): another way to find a shabad, so it sits with the ways to search.
+                Button { findingByListening = true } label: {
+                    Image(systemName: "mic.fill")
+                        .font(.title3)
+                        .foregroundStyle(theme.accentColor)
+                        .frame(minWidth: 44, minHeight: 32)
+                }
+                .accessibilityLabel("Find by listening")
             }
-            .pickerStyle(.segmented)
             Text(searchExample)
                 .font(.footnote)
                 .foregroundStyle(theme.secondaryTextColor)

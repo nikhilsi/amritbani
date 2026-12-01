@@ -9,6 +9,9 @@ struct AmritBaniApp: App {
     @State private var downloads: DownloadStore
     @State private var playback: PlaybackService
     @State private var hukamnama = HukamnamaService()
+    /// Find by listening (#689): the kirtan model on the phone, and the listener that uses it.
+    @State private var kirtanModel = KirtanModelStore()
+    @State private var kirtanListener = KirtanListener()
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
@@ -22,6 +25,8 @@ struct AmritBaniApp: App {
         WindowGroup {
             ContentView(dataService: dataService, themeManager: themeManager, settings: settings, playback: playback,
                         hukamnama: hukamnama)
+                .environment(kirtanModel)
+                .environment(kirtanListener)
                 .task {
                     if let files = await dataService.listedAudioFiles() { downloads.removeUnlisted(keeping: files) }
                 }

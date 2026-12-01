@@ -43,11 +43,12 @@ def heard_keys(words):
     return [k for k in (at.key_of(w) for w, _s, _e in words) if k]
 
 
-def coreml_transcriber(vocab):
-    """The 8-bit Core ML model, as a function from samples to words, decoded as kirtan_model does."""
+def coreml_transcriber(vocab, package="kirtan-int8-fp32.mlpackage"):
+    """A Core ML copy of the model, as a function from samples to words, decoded as kirtan_model does. By
+    default the one the app downloads: 8-bit weights, 32-bit math (coreml_convert.py --fp32)."""
     import coremltools as ct
     import numpy as np
-    model = ct.models.MLModel(os.path.join(km.MODEL_DIR, "kirtan-int8.mlpackage"))
+    model = ct.models.MLModel(os.path.join(km.MODEL_DIR, package))
     samples_max = 30 * 16000
 
     def run(samples):

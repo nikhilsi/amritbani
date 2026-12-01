@@ -38,6 +38,16 @@ final class KirtanListener {
     @ObservationIgnored private var loop: Task<Void, Never>?
     @ObservationIgnored private var model: KirtanModel?
     @ObservationIgnored private var interruption: NSObjectProtocol?
+    #if DEBUG
+    @ObservationIgnored private var feeder: Task<Void, Never>?
+    /// Test aid: launch with "-ABListenFile <path to a 16 kHz mono WAV>" to hear that file at its own pace
+    /// instead of the microphone, so the Simulator can be checked without sound on the Mac.
+    private var testFile: String? {
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.firstIndex(of: "-ABListenFile"), i + 1 < args.count else { return nil }
+        return args[i + 1]
+    }
+    #endif
 
     /// Starts listening. The model must be on the phone (KirtanModelStore.state == .ready).
     func start(store: KirtanModelStore, data: DataService, playback: PlaybackService) async {
@@ -45,7 +55,11 @@ final class KirtanListener {
         phase = .preparing
         results = []
         heard = 0
-        guard await AVAudioApplication.requestRecordPermission() else {
+        var needsMicrophone = true
+        #if DEBUG
+        needsMicrophone = testFile == nil
+        #endif
+        if needsMicrophone, !(await AVAudioApplication.requestRecordPermission()) {
             phase = .denied
             return
         }
@@ -56,7 +70,11 @@ final class KirtanListener {
                 model = try await Task.detached(priority: .userInitiated) { try KirtanModel(compiledModel: m, vocabulary: v) }.value
             }
             guard let search = await data.kirtanSearch(), let model else { throw CocoaError(.fileReadCorruptFile) }
+            #if DEBUG
+            if let testFile { try startFile(testFile) } else { try startMicrophone() }
+            #else
             try startMicrophone()
+            #endif
             phase = .listening
             runLoop(model: model, search: search)
         } catch {
@@ -87,6 +105,10 @@ final class KirtanListener {
                 let samples = self.ring.snapshot()
                 let found = await Task.detached(priority: .userInitiated) { () -> [KirtanSearch.Result] in
                     guard let words = try? model.words(samples) else { return [] }
+                    #if DEBUG
+                    let peak = samples.map(abs).max() ?? 0
+                    print("[AB] look \(Int(elapsed)) s: \(samples.count) samples, peak \(peak), words \(words.prefix(10).map(\.text).joined(separator: " "))")
+                    #endif
                     return search.find(KirtanSearch.heardKeys(words.map(\.text)))
                 }.value
                 guard !Task.isCancelled, self.phase == .listening else { return }
@@ -115,9 +137,22 @@ final class KirtanListener {
             throw CocoaError(.featureUnsupported)
         }
         ring.clear()
-        let ring = self.ring
-        let ratio = outFormat.sampleRate / inFormat.sampleRate
-        input.installTap(onBus: 0, bufferSize: 4096, format: inFormat) { buffer, _ in
+        input.installTap(onBus: 0, bufferSize: 4096, format: inFormat,
+                         block: Self.tap(converter: converter, outFormat: outFormat, ring: ring,
+                                         ratio: outFormat.sampleRate / inFormat.sampleRate))
+        engine.prepare()
+        try engine.start()
+        interruption = NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification,
+                                                              object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.stop() }                     // a call or Siri ends listening
+        }
+    }
+
+    /// The microphone's callback, made outside the main actor: iOS calls it on its audio thread. It converts
+    /// each buffer to 16 kHz mono and adds it to the ring.
+    nonisolated private static func tap(converter: AVAudioConverter, outFormat: AVAudioFormat, ring: AudioRing,
+                                        ratio: Double) -> AVAudioNodeTapBlock {
+        { buffer, _ in
             let capacity = AVAudioFrameCount(Double(buffer.frameLength) * ratio) + 16
             guard let out = AVAudioPCMBuffer(pcmFormat: outFormat, frameCapacity: capacity) else { return }
             var given = false
@@ -134,15 +169,36 @@ final class KirtanListener {
             guard error == nil, let channel = out.floatChannelData?[0] else { return }
             ring.append(UnsafeBufferPointer(start: channel, count: Int(out.frameLength)))
         }
-        engine.prepare()
-        try engine.start()
-        interruption = NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification,
-                                                              object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.stop() }                     // a call or Siri ends listening
-        }
     }
 
+    #if DEBUG
+    private func startFile(_ path: String) throws {
+        let file = try AVAudioFile(forReading: URL(fileURLWithPath: path))
+        guard let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length)) else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        try file.read(into: buffer)
+        let samples = Array(UnsafeBufferPointer(start: buffer.floatChannelData![0], count: Int(buffer.frameLength)))
+        ring.clear()
+        let ring = self.ring
+        feeder = Task.detached {
+            let chunk = KirtanModel.sampleRate / 10
+            var i = 0
+            while i < samples.count, !Task.isCancelled {
+                let end = min(samples.count, i + chunk)
+                samples[i..<end].withUnsafeBufferPointer { ring.append($0) }
+                i = end
+                try? await Task.sleep(for: .milliseconds(100))
+            }
+        }
+    }
+    #endif
+
     private func stopMicrophone() {
+        #if DEBUG
+        feeder?.cancel()
+        feeder = nil
+        #endif
         if let interruption { NotificationCenter.default.removeObserver(interruption) }
         interruption = nil
         engine.inputNode.removeTap(onBus: 0)
@@ -155,8 +211,8 @@ final class KirtanListener {
 }
 
 /// The last `capacity` samples heard, shared between the audio thread and the loop. A circular buffer, so the
-/// audio thread only writes the new samples.
-final class AudioRing: @unchecked Sendable {
+/// audio thread only writes the new samples. Not tied to the main actor: the audio thread calls it.
+nonisolated final class AudioRing: @unchecked Sendable {
     private struct State {
         var buffer: [Float]
         var next = 0          // where the next sample goes

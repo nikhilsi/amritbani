@@ -3,8 +3,10 @@
 Upload Listen's kirtan model (#689) to R2, where the app downloads it on first use (Nikhil, Dec 1: on our R2,
 like the audio).
 
-The model: the 8-bit Core ML copy made by scripts/trials/2026-12-01-kirtan/coreml_convert.py
-(data/raw/tools/kirtan-model/kirtan-int8.mlpackage, not committed), and its vocabulary (edge-vocab.json). Its
+The model: the Core ML copy made by scripts/trials/2026-12-01-kirtan/coreml_convert.py --fp32, with 8-bit
+weights and 32-bit math (data/raw/tools/kirtan-model/kirtan-int8-fp32.mlpackage, not committed), and its
+vocabulary (edge-vocab.json). Version 1 had 16-bit math, whose output came back as all zeros in the iOS
+Simulator's processor-only Core ML (Dec 1); version 2 is right there and on the Mac's every compute unit. Its
 source: karansea/indicconformer-stt-pa-ctc-shabad-preview (MIT), Hugging Face revision 5fd2e89e.
 
 Writes to the bucket, under models/<VERSION>/:
@@ -27,7 +29,7 @@ import upload_audio as up  # noqa: E402
 
 ROOT = up.ROOT
 MODEL_DIR = os.path.join(ROOT, "data", "raw", "tools", "kirtan-model")
-VERSION = "kirtan-v1"
+VERSION = "kirtan-v2"
 PREFIX = "models/%s/" % VERSION
 SOURCE = {"model": "karansea/indicconformer-stt-pa-ctc-shabad-preview", "revision": "5fd2e89e3a43d31f47b0fb55fdce5ed50a91283f",
           "license": "MIT", "converted_by": "scripts/trials/2026-12-01-kirtan/coreml_convert.py"}
@@ -36,7 +38,7 @@ TYPES = {".json": "application/json", ".bin": "application/octet-stream", ".mlmo
 
 def files():
     """(path in the bucket under PREFIX, local path): the package's files, then the vocabulary."""
-    pkg = os.path.join(MODEL_DIR, "kirtan-int8.mlpackage")
+    pkg = os.path.join(MODEL_DIR, "kirtan-int8-fp32.mlpackage")
     out = []
     for d, _, names in os.walk(pkg):
         for n in sorted(names):

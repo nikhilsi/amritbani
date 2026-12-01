@@ -540,6 +540,22 @@
         }
       }
     },
+    "AmritBani needs the microphone to listen. Turn it on in Settings, AmritBani, Microphone." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सुनने के लिए अमृत बाणी को माइक्रोफ़ोन चाहिए। इसे सेटिंग्स, AmritBani, Microphone में चालू करें।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸੁਣਨ ਲਈ ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਨੂੰ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਚਾਹੀਦਾ ਹੈ। ਇਸ ਨੂੰ ਸੈਟਿੰਗਾਂ, AmritBani, Microphone ਵਿੱਚ ਚਾਲੂ ਕਰੋ।"
+          }
+        }
+      }
+    },
     "AmritBani remembers your place in each bani, set and book. The home screen shows the last one under Continue." : {
       "localizations" : {
         "hi" : {
@@ -738,6 +754,22 @@
         }
       }
     },
+    "Close" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बंद करें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਬੰਦ ਕਰੋ"
+          }
+        }
+      }
+    },
     "Continue" : {
       "localizations" : {
         "hi" : {
@@ -914,6 +946,28 @@
         }
       }
     },
+    "Downloading, %lld%%" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डाउनलोड हो रहा है, %lld%%"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ, %lld%%"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Downloading, %lld%%"
+          }
+        }
+      }
+    },
     "Downloading: %@ of %@" : {
       "localizations" : {
         "en" : {
@@ -1050,6 +1104,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਮਨਪਸੰਦ ਅਤੇ ਸਾਂਝਾ ਕਰਨਾ"
+          }
+        }
+      }
+    },
+    "Find by listening" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सुनकर खोजें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸੁਣ ਕੇ ਲੱਭੋ"
           }
         }
       }
@@ -1566,6 +1636,38 @@
         }
       }
     },
+    "Likely" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शायद यही"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸ਼ਾਇਦ ਇਹੀ"
+          }
+        }
+      }
+    },
+    "Listening. Hold your iPhone near the kirtan." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सुना जा रहा है। अपना आईफ़ोन कीर्तन के पास रखें।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸੁਣਿਆ ਜਾ ਰਿਹਾ ਹੈ। ਆਪਣਾ ਆਈਫ਼ੋਨ ਕੀਰਤਨ ਦੇ ਨੇੜੇ ਰੱਖੋ।"
+          }
+        }
+      }
+    },
     "Loading…" : {
       "localizations" : {
         "hi" : {
@@ -1758,6 +1860,22 @@
         }
       }
     },
+    "No shabad stood out. Try holding your iPhone closer to the sound, then listen again." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई शबद साफ़ नहीं उभरा। आईफ़ोन को आवाज़ के और पास रखकर फिर सुनें।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕੋਈ ਸ਼ਬਦ ਸਾਫ਼ ਨਹੀਂ ਉੱਭਰਿਆ। ਆਈਫ਼ੋਨ ਨੂੰ ਆਵਾਜ਼ ਦੇ ਹੋਰ ਨੇੜੇ ਰੱਖ ਕੇ ਫਿਰ ਸੁਣੋ।"
+          }
+        }
+      }
+    },
     "None" : {
       "localizations" : {
         "hi" : {
@@ -1786,6 +1904,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਥਾਂ ਕਾਫ਼ੀ ਨਹੀਂ"
+          }
+        }
+      }
+    },
+    "Not now" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी नहीं"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਹੁਣ ਨਹੀਂ"
           }
         }
       }
@@ -1962,6 +2096,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਪੰਨਾ %@ ਖੋਲ੍ਹੋ"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेटिंग्स खोलें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ"
           }
         }
       }
@@ -2858,6 +3008,22 @@
         }
       }
     },
+    "Tap the microphone in the search bar while kirtan is playing near you. After a few seconds AmritBani shows the shabads it may be. Tap the one being sung to open it. The first time, it downloads 128 MB over Wi-Fi." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जब आपके पास कीर्तन चल रहा हो, खोज में माइक्रोफ़ोन दबाएँ। कुछ सेकंड बाद अमृत बाणी वे शबद दिखाती है जो हो सकते हैं। जो शबद गाया जा रहा है, उसे दबाकर खोलें। पहली बार यह वाई-फ़ाई से 128 MB डाउनलोड करती है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜਦੋਂ ਤੁਹਾਡੇ ਨੇੜੇ ਕੀਰਤਨ ਚੱਲ ਰਿਹਾ ਹੋਵੇ, ਖੋਜ ਵਿੱਚ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦਬਾਓ। ਕੁਝ ਸਕਿੰਟਾਂ ਬਾਅਦ ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਉਹ ਸ਼ਬਦ ਦਿਖਾਉਂਦੀ ਹੈ ਜੋ ਹੋ ਸਕਦੇ ਹਨ। ਜੋ ਸ਼ਬਦ ਗਾਇਆ ਜਾ ਰਿਹਾ ਹੈ, ਉਸ ਨੂੰ ਦਬਾ ਕੇ ਖੋਲ੍ਹੋ। ਪਹਿਲੀ ਵਾਰ ਇਹ ਵਾਈ-ਫਾਈ ਰਾਹੀਂ 128 MB ਡਾਊਨਲੋਡ ਕਰਦੀ ਹੈ।"
+          }
+        }
+      }
+    },
     "Tap the search bar on the home screen. Type the first letter of each word, like ssnh. You can also search Roman words or English. Search works without the internet." : {
       "localizations" : {
         "hi" : {
@@ -2870,6 +3036,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਮੁੱਖ ਪੰਨੇ ਉੱਤੇ ਖੋਜ ਵਾਲੀ ਪੱਟੀ ਦਬਾਓ। ਹਰ ਸ਼ਬਦ ਦਾ ਪਹਿਲਾ ਅੱਖਰ ਲਿਖੋ, ਜਿਵੇਂ ਸਸਨਹ ਜਾਂ ssnh। ਤੁਸੀਂ ਰੋਮਨ ਸ਼ਬਦਾਂ ਜਾਂ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਵੀ ਖੋਜ ਸਕਦੇ ਹੋ। ਖੋਜ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਵੀ ਚੱਲਦੀ ਹੈ।"
+          }
+        }
+      }
+    },
+    "Tap the shabad being sung" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जो शबद गाया जा रहा है, उसे दबाएँ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜੋ ਸ਼ਬਦ ਗਾਇਆ ਜਾ ਰਿਹਾ ਹੈ, ਉਸ ਨੂੰ ਦਬਾਓ"
           }
         }
       }
@@ -3146,6 +3328,22 @@
         }
       }
     },
+    "This couldn't start. Try again." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह शुरू नहीं हो सका। फिर कोशिश करें।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇਹ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+          }
+        }
+      }
+    },
     "This is the %@ length. Your tradition may recite more of %@." : {
       "localizations" : {
         "en" : {
@@ -3196,6 +3394,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਇਸ ਤੁਕ ਦੀ ਕੋਈ ਰਿਕਾਰਡਿੰਗ ਨਹੀਂ।"
+          }
+        }
+      }
+    },
+    "This needs a one-time download of 128 MB. It finds the shabad from kirtan playing near you. The download uses Wi-Fi." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इसके लिए एक बार 128 MB डाउनलोड करना होता है। यह आपके पास चल रहे कीर्तन से शबद ढूँढता है। डाउनलोड वाई-फ़ाई से होता है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇਸ ਲਈ ਇੱਕ ਵਾਰ 128 MB ਡਾਊਨਲੋਡ ਕਰਨਾ ਪੈਂਦਾ ਹੈ। ਇਹ ਤੁਹਾਡੇ ਨੇੜੇ ਚੱਲ ਰਹੇ ਕੀਰਤਨ ਤੋਂ ਸ਼ਬਦ ਲੱਭਦਾ ਹੈ। ਡਾਊਨਲੋਡ ਵਾਈ-ਫਾਈ ਨਾਲ ਹੁੰਦਾ ਹੈ।"
           }
         }
       }
@@ -3408,6 +3622,22 @@
         }
       }
     },
+    "Try again" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फिर कोशिश करें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ"
+          }
+        }
+      }
+    },
     "Turning pages" : {
       "localizations" : {
         "hi" : {
@@ -3522,6 +3752,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਇੰਟਰਨੈੱਟ ਦੀ ਉਡੀਕ ਹੈ।"
+          }
+        }
+      }
+    },
+    "Waiting for Wi-Fi" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वाई-फ़ाई का इंतज़ार"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਵਾਈ-ਫਾਈ ਦੀ ਉਡੀਕ"
           }
         }
       }

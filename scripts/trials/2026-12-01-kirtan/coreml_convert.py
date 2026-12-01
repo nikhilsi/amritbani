@@ -18,7 +18,10 @@ Steps, each checked before the next:
 Needs, in data/raw/tools/venv (Mac only): onnxruntime numpy onnx torch onnx2torch coremltools.
 Writes (not committed, large): data/raw/tools/kirtan-model/kirtan.mlpackage and kirtan-int8.mlpackage.
 
-Usage: data/raw/tools/venv/bin/python -I scripts/trials/2026-12-01-kirtan/coreml_convert.py
+Usage: data/raw/tools/venv/bin/python -I scripts/trials/2026-12-01-kirtan/coreml_convert.py [--fp32]
+       --fp32 computes in 32-bit floats (weights still 8-bit) and writes kirtan-int8-fp32.mlpackage. The 16-bit
+       model's output came back as all zeros in the iOS Simulator, whose Core ML runs on the processor only,
+       though it was right on the Mac on every compute unit (Dec 1).
 """
 import glob
 import json
@@ -126,26 +129,28 @@ def main():
     example = (torch.zeros(1, SAMPLES), torch.tensor([SAMPLES], dtype=torch.int64))
     traced = torch.jit.trace(module, example, check_trace=False)
     t0 = time.time()
+    fp32 = "--fp32" in sys.argv[1:]
     mlmodel = ct.convert(traced,
                          inputs=[ct.TensorType(name="audio", shape=(1, SAMPLES), dtype=np.float32),
                                  ct.TensorType(name="audio_len", shape=(1,), dtype=np.int32)],
                          outputs=[ct.TensorType(name="log_probs"), ct.TensorType(name="out_len")],
                          minimum_deployment_target=ct.target.iOS17,
-                         compute_precision=ct.precision.FLOAT16, convert_to="mlprogram")
+                         compute_precision=ct.precision.FLOAT32 if fp32 else ct.precision.FLOAT16,
+                         convert_to="mlprogram")
     print("Core ML: converted in %.0f s" % (time.time() - t0), flush=True)
-    fp16_path = os.path.join(MODEL_DIR, "kirtan.mlpackage")
+    fp16_path = os.path.join(MODEL_DIR, "kirtan-fp32.mlpackage" if fp32 else "kirtan.mlpackage")
     mlmodel.save(fp16_path)
     q = linear_quantize_weights(mlmodel, OptimizationConfig(global_config=OpLinearQuantizerConfig(mode="linear_symmetric")))
-    int8_path = os.path.join(MODEL_DIR, "kirtan-int8.mlpackage")
+    int8_path = os.path.join(MODEL_DIR, "kirtan-int8-fp32.mlpackage" if fp32 else "kirtan-int8.mlpackage")
     q.save(int8_path)
 
     def size(p):
         return sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(p) for f in fs) / 1e6
 
-    print("sizes: 16-bit %.0f MB, 8-bit %.0f MB" % (size(fp16_path), size(int8_path)), flush=True)
+    print("sizes: full weights %.0f MB, 8-bit weights %.0f MB" % (size(fp16_path), size(int8_path)), flush=True)
 
     # 3. Core ML against onnxruntime, words heard.
-    for label, model in (("16-bit", mlmodel), ("8-bit", q)):
+    for label, model in (("full weights", mlmodel), ("8-bit weights", q)):
         same = total = 0
         spent = 0.0
         for c in clips:

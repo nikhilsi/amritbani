@@ -3,11 +3,12 @@ import Foundation
 
 /// The kirtan model on Apple's own engine (#689, Listen; docs/listen-spec.md): the kirtan-trained
 /// IndicConformer (karansea/indicconformer-stt-pa-ctc-shabad-preview, MIT), converted to Core ML with 8-bit
-/// weights by scripts/trials/2026-12-01-kirtan/coreml_convert.py. Its input is a fixed 30-second window of
+/// weights and 32-bit math by scripts/trials/2026-12-01-kirtan/coreml_convert.py --fp32. Its input is a fixed 30-second window of
 /// 16 kHz audio; shorter audio is padded with silence and its true length passed in. Its output is a score
 /// per letter piece per frame, which KirtanDecoder turns into Gurmukhi words.
-/// Immutable after loading; Listen runs one prediction at a time off the main thread.
-final class KirtanModel: @unchecked Sendable {
+/// Immutable after loading; Listen runs one prediction at a time off the main thread, so it isn't tied to the
+/// main actor (the app's default).
+nonisolated final class KirtanModel: @unchecked Sendable {
     static let sampleRate = 16_000
     static let windowSamples = 30 * 16_000
 

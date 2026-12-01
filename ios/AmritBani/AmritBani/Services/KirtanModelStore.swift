@@ -27,9 +27,11 @@ final class KirtanModelStore {
         let bytes: Int
     }
 
-    static let version = "kirtan-v1"
+    /// Version 2: 8-bit weights with 32-bit math. Version 1's 16-bit math gave all zeros on the Simulator's
+    /// processor-only Core ML (Dec 1), so Listen no longer depends on which chip Core ML picks.
+    static let version = "kirtan-v2"
     /// The size shown before downloading, from the manifest of this version (scripts/upload_kirtan_model.py).
-    static let downloadBytes = 128_106_717
+    static let downloadBytes = 128_976_654
 
     private(set) var state: State = .absent
     private var task: Task<Void, Never>?
@@ -94,7 +96,9 @@ final class KirtanModelStore {
         config.allowsConstrainedNetworkAccess = false
         config.waitsForConnectivity = true
         config.requestCachePolicy = .reloadIgnoringLocalCacheData
-        let session = URLSession(configuration: config)
+        // Callbacks on the main queue, as the book downloads do: the delegate belongs to the main actor (the
+        // app's default) and moves each file before URLSession deletes its temporary copy.
+        let session = URLSession(configuration: config, delegate: nil, delegateQueue: .main)
         defer { session.finishTasksAndInvalidate() }
 
         guard let manifestURL = URL(string: base + "manifest.json") else { throw URLError(.badURL) }
@@ -120,7 +124,8 @@ final class KirtanModelStore {
                 let share = Double(before + Int(written)) / Double(max(manifest.bytes, 1))
                 self.state = .downloading(min(share, 1), waitingForWiFi: waiting)
             }
-            guard try Self.sha256(of: tmp) == file.sha256 else { throw URLError(.cannotDecodeContentData) }
+            let digest = try await Task.detached(priority: .userInitiated) { try Self.sha256(of: tmp) }.value
+            guard digest == file.sha256 else { throw URLError(.cannotDecodeContentData) }
             try fm.moveItem(at: tmp, to: local)
             done += file.bytes
         }
@@ -138,8 +143,9 @@ final class KirtanModelStore {
         var a = compiledModel, b = vocabulary
         try? a.setResourceValues(values)
         try? b.setResourceValues(values)
-        // A quick load proves the compiled model opens before Listen depends on it.
-        _ = try KirtanModel(compiledModel: compiledModel, vocabulary: vocabulary)
+        // A quick load, off the main thread, proves the compiled model opens before Listen depends on it.
+        let (m, v) = (compiledModel, vocabulary)
+        _ = try await Task.detached(priority: .userInitiated) { try KirtanModel(compiledModel: m, vocabulary: v) }.value
     }
 
     /// Downloads one file to a temporary place, reporting bytes written and whether it's waiting for Wi-Fi.
@@ -185,12 +191,12 @@ private final class DownloadDelegate: NSObject, URLSessionDownloadDelegate, @unc
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64,
                     totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
         let p = progress
-        Task { @MainActor in p(totalBytesWritten, false) }
+        MainActor.assumeIsolated { p(totalBytesWritten, false) }    // the session calls back on the main queue
     }
 
     func urlSession(_ session: URLSession, taskIsWaitingForConnectivity task: URLSessionTask) {
         let p = progress
-        Task { @MainActor in p(0, true) }
+        MainActor.assumeIsolated { p(0, true) }
     }
 
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {

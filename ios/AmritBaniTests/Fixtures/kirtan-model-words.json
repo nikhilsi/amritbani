@@ -1,5 +1,5 @@
 {
-"note": "From the 8-bit Core ML model in Python (bench.coreml_transcriber); the Swift KirtanModel must hear the same words.",
+"note": "From the Core ML model the app downloads (8-bit weights, 32-bit math) in Python (bench.coreml_transcriber); the Swift KirtanModel must hear the same words.",
 "cases": [
 {
 "clip": "jamendo-371102-95-30",
@@ -41,7 +41,7 @@
 "ਦੇਵ",
 "ਅੰੰਤੁਰਾ",
 "ਸਹਦ",
-"ਕੋਣਾਾ",
+"ਕੋਣਾ",
 "ਦੇਵੰੰਤਰਾ",
 "ਸਹਦ",
 "ਕੋ",
@@ -53,10 +53,10 @@
 "words": [
 "ਜਬ",
 "ਚਲਣਹਾਰ",
-"ਜੁ",
+"ਜਿਸੁ",
 "ਨਾਲ",
 "ਕੀਾ",
-"ਕੀ",
+"ਕੀਿ",
 "ਚਲਣਾੂੜ",
 "ਮਿਛਾ",
 "ਖੂੜ",

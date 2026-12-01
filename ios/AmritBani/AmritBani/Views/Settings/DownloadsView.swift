@@ -21,6 +21,9 @@ struct DownloadsView: View {
     /// On cellular or a hotspot, queued downloads wait for Wi-Fi (downloads review, finding 7).
     @State private var onWiFi = true
     @State private var monitor: NWPathMonitor?
+    /// Find by listening's kirtan model (#689): 128 MB, downloaded once.
+    @Environment(KirtanModelStore.self) private var kirtanModel
+    @State private var removingModel = false
 
     fileprivate struct Group: Identifiable {
         let id: String
@@ -64,6 +67,11 @@ struct DownloadsView: View {
                 } header: {
                     Text("Whole books")
                 }
+            }
+            Section {
+                modelRow
+            } header: {
+                Text("Find by listening")
             }
             Section {
             } footer: {
@@ -119,6 +127,10 @@ struct DownloadsView: View {
             #endif
         }
         .onDisappear { monitor?.cancel() }
+        .confirmationDialog("Remove \(String(localized: "Find by listening")) (\(size(Int64(KirtanModelStore.downloadBytes)))) from this \(device)?",
+                            isPresented: $removingModel, titleVisibility: .visible) {
+            Button("Remove", role: .destructive) { kirtanModel.remove() }
+        }
         .onChange(of: downloads.changes) { _, _ in
             // Free space, at most every few seconds while files land.
             guard Date().timeIntervalSince(freeCheckedAt) > 5 else { return }
@@ -171,6 +183,51 @@ struct DownloadsView: View {
                         .buttonStyle(.borderless)
                         .foregroundStyle(theme.secondaryTextColor)
                 }
+            }
+        }
+        .font(.subheadline.weight(.medium))
+        .tint(theme.accentColor)
+        .listRowBackground(theme.cardBackgroundColor)
+    }
+
+    /// The kirtan model's row (#689), in the same words as the recordings' rows.
+    private var modelRow: some View {
+        let total = Int64(KirtanModelStore.downloadBytes)
+        return HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Find by listening")
+                    .font(.headline)
+                    .foregroundStyle(theme.primaryTextColor)
+                Text(size(total))
+                    .font(.caption)
+                    .foregroundStyle(theme.secondaryTextColor)
+                switch kirtanModel.state {
+                case .downloading(let share, let waiting):
+                    let done = Int64(share * Double(total))
+                    Text(waiting ? String(localized: "Waiting for Wi-Fi: \(size(done)) of \(size(total))")
+                                 : String(localized: "Downloading: \(size(done)) of \(size(total))"))
+                        .font(.caption)
+                        .foregroundStyle(waiting ? theme.secondaryTextColor : theme.accentColor)
+                case .ready:
+                    Text("On this \(device)")
+                        .font(.caption)
+                        .foregroundStyle(theme.accentColor)
+                default:
+                    EmptyView()
+                }
+            }
+            Spacer(minLength: 8)
+            switch kirtanModel.state {
+            case .downloading, .compiling:
+                Button("Stop") { kirtanModel.cancel() }
+                    .buttonStyle(.borderless)
+            case .ready:
+                Button("Remove") { removingModel = true }
+                    .buttonStyle(.borderless)
+                    .foregroundStyle(theme.secondaryTextColor)
+            default:
+                Button("Download") { kirtanModel.download(baseURL: dataService.audio?.baseUrl ?? "https://audio.amritbani.app/") }
+                    .buttonStyle(.borderless)
             }
         }
         .font(.subheadline.weight(.medium))
