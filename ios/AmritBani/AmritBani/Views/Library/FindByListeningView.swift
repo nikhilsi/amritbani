@@ -13,6 +13,11 @@ struct FindByListeningView: View {
     @Environment(KirtanListener.self) private var listener
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
+    /// Whether this showing of the sheet has started its listen: it starts one on its own, once.
+    @State private var started = false
+    @State private var shortOfSpace: String?
+    @ScaledMetric(relativeTo: .title3) private var gurmukhiSize: CGFloat = 20
 
     var body: some View {
         NavigationStack {
@@ -38,11 +43,25 @@ struct FindByListeningView: View {
                 }
             }
         }
-        .task(id: store.state) {
-            // Each time the sheet opens with the model ready, a fresh listen starts.
-            if store.state == .ready, listener.phase != .listening, listener.phase != .preparing { await start() }
+        .task(id: [store.state == .ready, scenePhase == .active]) {
+            // Each time the sheet opens, a fresh listen starts once the model is ready, and only with the app in
+            // front: a download that finishes while the listener is in another app must not turn the
+            // microphone on there. After that, listening again is the listener's tap.
+            guard store.state == .ready, scenePhase == .active, !started else { return }
+            started = true
+            if listener.phase != .listening, listener.phase != .preparing { await start() }
         }
         .onDisappear { listener.stop() }
+        // Leaving the app during the download closes the sheet, so a download that finishes meanwhile doesn't
+        // turn the microphone on whenever the app is next opened (re-review finding 8). The download goes on.
+        .onChange(of: scenePhase) {
+            if scenePhase == .background, store.state != .ready { dismiss() }
+        }
+        .alert("Not enough space", isPresented: Binding(get: { shortOfSpace != nil }, set: { if !$0 { shortOfSpace = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(shortOfSpace ?? "")
+        }
         #if DEBUG
         // Test aid: launch with "-ABDownloadModel" to start the model's download as the sheet opens.
         .task {
@@ -77,7 +96,13 @@ struct FindByListeningView: View {
                     .foregroundStyle(theme.secondaryTextColor)
             }
             HStack(spacing: 12) {
-                Button("Download") { store.download(baseURL: dataService.audio?.baseUrl ?? "https://audio.amritbani.app/") }
+                Button("Download") {
+                    if let message = KirtanModelStore.shortOfSpace {
+                        shortOfSpace = message
+                    } else {
+                        store.download(baseURL: dataService.audio?.baseUrl ?? "https://audio.amritbani.app/")
+                    }
+                }
                     .buttonStyle(.borderedProminent)
                     .tint(theme.accentColor)
                 Button("Not now") { dismiss() }
@@ -125,12 +150,16 @@ struct FindByListeningView: View {
                         row(result, likely: listener.likely?.shabad == result.shabad)
                     }
                 }
+                // Rows move rather than jump when the order changes, so the change is seen before a tap.
+                .animation(.default, value: listener.results.map(\.shabad))
             }
             if listener.phase == .listening {
                 Button("Stop") { listener.stop() }
                     .buttonStyle(.bordered)
             } else {
-                if listener.likely == nil {
+                // Only when nothing stood out in the whole listen, not just in its last look (review finding 7),
+                // and only after a look was taken: a listen stopped in its first seconds just offers Try again.
+                if !listener.wasLikely, listener.heard >= KirtanListener.firstLook {
                     Text("No shabad stood out. Try holding your iPhone closer to the sound, then listen again.")
                         .foregroundStyle(theme.secondaryTextColor)
                 }
@@ -148,6 +177,9 @@ struct FindByListeningView: View {
     private func row(_ result: KirtanSearch.Result, likely: Bool) -> some View {
         Button {
             listener.stop()
+            // The keyboard goes first, as a search result does: with it up, iOS switched the search back on
+            // after the move (navigation re-review, finding 1).
+            UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
             dismiss()
             navigate(.line(result.lineId))
         } label: {
@@ -162,7 +194,7 @@ struct FindByListeningView: View {
                 }
                 if let line = dataService.line(id: result.lineId) {
                     Text(ReaderLogic.displayGurmukhi(line.g))
-                        .font(GurmukhiFont.font(size: 20))
+                        .font(GurmukhiFont.font(size: gurmukhiSize))
                         .foregroundStyle(theme.primaryTextColor)
                         .multilineTextAlignment(.leading)
                     if let under = line.lettersUnder {
@@ -184,7 +216,6 @@ struct FindByListeningView: View {
             .overlay(RoundedRectangle(cornerRadius: 10).stroke(likely ? theme.accentColor : .clear, lineWidth: 2))
         }
         .buttonStyle(.plain)
-        .accessibilityAddTraits(likely ? .isSelected : [])
     }
 
     private func start() async {

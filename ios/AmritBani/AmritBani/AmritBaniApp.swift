@@ -40,10 +40,19 @@ struct AmritBaniApp: App {
 }
 
 /// iOS wakes the app when background downloads finish while it's closed (spec 3.6): keep the completion
-/// until the session has reported every file.
+/// until the session has reported every file. Two sessions: the recordings', and Find by listening's model.
 final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, handleEventsForBackgroundURLSession identifier: String,
                      completionHandler: @escaping () -> Void) {
+        if identifier == KirtanModelStore.sessionIdentifier {
+            if ModelDownloads.eventsFinishedEarly {
+                ModelDownloads.eventsFinishedEarly = false
+                completionHandler()
+            } else {
+                ModelDownloads.finishEvents = completionHandler
+            }
+            return
+        }
         if BackgroundDownloads.eventsFinishedEarly {
             BackgroundDownloads.eventsFinishedEarly = false
             completionHandler()

@@ -235,7 +235,7 @@ struct LibraryView: View {
                     Image(systemName: "mic.fill")
                         .font(.title3)
                         .foregroundStyle(theme.accentColor)
-                        .frame(minWidth: 44, minHeight: 32)
+                        .frame(minWidth: 44, minHeight: 44)        // a full-size target (review finding 7)
                 }
                 .accessibilityLabel("Find by listening")
             }

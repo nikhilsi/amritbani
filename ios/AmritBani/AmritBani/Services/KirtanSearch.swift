@@ -85,7 +85,7 @@ nonisolated final class KirtanSearch: @unchecked Sendable {
         }
         // Rounded, then ties by book order, so the candidates don't depend on the order the sums were added in;
         // search.py does the same.
-        let candidates = score.map { (line: Int($0.key), rank: ($0.value * 1e9).rounded()) }
+        let candidates = score.map { (line: Int($0.key), rank: ($0.value * 1e9).rounded(.toNearestOrEven)) }
             .sorted { $0.rank != $1.rank ? $0.rank > $1.rank : $0.line < $1.line }
             .prefix(Self.candidateLines).map(\.line)
         var shabads: [Int] = []

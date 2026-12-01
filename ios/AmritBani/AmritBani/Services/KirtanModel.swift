@@ -18,7 +18,10 @@ nonisolated final class KirtanModel: @unchecked Sendable {
     /// Loads the compiled model and its vocabulary (KirtanModelStore puts both on the phone).
     init(compiledModel: URL, vocabulary: URL) throws {
         let config = MLModelConfiguration()
-        config.computeUnits = .all
+        // The processor only. On a Mac, letting Core ML choose took about 0.9 GB and 4 to 6 s for the first
+        // window; the processor alone takes 66 MB and under half a second a window (review finding 3). The
+        // phone round measures it on an iPhone.
+        config.computeUnits = .cpuOnly
         model = try MLModel(contentsOf: compiledModel, configuration: config)
         vocab = try JSONDecoder().decode([String].self, from: Data(contentsOf: vocabulary))
     }

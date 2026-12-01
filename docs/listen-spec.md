@@ -1,6 +1,6 @@
 # Listen (find the shabad from kirtan): AmritBani's spec section, draft
 
-**Status:** Approved by Nikhil on Dec 1, 2026 ("yes, always tap. go ahead"). S3 and S4 (the app's words) still get his OK before they're built. Task #689. It ships in build 4 with word-by-word (#673) and a family member's paath as the voice (#667), in one drop (Nikhil, Dec 1).
+**Status:** Approved by Nikhil on Dec 1, 2026 ("yes, always tap. go ahead"). S3 and S4 (the app's words) were approved the same day. Built and reviewed ([review answers](reviews/2026-12-01-find-by-listening-review.md)). Task #689. It ships in build 4 with word-by-word (#673) and a family member's paath as the voice (#667), in one drop (Nikhil, Dec 1).
 
 **Based on** the Mac trials in scripts/trials/2026-12-01-kirtan/ (README parts 2 to 4):
 - the kirtan-trained IndicConformer model (MIT), converted to Core ML, 8-bit, 128 MB
@@ -9,9 +9,9 @@
 
 ## What the listener sees
 
-1. **A microphone in the search bar.** Tapping it opens Listen. (Agreed Dec 1: it's another way to find a shabad.)
+1. **A microphone beside the search choices,** which appear once the search bar is tapped. Tapping it opens Find by listening. (Agreed Dec 1: it's another way to find a shabad.)
 2. **The first time:** the model downloads once, 128 MB, on Wi-Fi, like a whole book. It shows its progress and is listed in Downloads with its size, where it can be removed.
-3. **Listening:** after about 10 seconds, the three most likely shabads appear. Each shows its first line in Gurmukhi and its ang or page. The list updates every 5 seconds as more is heard. When one leads clearly, it's marked as the likely one.
+3. **Listening:** after about 10 seconds, the three most likely shabads appear. Each shows the line being sung, in Gurmukhi, and its ang or page. (Nikhil, Dec 1: the line being sung, not the shabad's first line, since those are the words the listener is hearing.) The list updates every 5 seconds as more is heard. When one leads clearly, it's marked as the likely one.
 4. **Tap a shabad** to open it at the line being sung, marked, the way search results open. Nothing plays: the kirtan is coming from outside the phone.
 5. **Stop** ends listening. It also stops on its own after 2 minutes. If nothing has become likely by then, it says so and suggests holding the phone closer to the sound.
 

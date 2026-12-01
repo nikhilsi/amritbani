@@ -11,7 +11,8 @@ source: karansea/indicconformer-stt-pa-ctc-shabad-preview (MIT), Hugging Face re
 
 Writes to the bucket, under models/<VERSION>/:
 - each file of the package, and the vocabulary, with a year-long cache (a new model gets a new VERSION);
-- manifest.json last, listing each file's path, size and SHA-256, which the app checks after downloading.
+- manifest.json last, listing each file's path, size and SHA-256. The app holds its own copy of that list
+  (KirtanModelStore.files, with VERSION as KirtanModelStore.version), so a new version means updating both.
 Then checks every public address answers with the right size.
 
 Uses the aws command-line tool with the "amritbani-r2" profile, as upload_audio.py does.

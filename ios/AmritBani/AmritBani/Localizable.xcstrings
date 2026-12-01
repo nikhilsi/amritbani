@@ -1124,6 +1124,28 @@
         }
       }
     },
+    "Find by listening needs %@. There's room for %@, leaving 300 MB free for the %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Find by listening needs %1$@. There's room for %2$@, leaving 300 MB free for the %3$@."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सुनकर खोजें के लिए %1$@ चाहिए। खाली जगह %2$@ है, %3$@ के लिए 300 MB खाली छोड़कर।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸੁਣ ਕੇ ਲੱਭੋ ਲਈ %1$@ ਚਾਹੀਦੇ ਹਨ। ਖ਼ਾਲੀ ਥਾਂ %2$@ ਹੈ, %3$@ ਲਈ 300 MB ਖ਼ਾਲੀ ਛੱਡ ਕੇ।"
+          }
+        }
+      }
+    },
     "First letters" : {
       "localizations" : {
         "hi" : {

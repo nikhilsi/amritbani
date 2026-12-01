@@ -330,7 +330,8 @@ The reviewer's cautions on the trial check are taken as design inputs. A start o
 - **Highlight:** a periodic time observer looks up the current line in the track's timing list (binary search on start times), the same way the trial pages do. Lines that failed the check are skipped (3.3).
 - **Places:** as in 3.4, keyed by line ID.
 - **Storage:** the bundled per-ang and per-page files, the line index and the search index. Downloaded audio in Application Support, excluded from backup (4.3).
-- **Network:** only for the Hukamnama and audio. Downloads at run time are fine (Nikhil, Nov 28: the testers are iPhone users with unlimited data). Everything already downloaded works offline.
+- **Find by listening** (#689): its own spec, [listen-spec.md](listen-spec.md). The microphone hears kirtan nearby, a kirtan-trained model on Core ML and a search over both books offer the likely shabads, and the listener taps one. Nothing leaves the phone.
+- **Network:** for the Hukamnama, audio, and Find by listening's one-time model download (128 MB, Wi-Fi). Downloads at run time are fine (Nikhil, Nov 28: the testers are iPhone users with unlimited data). Everything already downloaded works offline.
 - **Privacy:** no accounts, no analytics and no tracking in the app. The privacy label says no data collected.
 
 ## 6. Build order

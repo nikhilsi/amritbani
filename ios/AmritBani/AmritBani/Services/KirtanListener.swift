@@ -1,6 +1,7 @@
 import AVFoundation
 import Foundation
 import os
+import UIKit
 
 /// Listen (#689, docs/listen-spec.md): hears kirtan through the microphone and keeps the three most likely
 /// shabads. The microphone feeds a rolling 30 seconds of 16 kHz audio. Every 5 seconds, from 10 seconds on,
@@ -26,18 +27,26 @@ final class KirtanListener {
     static let longest: Double = 120
 
     private(set) var phase: Phase = .idle
-    /// The three most likely shabads, best first, from the latest look.
+    /// The three most likely shabads, best first, from the latest look that heard something.
     private(set) var results: [KirtanSearch.Result] = []
     /// Seconds since listening started.
     private(set) var heard: Double = 0
+    /// Whether any look in this listen had a likely shabad, so "No shabad stood out" isn't said after one did.
+    private(set) var wasLikely = false
     /// The first result when it leads the second clearly: the "likely" one (spec, README part 4).
     var likely: KirtanSearch.Result? { KirtanSearch.lead(results) > KirtanSearch.likelyLead ? results.first : nil }
 
     @ObservationIgnored private let engine = AVAudioEngine()
     @ObservationIgnored private let ring = AudioRing(capacity: KirtanModel.windowSamples)
     @ObservationIgnored private var loop: Task<Void, Never>?
-    @ObservationIgnored private var model: KirtanModel?
-    @ObservationIgnored private var interruption: NSObjectProtocol?
+    @ObservationIgnored private var observers: [NSObjectProtocol] = []
+    /// The current start, so a start that's waiting when the listener stops (or starts again) gives up
+    /// (review finding 2).
+    @ObservationIgnored private var attempt: UUID?
+    /// Whether this listener turned the microphone and the audio session on, so stopping only undoes what it
+    /// did (review finding 1).
+    @ObservationIgnored private var microphoneOn = false
+    @ObservationIgnored private weak var playback: PlaybackService?
     #if DEBUG
     @ObservationIgnored private var feeder: Task<Void, Never>?
     /// Test aid: launch with "-ABListenFile <path to a 16 kHz mono WAV>" to hear that file at its own pace
@@ -52,24 +61,44 @@ final class KirtanListener {
     /// Starts listening. The model must be on the phone (KirtanModelStore.state == .ready).
     func start(store: KirtanModelStore, data: DataService, playback: PlaybackService) async {
         guard phase != .preparing, phase != .listening else { return }
+        let me = UUID()
+        attempt = me
         phase = .preparing
         results = []
         heard = 0
+        wasLikely = false
+        self.playback = playback
         var needsMicrophone = true
         #if DEBUG
         needsMicrophone = testFile == nil
         #endif
         if needsMicrophone, !(await AVAudioApplication.requestRecordPermission()) {
+            guard attempt == me else { return }
             phase = .denied
             return
         }
-        playback.pause()
+        guard attempt == me else { return }
         do {
-            if model == nil {
-                let (m, v) = (store.compiledModel, store.vocabulary)
+            // The model and the search are loaded for each listen and let go when it ends (review finding 3).
+            let (m, v) = (store.compiledModel, store.vocabulary)
+            let model: KirtanModel
+            do {
                 model = try await Task.detached(priority: .userInitiated) { try KirtanModel(compiledModel: m, vocabulary: v) }.value
+            } catch {
+                // A model that won't open is damaged: remove it, so the next try downloads it again.
+                store.remove()
+                throw error
             }
-            guard let search = await data.kirtanSearch(), let model else { throw CocoaError(.fileReadCorruptFile) }
+            guard attempt == me else { return }
+            guard let search = await data.kirtanSearch() else { throw CocoaError(.fileReadCorruptFile) }
+            guard attempt == me else { return }
+            // Left the app while this was loading: nothing more happens. From here to the observers in
+            // startMicrophone there's no wait, so leaving later is caught there (re-review finding 1).
+            guard UIApplication.shared.applicationState != .background else {
+                stop()
+                return
+            }
+            playback.pause()
             #if DEBUG
             if let testFile { try startFile(testFile) } else { try startMicrophone() }
             #else
@@ -78,17 +107,34 @@ final class KirtanListener {
             phase = .listening
             runLoop(model: model, search: search)
         } catch {
+            guard attempt == me else { return }
             stopMicrophone()
             phase = .failed(error.localizedDescription)
         }
     }
 
-    /// Stops listening and gives the audio back to the player.
+    /// Stops listening and gives the audio back to the player. The loop ends, which lets go of the model and
+    /// the search.
     func stop() {
+        attempt = nil
         loop?.cancel()
         loop = nil
         stopMicrophone()
         if phase == .listening || phase == .preparing { phase = .finished }
+    }
+
+    /// Paath started from the lock screen, Control Center or AirPods while listening: listening gives way, so
+    /// the paath isn't left "playing" silently under the microphone (review finding 4).
+    private func watchPlayback() {
+        withObservationTracking { _ = playback?.isPlaying } onChange: { [weak self] in
+            guard let listener = self else { return }
+            Task { @MainActor in listener.playbackChanged() }
+        }
+    }
+
+    private func playbackChanged() {
+        guard microphoneOn else { return }
+        if playback?.isPlaying == true { stop() } else { watchPlayback() }
     }
 
     // MARK: The loop
@@ -112,7 +158,12 @@ final class KirtanListener {
                     return search.find(KirtanSearch.heardKeys(words.map(\.text)))
                 }.value
                 guard !Task.isCancelled, self.phase == .listening else { return }
-                self.results = found
+                // A look that heard nothing (silence, applause, a pause between shabads) keeps the last
+                // results instead of emptying the list (review finding 7).
+                if !found.isEmpty {
+                    self.results = found
+                    if self.likely != nil { self.wasLikely = true }
+                }
                 if elapsed >= Self.longest {
                     self.stop()
                     return
@@ -125,6 +176,7 @@ final class KirtanListener {
 
     private func startMicrophone() throws {
         let session = AVAudioSession.sharedInstance()
+        microphoneOn = true                      // from here, stopping puts the session back
         // Measurement mode: no voice processing, so the singing and the instruments come through as they are.
         try session.setCategory(.record, mode: .measurement)
         try session.setActive(true)
@@ -137,15 +189,23 @@ final class KirtanListener {
             throw CocoaError(.featureUnsupported)
         }
         ring.clear()
+        input.removeTap(onBus: 0)                // never two taps on one bus: AVAudioEngine stops the app for it
         input.installTap(onBus: 0, bufferSize: 4096, format: inFormat,
                          block: Self.tap(converter: converter, outFormat: outFormat, ring: ring,
                                          ratio: outFormat.sampleRate / inFormat.sampleRate))
         engine.prepare()
         try engine.start()
-        interruption = NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification,
-                                                              object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.stop() }                     // a call or Siri ends listening
+        let center = NotificationCenter.default
+        // Listening ends on a call or Siri; on the audio route changing under the engine (plugging in EarPods),
+        // rather than searching the same frozen 30 seconds; and when the app is left, so the microphone
+        // never stays on behind the listener's back (review finding 4).
+        for name in [AVAudioSession.interruptionNotification, Notification.Name.AVAudioEngineConfigurationChange,
+                     UIApplication.didEnterBackgroundNotification] {
+            observers.append(center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.stop() }
+            })
         }
+        watchPlayback()
     }
 
     /// The microphone's callback, made outside the main actor: iOS calls it on its audio thread. It converts
@@ -194,19 +254,24 @@ final class KirtanListener {
     }
     #endif
 
+    /// Undoes only what startMicrophone did. The player's own setting comes back; the session is turned off
+    /// only when nothing is playing, so paath started from the lock screen or AirPods keeps going.
     private func stopMicrophone() {
         #if DEBUG
         feeder?.cancel()
         feeder = nil
         #endif
-        if let interruption { NotificationCenter.default.removeObserver(interruption) }
-        interruption = nil
+        observers.forEach { NotificationCenter.default.removeObserver($0) }
+        observers = []
+        guard microphoneOn else { return }
+        microphoneOn = false
         engine.inputNode.removeTap(onBus: 0)
         engine.stop()
         let session = AVAudioSession.sharedInstance()
-        try? session.setActive(false, options: .notifyOthersOnDeactivation)
-        // Back to the player's own setting (PlaybackService sets it once at launch).
-        try? session.setCategory(.playback, mode: .spokenAudio)
+        try? session.setCategory(.playback, mode: .spokenAudio)     // PlaybackService's setting, set once at launch
+        if playback?.isPlaying != true {
+            try? session.setActive(false, options: .notifyOthersOnDeactivation)
+        }
     }
 }
 
@@ -229,7 +294,7 @@ nonisolated final class AudioRing: @unchecked Sendable {
 
     func append(_ samples: UnsafeBufferPointer<Float>) {
         let cap = capacity
-        lock.withLock { st in
+        lock.withLockUnchecked { st in              // the audio thread's buffer pointer isn't Sendable
             for x in samples {
                 st.buffer[st.next] = x
                 st.next = (st.next + 1) % cap

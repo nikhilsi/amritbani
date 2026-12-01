@@ -226,8 +226,14 @@ struct DownloadsView: View {
                     .buttonStyle(.borderless)
                     .foregroundStyle(theme.secondaryTextColor)
             default:
-                Button("Download") { kirtanModel.download(baseURL: dataService.audio?.baseUrl ?? "https://audio.amritbani.app/") }
-                    .buttonStyle(.borderless)
+                Button("Download") {
+                    if let message = KirtanModelStore.shortOfSpace {
+                        shortOfSpace = message
+                    } else {
+                        kirtanModel.download(baseURL: dataService.audio?.baseUrl ?? "https://audio.amritbani.app/")
+                    }
+                }
+                .buttonStyle(.borderless)
             }
         }
         .font(.subheadline.weight(.medium))
