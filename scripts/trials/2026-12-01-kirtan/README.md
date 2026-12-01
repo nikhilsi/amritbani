@@ -76,17 +76,21 @@ The question: can the app run the model with Core ML, Apple's built-in engine, s
 
 So the model can run in the app on Apple's own engine, at 128 MB. Still to measure: its speed on an iPhone. That needs the Swift side: the microphone, the model, the decoding, and the search ported to Swift.
 
+**The version the app ships (kirtan-v2, Dec 1).** The copy above did its math in 16-bit numbers. In the iOS Simulator, where Core ML runs on the processor only, its output came back as all zeros. So the app's copy keeps the 8-bit weights and does its math in 32-bit numbers (`coreml_convert.py --fp32`). It's the same size, 129 MB. The app runs it on the processor only: on a Mac that takes 66 MB of memory and 0.4 to 0.5 s a window, where letting Core ML choose its chips took about 0.9 GB and 4 to 6 s for the first window (the app's review, finding 3). On the benchmark, rerun with this copy (`bench-coreml.json`), the right shabad came first in 537 of 662 checks (81%), top three 548 (83%). The highest lead on a wrong answer was 0.139. Two wrong answers led by more than 0.10, one by more than 0.12, none by more than 0.15.
+
 ## Part 4: the "sure" rule on 27 recordings it wasn't tuned on
 
-(`sure.py`, `sure.json`.) Thirty more kirtan tracks of 2.5 to 12 minutes from the same archive.org collection, each titled with its shabad. Most are by two jathas, since that's what the collection holds. The answer key was found by search and checked by hand. Three tracks aren't scored because their title doesn't settle the shabad. The app's way of listening was used, with the 8-bit Core ML model: from the start, a third and two thirds in, every 5 seconds over the last 30 seconds. That gave 5,747 checks.
+(`sure.py`, `sure.json`.) Thirty more kirtan tracks of 2.5 to 12 minutes from the same archive.org collection, each titled with its shabad. Most are by two jathas, since that's what the collection holds. The answer key was found by search and checked by hand. Three tracks aren't scored because their title doesn't settle the shabad. The app's way of listening was used: from the start, a third and two thirds in, every 5 seconds over the last 30 seconds. With the shipping model (kirtan-v2, `sure.json`), that gave 5,742 checks. The first run, with the 16-bit-math copy, gave nearly the same numbers (5,747 checks, 93.3% at 0.10).
 
 | Bar (lead over the second shabad) | Sure checks | Of those, the title's shabad |
 |---|---|---|
-| 0.08 | 2,867 (50%) | 92.5% |
-| 0.10 | 2,630 (46%) | 93.3% |
-| 0.12 | 2,401 (42%) | 94.1% |
-| 0.15 | 2,107 (37%) | 94.7% |
+| 0.08 | 2,870 (50%) | 92.4% |
+| 0.10 | 2,629 (46%) | 93.2% |
+| 0.12 | 2,395 (42%) | 93.9% |
+| 0.15 | 2,094 (36%) | 94.7% |
 | 0.20 | 1,523 (27%) | 95.5% |
+
+The hand check below was done on the first run's 176 sure answers that named another shabad. The shipping model has 179.
 
 At 0.10, 176 sure answers named another shabad. The six biggest groups were checked against what the model heard:
 - Five were right. The raagi sang that line, between the title shabad's own lines:
@@ -97,7 +101,7 @@ At 0.10, 176 sure answers named another shabad. The six biggest groups were chec
   - "ਹਮ ਬੈਠੇ ਤੁਮ ਦੇਹੁ ਅਸੀਸਾ" (12)
 - One was wrong (41 checks). The raagi sang lines that are in neither book ("ਧੰਨੁ ਗੁਰ ਗੋਬਿੰਦ ਸਾਹਿਬ..."), and the search was sure of a Dasam Granth kabit anyway.
 
-So at the 0.10 bar, about 97% of sure answers name a shabad the raagi was singing: 2,542 of 2,630 confirmed, with 47 small groups not checked. The danger is text from outside the two books, such as Bhai Gurdas Ji's vaaran or other poetry sung in kirtan. There the search can be sure and wrong. Two ways to meet it:
+So at the 0.10 bar, about 97% of sure answers name a shabad the raagi was singing: on the first run, 2,542 of 2,630 confirmed, with 47 small groups not checked. The danger is text from outside the two books, such as Bhai Gurdas Ji's vaaran or other poetry sung in kirtan. There the search can be sure and wrong. Two ways to meet it:
 - Show the top few shabads for the listener to tap, as the paper's iPhone app does, instead of opening one alone.
 - Add the other texts BaniDB carries, such as Bhai Gurdas Ji's vaaran and Bhai Nand Lal Ji's bani, so a line from them is found as itself.
 
