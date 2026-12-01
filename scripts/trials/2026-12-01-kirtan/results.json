@@ -1,0 +1,1175 @@
+{
+ "note": "Kirtan recognition trial (#674). found: the top shabad is the title's shabad. margin: (top score - second shabad's score) / top score.",
+ "tracks": [
+  {
+   "id": "jamendo-371102",
+   "title": "Mero Sundar Kaho Milai Kit Gali",
+   "answer_shabad": [
+    "G",
+    2015
+   ],
+   "answer_line": 23439,
+   "seconds": 727,
+   "clips": [
+    {
+     "start": 20,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 20,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 63,
+     "found": false,
+     "margin": 0.091,
+     "top_line": 17099
+    },
+    {
+     "start": 95,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 95,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 86,
+     "found": false,
+     "margin": 0.048,
+     "top_line": 107820
+    },
+    {
+     "start": 170,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 3,
+     "found": false,
+     "margin": 0.045,
+     "top_line": 88948
+    },
+    {
+     "start": 170,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 38,
+     "found": false,
+     "margin": 0.063,
+     "top_line": 136091
+    },
+    {
+     "start": 246,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 69,
+     "found": false,
+     "margin": 0.049,
+     "top_line": 59889
+    },
+    {
+     "start": 246,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 54,
+     "found": false,
+     "margin": 0.111,
+     "top_line": 11825
+    },
+    {
+     "start": 321,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 321,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 39,
+     "found": false,
+     "margin": 0.118,
+     "top_line": 41854
+    },
+    {
+     "start": 396,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 396,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 34,
+     "found": false,
+     "margin": 0.091,
+     "top_line": 99481
+    },
+    {
+     "start": 471,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 4,
+     "found": false,
+     "margin": 0.1,
+     "top_line": 27142
+    },
+    {
+     "start": 471,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 57,
+     "found": false,
+     "margin": 0.201,
+     "top_line": 5424
+    },
+    {
+     "start": 546,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 546,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 94,
+     "found": false,
+     "margin": 0.07,
+     "top_line": 94076
+    },
+    {
+     "start": 621,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 621,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 122,
+     "found": false,
+     "margin": 0.129,
+     "top_line": 106091
+    },
+    {
+     "start": 697,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 18,
+     "found": false,
+     "margin": 0.063,
+     "top_line": 137793
+    },
+    {
+     "start": 697,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 54,
+     "found": false,
+     "margin": 0.402,
+     "top_line": 101815
+    }
+   ]
+  },
+  {
+   "id": "jamendo-391305",
+   "title": "Bhola Vaid Na Janayi",
+   "answer_shabad": [
+    "G",
+    4609
+   ],
+   "answer_line": 54709,
+   "seconds": 642,
+   "clips": [
+    {
+     "start": 20,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 20,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 65,
+     "found": false,
+     "margin": 0.071,
+     "top_line": 46184
+    },
+    {
+     "start": 86,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 86,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 45,
+     "found": false,
+     "margin": 0.051,
+     "top_line": 106105
+    },
+    {
+     "start": 151,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 151,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 63,
+     "found": false,
+     "margin": 0.0,
+     "top_line": 44535
+    },
+    {
+     "start": 217,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 11,
+     "found": false,
+     "margin": 0.405,
+     "top_line": 99293
+    },
+    {
+     "start": 217,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 32,
+     "found": false,
+     "margin": 0.077,
+     "top_line": 43886
+    },
+    {
+     "start": 283,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 283,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 54,
+     "found": false,
+     "margin": 0.013,
+     "top_line": 141432
+    },
+    {
+     "start": 349,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 15,
+     "found": false,
+     "margin": 0.0,
+     "top_line": 32726
+    },
+    {
+     "start": 349,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 62,
+     "found": false,
+     "margin": 0.056,
+     "top_line": 117215
+    },
+    {
+     "start": 414,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 414,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 218,
+     "found": false,
+     "margin": 0.067,
+     "top_line": 79418
+    },
+    {
+     "start": 480,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 480,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 100,
+     "found": false,
+     "margin": 0.036,
+     "top_line": 130907
+    },
+    {
+     "start": 546,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 546,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 6,
+     "found": false,
+     "margin": 0.0,
+     "top_line": 117409
+    },
+    {
+     "start": 612,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 612,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 20,
+     "found": false,
+     "margin": 0.07,
+     "top_line": 101376
+    }
+   ]
+  },
+  {
+   "id": "jamendo-386534",
+   "title": "Begampura Sehar Ko Nao",
+   "answer_shabad": [
+    "G",
+    1364
+   ],
+   "answer_line": 15729,
+   "seconds": 820,
+   "clips": [
+    {
+     "start": 20,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 16,
+     "found": false,
+     "margin": 0.368,
+     "top_line": 19926
+    },
+    {
+     "start": 20,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 67,
+     "found": false,
+     "margin": 0.031,
+     "top_line": 142012
+    },
+    {
+     "start": 106,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 106,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 59,
+     "found": true,
+     "margin": 0.2,
+     "top_line": 15741
+    },
+    {
+     "start": 191,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 191,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 81,
+     "found": true,
+     "margin": 0.117,
+     "top_line": 15729
+    },
+    {
+     "start": 277,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 277,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 52,
+     "found": true,
+     "margin": 0.208,
+     "top_line": 15733
+    },
+    {
+     "start": 362,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 362,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 63,
+     "found": false,
+     "margin": 0.029,
+     "top_line": 91371
+    },
+    {
+     "start": 448,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 6,
+     "found": false,
+     "margin": 0.0,
+     "top_line": 48580
+    },
+    {
+     "start": 448,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 33,
+     "found": false,
+     "margin": 0.053,
+     "top_line": 59740
+    },
+    {
+     "start": 533,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 533,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 62,
+     "found": false,
+     "margin": 0.125,
+     "top_line": 130353
+    },
+    {
+     "start": 619,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 619,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 34,
+     "found": true,
+     "margin": 0.25,
+     "top_line": 15741
+    },
+    {
+     "start": 705,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 705,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 81,
+     "found": true,
+     "margin": 0.2,
+     "top_line": 15741
+    },
+    {
+     "start": 790,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 790,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    }
+   ]
+  },
+  {
+   "id": "jamendo-390059",
+   "title": "Birha Birha",
+   "answer_shabad": [
+    "G",
+    5246
+   ],
+   "answer_line": 58618,
+   "seconds": 755,
+   "clips": [
+    {
+     "start": 20,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 20,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 6,
+     "found": false,
+     "margin": 0.083,
+     "top_line": 134986
+    },
+    {
+     "start": 98,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 98,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 21,
+     "found": false,
+     "margin": 0.094,
+     "top_line": 40178
+    },
+    {
+     "start": 177,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 177,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 21,
+     "found": false,
+     "margin": 0.0,
+     "top_line": 110181
+    },
+    {
+     "start": 255,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 255,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 29,
+     "found": false,
+     "margin": 0.159,
+     "top_line": 47648
+    },
+    {
+     "start": 333,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 333,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 64,
+     "found": false,
+     "margin": 0.022,
+     "top_line": 31078
+    },
+    {
+     "start": 412,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 412,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 9,
+     "found": false,
+     "margin": 0.171,
+     "top_line": 137733
+    },
+    {
+     "start": 490,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 32,
+     "found": false,
+     "margin": 0.182,
+     "top_line": 13058
+    },
+    {
+     "start": 490,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 33,
+     "found": false,
+     "margin": 0.2,
+     "top_line": 79442
+    },
+    {
+     "start": 568,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 568,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 103,
+     "found": false,
+     "margin": 0.014,
+     "top_line": 75854
+    },
+    {
+     "start": 647,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 647,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 8,
+     "found": false,
+     "margin": 0.153,
+     "top_line": 22921
+    },
+    {
+     "start": 725,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 725,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    }
+   ]
+  },
+  {
+   "id": "jamendo-360751",
+   "title": "Gobind Ki Aaisi Kar Kamae",
+   "answer_shabad": [
+    "G",
+    4255
+   ],
+   "answer_line": 51575,
+   "seconds": 1384,
+   "clips": [
+    {
+     "start": 20,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 20,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 85,
+     "found": false,
+     "margin": 0.051,
+     "top_line": 50059
+    },
+    {
+     "start": 168,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 168,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 26,
+     "found": false,
+     "margin": 0.0,
+     "top_line": 42851
+    },
+    {
+     "start": 316,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 10,
+     "found": false,
+     "margin": 0.269,
+     "top_line": 139308
+    },
+    {
+     "start": 316,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 8,
+     "found": false,
+     "margin": 0.042,
+     "top_line": 141939
+    },
+    {
+     "start": 465,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 465,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 42,
+     "found": false,
+     "margin": 0.233,
+     "top_line": 10701
+    },
+    {
+     "start": 613,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 613,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 35,
+     "found": false,
+     "margin": 0.365,
+     "top_line": 48983
+    },
+    {
+     "start": 761,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 761,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 4,
+     "found": false,
+     "margin": 0.0,
+     "top_line": 102886
+    },
+    {
+     "start": 909,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 3,
+     "found": false,
+     "margin": 0.167,
+     "top_line": 115075
+    },
+    {
+     "start": 909,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 23,
+     "found": false,
+     "margin": 0.0,
+     "top_line": 45956
+    },
+    {
+     "start": 1058,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 15,
+     "found": false,
+     "margin": 0.205,
+     "top_line": 81377
+    },
+    {
+     "start": 1058,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 73,
+     "found": false,
+     "margin": 0.0,
+     "top_line": 56782
+    },
+    {
+     "start": 1206,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 20,
+     "found": false,
+     "margin": 0.1,
+     "top_line": 45961
+    },
+    {
+     "start": 1206,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 12,
+     "found": false,
+     "margin": 0.111,
+     "top_line": 84903
+    },
+    {
+     "start": 1354,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 1354,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    }
+   ]
+  },
+  {
+   "id": "jamendo-350249",
+   "title": "Kis Naal Kichai Dosti",
+   "answer_shabad": [
+    "G",
+    1714
+   ],
+   "answer_line": 21038,
+   "seconds": 484,
+   "clips": [
+    {
+     "start": 20,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 23,
+     "found": false,
+     "margin": 0.077,
+     "top_line": 46361
+    },
+    {
+     "start": 20,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 85,
+     "found": false,
+     "margin": 0.112,
+     "top_line": 36244
+    },
+    {
+     "start": 68,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 24,
+     "found": false,
+     "margin": 0.036,
+     "top_line": 39208
+    },
+    {
+     "start": 68,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 36,
+     "found": false,
+     "margin": 0.016,
+     "top_line": 53049
+    },
+    {
+     "start": 117,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 117,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 52,
+     "found": false,
+     "margin": 0.125,
+     "top_line": 25497
+    },
+    {
+     "start": 165,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 165,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 50,
+     "found": true,
+     "margin": 0.299,
+     "top_line": 21033
+    },
+    {
+     "start": 213,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 213,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 62,
+     "found": false,
+     "margin": 0.086,
+     "top_line": 46307
+    },
+    {
+     "start": 261,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 261,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 47,
+     "found": false,
+     "margin": 0.183,
+     "top_line": 20834
+    },
+    {
+     "start": 310,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 15,
+     "found": false,
+     "margin": 0.226,
+     "top_line": 137785
+    },
+    {
+     "start": 310,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 72,
+     "found": false,
+     "margin": 0.021,
+     "top_line": 44981
+    },
+    {
+     "start": 358,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 358,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 72,
+     "found": false,
+     "margin": 0.036,
+     "top_line": 53049
+    },
+    {
+     "start": 406,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 0,
+     "found": false,
+     "margin": 0.0,
+     "top_line": null
+    },
+    {
+     "start": 406,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 30,
+     "found": false,
+     "margin": 0.082,
+     "top_line": 34097
+    },
+    {
+     "start": 454,
+     "length": 30,
+     "recognizer": "apple",
+     "heard_letters": 13,
+     "found": false,
+     "margin": 0.354,
+     "top_line": 116952
+    },
+    {
+     "start": 454,
+     "length": 30,
+     "recognizer": "whisper",
+     "heard_letters": 74,
+     "found": false,
+     "margin": 0.038,
+     "top_line": 53049
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "apple 30s": {
+   "clips": 60,
+   "found": 0,
+   "share": 0.0,
+   "highest_margin_on_a_wrong_answer": 0.405,
+   "clips_above_it": 0,
+   "median_margin_found": null
+  },
+  "whisper 30s": {
+   "clips": 60,
+   "found": 6,
+   "share": 0.1,
+   "highest_margin_on_a_wrong_answer": 0.402,
+   "clips_above_it": 0,
+   "median_margin_found": 0.208
+  }
+ }
+}

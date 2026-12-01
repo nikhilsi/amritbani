@@ -1,0 +1,37 @@
+{
+ "note": "Per recognizer, over 30-second clips: heard words of 4 or more letters (filler removed), how many closely match a word of the shabad being sung, and the same against another shabad (chance).",
+ "recognizers": {
+  "apple": {
+   "clips": 50,
+   "heard_words": 28,
+   "in_the_shabad": 2,
+   "share": 0.071,
+   "control_share": 0.0,
+   "clips_with_3_or_more": 0
+  },
+  "whisper large": {
+   "clips": 50,
+   "heard_words": 386,
+   "in_the_shabad": 179,
+   "share": 0.464,
+   "control_share": 0.161,
+   "clips_with_3_or_more": 24
+  },
+  "whisper small": {
+   "clips": 50,
+   "heard_words": 389,
+   "in_the_shabad": 86,
+   "share": 0.221,
+   "control_share": 0.059,
+   "clips_with_3_or_more": 11
+  },
+  "whisper base": {
+   "clips": 50,
+   "heard_words": 222,
+   "in_the_shabad": 31,
+   "share": 0.14,
+   "control_share": 0.027,
+   "clips_with_3_or_more": 2
+  }
+ }
+}
