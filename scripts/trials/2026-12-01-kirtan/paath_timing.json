@@ -1,0 +1,119 @@
+{
+ "note": "Kirtan model word times aligned with audio_tools.line_starts, against Khalis's line starts (as calibrate_timing.py).",
+ "tracks": [
+  {
+   "track": 1002,
+   "bani": 2,
+   "voice": "Bhai Jarnail Singh",
+   "lines": 385,
+   "median_error": 0.23,
+   "within_1s": 0.868,
+   "checked_pass_share": 0.836
+  },
+  {
+   "track": 1004,
+   "bani": 4,
+   "voice": "Bhai Jarnail Singh",
+   "lines": 804,
+   "median_error": 0.17,
+   "within_1s": 0.91,
+   "checked_pass_share": 0.73
+  },
+  {
+   "track": 2002,
+   "bani": 2,
+   "voice": "Bibi Indermohan Kaur",
+   "lines": 385,
+   "median_error": 0.41,
+   "within_1s": 0.763,
+   "checked_pass_share": 0.597
+  },
+  {
+   "track": 2004,
+   "bani": 4,
+   "voice": "Bibi Indermohan Kaur",
+   "lines": 807,
+   "median_error": 0.18,
+   "within_1s": 0.859,
+   "checked_pass_share": 0.584
+  },
+  {
+   "track": 3002,
+   "bani": 2,
+   "voice": "Giani Gurdev Singh",
+   "lines": 385,
+   "median_error": 0.4,
+   "within_1s": 0.961,
+   "checked_pass_share": 0.995
+  },
+  {
+   "track": 3004,
+   "bani": 4,
+   "voice": "Giani Gurdev Singh",
+   "lines": 806,
+   "median_error": 0.2,
+   "within_1s": 0.971,
+   "checked_pass_share": 0.918
+  },
+  {
+   "track": 4002,
+   "bani": 2,
+   "voice": "Bhai Rajinderpal Singh",
+   "lines": 385,
+   "median_error": 1.94,
+   "within_1s": 0.353,
+   "checked_pass_share": 0.208
+  },
+  {
+   "track": 4004,
+   "bani": 4,
+   "voice": "Bhai Rajinderpal Singh",
+   "lines": 805,
+   "median_error": 0.15,
+   "within_1s": 0.897,
+   "checked_pass_share": 0.614
+  }
+ ],
+ "total": {
+  "lines": 4762,
+  "placed": 4095,
+  "median_error": 0.24,
+  "p90_error": 1.24,
+  "p95_error": 2.61,
+  "within_1s_of_placed": 0.872,
+  "rules": {
+   "half_words_matched": {
+    "lines": 4762,
+    "passed": 3770,
+    "pass_share": 0.792,
+    "close_share_of_passed": 0.917
+   },
+   "half_words_and_content_check": {
+    "lines": 4762,
+    "passed": 3307,
+    "pass_share": 0.694,
+    "close_share_of_passed": 0.951
+   }
+  }
+ },
+ "for_comparison": {
+  "apple": {
+   "median_error": 0.22,
+   "within_1s_of_placed": 0.952,
+   "checked_pass_share": 0.715,
+   "checked_close_share": 0.967
+  },
+  "whisper": {
+   "median_error": 0.31,
+   "within_1s_of_placed": 0.801,
+   "checked_pass_share": 0.647,
+   "checked_close_share": 0.921
+  },
+  "apple_then_whisper": {
+   "median_error": 0.22,
+   "within_1s_of_placed": 0.948,
+   "checked_pass_share": 0.881,
+   "checked_close_share": 0.953
+  }
+ }
+}

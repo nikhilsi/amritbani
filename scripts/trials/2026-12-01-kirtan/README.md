@@ -101,6 +101,18 @@ So at the 0.10 bar, about 97% of sure answers name a shabad the raagi was singin
 - Show the top few shabads for the listener to tap, as the paper's iPhone app does, instead of opening one alone.
 - Add the other texts BaniDB carries, such as Bhai Gurdas Ji's vaaran and Bhai Nand Lal Ji's bani, so a line from them is found as itself.
 
+## Part 5: the same model timing recited paath (#667)
+
+(`paath_timing.py`, `paath_timing.json`.) If the kirtan model can time paath, the phone can time a family member's recording with the model Find by listening already downloads, on iOS 17. Apple's recognizer needs iOS 27. The check is the one calibrate_timing.py ran (spec 4.4). The model's word times on Khalis's four Japji Sahib and four Jaap Sahib recordings, in 30-second windows that overlap by 5 seconds, were aligned to BaniDB's text with the pipeline's aligner, and each line's start was compared with Khalis's hand-made start.
+
+| Recognizer | Median error | Placed lines within 1 s | Lines passing the check | Of those, within 1 s |
+|---|---|---|---|---|
+| kirtan model | 0.24 s | 87.2% | 69.4% | 95.1% |
+| Apple (calibration.json) | 0.22 s | 95.2% | 71.5% | 96.7% |
+| whisper (calibration.json) | 0.31 s | 80.1% | 64.7% | 92.1% |
+
+So the kirtan model times paath about as well as Apple's recognizer. One recording, Bhai Rajinderpal Singh's Japji Sahib, came out poorly (35% within 1 s). That's to look into.
+
 ## What it means now
 
 - With a model trained on kirtan (184 MB, MIT) and Kirtan Saathi's search, the phone can find the shabad from kirtan playing nearby. On the benchmark that took about 10 to 30 seconds of listening, on three recordings of four.
@@ -118,4 +130,5 @@ So at the 0.10 bar, about 97% of sure answers name a shabad the raagi was singin
 - `search.py`: the alignment search, scored on the clips. Writes `search.json`.
 - `coreml_convert.py`: converts the model to Core ML and checks it against the original. Writes the .mlpackage files into data/raw/tools/kirtan-model (not committed).
 - `bench.py`: the model and the search on the public benchmark. Writes `bench.json`, or `bench-coreml.json` with `--coreml`.
-- `sure.py`: the sure rule on 27 more titled tracks (data/raw/kirtan-trial2, not committed). Writes `sure.json`. The benchmark and its audio are fetched into data/raw/kirtan-bench (not committed).
+- `sure.py`: the sure rule on 27 more titled tracks (data/raw/kirtan-trial2, not committed). Writes `sure.json`.
+- `paath_timing.py`: the kirtan model timing recited paath against Khalis's hand-made line starts. Writes `paath_timing.json`. The benchmark and its audio are fetched into data/raw/kirtan-bench (not committed).
