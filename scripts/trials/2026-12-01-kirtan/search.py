@@ -67,9 +67,9 @@ A = len(ALPHABET)
 
 
 def table():
-    sub = np.zeros((A, A), dtype=np.float32)
-    gap = np.zeros(A, dtype=np.float32)
-    self_ = np.zeros(A, dtype=np.float32)
+    sub = np.zeros((A, A), dtype=np.float64)     # 64-bit, as the app's Swift port
+    gap = np.zeros(A, dtype=np.float64)
+    self_ = np.zeros(A, dtype=np.float64)
     for a, ca in enumerate(ALPHABET):
         va = ca in VOWELS
         gap[a] = VOWEL_GAP if va else CONSONANT_GAP
@@ -158,7 +158,9 @@ class Search:
                 continue
             for i in self.index.post[t]:
                 score[i] += w
-        cand_lines = sorted(score, key=score.get, reverse=True)[:CANDIDATE_LINES]
+        # Rounded, then ties by book order, so the candidates don't depend on the order the sums were added
+        # in (Python's set order varies between runs); the app's Swift port does the same.
+        cand_lines = sorted(score, key=lambda i: (-round(score[i], 9), i))[:CANDIDATE_LINES]
         shabads = []
         for i in cand_lines:
             s = self.lines[i]["s"]

@@ -8,6 +8,9 @@ Writes data/app/ (not committed; the Xcode build copies it into the app):
   banis/NNN.json    each bani as a list of line IDs with the four length flags
   bani_only.json    the full lines that exist only in banis (titles, headings, Ardas)
   search.json       first letters, Roman letters and English per book line
+  kirtan.json       Listen's search data (#689): per book line with sound keys, its ID, its shabad and
+                    its words as sound keys (audio_tools.line_keys), the same lines and keys the Mac
+                    kirtan trials searched (scripts/trials/2026-12-01-kirtan/search.py)
   library.json      sets, bani list and groups, raag sections, Dasam compositions
   version.json      data version, fetch date and counts
 
@@ -31,6 +34,9 @@ import re
 import shutil
 import sys
 from datetime import datetime, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import audio_tools as at  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 RAW = os.path.join(ROOT, "data", "raw", "banidb")
@@ -138,6 +144,7 @@ def main():
     # Pass 1: the books.
     page_text = {}                 # (src, page) -> [(normalized gurmukhi, id), ...]
     index, manifest, search = [], [], {"ids": [], "fl": [], "r": [], "en": []}
+    kirtan = {"ids": [], "s": [], "w": []}
     pair_seen, pair_same = {}, {}
     counts = {}
     raag_angs = {}                 # raag ID -> [first ang, last ang], from the lines themselves
@@ -170,6 +177,11 @@ def main():
                 # Every English translation, so a search finds the words of whichever translator the reader
                 # shows (step 9 review, finding 2: indexing only BaniDB's first missed the default one).
                 search["en"].append(" / ".join(t for t in en.values() if t).lower())
+                words = at.line_keys(line["r"])
+                if words:
+                    kirtan["ids"].append(line["id"])
+                    kirtan["s"].append(line["s"])
+                    kirtan["w"].append(" ".join(words))
             page_text[(src, page)] = [(l["g"], l["id"]) for l in lines]
             dump(os.path.join(OUT, "pages", src, "%04d.json" % page), {"source": src, "page": page, "lines": lines})
             n_lines += len(lines)
@@ -184,6 +196,7 @@ def main():
     dump(os.path.join(OUT, "index.json"), {"ids": [x[0] for x in index], "src": [x[1] for x in index],
                                            "page": [x[2] for x in index]})
     dump(os.path.join(OUT, "search.json"), search)
+    dump(os.path.join(OUT, "kirtan.json"), kirtan)
 
     # Pass 2: the banis.
     bani_list = load(os.path.join(RAW, "banis.json"))
