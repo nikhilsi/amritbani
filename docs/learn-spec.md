@@ -23,6 +23,28 @@
 | L7 | **An iPhone trial before any lesson screen.** Nikhil recites ten Japji lines and two with planted slips. The trial measures how many words the recognizer gets right, and whether the slips are caught, against the same rule as the pipeline. | Spec 3.7: the Nov 28 trials ran on the Mac only, and on reciters, not a learner's voice. |
 | L8 | **Progress is remembered** (Nikhil, Dec 1, changed from "no progress"): Learn picks up at the next line, and a line recited right from memory counts as learned. The Learn button shows how far you've got, as GitaVani's shows Learning or Learned. | A child learns Japji Sahib over weeks, not in one sitting. |
 
+## The lesson (drafted Dec 1, after the four answers)
+
+1. **Learn** sits beside Play on a bani that has a timed voice (a catalog voice or a family voice). Its label shows progress: Learn, Learning, Learned. A line's menu has **Learn from here**.
+2. The first time, Learn needs the kirtan model (Find by listening's one-time 128 MB download), and a catalog voice's recording is downloaded if it isn't on the phone (L3). Opening Learn pauses the paath (L6).
+3. **Each line:** the voice recites it, in the bani's chosen voice, a family voice included. The line shows in Gurmukhi with its Roman words under it. The learner taps the microphone, recites, and taps again (it also stops on its own after twice the line's length plus a few seconds). Each Roman word gets a mark, Right, Slipped or Not checked, with a symbol as well as a color, and one tip shows. Buttons: Hear again, Try again, From memory, Next line.
+4. **From memory:** only the first letters of the Gurmukhi words show. When every checked word is Right, the line is learned.
+5. **Progress:** Learn opens at the line after the last one reached; learned lines are remembered on the phone.
+6. **Scoring** (the Mac trial, scripts/trials/2026-12-01-learn): the line's Roman words to sound keys against what the kirtan model heard, with a strict alignment (no two words run into one), Right at a cost of 0.45 or less. Words the model can't hear in the voice's own line are Not checked and never count against the learner. The bar gets tuned on Nikhil's takes (L7).
+
+## The screen's words, for Nikhil's OK
+
+- Button: **Learn**, **Learning**, **Learned**. Line menu: **Learn from here**
+- First time: "Learn needs a one-time download of 128 MB, the same one Find by listening uses. The download uses Wi-Fi."
+- On each line: "Listen, then tap the microphone and recite the line." While recording: "Listening. Tap again when you finish."
+- Buttons: **Hear again**, **Try again**, **From memory**, **Next line**
+- From memory: "Now from memory. Only the first letters show."
+- Marks, for VoiceOver: **Right**, **Slipped**, **Not checked**. Under the words: "{n} of {m} words checked"
+- The first Not checked: "Not checked: AmritBani can't hear this word reliably yet."
+- Tips, one per try: "You skipped {word}." / "Listen again to {word}." / "That take didn't finish. Try the whole line." / "All words right. Next line when you're ready." / After a right take from memory: "Learned. Next line when you're ready."
+- At the end: "That's the end of {bani}."
+- Help entry, **Learn**: "Tap Learn beside Play. Listen to a line, recite it, and see which words were right. Then say it once more from memory. Learn remembers where you stopped. To start anywhere, hold a line and choose Learn from here."
+
 ## Open questions for Nikhil
 
 1. L4: score against the Roman letters? This changes spec 3.7's plan.
