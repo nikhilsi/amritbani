@@ -12,11 +12,16 @@ struct LineMenu: ViewModifier {
     /// Nil where there's no recording to play.
     let onPlay: (() -> Void)?
     @Binding var sharing: ShareItem?
+    /// Learn (#645): Learn from here, on a bani with a lesson.
+    var onLearn: (() -> Void)? = nil
 
     func body(content: Content) -> some View {
         content.contextMenu {
             if let onPlay {
                 Button { onPlay() } label: { Label("Play from this line", systemImage: "play") }
+            }
+            if let onLearn {
+                Button { onLearn() } label: { Label("Learn from here", systemImage: "graduationcap") }
             }
             Button {
                 settings.toggleFavorite(line.id)

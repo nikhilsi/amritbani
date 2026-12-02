@@ -30,6 +30,9 @@ struct PlayerBar: View {
     var onAddFamilyVoice: (() -> Void)? = nil
     /// The voice playing, by number, so the menu's check never lands on two voices with one name.
     var voiceId: Int? = nil
+    /// Learn (#645): beside the voice, with the bani's progress on its label. Nil where there's no lesson.
+    var learnLabel: String? = nil
+    var onLearn: (() -> Void)? = nil
 
     /// The slider's own value: it follows the clock while you're not touching it. A binding rebuilt with
     /// the bar ten times a second during play lost the drag, so letting go never moved the audio (phone
@@ -133,8 +136,22 @@ struct PlayerBar: View {
                     .foregroundStyle(theme.secondaryTextColor)
                     .lineLimit(1)
             }
-            VoiceButton(voice: voice, voiceId: voiceId, voices: voices, onChoose: onChooseVoice, onAdd: onAddFamilyVoice, theme: theme)
-                .equatable()
+            HStack(spacing: 10) {
+                VoiceButton(voice: voice, voiceId: voiceId, voices: voices, onChoose: onChooseVoice, onAdd: onAddFamilyVoice, theme: theme)
+                    .equatable()
+                if let onLearn, let learnLabel {
+                    Button { onLearn() } label: {
+                        Label(learnLabel, systemImage: "graduationcap")
+                            .font(.footnote.weight(.medium))
+                            .foregroundStyle(theme.accentColor)
+                            .padding(.horizontal, 14)
+                            .frame(minHeight: 36)
+                            .background(Capsule().strokeBorder(theme.accentColor.opacity(0.5), lineWidth: 1))
+                            .contentShape(Capsule())
+                            .padding(.vertical, 4)
+                    }
+                }
+            }
         }
     }
 

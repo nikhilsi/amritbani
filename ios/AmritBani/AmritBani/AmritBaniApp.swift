@@ -14,6 +14,8 @@ struct AmritBaniApp: App {
     @State private var kirtanListener = KirtanListener()
     /// Family voices (#667): recordings a family made, kept on the phone.
     @State private var familyVoices: FamilyVoiceStore
+    /// Learn (#645): where each bani's lessons have reached.
+    @State private var learnProgress = LearnProgress()
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
@@ -35,6 +37,7 @@ struct AmritBaniApp: App {
                 .environment(kirtanModel)
                 .environment(kirtanListener)
                 .environment(familyVoices)
+                .environment(learnProgress)
                 .task {
                     if let files = await dataService.listedAudioFiles() { downloads.removeUnlisted(keeping: files) }
                     // Family voices whose timing was cut off (the app closed, the model wasn't there yet).

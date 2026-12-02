@@ -322,6 +322,28 @@
         }
       }
     },
+    "%lld of %lld words checked" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$lld में से %1$lld शब्द जाँचे गए"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$lld ਵਿੱਚੋਂ %1$lld ਸ਼ਬਦ ਜਾਂਚੇ ਗਏ"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld words checked"
+          }
+        }
+      }
+    },
     "%lld points" : {
       "localizations" : {
         "hi" : {
@@ -526,6 +548,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਸਾਰੀਆਂ ਸੈਟਿੰਗਾਂ"
+          }
+        }
+      }
+    },
+    "All words right. Next line when you're ready." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सारे शब्द सही। तैयार हों तो अगली पंक्ति।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਾਰੇ ਸ਼ਬਦ ਸਹੀ। ਤਿਆਰ ਹੋਵੋ ਤਾਂ ਅਗਲੀ ਤੁਕ।"
           }
         }
       }
@@ -1446,6 +1484,22 @@
         }
       }
     },
+    "From memory" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "याद से"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਯਾਦ ਤੋਂ"
+          }
+        }
+      }
+    },
     "Get started" : {
       "localizations" : {
         "hi" : {
@@ -1602,6 +1656,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਗੁਰਬਾਣੀ ਦੀ ਲਿਖਤ"
+          }
+        }
+      }
+    },
+    "Hear again" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फिर सुनें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਫਿਰ ਸੁਣੋ"
           }
         }
       }
@@ -1862,6 +1932,102 @@
         }
       }
     },
+    "Learn" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सीखें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਿੱਖੋ"
+          }
+        }
+      }
+    },
+    "Learn from here" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यहाँ से सीखें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇੱਥੋਂ ਸਿੱਖੋ"
+          }
+        }
+      }
+    },
+    "Learn needs a one-time download of 128 MB, the same one Find by listening uses. The download uses Wi-Fi." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“सीखें” के लिए 128 MB का एक बार का डाउनलोड चाहिए, वही जो “सुनकर खोजें” इस्तेमाल करता है। डाउनलोड वाई-फ़ाई इस्तेमाल करता है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“ਸਿੱਖੋ” ਲਈ 128 MB ਦਾ ਇੱਕ ਵਾਰ ਦਾ ਡਾਊਨਲੋਡ ਚਾਹੀਦਾ ਹੈ, ਉਹੀ ਜੋ “ਸੁਣ ਕੇ ਲੱਭੋ” ਵਰਤਦਾ ਹੈ। ਡਾਊਨਲੋਡ ਵਾਈ-ਫਾਈ ਵਰਤਦਾ ਹੈ।"
+          }
+        }
+      }
+    },
+    "Learned" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सीख लिया"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਿੱਖ ਲਿਆ"
+          }
+        }
+      }
+    },
+    "Learned. Next line when you're ready." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सीख लिया। तैयार हों तो अगली पंक्ति।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਿੱਖ ਲਿਆ। ਤਿਆਰ ਹੋਵੋ ਤਾਂ ਅਗਲੀ ਤੁਕ।"
+          }
+        }
+      }
+    },
+    "Learning" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सीखना जारी"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਿੱਖਣਾ ਜਾਰੀ"
+          }
+        }
+      }
+    },
     "Length" : {
       "localizations" : {
         "hi" : {
@@ -1910,6 +2076,38 @@
         }
       }
     },
+    "Listen again to %@." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ को फिर सुनें।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ਨੂੰ ਫਿਰ ਸੁਣੋ।"
+          }
+        }
+      }
+    },
+    "Listen, then tap the microphone and recite the line." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सुनें, फिर माइक्रोफ़ोन दबाकर पंक्ति का पाठ करें।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸੁਣੋ, ਫਿਰ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦਬਾ ਕੇ ਤੁਕ ਦਾ ਪਾਠ ਕਰੋ।"
+          }
+        }
+      }
+    },
     "Listening. Hold your iPhone near the kirtan." : {
       "localizations" : {
         "hi" : {
@@ -1922,6 +2120,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਸੁਣਿਆ ਜਾ ਰਿਹਾ ਹੈ। ਆਪਣਾ ਆਈਫ਼ੋਨ ਕੀਰਤਨ ਦੇ ਨੇੜੇ ਰੱਖੋ।"
+          }
+        }
+      }
+    },
+    "Listening. Tap again when you finish." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सुना जा रहा है। पूरा करके फिर दबाएँ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸੁਣਿਆ ਜਾ ਰਿਹਾ ਹੈ। ਪੂਰਾ ਕਰਕੇ ਫਿਰ ਦਬਾਓ।"
           }
         }
       }
@@ -2166,6 +2380,38 @@
         }
       }
     },
+    "Not checked" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जाँचा नहीं"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜਾਂਚਿਆ ਨਹੀਂ"
+          }
+        }
+      }
+    },
+    "Not checked: AmritBani can't hear this word reliably yet." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जाँचा नहीं: अमृत बाणी अभी इस शब्द को भरोसे से नहीं सुन पाती।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜਾਂਚਿਆ ਨਹੀਂ: ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਅਜੇ ਇਸ ਸ਼ਬਦ ਨੂੰ ਭਰੋਸੇ ਨਾਲ ਨਹੀਂ ਸੁਣ ਸਕਦੀ।"
+          }
+        }
+      }
+    },
     "Not enough space" : {
       "localizations" : {
         "hi" : {
@@ -2194,6 +2440,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਹੁਣ ਨਹੀਂ"
+          }
+        }
+      }
+    },
+    "Now from memory. Only the first letters show." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अब याद से। केवल पहले अक्षर दिखते हैं।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਹੁਣ ਯਾਦ ਤੋਂ। ਸਿਰਫ਼ ਪਹਿਲੇ ਅੱਖਰ ਦਿਸਦੇ ਹਨ।"
           }
         }
       }
@@ -2980,6 +3242,22 @@
         }
       }
     },
+    "Right" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सही"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਹੀ"
+          }
+        }
+      }
+    },
     "Roman" : {
       "localizations" : {
         "hi" : {
@@ -3184,6 +3462,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਛੱਡੋ"
+          }
+        }
+      }
+    },
+    "Slipped" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चूका"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਖੁੰਝਿਆ"
           }
         }
       }
@@ -3412,6 +3706,22 @@
         }
       }
     },
+    "Tap Learn beside Play. Listen to a line, recite it, and see which words were right. Then say it once more from memory. Learn remembers where you stopped. To start anywhere, hold a line and choose Learn from here." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“चलाएँ” के साथ “सीखें” दबाएँ। एक पंक्ति सुनें, उसका पाठ करें, और देखें कौन से शब्द सही थे। फिर एक बार याद से बोलें। “सीखें” याद रखता है कि आप कहाँ रुके थे। कहीं से भी शुरू करने के लिए, किसी पंक्ति को दबाकर रखें और “यहाँ से सीखें” चुनें।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“ਚਲਾਓ” ਦੇ ਨਾਲ “ਸਿੱਖੋ” ਦਬਾਓ। ਇੱਕ ਤੁਕ ਸੁਣੋ, ਉਸ ਦਾ ਪਾਠ ਕਰੋ, ਅਤੇ ਦੇਖੋ ਕਿਹੜੇ ਸ਼ਬਦ ਸਹੀ ਸਨ। ਫਿਰ ਇੱਕ ਵਾਰ ਯਾਦ ਤੋਂ ਬੋਲੋ। “ਸਿੱਖੋ” ਯਾਦ ਰੱਖਦਾ ਹੈ ਕਿ ਤੁਸੀਂ ਕਿੱਥੇ ਰੁਕੇ ਸੀ। ਕਿਤੋਂ ਵੀ ਸ਼ੁਰੂ ਕਰਨ ਲਈ, ਕਿਸੇ ਤੁਕ ਨੂੰ ਦਬਾ ਕੇ ਰੱਖੋ ਅਤੇ “ਇੱਥੋਂ ਸਿੱਖੋ” ਚੁਣੋ।"
+          }
+        }
+      }
+    },
     "Tap Morning and then Play all. It plays from Japji Sahib through Anand Sahib. You can lock your phone while it plays. Next time it starts where you stopped." : {
       "localizations" : {
         "hi" : {
@@ -3536,6 +3846,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ"
+          }
+        }
+      }
+    },
+    "That take didn't finish. Try the whole line." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह कोशिश पूरी नहीं हुई। पूरी पंक्ति आज़माएँ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇਹ ਕੋਸ਼ਿਸ਼ ਪੂਰੀ ਨਹੀਂ ਹੋਈ। ਪੂਰੀ ਤੁਕ ਅਜ਼ਮਾਓ।"
+          }
+        }
+      }
+    },
+    "That's the end of %@." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ यहाँ पूरी होती है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ਇੱਥੇ ਪੂਰੀ ਹੁੰਦੀ ਹੈ।"
           }
         }
       }
@@ -4434,6 +4776,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਸਾਨੂੰ ਲਿਖੋ: support@amritbani.app"
+          }
+        }
+      }
+    },
+    "You skipped %@." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपने %@ छोड़ दिया।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਤੁਸੀਂ %@ ਛੱਡ ਦਿੱਤਾ।"
           }
         }
       }

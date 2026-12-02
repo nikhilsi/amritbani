@@ -33,6 +33,10 @@ struct BaniReaderView: View {
     @State private var options: ReadingOptions?
     /// Family voices (#667): the Add a family voice sheet.
     @State private var addingFamilyVoice = false
+    /// Learn (#645): the lines a lesson can teach in the chosen voice, and the lesson open, by where it starts.
+    @State private var lessonLines: [LearnLesson.LessonLine] = []
+    @State private var lessonStart: LessonStart?
+    @Environment(LearnProgress.self) private var learnProgress
 
     private var summary: BaniSummary? { dataService.baniSummary(id: baniId) }
 
@@ -52,6 +56,50 @@ struct BaniReaderView: View {
         "\(baniId)|\(items.count)|\(recording?.voiceId ?? 0)|\(voices.map(\.voiceId))|\(lengthVaries)"
     }
     private var name: String { summary?.name ?? String(localized: "Bani") }
+
+    // MARK: Learn (#645)
+
+    struct LessonStart: Identifiable {
+        let index: Int
+        var id: Int { index }
+    }
+
+    /// The bani's lines a lesson can teach in the chosen voice: shown at this length, lit in its timing, with words.
+    private func makeLessonLines() -> [LearnLesson.LessonLine] {
+        guard let recording, recording.isTimed else { return [] }
+        var timed: [Int: TimingEntry] = [:]
+        for e in dataService.timing(track: recording.track) where e.passed && timed[e.row] == nil { timed[e.row] = e }
+        return items.compactMap { item in
+            guard let row = item.baniRow, let e = timed[row] else { return nil }
+            let words = PaathTiming.spokenRoman(item.line.r)
+            guard !words.isEmpty else { return nil }
+            let all = item.line.g.split(separator: " ").map(String.init)
+            let gurmukhi = ReaderLogic.spokenWordIndices(all, script: .gurmukhi).map { all[$0] }
+            return LearnLesson.LessonLine(row: row, line: item.line, start: e.start, end: e.end, words: words,
+                                          gurmukhiWords: gurmukhi.count == words.count ? gurmukhi : nil)
+        }
+    }
+
+    /// Learn, Learning or Learned, as GitaVani's Learn button shows a verse's progress.
+    private var learnLabel: String {
+        switch learnProgress.status(bani: baniId, rows: lessonLines.map(\.row)) {
+        case .new: String(localized: "Learn")
+        case .learning: String(localized: "Learning")
+        case .learned: String(localized: "Learned")
+        }
+    }
+
+    /// Opens a lesson: at a line's row (Learn from here), or where the last lesson reached.
+    private func learn(from row: Int?) {
+        let rows = lessonLines.map(\.row)
+        let index: Int
+        if let row {
+            index = rows.firstIndex { $0 >= row } ?? 0
+        } else {
+            index = learnProgress.startIndex(bani: baniId, rows: rows)
+        }
+        lessonStart = LessonStart(index: index)
+    }
     private var size: CGFloat { CGFloat(settings.scaledFontSize) }
 
     /// The recording for this bani at the chosen length and voice, with the fallback rule (spec 3.6).
@@ -107,7 +155,8 @@ struct BaniReaderView: View {
                         .contentShape(Rectangle())
                         .onTapGesture { playFrom(item) }
                         .modifier(LineMenu(line: item.line, place: sharePlace(item.line), library: library, settings: settings,
-                                           theme: theme, onPlay: recording == nil || !timed ? nil : { playFrom(item) }, sharing: shareHost ?? $sharing))
+                                           theme: theme, onPlay: recording == nil || !timed ? nil : { playFrom(item) }, sharing: shareHost ?? $sharing,
+                                           onLearn: lessonLines.isEmpty ? nil : { learn(from: item.baniRow) }))
                         .accessibilityActions {
                             if recording != nil && timed {
                                 Button("Play from this line") { playFrom(item) }
@@ -151,7 +200,9 @@ struct BaniReaderView: View {
                           timed: timed,
                           follow: $follow,
                           onAddFamilyVoice: { addingFamilyVoice = true },
-                          voiceId: recording.voiceId)
+                          voiceId: recording.voiceId,
+                          learnLabel: lessonLines.isEmpty ? nil : learnLabel,
+                          onLearn: lessonLines.isEmpty ? nil : { learn(from: nil) })
             } else if hasRecordingsElsewhere {
                 Text("No recording at this length")
                     .font(.footnote)
@@ -175,6 +226,13 @@ struct BaniReaderView: View {
         .toolbarBackground(.visible, for: .navigationBar)
         .appToolbar(gear: .options { optionsBinding.wrappedValue = currentOptions })
         .sheet(item: $options) { ReadingOptionsSheet(library: library, settings: settings, options: $0, theme: theme) }  // unused when a set's player hosts it
+        .task(id: "\(recording?.track ?? 0)|\(items.count)|\(recording?.isTimed ?? false)") { lessonLines = makeLessonLines() }
+        .fullScreenCover(item: $lessonStart) { start in
+            if let recording {
+                LessonView(baniId: baniId, baniName: name, lines: lessonLines, startIndex: start.index, track: recording,
+                           dataService: dataService, playback: playback, theme: theme)
+            }
+        }
         .sheet(isPresented: $addingFamilyVoice) {
             AddFamilyVoiceView(baniId: baniId, baniName: name, dataService: dataService, playback: playback, settings: settings,
                                theme: theme) { [baniId, settings] voiceId in settings.preferredVoices[String(baniId)] = voiceId }
@@ -189,6 +247,11 @@ struct BaniReaderView: View {
             if ProcessInfo.processInfo.arguments.contains("-ABOptions") { optionsBinding.wrappedValue = currentOptions }
             // Test aid: launch with "-ABAddVoice" to open Add a family voice, for screenshots.
             if ProcessInfo.processInfo.arguments.contains("-ABAddVoice") { addingFamilyVoice = true }
+            // Test aid: launch with "-ABLearn" to open a lesson once the bani's lines and timing are in.
+            if ProcessInfo.processInfo.arguments.contains("-ABLearn") {
+                for _ in 0..<50 where lessonLines.isEmpty { try? await Task.sleep(for: .milliseconds(100)) }
+                if !lessonLines.isEmpty { learn(from: nil) }
+            }
             // Test aid: launch with "-ABPlayRow <row>" to play this bani from that row once its lines load.
             let args = ProcessInfo.processInfo.arguments
             if let i = args.firstIndex(of: "-ABPlayRow"), i + 1 < args.count, let row = Int(args[i + 1]) {

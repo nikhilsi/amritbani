@@ -1,6 +1,6 @@
 # Learn (chant coach): AmritBani's spec section, draft
 
-**Status:** Drafted Nov 29, 2026; all four open questions answered by Nikhil on Dec 1, and Learn moved into build 4, after family voices (#667). Since the draft: Learn listens with Find by listening's kirtan model on the phone, so it runs on iOS 17 too, instead of Apple's recognizer (stated to Nikhil, Dec 1, without objection); it scores with the same sound keys the timing uses (L4); and a lesson can play the line in a family voice. Next: a Mac trial with Khalis's other reciters standing in for a learner, then the lesson's words for Nikhil's OK, then the build, then the iPhone trial (L7) in the phone round. Nothing is built yet. This settles the points spec 3.7 lists before Learn's build step (step 10, #645), then an iPhone trial, then the lesson screens.
+**Status:** Drafted Nov 29, 2026; all four open questions answered by Nikhil on Dec 1, the lesson's words approved the same day, and Learn moved into build 4, after family voices (#667). Built Dec 1. Since the draft: Learn listens with Find by listening's kirtan model on the phone, so it runs on iOS 17 too, instead of Apple's recognizer (stated to Nikhil, Dec 1, without objection); it scores with the same sound keys the timing uses (L4), with a strict alignment the Mac trial chose (scripts/trials/2026-12-01-learn); and a lesson can play the line in a family voice. Next: the independent review, then the iPhone trial (L7) in the phone round.
 
 **Based on** GitaVani's `docs/chant-coach-spec.md`. These parts carry over unchanged:
 

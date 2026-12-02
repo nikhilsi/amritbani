@@ -23,6 +23,12 @@ struct HelpView: View {
             title: String(localized: "Find by listening"),
             description: String(localized: "Tap the search bar, then the microphone, while kirtan is playing near you. After a few seconds AmritBani shows the shabads it may be. Tap the one being sung to open it. The first time, it downloads 128 MB over Wi-Fi.")
         ),
+        // #645: Nikhil approved this text on Dec 1, 2026.
+        HelpItem(
+            icon: "graduationcap",
+            title: String(localized: "Learn"),
+            description: String(localized: "Tap Learn beside Play. Listen to a line, recite it, and see which words were right. Then say it once more from memory. Learn remembers where you stopped. To start anywhere, hold a line and choose Learn from here.")
+        ),
         // #667: Nikhil approved this text on Dec 1, 2026.
         HelpItem(
             icon: "person.wave.2",
