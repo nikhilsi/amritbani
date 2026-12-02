@@ -27,7 +27,7 @@
 
 1. L4: score against the Roman letters? This changes spec 3.7's plan.
 2. L2: daily banis only at first, or the books too? **Decided by Nikhil, Dec 1:** every bani that has a timed voice, family voices included, so a child can learn in a family member's voice from the start. The whole books later, if people ask.
-3. L1: one take from memory per line, or skip memory takes in version 1?
+3. L1: one take from memory per line, or skip memory takes in version 1? **Decided by Nikhil, Dec 1:** one take from memory per line, with only the first letters showing. (GitaVani does two per verse; AmritBani's lines are short.)
 4. Where Learn starts: from the line menu (touch and hold), or also a Learn button on each bani? **Decided by Nikhil, Dec 1:** both. A Learn button beside Play on each bani is the main way in, starting at the line you're on or at the top, like GitaVani's Learn button beside Play on each verse (with its graduation cap). "Learn from here" in a line's menu jumps into a given pauri.
 
 ## Not settled here

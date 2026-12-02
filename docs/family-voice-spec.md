@@ -46,7 +46,7 @@ The first version played back as the voice "Test" with the line and word lit.
 
 ## The screen's words (approved Dec 1)
 
-Two small reuses and one addition, flagged for Nikhil: the Settings row's second line, "Recordings your family made", is new; the microphone-denied message and "This couldn't start. Try again." are Find by listening's approved lines, reused.
+Added after the review and approved by Nikhil the same day ("yes ok"): the Settings row's second line, "Recordings your family made", and, when closing mid-recording, "Delete this recording?" with Delete and Keep recording. The microphone-denied message and "This couldn't start. Try again." are Find by listening's approved lines, reused.
 
 
 - Voice choice entry: **Add a family voice**
