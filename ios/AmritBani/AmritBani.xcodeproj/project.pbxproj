@@ -283,7 +283,7 @@
 				INFOPLIST_FILE = "AmritBani-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "AmritBani (test)";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "AmritBani uses the microphone to find the shabad from kirtan near you, to record paath when you choose, and to hear you recite in Learn. The sound stays on your iPhone.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "AmritBani uses the microphone to find a shabad from kirtan, record paath, and hear you recite in Learn.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "AmritBani saves a line's card to your photos when you choose Save Image.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -321,7 +321,7 @@
 				INFOPLIST_FILE = "AmritBani-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = AmritBani;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "AmritBani uses the microphone to find the shabad from kirtan near you, to record paath when you choose, and to hear you recite in Learn. The sound stays on your iPhone.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "AmritBani uses the microphone to find a shabad from kirtan, record paath, and hear you recite in Learn.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "AmritBani saves a line's card to your photos when you choose Save Image.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

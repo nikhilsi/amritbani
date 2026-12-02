@@ -4,7 +4,7 @@ An independent review of Learn (commits 3605a0c, 3db8b0f). The reviewer read the
 
 ## Must fix
 
-1. **A line with no checkable word could be "learned" by saying nothing.** When every word was Not checked, any take, a silent one included, got "All words right", and a take from memory marked the line learned. **Fixed:** all right needs at least one word checked and right. A take with no words in it gets its own tip, and a line with nothing checkable says so instead of passing. New words, flagged for Nikhil: "AmritBani didn't hear that. Try again, a little closer to your iPhone." For a line with nothing checkable, the approved Not checked note shows.
+1. **A line with no checkable word could be "learned" by saying nothing.** When every word was Not checked, any take, a silent one included, got "All words right", and a take from memory marked the line learned. **Fixed:** all right needs at least one word checked and right. A take with no words in it gets its own tip, and a line with nothing checkable says so instead of passing. New words, approved by Nikhil on Dec 1: "AmritBani didn't hear that. Try again, a little closer to your iPhone." For a line with nothing checkable, the approved Not checked note shows.
 
 ## Should fix
 
@@ -14,8 +14,8 @@ An independent review of Learn (commits 3605a0c, 3db8b0f). The reviewer read the
 5. **Closing during start-up didn't stop it,** and leaving the app while a line got ready still played it. **Fixed:** start-up checks after every wait. Closing cancels the line in preparation. A line doesn't play when the app is in the background.
 6. **Progress counted a line as soon as it opened,** so each open and close skipped a line. **Fixed:** a line counts once it's recited. Learn reopens on the last line recited until it's learned, then moves on, and the button says Learning only after a take.
 7. **Another voice or length restarted Learn at the top.** **Fixed:** it opens at the next row after the last one reached.
-8. **The microphone permission line didn't mention Learn.** **Changed, for Nikhil's OK:** "AmritBani uses the microphone to find the shabad from kirtan near you, to record paath when you choose, and to hear you recite in Learn. The sound stays on your iPhone." Punjabi and Hindi updated.
-9. **Help said "beside Play",** but the button sits under Play, beside the voice. **Changed, for Nikhil's OK:** "Tap Learn, under Play."
+8. **The microphone permission line didn't mention Learn.** **Changed:** Nikhil asked for it shorter and without "The sound stays on your iPhone". Now, for his OK: "AmritBani uses the microphone to find a shabad from kirtan, record paath, and hear you recite in Learn." Punjabi and Hindi updated.
+9. **Help said "beside Play",** but the button sits under Play, beside the voice. **Changed:** "Tap Learn near Play." (Nikhil's word, Dec 1.)
 
 ## Nits
 
