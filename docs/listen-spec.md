@@ -26,7 +26,7 @@
   - a shabad scores the share of what was heard that its text explains
   - the index builds once, off the main thread, on first use
 - "Likely": the top shabad leads the second by more than 0.10, the bar tested in the trials.
-- If AmritBani is playing, Listen pauses it, as Learn will.
+- If AmritBani is playing, Listen pauses it, as Learn does.
 - Nothing leaves the phone. Only the microphone permission is needed; Apple's speech recognition isn't used.
 - Works on iOS 17 and later, the app's minimum.
 - The model lives on our R2 at audio.amritbani.app (Nikhil, Dec 1) and is checked against its SHA-256 after download.

@@ -23,7 +23,9 @@ struct LessonView: View {
     @ScaledMetric(relativeTo: .title) private var micSize: CGFloat = 72
 
     @State private var lesson: LearnLesson?
-    @State private var waitingForRecording = false
+    /// While a catalog voice's recording downloads: the share done, and whether it waits for Wi-Fi.
+    @State private var recordingShare: Double?
+    @State private var recordingWaitsForWiFi = false
     @State private var couldntStart = false
     @State private var shortOfSpace: String?
 
@@ -32,6 +34,17 @@ struct LessonView: View {
             Group {
                 if model.state != .ready {
                     modelDownload
+                } else if lesson == nil, let share = recordingShare {
+                    // The voice's recording, downloading before the lesson (review finding 4).
+                    VStack(alignment: .leading, spacing: 8) {
+                        ProgressView(value: share)
+                            .tint(theme.accentColor)
+                        Text(recordingWaitsForWiFi ? String(localized: "Waiting for Wi-Fi") : String(localized: "Downloading, \(Int(share * 100))%"))
+                            .font(.subheadline)
+                            .foregroundStyle(theme.secondaryTextColor)
+                    }
+                    .padding(20)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 } else if couldntStart {
                     Text("This couldn't start. Try again.")
                         .foregroundStyle(theme.primaryTextColor)
@@ -73,18 +86,22 @@ struct LessonView: View {
     }
 
     /// The voice's recording on the phone: a family voice's file, or a catalog recording, downloaded first when
-    /// it isn't there yet (L3).
+    /// it isn't there yet (L3), with its progress. A download that ends without the file says so at once; one
+    /// left to the background session (Wi-Fi only) says it's waiting for Wi-Fi (review finding 4).
     private func recordingFile() async -> URL? {
         if FamilyVoiceStore.isFamily(track.track) { return family.fileURL(track: track.track) }
-        if let local = playback.downloads.localURL(for: track) { return local }
+        let downloads = playback.downloads
+        if let local = downloads.localURL(for: track) { return local }
         guard let base = dataService.audio?.baseUrl else { return nil }
-        waitingForRecording = true
-        defer { waitingForRecording = false }
-        playback.downloads.download([track], baseURL: base)
-        for _ in 0..<600 {                                    // up to 5 minutes
-            try? await Task.sleep(for: .milliseconds(500))
-            if Task.isCancelled { return nil }
-            if let local = playback.downloads.localURL(for: track) { return local }
+        recordingShare = 0
+        defer { recordingShare = nil }
+        downloads.download([track], baseURL: base)
+        while !Task.isCancelled {
+            try? await Task.sleep(for: .milliseconds(400))
+            if let local = downloads.localURL(for: track) { return local }
+            recordingWaitsForWiFi = downloads.queued.contains(track.track)
+            if let share = downloads.progress(for: track) { recordingShare = share }
+            if !recordingWaitsForWiFi, !downloads.downloading.contains(track.track) { return nil }     // it ended without the file
         }
         return nil
     }
@@ -165,6 +182,7 @@ struct LessonView: View {
                 Text(verbatim: "\(lesson.index + 1) / \(lesson.lines.count)")
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(theme.secondaryTextColor)
+                    .accessibilityHidden(true)
                 // From memory, only the first letters show until the take is marked.
                 let hide = lesson.memory && lesson.phase != .scored
                 Text(hide ? LearnScorer.firstLetters(line.line.g) : ReaderLogic.displayGurmukhi(line.line.g))
@@ -189,9 +207,9 @@ struct LessonView: View {
         return VStack(alignment: .leading, spacing: 8) {
             WordFlow(spacing: 10) {
                 ForEach(Array(line.words.enumerated()), id: \.offset) { k, word in
-                    let mark = marked ? lesson.marks[k] : nil
+                    let mark = marked && lesson.marks.indices.contains(k) ? lesson.marks[k] : nil
                     HStack(spacing: 4) {
-                        if let mark { Image(systemName: symbol(mark)).foregroundStyle(color(mark)) }
+                        if let mark { Image(systemName: symbol(mark)).foregroundStyle(color(mark)).accessibilityHidden(true) }
                         Text(verbatim: word)
                             .foregroundStyle(mark.map(color) ?? theme.secondaryTextColor)
                     }
@@ -245,11 +263,15 @@ struct LessonView: View {
         Group {
             if lesson.phase == .recording {
                 Text("Listening. Tap again when you finish.")
+            } else if lesson.startError {
+                Text("This couldn't start. Try again.")
             } else if lesson.phase == .scored, let tip = lesson.tip {
                 switch tip {
                 case .skipped(let k): Text("You skipped \(line.name(k)).")
                 case .slipped(let k): Text("Listen again to \(line.name(k)).")
                 case .endedEarly: Text("That take didn't finish. Try the whole line.")
+                case .nothingHeard: Text("AmritBani didn't hear that. Try again, a little closer to your \(UIDevice.current.model).")
+                case .cantCheck: Text("Not checked: AmritBani can't hear this word reliably yet.")
                 case .allRight:
                     if lesson.learnedNow { Text("Learned. Next line when you're ready.") } else { Text("All words right. Next line when you're ready.") }
                 }
@@ -274,7 +296,9 @@ struct LessonView: View {
         }
         .disabled(lesson.phase == .preparing || lesson.phase == .scoring)
         .opacity(lesson.phase == .preparing || lesson.phase == .scoring ? 0.5 : 1)
-        .accessibilityLabel(recording ? Text("Listening. Tap again when you finish.") : Text("Listen, then tap the microphone and recite the line."))
+        .accessibilityLabel(recording ? Text("Listening. Tap again when you finish.")
+                            : lesson.memory ? Text("Now from memory. Only the first letters show.")
+                            : Text("Listen, then tap the microphone and recite the line."))
     }
 
     private func buttons(_ lesson: LearnLesson) -> some View {
@@ -292,7 +316,7 @@ struct LessonView: View {
             }
             Button("Next line") { lesson.next() }
                 .buttonStyle(lesson.tip == .allRight ? AnyPrimitiveButtonStyle(.borderedProminent) : AnyPrimitiveButtonStyle(.bordered))
-                .disabled(lesson.phase == .recording || lesson.phase == .scoring)
+                .disabled(lesson.phase == .recording || lesson.phase == .scoring || lesson.phase == .preparing)
         }
         .tint(theme.accentColor)
     }

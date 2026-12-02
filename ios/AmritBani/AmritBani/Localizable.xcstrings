@@ -622,6 +622,22 @@
         }
       }
     },
+    "AmritBani didn't hear that. Try again, a little closer to your %@." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अमृत बाणी ने वह नहीं सुना। अपने %@ के थोड़ा और पास से फिर कोशिश करें।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਨੇ ਉਹ ਨਹੀਂ ਸੁਣਿਆ। ਆਪਣੇ %@ ਦੇ ਥੋੜ੍ਹਾ ਹੋਰ ਨੇੜੇ ਤੋਂ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+          }
+        }
+      }
+    },
     "AmritBani does not collect anything about you. Your settings and your place in each bani stay on your phone. The app uses the internet for two things only: recordings and today's Hukamnama." : {
       "localizations" : {
         "hi" : {
@@ -3706,18 +3722,18 @@
         }
       }
     },
-    "Tap Learn beside Play. Listen to a line, recite it, and see which words were right. Then say it once more from memory. Learn remembers where you stopped. To start anywhere, hold a line and choose Learn from here." : {
+    "Tap Learn, under Play. Listen to a line, recite it, and see which words were right. Then say it once more from memory. Learn remembers where you stopped. To start anywhere, hold a line and choose Learn from here." : {
       "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“चलाएँ” के साथ “सीखें” दबाएँ। एक पंक्ति सुनें, उसका पाठ करें, और देखें कौन से शब्द सही थे। फिर एक बार याद से बोलें। “सीखें” याद रखता है कि आप कहाँ रुके थे। कहीं से भी शुरू करने के लिए, किसी पंक्ति को दबाकर रखें और “यहाँ से सीखें” चुनें।"
+            "value" : "“चलाएँ” के नीचे “सीखें” दबाएँ। एक पंक्ति सुनें, उसका पाठ करें, और देखें कौन से शब्द सही थे। फिर एक बार याद से बोलें। “सीखें” याद रखता है कि आप कहाँ रुके थे। कहीं से भी शुरू करने के लिए, किसी पंक्ति को दबाकर रखें और “यहाँ से सीखें” चुनें।"
           }
         },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“ਚਲਾਓ” ਦੇ ਨਾਲ “ਸਿੱਖੋ” ਦਬਾਓ। ਇੱਕ ਤੁਕ ਸੁਣੋ, ਉਸ ਦਾ ਪਾਠ ਕਰੋ, ਅਤੇ ਦੇਖੋ ਕਿਹੜੇ ਸ਼ਬਦ ਸਹੀ ਸਨ। ਫਿਰ ਇੱਕ ਵਾਰ ਯਾਦ ਤੋਂ ਬੋਲੋ। “ਸਿੱਖੋ” ਯਾਦ ਰੱਖਦਾ ਹੈ ਕਿ ਤੁਸੀਂ ਕਿੱਥੇ ਰੁਕੇ ਸੀ। ਕਿਤੋਂ ਵੀ ਸ਼ੁਰੂ ਕਰਨ ਲਈ, ਕਿਸੇ ਤੁਕ ਨੂੰ ਦਬਾ ਕੇ ਰੱਖੋ ਅਤੇ “ਇੱਥੋਂ ਸਿੱਖੋ” ਚੁਣੋ।"
+            "value" : "“ਚਲਾਓ” ਦੇ ਹੇਠਾਂ “ਸਿੱਖੋ” ਦਬਾਓ। ਇੱਕ ਤੁਕ ਸੁਣੋ, ਉਸ ਦਾ ਪਾਠ ਕਰੋ, ਅਤੇ ਦੇਖੋ ਕਿਹੜੇ ਸ਼ਬਦ ਸਹੀ ਸਨ। ਫਿਰ ਇੱਕ ਵਾਰ ਯਾਦ ਤੋਂ ਬੋਲੋ। “ਸਿੱਖੋ” ਯਾਦ ਰੱਖਦਾ ਹੈ ਕਿ ਤੁਸੀਂ ਕਿੱਥੇ ਰੁਕੇ ਸੀ। ਕਿਤੋਂ ਵੀ ਸ਼ੁਰੂ ਕਰਨ ਲਈ, ਕਿਸੇ ਤੁਕ ਨੂੰ ਦਬਾ ਕੇ ਰੱਖੋ ਅਤੇ “ਇੱਥੋਂ ਸਿੱਖੋ” ਚੁਣੋ।"
           }
         }
       }

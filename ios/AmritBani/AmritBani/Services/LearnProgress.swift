@@ -29,10 +29,12 @@ final class LearnProgress {
         return !rows.isEmpty && rows.allSatisfy(e.learned.contains) ? .learned : .learning
     }
 
-    /// Where a lesson opens: the line after the last one reached, or the first not yet learned when that was the
-    /// last line.
+    /// Where a lesson opens: the last line recited, again until it's learned, then the one after it. With another
+    /// voice or length the same row may not be there: the next row after it (review findings 6 and 7). After the
+    /// last line, the first one not yet learned.
     func startIndex(bani: Int, rows: [Int]) -> Int {
-        guard let e = entries[String(bani)], let last = e.last, let i = rows.firstIndex(of: last) else { return 0 }
+        guard let e = entries[String(bani)], let last = e.last, let i = rows.firstIndex(where: { $0 >= last }) else { return 0 }
+        guard rows[i] == last, e.learned.contains(last) else { return i }
         if i + 1 < rows.count { return i + 1 }
         return rows.firstIndex { !e.learned.contains($0) } ?? 0
     }

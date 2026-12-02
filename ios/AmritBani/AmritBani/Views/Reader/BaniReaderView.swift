@@ -70,7 +70,8 @@ struct BaniReaderView: View {
         var timed: [Int: TimingEntry] = [:]
         for e in dataService.timing(track: recording.track) where e.passed && timed[e.row] == nil { timed[e.row] = e }
         return items.compactMap { item in
-            guard let row = item.baniRow, let e = timed[row] else { return nil }
+            // A line over 28 seconds doesn't fit the model's 30-second window, so it can't be marked (review finding 11).
+            guard let row = item.baniRow, let e = timed[row], e.end - e.start <= 28 else { return nil }
             let words = PaathTiming.spokenRoman(item.line.r)
             guard !words.isEmpty else { return nil }
             let all = item.line.g.split(separator: " ").map(String.init)
@@ -160,6 +161,9 @@ struct BaniReaderView: View {
                         .accessibilityActions {
                             if recording != nil && timed {
                                 Button("Play from this line") { playFrom(item) }
+                            }
+                            if !lessonLines.isEmpty {
+                                Button("Learn from here") { learn(from: item.baniRow) }
                             }
                         }
                 }

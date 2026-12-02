@@ -20,6 +20,10 @@ nonisolated enum LearnScorer {
         case slipped(Int)
         case endedEarly
         case allRight
+        /// The take had no words in it.
+        case nothingHeard
+        /// None of the line's words can be checked: nothing to mark, and the line can't be learned this way.
+        case cantCheck
     }
 
     /// Tuned on the Mac trial; Nikhil's takes on the iPhone tune it again (L7).
@@ -90,21 +94,26 @@ nonisolated enum LearnScorer {
         return Set(c.indices.filter { (c[$0] ?? 1) > bar })
     }
 
-    /// Each word's mark, and the one tip for this try (GitaVani's order: a skipped word, then a slipped one; a take
-    /// that stopped short says so instead of listing the words it didn't reach).
+    /// Each word's mark, and the one tip for this try, in GitaVani's order (ChantScorer): nothing heard; a skipped
+    /// word, then a slipped one, before the words a short take never reached; then a take that stopped short; then
+    /// all right, which needs at least one word checked and right (review finding 1).
     static func score(_ words: [String], heard: [KirtanDecoder.Word], notChecked: Set<Int>) -> (marks: [Mark], tip: Tip) {
-        let c = costs(keys(words), heardKeys(heard))
+        let heardKeys = heardKeys(heard)
+        let c = costs(keys(words), heardKeys)
         let marks: [Mark] = words.indices.map { k in
             if notChecked.contains(k) { return .notChecked }
             guard let cost = c[k] else { return .skipped }
             return cost <= bar ? .right : .slipped
         }
         let checked = marks.indices.filter { marks[$0] != .notChecked }
-        // Ended early: the last two or more checked words were never heard, and something before them was.
-        let tail = checked.reversed().prefix { marks[$0] == .skipped }
-        if tail.count >= 2, tail.count < checked.count { return (marks, .endedEarly) }
-        if let k = checked.first(where: { marks[$0] == .skipped }) { return (marks, .skipped(k)) }
+        if heardKeys.isEmpty { return (marks, .nothingHeard) }
+        if checked.isEmpty { return (marks, .cantCheck) }
+        // The words a take that stopped short never reached: the last checked ones, all skipped.
+        let tail = Set(checked.reversed().prefix { marks[$0] == .skipped })
+        if let k = checked.first(where: { marks[$0] == .skipped && !tail.contains($0) }) { return (marks, .skipped(k)) }
         if let k = checked.first(where: { marks[$0] == .slipped }) { return (marks, .slipped(k)) }
+        if tail.count >= 2, tail.count < checked.count { return (marks, .endedEarly) }
+        if let k = tail.min() { return (marks, .skipped(k)) }
         return (marks, .allRight)
     }
 

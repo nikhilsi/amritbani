@@ -110,8 +110,17 @@ final class LearnScorerTests: XCTestCase {
         r = LearnScorer.score(line, heard: words("sat bolo karataa purakh"), notChecked: [1])
         XCTAssertEqual(r.marks[1], .notChecked)
         XCTAssertEqual(r.tip, .allRight)
-        // Nothing heard at all.
-        XCTAssertEqual(LearnScorer.score(line, heard: [], notChecked: []).marks, [.skipped, .skipped, .skipped, .skipped])
+        // Nothing heard at all: its own tip, never "all right" (review finding 1).
+        r = LearnScorer.score(line, heard: [], notChecked: [])
+        XCTAssertEqual(r.marks, [.skipped, .skipped, .skipped, .skipped])
+        XCTAssertEqual(r.tip, .nothingHeard)
+        XCTAssertEqual(LearnScorer.score(line, heard: [], notChecked: [0, 1, 2, 3]).tip, .nothingHeard)
+        // No word can be checked: never "all right", so a take from memory can't mark it learned.
+        XCTAssertEqual(LearnScorer.score(line, heard: words("bolo bolo"), notChecked: [0, 1, 2, 3]).tip, .cantCheck)
+        // A slip before a short take's end is named first; "didn't finish" only when nothing else is wrong.
+        XCTAssertEqual(LearnScorer.score(line, heard: words("bolo naam"), notChecked: []).tip, .slipped(0))
+        // One word missing at the end is named.
+        XCTAssertEqual(LearnScorer.score(line, heard: words("sat naam karataa"), notChecked: []).tip, .skipped(3))
     }
 
     func testFirstLetters() {

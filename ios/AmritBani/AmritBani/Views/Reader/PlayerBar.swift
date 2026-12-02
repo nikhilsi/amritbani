@@ -136,21 +136,32 @@ struct PlayerBar: View {
                     .foregroundStyle(theme.secondaryTextColor)
                     .lineLimit(1)
             }
-            HStack(spacing: 10) {
-                VoiceButton(voice: voice, voiceId: voiceId, voices: voices, onChoose: onChooseVoice, onAdd: onAddFamilyVoice, theme: theme)
-                    .equatable()
-                if let onLearn, let learnLabel {
-                    Button { onLearn() } label: {
-                        Label(learnLabel, systemImage: "graduationcap")
-                            .font(.footnote.weight(.medium))
-                            .foregroundStyle(theme.accentColor)
-                            .padding(.horizontal, 14)
-                            .frame(minHeight: 36)
-                            .background(Capsule().strokeBorder(theme.accentColor.opacity(0.5), lineWidth: 1))
-                            .contentShape(Capsule())
-                            .padding(.vertical, 4)
-                    }
-                }
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) { voiceButton; learnButton }
+                VStack(spacing: 4) { voiceButton; learnButton }
+            }
+        }
+    }
+
+    private var voiceButton: some View {
+        VoiceButton(voice: voice, voiceId: voiceId, voices: voices, onChoose: onChooseVoice, onAdd: onAddFamilyVoice, theme: theme)
+            .equatable()
+    }
+
+    /// Learn (#645), beside the voice, with the bani's progress on its label.
+    @ViewBuilder
+    private var learnButton: some View {
+        if let onLearn, let learnLabel {
+            Button { onLearn() } label: {
+                Label(learnLabel, systemImage: "graduationcap")
+                    .lineLimit(1)
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(theme.accentColor)
+                    .padding(.horizontal, 14)
+                    .frame(minHeight: 36)
+                    .background(Capsule().strokeBorder(theme.accentColor.opacity(0.5), lineWidth: 1))
+                    .contentShape(Capsule())
+                    .padding(.vertical, 4)
             }
         }
     }

@@ -128,8 +128,8 @@ Nikhil (Nov 28): like GitaVani's several translators and commentaries, AmritBani
 
 Nikhil's call (Nov 28): Learn is in the first version. The friend liked GitaVani's Learn and may use it to teach his children and others.
 
-- The same idea as GitaVani's Learn (gitavani `docs/chant-coach-spec.md`): hear a line, recite it back, and the phone marks each word with one tip. Then all lines together, then from memory.
-- Listening stays on the device with Apple's recognizer, as in GitaVani. The Learn button shows on devices that support it (iOS 27 or later, as in GitaVani). The app itself runs on iOS 17, the same pattern GitaVani ships (Nikhil confirmed Nov 28). The friend is on the latest iOS, and Nikhil's iPhone 15 Pro runs iOS 27.2.1, so both get Learn.
+- The same idea as GitaVani's Learn (gitavani `docs/chant-coach-spec.md`): hear a line, recite it back, and the phone marks each word with one tip. Then once from memory. Its own spec section: [learn-spec.md](learn-spec.md), built Dec 1.
+- Listening stays on the device. Since Dec 1 it uses the kirtan model Find by listening downloads (Core ML), not Apple's recognizer, so Learn runs on iOS 17 too, and a lesson can play the line in a family voice.
 - Lines and their audio come from the same text and timings as playback (4.1, 4.4). Learn is offered only on lines whose timing passed the check.
 
 GitaVani's Learn doesn't carry over as it is. Its own spec section, written before its build step, settles these:
@@ -348,7 +348,7 @@ Each step becomes a CenterEye task with what done means.
 7. **Audio for the whole books.** Downloading Master Darshan Singh Ji's parts and Prof Sethi's angs (on Nikhil's go), converting, finding part and ang starts, line timings and upload. Done when every ang has an audio start and a recorded pass rate.
 8. **Book playback.** Play all on each book, Continue by ang, switching voice.
 9. **The rest of the library.** Search, Favorites, share card, Hukamnama, Downloads screen, Dukh Bhanjani Sahib without timings.
-10. **Learn.** Its spec section and iPhone trial first, then the lesson screens (3.7).
+10. **Learn.** Its spec section and a trial first, then the lesson screens (3.7). Built Dec 1 after a Mac trial; the iPhone trial comes in build 4's phone round.
 11. **Website.** amritbani.app with a landing page, privacy and support, the way gitavani.app works.
 12. **Breaker pass, phone walk, TestFlight.** A separate agent attacks the finished app. Nikhil walks it on his phone. Then it goes to the friend and the testers through TestFlight (on Nikhil's go). The App Store comes on Nikhil's go.
 

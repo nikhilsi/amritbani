@@ -14,6 +14,8 @@ nonisolated final class KirtanModel: @unchecked Sendable {
 
     private let model: MLModel
     private let vocab: [String]
+    /// One prediction at a time, whichever thread asks (Learn's review, finding 2).
+    private let lock = NSLock()
 
     /// Loads the compiled model and its vocabulary (KirtanModelStore puts both on the phone).
     init(compiledModel: URL, vocabulary: URL) throws {
@@ -38,6 +40,8 @@ nonisolated final class KirtanModel: @unchecked Sendable {
         let length = try MLMultiArray(shape: [1], dataType: .int32)
         length[0] = NSNumber(value: clip.count)
         let input = try MLDictionaryFeatureProvider(dictionary: ["audio": audio, "audio_len": length])
+        lock.lock()
+        defer { lock.unlock() }
         let output = try model.prediction(from: input)
         guard let scores = output.featureValue(for: "log_probs")?.multiArrayValue,
               let frameCount = output.featureValue(for: "out_len")?.multiArrayValue, scores.shape.count == 3 else {

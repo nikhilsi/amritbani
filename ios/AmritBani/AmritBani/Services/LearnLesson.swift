@@ -4,9 +4,10 @@ import UIKit
 
 /// One Learn lesson (#645, docs/learn-spec.md): line by line, the voice recites the line from its recording, the
 /// learner recites it back through the microphone, and LearnScorer marks each word with the kirtan model's hearing.
-/// Then a take from memory; a right one marks the line learned. The paath is paused when the lesson opens and the
-/// audio session goes back to the player's when it closes (L6). A call, Siri or leaving the app ends a take and
-/// throws it away, as GitaVani's Learn does.
+/// Then a take from memory; a right one marks the line learned. The paath is paused when the lesson opens, kept
+/// paused while it's open, and the audio session goes back to the player's when it closes (L6). A call, Siri,
+/// leaving the app or the audio route changing ends a take and throws it away, as GitaVani's Learn does. The screen
+/// stays on: the learner reads from it.
 @MainActor
 @Observable
 final class LearnLesson {
@@ -48,6 +49,8 @@ final class LearnLesson {
     /// The take from memory was right: the line is learned.
     private(set) var learnedNow = false
     private(set) var notChecked: Set<Int> = []
+    /// The microphone couldn't start for the last take.
+    private(set) var startError = false
 
     var current: LessonLine? { lines.indices.contains(index) ? lines[index] : nil }
 
@@ -65,6 +68,9 @@ final class LearnLesson {
     @ObservationIgnored private var tapOn = false
     /// Not checked for each line, worked out once from the voice's own recitation.
     @ObservationIgnored private var notCheckedCache: [Int: Set<Int>] = [:]
+    @ObservationIgnored private var arriving: Task<Void, Never>?
+    @ObservationIgnored private var closed = false
+    @ObservationIgnored private let awake = UUID()
 
     init(baniId: Int, lines: [LessonLine], startIndex: Int, audioFile: URL, progress: LearnProgress, playback: PlaybackService) {
         self.baniId = baniId
@@ -77,12 +83,14 @@ final class LearnLesson {
 
     // MARK: Opening and closing
 
-    /// Loads the model and the recording, sets up the audio, and plays the first line.
+    /// Loads the model and the recording, sets up the audio, and plays the first line. Closing meanwhile wins: each
+    /// wait is followed by a check (review finding 5).
     func open(store: KirtanModelStore) async {
         guard await AVAudioApplication.requestRecordPermission() else {
             phase = .denied
             return
         }
+        guard !closed else { return }
         playback?.pause()
         do {
             let session = AVAudioSession.sharedInstance()
@@ -90,22 +98,58 @@ final class LearnLesson {
             try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothA2DP])
             try session.setActive(true)
             let (m, v) = (store.compiledModel, store.vocabulary)
-            model = try await Task.detached(priority: .userInitiated) { try KirtanModel(compiledModel: m, vocabulary: v) }.value
+            do {
+                model = try await Task.detached(priority: .userInitiated) { try KirtanModel(compiledModel: m, vocabulary: v) }.value
+            } catch {
+                store.remove()                                // a model that won't open is damaged: download it again
+                throw error
+            }
+            guard !closed else { return }
             player = try AVAudioPlayer(contentsOf: audioFile)
             player?.prepareToPlay()
+            ScreenAwake.set(true, for: awake)
             let center = NotificationCenter.default
-            for name in [AVAudioSession.interruptionNotification, UIApplication.didEnterBackgroundNotification] {
+            for name in [AVAudioSession.interruptionNotification, UIApplication.didEnterBackgroundNotification,
+                         Notification.Name.AVAudioEngineConfigurationChange] {
                 observers.append(center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
                     MainActor.assumeIsolated { self?.interrupted() }
                 })
             }
-            await arrive()
+            // Headphones or AirPods taken out: only that route change, not the ones the lesson's own audio makes.
+            observers.append(center.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] note in
+                let reason = (note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt).flatMap(AVAudioSession.RouteChangeReason.init)
+                guard reason == .oldDeviceUnavailable else { return }
+                MainActor.assumeIsolated { self?.interrupted() }
+            })
+            watchPlayback()
+            arrive()
         } catch {
-            phase = .failed
+            if !closed { phase = .failed }
         }
     }
 
+    /// The paath started from the lock screen or AirPods during the lesson: it's paused again, and any take is
+    /// thrown away, so the lesson never records the paath (review finding 3).
+    private func watchPlayback() {
+        withObservationTracking { _ = playback?.isPlaying } onChange: { [weak self] in
+            guard let lesson = self else { return }
+            Task { @MainActor in lesson.playbackChanged() }
+        }
+    }
+
+    private func playbackChanged() {
+        guard !closed else { return }
+        if playback?.isPlaying == true {
+            playback?.pause()
+            interrupted()
+        }
+        watchPlayback()
+    }
+
     func close() {
+        closed = true
+        arriving?.cancel()
+        ScreenAwake.set(false, for: awake)
         stopPlaying?.cancel()
         stopTake?.cancel()
         player?.stop()
@@ -123,17 +167,24 @@ final class LearnLesson {
 
     // MARK: Line by line
 
-    /// On a new line: work out which words can't be checked, remember the place, then the voice recites it.
-    private func arrive() async {
+    /// On a new line: work out which words can't be checked, then the voice recites it. A newer line, or closing,
+    /// cancels this one (review finding 2).
+    private func arrive() {
         guard let line = current else { return }
+        arriving?.cancel()
         phase = .preparing
         marks = []
         tip = nil
         learnedNow = false
-        progress.reached(bani: baniId, row: line.row)
-        notChecked = await notCheckedWords(line)
-        phase = .ready
-        hear()
+        startError = false
+        arriving = Task { [weak self] in
+            guard let self else { return }
+            let words = await self.notCheckedWords(line)
+            guard !Task.isCancelled, !self.closed, self.current?.row == line.row else { return }
+            self.notChecked = words
+            self.phase = .ready
+            if UIApplication.shared.applicationState != .background { self.hear() }
+        }
     }
 
     private func notCheckedWords(_ line: LessonLine) async -> Set<Int> {
@@ -180,8 +231,11 @@ final class LearnLesson {
         marks = []
         tip = nil
         learnedNow = false
+        startError = false
         do {
             try beginTap()
+            // The place counts once the line is recited, not when it's only shown (review finding 6).
+            progress.reached(bani: baniId, row: line.row)
             phase = .recording
             // It also stops on its own: twice the line's length plus a few seconds.
             let limit = min(29, 2 * (line.end - line.start) + 3)
@@ -192,7 +246,10 @@ final class LearnLesson {
                 self.finishTake()
             }
         } catch {
-            phase = .failed
+            // The microphone wouldn't start this time: say so, and let the learner try again.
+            endTap()
+            startError = true
+            phase = .ready
         }
     }
 
@@ -237,6 +294,7 @@ final class LearnLesson {
     }
 
     func next() {
+        guard phase != .preparing, phase != .scoring, phase != .recording else { return }
         stopPlaying?.cancel()
         stopTake?.cancel()
         player?.pause()
@@ -246,8 +304,9 @@ final class LearnLesson {
             phase = .finished
             return
         }
+        marks = []
         index += 1
-        Task { await arrive() }
+        arrive()
     }
 
     /// A call, Siri or leaving the app: the take is thrown away and the line waits again.

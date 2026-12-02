@@ -73,4 +73,4 @@ The microphone permission line already says the app records paath when you choos
 ## Not settled here
 
 - The website's privacy page gets one update for the microphone and family recordings before build 4 (drafted for Nikhil's OK).
-- Learn's own questions (docs/learn-spec.md) come when Learn starts.
+- Learn's own questions (docs/learn-spec.md) were answered Dec 1, and Learn was built.

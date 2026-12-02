@@ -97,6 +97,12 @@ final class DownloadStore {
         startNext()
     }
 
+    /// The share of a track downloaded so far, while it's the one downloading now.
+    func progress(for track: AudioTrack) -> Double? {
+        guard active == track.track, let task else { return nil }
+        return task.progress.fractionCompleted
+    }
+
     private func startNext() {
         guard active == nil, !waiting.isEmpty else { return }
         let (track, url) = waiting.removeFirst()
