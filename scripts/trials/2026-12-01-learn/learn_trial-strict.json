@@ -1,0 +1,40 @@
+{
+ "note": "Khalis reciters as learners (see the docstring). Costs are the timing's own word cost, 0 to 1.",
+ "lines": 383,
+ "takes": 1149,
+ "bars": {
+  "0.35": {
+   "words_checked": 5664,
+   "not_checked": 780,
+   "not_checked_share": 0.121,
+   "right_on_correct_takes": 0.869,
+   "wrong_word_caught": 0.969,
+   "skipped_word_caught": 0.983
+  },
+  "0.4": {
+   "words_checked": 5844,
+   "not_checked": 600,
+   "not_checked_share": 0.093,
+   "right_on_correct_takes": 0.89,
+   "wrong_word_caught": 0.929,
+   "skipped_word_caught": 0.975
+  },
+  "0.45": {
+   "words_checked": 5916,
+   "not_checked": 528,
+   "not_checked_share": 0.082,
+   "right_on_correct_takes": 0.903,
+   "wrong_word_caught": 0.883,
+   "skipped_word_caught": 0.968
+  },
+  "0.55": {
+   "words_checked": 6099,
+   "not_checked": 345,
+   "not_checked_share": 0.054,
+   "right_on_correct_takes": 0.925,
+   "wrong_word_caught": 0.718,
+   "skipped_word_caught": 0.948
+  }
+ },
+ "alignment": "strict (no two-words-to-one move)"
+}
