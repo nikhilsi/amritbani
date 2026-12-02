@@ -213,7 +213,9 @@ final class PlaybackService {
     /// A family recording's file, else the downloaded file when there is one, else the stream from R2.
     private func playerItem(for item: Item) -> AVPlayerItem? {
         let url: URL
-        if let own = family.fileURL(track: item.track.track) {
+        if FamilyVoiceStore.isFamily(item.track.track) {
+            // Only ever from the phone: a removed family recording has nowhere else to come from (review finding 4).
+            guard let own = family.fileURL(track: item.track.track) else { return nil }
             url = own
         } else if let local = downloads.localURL(for: item.track) {
             url = local

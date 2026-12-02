@@ -37,6 +37,8 @@ struct AmritBaniApp: App {
                 .environment(familyVoices)
                 .task {
                     if let files = await dataService.listedAudioFiles() { downloads.removeUnlisted(keeping: files) }
+                    // Family voices whose timing was cut off (the app closed, the model wasn't there yet).
+                    await familyVoices.timePending(data: dataService, model: kirtanModel)
                     #if DEBUG
                     await FamilyVoiceDebug.runIfAsked(data: dataService, family: familyVoices, model: kirtanModel)
                     #endif

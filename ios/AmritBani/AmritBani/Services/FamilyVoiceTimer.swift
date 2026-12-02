@@ -25,9 +25,10 @@ nonisolated enum FamilyVoiceTimer {
     static let window = 30.0
     static let hop = 25.0
 
-    /// Times `audio` against `lines`. `progress` gets the share heard so far, 0 to 1.
+    /// Times `audio` against `lines`. `progress` gets the share done, 0 to 1. Stops with CancellationError when
+    /// its task is cancelled (the sheet closed).
     static func time(_ audio: URL, lines: [Line], model: KirtanModel, progress: @Sendable (Double) -> Void) throws -> Result {
-        let (words, duration) = try hear(audio, model: model, progress: progress)
+        let (words, duration) = try hear(audio, model: model) { progress(0.9 * $0) }
         let heard = words.enumerated()
             .compactMap { i, w -> (Int, PaathTiming.Heard)? in
                 let key = Array(SoundKey.key(w.text).utf8)
@@ -35,30 +36,27 @@ nonisolated enum FamilyVoiceTimer {
             }
             .sorted { $0.1.start != $1.1.start ? $0.1.start < $1.1.start : $0.0 < $1.0 }   // stable, as Python's sort
             .map(\.1)
-        let romans = lines.map(\.roman)
-        let places = duration <= PaathTiming.exactMax ? PaathTiming.lineStarts(romans, heard)
-                                                      : PaathTiming.longLineStarts(romans, heard)
-        let joined = romans.map { PaathTiming.lineKeys($0).flatMap { $0 } }
+        try Task.checkCancellation()
+        let entries = PaathTiming.familyRows(lines.map(\.roman), heard, duration: duration)
+        try Task.checkCancellation()
         var rows: [[Double]] = []
-        for (k, line) in lines.enumerated() {
-            guard let start = places[k].start, let end = places[k].end else { continue }
-            let passed = PaathTiming.passes(joined, k, places[k], heard)
-            var row = [Double(line.id), round2(start), round2(end), passed ? 0 : 1, Double(line.row)]
-            if passed {
+        for e in entries {
+            let line = lines[e.line]
+            var row = [Double(line.id), e.start, e.end, Double(e.flag), Double(line.row)]
+            // Word starts on a lit line whose spoken words the reader counts the same, from the row's own
+            // times, as word_timings.py works from the timing file.
+            if e.flag == 0 {
                 let spoken = PaathTiming.spokenRoman(line.roman)
                 if spoken.count >= 2, spoken.count == line.spokenGurmukhi,
-                   let starts = PaathTiming.wordStarts(spoken, start, end, heard) {
-                    row += starts.dropFirst().map(round2)
+                   let starts = PaathTiming.wordStarts(spoken, e.start, e.end, heard) {
+                    row += starts.dropFirst().map(PaathTiming.round2)
                 }
             }
             rows.append(row)
         }
-        // The player finds the line by time, so the rows go in time order.
-        rows = rows.enumerated().sorted { $0.1[1] != $1.1[1] ? $0.1[1] < $1.1[1] : $0.0 < $1.0 }.map(\.1)
+        progress(1)
         return Result(rows: rows, duration: duration)
     }
-
-    private static func round2(_ x: Double) -> Double { (x * 100).rounded() / 100 }
 
     /// The recording's words with their times: 16 kHz mono, a 30-second window every 25 seconds. A word in an
     /// overlap is kept from the window where it sits further from the edge.
@@ -69,6 +67,7 @@ nonisolated enum FamilyVoiceTimer {
         let rate = Double(KirtanModel.sampleRate)
         guard let outFormat = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: rate, channels: 1, interleaved: false),
               let converter = AVAudioConverter(from: inFormat, to: outFormat) else { throw CocoaError(.fileReadCorruptFile) }
+        converter.downmix = true                              // stereo heard as both channels, not the left
         let windowSamples = Int(window * rate), hopSamples = Int(hop * rate)
         let chunk: AVAudioFrameCount = 1 << 16
         var buffer: [Float] = []
@@ -81,9 +80,12 @@ nonisolated enum FamilyVoiceTimer {
                 start = duration
                 return
             }
+            try Task.checkCancellation()
             let got = try model.words(Array(buffer.prefix(windowSamples)))
             let lo = start == 0 ? 0 : (window - hop) / 2
-            let hi = start + window < duration ? window - (window - hop) / 2 : window
+            // The last window keeps to its end: it's the last when no window starts after it (review finding
+            // 10; the trial's `start + window` kept some words twice when the length ran 2.5 to 5 s past a hop).
+            let hi = start + hop < duration ? window - (window - hop) / 2 : window
             for w in got where lo <= w.start && w.start < hi {
                 words.append(KirtanDecoder.Word(text: w.text, start: start + w.start, end: start + w.end))
             }

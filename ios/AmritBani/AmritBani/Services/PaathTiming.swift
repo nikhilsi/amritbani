@@ -363,6 +363,120 @@ nonisolated enum PaathTiming {
         return out
     }
 
+    // MARK: A whole recording, as align_book_audio times one
+
+    static let minHeard = 0.25      // calibrate_timing.MIN_HEARD: a recognizer that heard less isn't used
+    /// The whole-recording aligner's grid, beyond which a try is skipped: about 100 MB. That's about 40 minutes
+    /// of paath; longer recordings get the windowed aligner only.
+    static let maxCells = 11_000_000
+
+    /// Each line's start when it lights, else nil (align_book_audio.lit_starts with one recognizer): placed by
+    /// the windowed aligner, or the whole-recording one when `whole`; lit when it passes the calibrated rule,
+    /// and the words heard are at least `minHeard` of those expected up to the last line that passes; then only
+    /// the longest run whose starts rise with the text.
+    static func litStarts(_ romans: [String], _ got: [Heard], whole: Bool) -> [Double?] {
+        guard !got.isEmpty else { return romans.map { _ in nil } }
+        let places = whole ? lineStarts(romans, got) : longLineStarts(romans, got)
+        let keys = romans.map(lineKeys)
+        let joined = keys.map { $0.flatMap { $0 } }
+        let ok = romans.indices.map { passes(joined, $0, places[$0], got) }
+        let last = ok.lastIndex(of: true) ?? -1
+        let expected = last < 0 ? 0 : keys[0...last].reduce(0) { $0 + $1.count }
+        guard Double(got.count) >= minHeard * Double(expected) else { return romans.map { _ in nil } }
+        return inOrder(romans.indices.map { ok[$0] ? places[$0].start : nil })
+    }
+
+    /// Keeps the longest run of lit lines whose starts rise with the text, and darks the rest (in_order).
+    static func inOrder(_ starts: [Double?]) -> [Double?] {
+        let lit = starts.enumerated().compactMap { k, s in s.map { (k: k, start: $0) } }
+        var tails: [Double] = [], tailAt: [Int] = [], back = [Int?](repeating: nil, count: lit.count)
+        for (n, item) in lit.enumerated() {
+            var lo = 0, hi = tails.count
+            while lo < hi {
+                let mid = (lo + hi) / 2
+                if tails[mid] < item.start { lo = mid + 1 } else { hi = mid }
+            }
+            back[n] = lo > 0 ? tailAt[lo - 1] : nil
+            if lo == tails.count {
+                tails.append(item.start)
+                tailAt.append(n)
+            } else {
+                tails[lo] = item.start
+                tailAt[lo] = n
+            }
+        }
+        var keep = Set<Int>()
+        var n = tailAt.last
+        while let i = n {
+            keep.insert(lit[i].k)
+            n = back[i]
+        }
+        return starts.enumerated().map { keep.contains($0.offset) ? $0.element : nil }
+    }
+
+    /// Timing rows from the lit starts (align_book_audio.entries): flag 0 lights; the dark lines between lit
+    /// ones (flag 1) share the time around them by words, so the highlight goes off there and a tap has somewhere
+    /// to play. With `head`, so do the lines before the first lit one, from 0:00. Starts rise; each row ends at
+    /// the next start, at most two minutes on.
+    static func entries(_ words: [Int], _ starts: [Double?], duration: Double, head: Bool) -> [(line: Int, start: Double, end: Double, flag: Int)] {
+        let lit = starts.indices.filter { starts[$0] != nil }
+        var timed: [(line: Int, start: Double, flag: Int)] = []
+        func share(_ first: Int, _ last: Int, _ t0: Double, _ t1: Double, _ flagFirst: Int) {
+            let weights = (first...last).map { max(1, words[$0]) }
+            let total = Double(weights.reduce(0, +))
+            var t = t0
+            for (j, w) in zip(first...last, weights) {
+                timed.append((j, round2(t), j == first ? flagFirst : 1))
+                t += (t1 - t0) * Double(w) / total
+            }
+        }
+        guard let firstLit = lit.first, let z = lit.last else { return [] }
+        if head, firstLit > 0 { share(0, firstLit - 1, 0, starts[firstLit]!, 1) }
+        for (a, b) in zip(lit, lit.dropFirst()) { share(a, b - 1, starts[a]!, starts[b]!, 0) }
+        timed.append((z, starts[z]!, 0))
+        // Starts must rise: dark lines with no time of their own give way to the lit lines.
+        var rising: [(line: Int, start: Double, flag: Int)] = []
+        for entry in timed {
+            if let previous = rising.last, entry.start <= previous.start {
+                if entry.flag == 1 { continue }
+                while let p = rising.last, p.flag == 1, entry.start <= p.start { rising.removeLast() }
+                if let p = rising.last, entry.start <= p.start { continue }
+            }
+            rising.append(entry)
+        }
+        return rising.enumerated().map { n, e in
+            let next = n + 1 < rising.count ? rising[n + 1].start : duration
+            return (e.line, e.start, min(next, e.start + 120), e.flag)
+        }
+    }
+
+    /// A family recording's timing rows, rounded as the timing files are (FamilyVoiceTimer, family-voice-spec
+    /// F1): lit_starts on three tries, keeping the one that lights the most lines (the first on a tie): the
+    /// windowed aligner on every line; the whole-recording aligner on the lines up to the last one the windowed
+    /// pass lit; the whole-recording aligner on every line. Lines the reciter never said (a length the family
+    /// doesn't recite) wreck the whole-recording aligner but not the windowed one, and the windowed one loses
+    /// lines on long recordings that the whole-recording one keeps (trial checks, Dec 1). Then entries.
+    static func familyRows(_ romans: [String], _ got: [Heard], duration: Double) -> [(line: Int, start: Double, end: Double, flag: Int)] {
+        var best = litStarts(romans, got, whole: false)
+        func count(_ s: [Double?]) -> Int { s.lazy.filter { $0 != nil }.count }
+        func affordable(_ n: Int) -> Bool {
+            let words = romans.prefix(n).reduce(0) { $0 + lineKeys($1).count }
+            let band = max(250, Int(0.15 * Double(max(words, got.count))))
+            return words * (2 * band + 1) <= maxCells
+        }
+        var tries: [Int] = []
+        if let last = best.lastIndex(where: { $0 != nil }), last + 1 < romans.count { tries.append(last + 1) }
+        tries.append(romans.count)
+        for n in tries where affordable(n) {
+            let again = litStarts(Array(romans.prefix(n)), got, whole: true) + [Double?](repeating: nil, count: romans.count - n)
+            if count(again) > count(best) { best = again }
+        }
+        let words = romans.map { lineKeys($0).count }
+        return entries(words, best, duration: duration, head: true).map { ($0.line, round2($0.start), round2($0.end), $0.flag) }
+    }
+
+    static func round2(_ x: Double) -> Double { (x * 100).rounded() / 100 }
+
     // MARK: Word starts
 
     /// The heard words whose middle falls inside the line, a pad either side (word_timings.heard_in).

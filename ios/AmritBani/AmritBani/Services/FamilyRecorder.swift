@@ -4,8 +4,9 @@ import UIKit
 
 /// Family voices (#667): records a family member reciting a bani, as AAC, mono, 64 kbps (F4), with Start,
 /// Pause and Finish. The screen stays on while recording, since the reciter reads from it, and recording goes
-/// on if the phone locks anyway. A call or Siri pauses it. The player is paused first, and the audio session is
-/// put back after, the way Find by listening does it (KirtanListener).
+/// on if the phone locks anyway. A call or Siri pauses it, and Resume carries on; it doesn't resume by itself,
+/// so nothing is recorded that wasn't meant to be. The player is paused first, and the audio session is put
+/// back after, only when this turned it on (review finding 3), the way Find by listening does it.
 @MainActor
 @Observable
 final class FamilyRecorder {
@@ -26,9 +27,12 @@ final class FamilyRecorder {
     @ObservationIgnored private var ticker: Task<Void, Never>?
     @ObservationIgnored private var observer: NSObjectProtocol?
     @ObservationIgnored private weak var playback: PlaybackService?
+    /// Whether this recorder set the audio session, so stopping only undoes what it did.
+    @ObservationIgnored private var sessionOn = false
+    @ObservationIgnored private let awake = UUID()
 
     func start(playback: PlaybackService) async {
-        guard phase == .idle || phase.isEnded else { return }
+        guard phase == .idle || phase == .denied || phase.isFailed else { return }
         guard await AVAudioApplication.requestRecordPermission() else {
             phase = .denied
             return
@@ -38,6 +42,7 @@ final class FamilyRecorder {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".m4a")
         do {
             let session = AVAudioSession.sharedInstance()
+            sessionOn = true
             try session.setCategory(.record, mode: .default)
             try session.setActive(true)
             let r = try AVAudioRecorder(url: url, settings: FamilyVoiceStore.recordingSettings)
@@ -45,7 +50,7 @@ final class FamilyRecorder {
             recorder = r
             elapsed = 0
             phase = .recording
-            UIApplication.shared.isIdleTimerDisabled = true
+            ScreenAwake.set(true, for: awake)          // through the app's keeper, so the reader's own hold stays
             observer = NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil,
                                                               queue: .main) { [weak self] _ in
                 MainActor.assumeIsolated { self?.pause() }
@@ -73,7 +78,12 @@ final class FamilyRecorder {
     func resume() {
         guard phase == .paused, let recorder else { return }
         try? AVAudioSession.sharedInstance().setActive(true)
-        if recorder.record() { phase = .recording }
+        if recorder.record() {
+            phase = .recording
+        } else {
+            // It couldn't carry on: keep what was recorded rather than lose it.
+            finish()
+        }
     }
 
     /// Ends the recording and hands over its file.
@@ -103,12 +113,15 @@ final class FamilyRecorder {
         if let observer { NotificationCenter.default.removeObserver(observer) }
         observer = nil
         recorder = nil
-        UIApplication.shared.isIdleTimerDisabled = false
+        ScreenAwake.set(false, for: awake)
         restoreSession()
     }
 
-    /// The player's own setting back; the session is turned off only when nothing is playing.
+    /// The player's own setting back; the session is turned off only when nothing is playing. Nothing at all
+    /// when this never set it (closed before Start).
     private func restoreSession() {
+        guard sessionOn else { return }
+        sessionOn = false
         let session = AVAudioSession.sharedInstance()
         try? session.setCategory(.playback, mode: .spokenAudio)
         if playback?.isPlaying != true { try? session.setActive(false, options: .notifyOthersOnDeactivation) }
@@ -116,10 +129,7 @@ final class FamilyRecorder {
 }
 
 private extension FamilyRecorder.Phase {
-    var isEnded: Bool {
-        switch self {
-        case .finished, .denied, .failed: true
-        default: false
-        }
+    var isFailed: Bool {
+        if case .failed = self { true } else { false }
     }
 }

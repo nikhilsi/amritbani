@@ -5,6 +5,10 @@ import UniformTypeIdentifiers
 /// Who is reciting, then record with the bani's text on screen or choose a recording, then the phone works out
 /// when each line starts (the kirtan model, downloaded once), then the new voice plays. Words approved by
 /// Nikhil on Dec 1, 2026.
+///
+/// A finished or chosen recording is saved at once, before its timing (review finding 2). Closing the sheet
+/// after that keeps it: it plays without the lit line until its timing is done, which is tried again at the next
+/// launch. Only a recording still in progress can be thrown away, and the sheet asks first.
 struct AddFamilyVoiceView: View {
     let baniId: Int
     let baniName: String
@@ -24,23 +28,29 @@ struct AddFamilyVoiceView: View {
     enum Step: Equatable {
         case who
         case recording
-        /// The recording is waiting for the model to download.
+        /// A chosen recording being brought in.
+        case bringingIn
+        /// The saved recording is waiting for the model to download.
         case needsModel
-        case timing(Double)
+        case timing
         case ready(voiceId: Int, lit: Int, total: Int)
-        case failed(String)
+        /// `retry`: the recording is saved, and its timing can be tried again.
+        case failed(String, retry: Bool)
     }
 
     @State private var step: Step = .who
     @State private var name = ""
     @State private var recorder = FamilyRecorder()
+    @State private var progress = TimingProgress()
     @State private var choosing = false
     @State private var confirmReplace: Source?
+    @State private var confirmDelete = false
     @State private var shortOfSpace: String?
     @State private var items: [ReaderItem] = []
-    /// The audio waiting to be timed, and whether it came from Files.
-    @State private var pending: (url: URL, imported: Bool)?
+    /// The saved recording waiting to be timed.
+    @State private var pendingTrack: Int?
     @State private var work: Task<Void, Never>?
+    @State private var awake = UUID()
 
     enum Source: Identifiable {
         case record, choose
@@ -48,6 +58,7 @@ struct AddFamilyVoiceView: View {
     }
 
     private var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var isRecording: Bool { recorder.phase == .recording || recorder.phase == .paused }
 
     var body: some View {
         NavigationStack {
@@ -55,10 +66,10 @@ struct AddFamilyVoiceView: View {
                 switch step {
                 case .who: who
                 case .recording: recording
+                case .bringingIn, .timing: timing
                 case .needsModel: needsModel
-                case .timing(let share): timing(share)
                 case .ready(_, let lit, let total): ready(lit: lit, total: total)
-                case .failed(let message): failed(message)
+                case .failed(let message, let retry): failed(message, retry: retry)
                 }
             }
             .background(theme.backgroundColor)
@@ -66,8 +77,10 @@ struct AddFamilyVoiceView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button { close() } label: { Image(systemName: "xmark") }
-                        .accessibilityLabel("Close")
+                    Button {
+                        if isRecording { confirmDelete = true } else { close() }
+                    } label: { Image(systemName: "xmark") }
+                    .accessibilityLabel("Close")
                 }
             }
         }
@@ -78,26 +91,28 @@ struct AddFamilyVoiceView: View {
             }
         }
         .task(id: model.state) {
-            // The model arrived while a recording waited for it: carry on.
+            // The model arrived while a saved recording waited for it: carry on.
             if step == .needsModel, model.state == .ready { startTiming() }
         }
         .onChange(of: recorder.phase) {
-            if case .finished(let url) = recorder.phase {
-                pending = (url, false)
-                startTiming()
-            }
+            if case .finished(let url) = recorder.phase { save(url) }
+        }
+        .onDisappear {
+            work?.cancel()
+            ScreenAwake.set(false, for: awake)
         }
         .fileImporter(isPresented: $choosing, allowedContentTypes: [.audio]) { result in
-            if case .success(let url) = result {
-                pending = (url, true)
-                startTiming()
-            }
+            if case .success(let url) = result { bringIn(url) }
         }
         .alert(Text("\(trimmedName) already has a recording of \(baniName). Replace it?"),
                isPresented: Binding(get: { confirmReplace != nil }, set: { if !$0 { confirmReplace = nil } }),
                presenting: confirmReplace) { source in
             Button("Replace", role: .destructive) { go(source) }
             Button("Cancel", role: .cancel) {}
+        }
+        .confirmationDialog("Delete this recording?", isPresented: $confirmDelete, titleVisibility: .visible) {
+            Button("Delete", role: .destructive) { close() }
+            Button("Keep recording", role: .cancel) {}
         }
         .alert("Not enough space", isPresented: Binding(get: { shortOfSpace != nil }, set: { if !$0 { shortOfSpace = nil } })) {
             Button("OK", role: .cancel) {}
@@ -122,13 +137,11 @@ struct AddFamilyVoiceView: View {
                     .background(RoundedRectangle(cornerRadius: 10).fill(theme.cardBackgroundColor))
                 if !family.voices.isEmpty {
                     // The family voices already added, to pick one rather than type it again.
-                    FlowChips(names: family.voices.map(\.name), selected: trimmedName, theme: theme) { name = $0 }
+                    NameChips(names: family.voices.map(\.name), selected: trimmedName, theme: theme) { name = $0 }
                 }
-                HStack(spacing: 12) {
-                    Button("Record now") { ask(.record) }
-                        .buttonStyle(.borderedProminent)
-                    Button("Choose a recording") { ask(.choose) }
-                        .buttonStyle(.bordered)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) { recordButton; chooseButton }
+                    VStack(alignment: .leading, spacing: 12) { recordButton; chooseButton }
                 }
                 .tint(theme.accentColor)
                 .disabled(trimmedName.isEmpty)
@@ -137,6 +150,16 @@ struct AddFamilyVoiceView: View {
             .frame(maxWidth: 600, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
+    }
+
+    private var recordButton: some View {
+        Button("Record now") { ask(.record) }
+            .buttonStyle(.borderedProminent)
+    }
+
+    private var chooseButton: some View {
+        Button("Choose a recording") { ask(.choose) }
+            .buttonStyle(.bordered)
     }
 
     /// Asks before replacing this voice's recording of this bani (F3), then goes on.
@@ -178,6 +201,7 @@ struct AddFamilyVoiceView: View {
             }
             controls
                 .padding(.vertical, 14)
+                .padding(.horizontal, 20)
                 .frame(maxWidth: .infinity)
                 .background(theme.cardBackgroundColor)
         }
@@ -196,31 +220,43 @@ struct AddFamilyVoiceView: View {
                 }
                 .buttonStyle(.borderedProminent)
             }
-            .padding(.horizontal, 20)
-        case .failed:
-            Text("This couldn't start. Try again.")
-                .foregroundStyle(theme.primaryTextColor)
         default:
-            HStack(spacing: 16) {
-                Text(clock(recorder.elapsed))
-                    .font(.title3.monospacedDigit())
-                    .foregroundStyle(theme.primaryTextColor)
-                switch recorder.phase {
-                case .recording:
-                    Button("Pause") { recorder.pause() }
-                        .buttonStyle(.bordered)
-                    Button("Finish") { recorder.finish() }
-                        .buttonStyle(.borderedProminent)
-                case .paused:
-                    Button("Resume") { recorder.resume() }
-                        .buttonStyle(.bordered)
-                    Button("Finish") { recorder.finish() }
-                        .buttonStyle(.borderedProminent)
-                default:
-                    Button("Start") { Task { await recorder.start(playback: playback) } }
-                        .buttonStyle(.borderedProminent)
+            VStack(spacing: 10) {
+                if case .failed = recorder.phase {
+                    Text("This couldn't start. Try again.")
+                        .foregroundStyle(theme.primaryTextColor)
+                }
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 16) { clockText; recordingButtons }
+                    VStack(spacing: 10) { clockText; HStack(spacing: 12) { recordingButtons } }
                 }
             }
+        }
+    }
+
+    private var clockText: some View {
+        // Paused, the clock goes quiet, so it's plain the recording is waiting for Resume (review finding 8).
+        Text(clock(recorder.elapsed))
+            .font(.title3.monospacedDigit())
+            .foregroundStyle(recorder.phase == .paused ? theme.secondaryTextColor : theme.primaryTextColor)
+    }
+
+    @ViewBuilder
+    private var recordingButtons: some View {
+        switch recorder.phase {
+        case .recording:
+            Button("Pause") { recorder.pause() }
+                .buttonStyle(.bordered)
+            Button("Finish") { recorder.finish() }
+                .buttonStyle(.borderedProminent)
+        case .paused:
+            Button("Resume") { recorder.resume() }
+                .buttonStyle(.borderedProminent)
+            Button("Finish") { recorder.finish() }
+                .buttonStyle(.bordered)
+        default:
+            Button("Start") { Task { await recorder.start(playback: playback) } }
+                .buttonStyle(.borderedProminent)
         }
     }
 
@@ -229,7 +265,38 @@ struct AddFamilyVoiceView: View {
         return s >= 3600 ? String(format: "%d:%02d:%02d", s / 3600, s / 60 % 60, s % 60) : String(format: "%d:%02d", s / 60, s % 60)
     }
 
-    // MARK: The model, then the timing
+    // MARK: Saving, then the model, then the timing
+
+    /// The finished recording, saved at once as this voice's recording of the bani, then timed.
+    private func save(_ audio: URL) {
+        do {
+            // The recording it replaces stops first if it's playing or queued (review finding 4).
+            if let old = family.recording(voiceId: family.voiceId(forName: trimmedName), bani: baniId),
+               playback.items.contains(where: { $0.track.track == old.track }) {
+                playback.stop()
+            }
+            let title = dataService.baniSummary(id: baniId)?.englishName ?? baniName
+            pendingTrack = try family.addPending(audio: audio, name: trimmedName, bani: baniId, baniTitle: title).track
+            startTiming()
+        } catch {
+            try? FileManager.default.removeItem(at: audio)
+            step = .failed(String(localized: "This couldn't start. Try again."), retry: false)
+        }
+    }
+
+    /// A chosen recording: brought in as AAC off the main thread, then saved.
+    private func bringIn(_ source: URL) {
+        step = .bringingIn
+        progress.share = 0
+        Task {
+            let converted = await Task.detached(priority: .userInitiated) { try? FamilyVoiceStore.importAudio(from: source) }.value
+            guard let converted else {
+                step = .failed(String(localized: "AmritBani can't open this recording. Try one from Voice Memos."), retry: false)
+                return
+            }
+            save(converted)
+        }
+    }
 
     private var needsModel: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -260,59 +327,41 @@ struct AddFamilyVoiceView: View {
         .padding(20)
     }
 
-    private func timing(_ share: Double) -> some View {
+    private var timing: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Getting the lines ready. This takes about a minute, longer for a long bani.")
                 .foregroundStyle(theme.primaryTextColor)
-            ProgressView(value: share)
+            ProgressView(value: progress.share)
                 .tint(theme.accentColor)
             Spacer()
         }
         .padding(20)
     }
 
-    /// Times the pending recording off the main thread, then saves it as this voice's recording of the bani.
+    /// Times the saved recording. The screen stays on meanwhile, so a long timing isn't stopped by the phone
+    /// locking (review finding 7).
     private func startTiming() {
-        guard let pending else { return }
+        guard let track = pendingTrack else { return }
         guard model.state == .ready else {
             step = .needsModel
             return
         }
-        step = .timing(0)
-        let (compiled, vocab) = (model.compiledModel, model.vocabulary)
-        let voiceName = trimmedName, bani = baniId
-        let shownRows = Set(items.compactMap(\.baniRow)), total = items.count
+        step = .timing
+        progress.share = 0
+        ScreenAwake.set(true, for: awake)
+        let shownRows = Set(items.compactMap(\.baniRow))
+        let box = progress
         work = Task {
-            guard let lines = await dataService.timingLines(baniId: bani) else {
-                step = .failed(String(localized: "This couldn't start. Try again."))
-                return
-            }
-            let outcome = await Task.detached(priority: .userInitiated) { () -> Result<(URL, FamilyVoiceTimer.Result), Error> in
-                Result {
-                    let audio = pending.imported ? try FamilyVoiceStore.importAudio(from: pending.url) : pending.url
-                    let kirtan = try KirtanModel(compiledModel: compiled, vocabulary: vocab)
-                    let result = try FamilyVoiceTimer.time(audio, lines: lines, model: kirtan) { share in
-                        Task { @MainActor in if case .timing = step { step = .timing(share) } }
-                    }
-                    return (audio, result)
+            defer { ScreenAwake.set(false, for: awake) }
+            do {
+                let r = try await family.time(track: track, data: dataService, model: model, shownRows: shownRows) { share in
+                    Task { @MainActor in box.share = share }
                 }
-            }.value
-            guard !Task.isCancelled else {
-                if case .success(let (audio, _)) = outcome { try? FileManager.default.removeItem(at: audio) }
-                return
-            }
-            switch outcome {
-            case .success(let (audio, result)):
-                let lit = result.rows.filter { $0[3] == 0 && shownRows.contains(Int($0[4])) }.count
-                do {
-                    let saved = try family.save(audio: audio, name: voiceName, bani: bani, timing: result, lit: lit, total: total)
-                    step = .ready(voiceId: saved.voiceId, lit: lit, total: total)
-                } catch {
-                    step = .failed(String(localized: "This couldn't start. Try again."))
-                }
-            case .failure:
-                step = .failed(pending.imported ? String(localized: "AmritBani can't open this recording. Try one from Voice Memos.")
-                                                : String(localized: "This couldn't start. Try again."))
+                step = .ready(voiceId: r.voiceId, lit: r.lit, total: r.total)
+            } catch is CancellationError {
+                // The sheet closed: the recording stays, to be timed at the next launch.
+            } catch {
+                step = .failed(String(localized: "This couldn't start. Try again."), retry: true)
             }
         }
     }
@@ -340,31 +389,43 @@ struct AddFamilyVoiceView: View {
         .padding(20)
     }
 
-    private func failed(_ message: String) -> some View {
+    private func failed(_ message: String, retry: Bool) -> some View {
         VStack(alignment: .leading, spacing: 16) {
             Text(message)
                 .foregroundStyle(theme.primaryTextColor)
-            Button("Close") { close() }
-                .buttonStyle(.bordered)
-                .tint(theme.accentColor)
+            HStack(spacing: 12) {
+                if retry {
+                    Button("Try again") { startTiming() }
+                        .buttonStyle(.borderedProminent)
+                }
+                Button("Close") { close() }
+                    .buttonStyle(.bordered)
+            }
+            .tint(theme.accentColor)
             Spacer()
         }
         .padding(20)
     }
 
-    /// Closing throws away a recording in progress, or one not yet saved, and stops any timing. A saved
-    /// recording has already moved into Voices.
+    /// Closing throws away only a recording still in progress (after asking). A saved one stays, and a timing
+    /// under way stops, to be done at the next launch.
     private func close() {
         recorder.cancel()
         work?.cancel()
-        let saved: Bool = if case .ready = step { true } else { false }
-        if let pending, !pending.imported, !saved { try? FileManager.default.removeItem(at: pending.url) }
+        ScreenAwake.set(false, for: awake)
         dismiss()
     }
 }
 
+/// The timing's progress, shared with the timing's background work without touching the view.
+@MainActor
+@Observable
+final class TimingProgress {
+    var share: Double = 0
+}
+
 /// The family voices already added, as tappable names.
-private struct FlowChips: View {
+private struct NameChips: View {
     let names: [String]
     let selected: String
     let theme: AppTheme
@@ -382,6 +443,7 @@ private struct FlowChips: View {
                         .foregroundStyle(on ? theme.onAccentColor : theme.accentColor)
                         .background(Capsule().fill(on ? theme.accentColor : theme.cardBackgroundColor))
                         .padding(.vertical, 4)
+                        .accessibilityAddTraits(on ? .isSelected : [])
                 }
             }
         }

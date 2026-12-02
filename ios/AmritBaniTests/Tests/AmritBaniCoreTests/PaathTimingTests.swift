@@ -17,6 +17,10 @@ final class PaathTimingTests: XCTestCase {
         let windowed: [[Any]]
         let passes: [Bool]
         let wordStarts: [[Double]?]
+        let duration: Double
+        let familyRomans: [String]
+        let familyRows: [[Double]]
+        let familyWords: [[Double]?]
     }
 
     private func fixture() throws -> Fixture {
@@ -33,7 +37,11 @@ final class PaathTimingTests: XCTestCase {
                                                  end: ($0[2] as! NSNumber).doubleValue) },
             places: try XCTUnwrap(d["places"] as? [[Any]]), windowed: try XCTUnwrap(d["windowed"] as? [[Any]]),
             passes: try XCTUnwrap(d["passes"] as? [Bool]),
-            wordStarts: try XCTUnwrap(d["wordStarts"] as? [Any]).map { ($0 as? [NSNumber])?.map(\.doubleValue) })
+            wordStarts: try XCTUnwrap(d["wordStarts"] as? [Any]).map { ($0 as? [NSNumber])?.map(\.doubleValue) },
+            duration: try XCTUnwrap(d["duration"] as? Double),
+            familyRomans: try XCTUnwrap(d["familyRomans"] as? [String]),
+            familyRows: try XCTUnwrap(d["familyRows"] as? [[NSNumber]]).map { $0.map(\.doubleValue) },
+            familyWords: try XCTUnwrap(d["familyWords"] as? [Any]).map { ($0 as? [NSNumber])?.map(\.doubleValue) })
     }
 
     private func number(_ x: Any) -> Double? { (x as? NSNumber)?.doubleValue }
@@ -93,5 +101,44 @@ final class PaathTimingTests: XCTestCase {
                 XCTAssertNil(got, "line \(k)")
             }
         }
+    }
+
+    /// The whole recipe a family recording gets (FamilyVoiceTimer): three tries, the most lines lit, then the
+    /// pipeline's entries, on the 120 lines with 20 lines in the middle that were never recited; then word starts
+    /// from each lit row's own times.
+    func testFamilyRowsMatchThePython() throws {
+        let f = try fixture()
+        let rows = PaathTiming.familyRows(f.familyRomans, f.heard, duration: f.duration)
+        XCTAssertEqual(rows.count, f.familyRows.count)
+        for (k, (r, want)) in zip(rows, f.familyRows).enumerated() {
+            XCTAssertEqual(r.line, Int(want[0]), "row \(k) line")
+            XCTAssertEqual(r.start, want[1], accuracy: 0.011, "row \(k) start")
+            XCTAssertEqual(r.end, want[2], accuracy: 0.011, "row \(k) end")
+            XCTAssertEqual(r.flag, Int(want[3]), "row \(k) flag")
+        }
+        for (k, (r, want)) in zip(rows, f.familyWords).enumerated() {
+            let spoken = PaathTiming.spokenRoman(f.familyRomans[r.line])
+            let got = r.flag == 0 && spoken.count >= 2 ? PaathTiming.wordStarts(spoken, r.start, r.end, f.heard) : nil
+            if let want {
+                let got = try XCTUnwrap(got, "row \(k)")
+                XCTAssertEqual(got.count, want.count, "row \(k)")
+                for (a, b) in zip(got, want) { XCTAssertEqual(a, b, accuracy: 0.011, "row \(k)") }
+            } else {
+                XCTAssertNil(got, "row \(k)")
+            }
+        }
+    }
+
+    func testRisingRunAndEntries() {
+        // The longest strictly rising run wins; ties in time break it.
+        XCTAssertEqual(PaathTiming.inOrder([1, 5, 2, 3, nil, 4]), [1, nil, 2, 3, nil, 4])
+        XCTAssertEqual(PaathTiming.inOrder([nil, nil]), [nil, nil])
+        // Dark lines share the time between lit ones by words; lines before the first lit one start at 0:00.
+        let e = PaathTiming.entries([1, 1, 2, 1], [nil, 10, nil, 20], duration: 30, head: true)
+        XCTAssertEqual(e.map(\.line), [0, 1, 2, 3])
+        XCTAssertEqual(e.map(\.flag), [1, 0, 1, 0])
+        XCTAssertEqual(e.map(\.start), [0, 10, 13.33, 20])
+        XCTAssertEqual(e.last?.end, 30)
+        XCTAssertTrue(PaathTiming.entries([1], [nil], duration: 5, head: true).isEmpty)
     }
 }

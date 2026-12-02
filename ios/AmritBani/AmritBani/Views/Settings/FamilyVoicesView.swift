@@ -64,7 +64,7 @@ struct FamilyVoicesView: View {
                     .foregroundStyle(theme.accentColor)
                     .frame(minWidth: 44, minHeight: 44)
             }
-            .accessibilityLabel(Text(verbatim: r.name))
+            .accessibilityLabel(Text(verbatim: "\(r.name), \(baniName(r))"))      // two of one person's recordings differ
         }
         .listRowBackground(theme.cardBackgroundColor)
     }
@@ -95,8 +95,9 @@ struct FamilyVoicesView: View {
     }
 
     private func remove(_ r: FamilyVoiceStore.Recording) {
-        // A recording that's playing stops first, so the player never reads a deleted file.
-        if playback.now?.track.track == r.track { playback.stop() }
+        // A recording that's playing or queued in a set stops first, so the player never reads a deleted file
+        // (review finding 4).
+        if playback.items.contains(where: { $0.track.track == r.track }) { playback.stop() }
         family.remove(track: r.track)
     }
 }

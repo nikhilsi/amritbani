@@ -1006,6 +1006,38 @@
         }
       }
     },
+    "Delete" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मिटाएँ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮਿਟਾਓ"
+          }
+        }
+      }
+    },
+    "Delete this recording?" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्या यह रिकॉर्डिंग मिटानी है?"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕੀ ਇਹ ਰਿਕਾਰਡਿੰਗ ਮਿਟਾਉਣੀ ਹੈ?"
+          }
+        }
+      }
+    },
     "Done" : {
       "localizations" : {
         "hi" : {
@@ -1778,6 +1810,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਪਾਠੀਆਂ ਦੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਅਤੇ ਪੂਰੇ ਗ੍ਰੰਥ ਇਸ %@ ਵਿੱਚ ਰੱਖੋ"
+          }
+        }
+      }
+    },
+    "Keep recording" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिकॉर्डिंग जारी रखें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਿਕਾਰਡਿੰਗ ਜਾਰੀ ਰੱਖੋ"
           }
         }
       }

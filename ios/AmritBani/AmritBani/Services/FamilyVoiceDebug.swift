@@ -22,21 +22,21 @@ enum FamilyVoiceDebug {
         }
         write(["started": Date().timeIntervalSince1970, "lines": lines.count])
         let source = URL(fileURLWithPath: args[i + 1])
-        let (compiled, vocab) = (model.compiledModel, model.vocabulary)
         let began = Date()
         do {
-            let (audio, result) = try await Task.detached(priority: .userInitiated) { () -> (URL, FamilyVoiceTimer.Result) in
-                let audio = try FamilyVoiceStore.importAudio(from: source)
-                let kirtan = try KirtanModel(compiledModel: compiled, vocabulary: vocab)
-                return (audio, try FamilyVoiceTimer.time(audio, lines: lines, model: kirtan, progress: { _ in }))
-            }.value
+            guard let audio = await Task.detached(priority: .userInitiated, operation: { try? FamilyVoiceStore.importAudio(from: source) }).value else {
+                throw CocoaError(.fileReadCorruptFile)
+            }
+            let pending = try family.addPending(audio: audio, name: "Test", bani: bani, baniTitle: "Bani \(bani)")
+            let saved = try await family.time(track: pending.track, data: data, model: model)
             let seconds = Date().timeIntervalSince(began)
-            let passed = result.rows.filter { $0[3] == 0 }
-            let saved = try family.save(audio: audio, name: "Test", bani: bani, timing: result, lit: passed.count, total: lines.count)
+            let rows = (try? JSONSerialization.jsonObject(with: Data(contentsOf: family.fileURL(track: saved.track)!
+                .deletingLastPathComponent().appendingPathComponent("\(saved.track).json"))) as? [String: Any])?["lines"] as? [[Double]] ?? []
+            let passed = rows.filter { $0[3] == 0 }
             let catalog = Dictionary(data.timing(track: catalogTrack).filter(\.passed).map { ($0.row, $0.start) }, uniquingKeysWith: { a, _ in a })
             let errors = passed.compactMap { row in catalog[Int(row[4])].map { abs(row[1] - $0) } }.sorted()
             let report: [String: Any] = [
-                "track": saved.track, "seconds": seconds, "duration": result.duration, "rows": result.rows.count,
+                "track": saved.track, "seconds": seconds, "duration": saved.duration, "rows": rows.count,
                 "passed": passed.count, "lines": lines.count, "withWords": passed.filter { $0.count > 5 }.count,
                 "compared": errors.count, "median": errors.isEmpty ? -1 : errors[errors.count / 2],
                 "within1s": errors.isEmpty ? 0 : Double(errors.filter { $0 <= 1 }.count) / Double(errors.count),

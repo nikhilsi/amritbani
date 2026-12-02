@@ -7,6 +7,8 @@ struct ReadingOptions: Identifiable {
     /// The lines on screen: the translator choice lists only translators these lines have.
     let lines: [Line]
     var voice = ""
+    /// The voice playing, by number, when known: the check goes by it rather than the name.
+    var voiceId: Int? = nil
     var voices: [VoiceChoice] = []
     var onChooseVoice: (Int) -> Void = { _ in }
     var showsLength = false
@@ -46,7 +48,7 @@ struct ReadingOptionsSheet: View {
                     Section("Voice") {
                         if options.voices.count > 1 {
                             ForEach(options.voices) { v in
-                                checkRow(localizedName(v.name), checked: v.name == options.voice) { options.onChooseVoice(v.id) }
+                                checkRow(localizedName(v.name), checked: options.voiceId.map { $0 == v.id } ?? (v.name == options.voice)) { options.onChooseVoice(v.id) }
                             }
                         }
                         if options.onAddFamilyVoice != nil {

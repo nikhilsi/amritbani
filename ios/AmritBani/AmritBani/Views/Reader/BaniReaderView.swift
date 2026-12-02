@@ -40,7 +40,7 @@ struct BaniReaderView: View {
 
     private var currentOptions: ReadingOptions {
         let adding = $addingFamilyVoice
-        return ReadingOptions(lines: items.map(\.line), voice: recording?.voice ?? "",
+        return ReadingOptions(lines: items.map(\.line), voice: recording?.voice ?? "", voiceId: recording?.voiceId,
                               voices: voices.map { VoiceChoice(id: $0.voiceId, name: $0.voice) },
                               onChooseVoice: { [baniId, settings] in settings.preferredVoices[String(baniId)] = $0 },
                               showsLength: lengthVaries,
@@ -150,7 +150,8 @@ struct BaniReaderView: View {
                           },
                           timed: timed,
                           follow: $follow,
-                          onAddFamilyVoice: { addingFamilyVoice = true })
+                          onAddFamilyVoice: { addingFamilyVoice = true },
+                          voiceId: recording.voiceId)
             } else if hasRecordingsElsewhere {
                 Text("No recording at this length")
                     .font(.footnote)
