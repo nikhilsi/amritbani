@@ -2,7 +2,7 @@
 
 **Last Updated:** December 1, 2026
 
-## Phase: the first testers' feedback, built into build 4
+## Phase: build 4 built, waiting on its phone round
 
 Nikhil tests on his iPhone one card at a time ([results](docs/phone-tests/results.md)); fixes go in between rounds.
 
@@ -19,24 +19,31 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 | 7 (#642) | Audio for the whole books: download, convert, place, time, upload | Done Nov 29: every ang and Dasam Granth page has a start in every voice; 98.4% of lines lit in both Sri Guru Granth Sahib Ji voices, 96.4% in the Dasam Granth (results in spec 4.4). Master Darshan Singh Ji is 128 kbps stereo on R2; the 64 kbps copies are deleted |
 | 8 (#643) | Book playback: Play all, Continue by ang, voices, the page turning with the recitation, whole-book downloads | Done Nov 29: reviewed twice ([answers](docs/reviews/2026-11-28-book-playback-review.md), [downloads](docs/reviews/2026-11-28-downloads-review.md)); passed rounds 3, 4 (the Sehaj Paath place), 7 (the Dasam Granth), 8 (a whole-book download) and 9 (Continue after closing the app) |
 | 9 (#644) | The rest of the library: search, favorites, share card, Hukamnama, Downloads, Dukh Bhanjani Sahib | Done Nov 29: reviewed ([answers](docs/reviews/2026-11-29-library-review.md)); passed round 4; getting around reworked after it ([answers](docs/reviews/2026-11-29-navigation-review.md)); rounds 5 to 9 passed, including the Hukamnama offline |
-| 10 (#645) | Learn | Spec section drafted Nov 29 for Nikhil ([docs/learn-spec.md](docs/learn-spec.md)); moved into build 4 on Dec 1, after family voices |
+| 10 (#645) | Learn | Built Dec 1 for build 4 ([spec](docs/learn-spec.md), [trial](scripts/trials/2026-12-01-learn/README.md), [review](docs/reviews/2026-12-01-learn-review.md)); the iPhone trial is in phone round 11 |
 | 11 (#646) | Website at amritbani.app | Done Nov 29: live on GitHub Pages (omsparkllc/amritbani-site) with HTTPS enforced; text approved by Nikhil |
 | 12 (#647) | TestFlight | Done Nov 30: build 1.0 (3), with Punjabi and Hindi (#657), passed Beta App Review at 6:36 AM. All four Family Testers were invited that day. At 7:37 AM Nikhil sent the friend the tester message with the public link to share with his network. He also texted it to a few more people that morning ([text](appstore/metadata/tester_public_link_message.txt)). The link takes up to 100 people. Builds 1 and 2 never reached testers. App Store Connect app AmritBani (Apple ID 6840794868, bundle com.nikhilsi.AmritBani) |
 
-## Next (Dec 1)
+## Next (Dec 1, end of day)
 
-The friend's first feedback came in on Nov 30. Nikhil set the order on Dec 1:
+Build 4 is built: every feature, every review answered, every line of text approved by Nikhil. What's left is the phone round, then the release steps.
 
-1. Word-by-word highlight (#673): built, reviewed and pushed Dec 1. The word being recited lights up inside the lit line, in every voice, the books included (90.3% of lit lines have word times). The review's findings are answered ([answers](docs/reviews/2026-12-01-word-highlight-review.md)). Left: Nikhil's by-ear check on his iPhone, and his OK on two new lines of app text.
-2. Find by listening (#689, [spec](docs/listen-spec.md)): hold the phone near kirtan and tap the shabad being sung. Built Dec 1. A kirtan-trained speech model (MIT) runs on Apple's own Core ML, downloaded once from R2 (128 MB, Wi-Fi, through a background session like whole books), with Kirtan Saathi's search (MIT) ported to Swift. The Mac trials are in [scripts/trials/2026-12-01-kirtan](scripts/trials/2026-12-01-kirtan/README.md): the right shabad first in 81% of checks on the public benchmark. Two independent reviews answered ([answers](docs/reviews/2026-12-01-find-by-listening-review.md)); every line of its text approved. Checked in the Simulator. Left: the phone round with the real microphone, and speed and memory on an iPhone.
-3. Family voices (#667, [spec](docs/family-voice-spec.md)): a family member's paath as a voice. Built Dec 1: record in the app with the text on screen, or choose a recording; name it, and it joins the bani's voices (several per bani); the phone times it with Find by listening's model and the pipeline's own steps ported to Swift (checked row for row against the Python); Share for family, and Send to Nikhil in TestFlight builds; saved before its timing, kept in iCloud backup. Reviewed ([answers](docs/reviews/2026-12-01-family-voices-review.md)). Left: the phone round. No sample is coming from the family: they'll use the app.
-4. Learn (#645, [spec](docs/learn-spec.md)): hear a line in the bani's chosen voice (a family voice too), recite it back, see each word marked Right, Slipped or Not checked, then once from memory; progress is remembered. Built Dec 1, after Nikhil answered its four questions and approved its words. It listens with the kirtan model, so iOS 17 too. A Mac trial with Khalis's other reciters as learners chose the scoring ([trial](scripts/trials/2026-12-01-learn/README.md)): 90% of correct words Right, 88% of wrong and 97% of skipped words caught. Left: the independent review, then Nikhil's own takes on the iPhone to tune it.
-5. Build 4 to TestFlight (#660), one drop (Nikhil, Dec 1: respect testers' time, no date): word-by-word, Find by listening, family voices, Learn, and the Language row hint, which always shows under the Language row (the app can't tell when it's needed). Before it: one phone round, the privacy page updated for the microphone (drafted for Nikhil's OK), and the tester note drafted for his OK. Wording fixes from testers ride along.
+**Where to pick up:** phone round 11 on Nikhil's iPhone ([cards](docs/phone-tests/round-11.json); page at ~/Downloads/amritbani-phone-test-round-11.html; "AmritBani (test)" is installed, an optimized debug build of 1673321, over Wi-Fi). He does it with a second device nearby playing kirtan and Japji Sahib, then pastes his answers. Afterwards, pull the test build's logs from the app's Application Support with devicectl: learn-takes.jsonl (each Learn take, to tune the 0.45 bar on his voice) and family-timing.jsonl (how long timing took on the iPhone).
+
+The friend's first feedback came in on Nov 30. What build 4 holds:
+
+1. Word-by-word highlight (#673): the word being recited lights inside the lit line, in every voice, the books included (90.3% of lit lines have word times). Reviewed ([answers](docs/reviews/2026-12-01-word-highlight-review.md)); passed Nikhil's by-ear check in round 10; text approved. Done.
+2. Find by listening (#689, [spec](docs/listen-spec.md)): hold the phone near kirtan and tap the shabad being sung. A kirtan-trained speech model (MIT) on Apple's own Core ML, downloaded once from R2 (128 MB, Wi-Fi, a background session like whole books), with Kirtan Saathi's search (MIT) ported to Swift. Mac trials ([README](scripts/trials/2026-12-01-kirtan/README.md)): the right shabad first in 81% of checks on the public benchmark. Two reviews answered ([answers](docs/reviews/2026-12-01-find-by-listening-review.md)). Left: the real microphone on the iPhone, and its speed and memory there.
+3. Family voices (#667, [spec](docs/family-voice-spec.md)): a family member's paath as a voice. Record with the text on screen or choose a recording; it joins the bani's voices; the phone times it with the kirtan model and the pipeline's own steps ported to Swift; saved before its timing, in iCloud backup; Share, and Send to Nikhil in test builds. Timed in the Simulator: Japji Sahib 336 lines lit, median 0.20 s from Khalis's hand-made starts. Reviewed ([answers](docs/reviews/2026-12-01-family-voices-review.md)). Left: the phone round. No sample is coming from the family.
+4. Learn (#645, [spec](docs/learn-spec.md)): hear a line in the chosen voice (a family voice too), recite it, see each word marked Right, Slipped or Not checked, then once from memory; progress remembered. Listens with the kirtan model, so iOS 17 too. Mac trial ([README](scripts/trials/2026-12-01-learn/README.md)): 90% of correct words Right, 88% of wrong and 97% of skipped words caught. Reviewed ([answers](docs/reviews/2026-12-01-learn-review.md)). Left: Nikhil's own takes to tune the marking.
+5. The Language row hint, always shown under the Language row (the app can't tell when it's needed).
+
+After the phone round, for build 4 (#660): fix what it finds; the website's privacy page for the microphone and family recordings (draft in a comment on #660) for Nikhil's OK; the tester note for his OK; then the TestFlight upload (pre-approved) and Apple's beta review. One drop, no date (Nikhil, Dec 1: respect testers' time).
 
 Also open:
 
-- The translation a tester flagged (#676). Nikhil asked for a screenshot of the line on Dec 1. The Gurbani translations come from BaniDB under named translators; only the app's menus and labels were drafted by AI.
-- Android is an idea (#675), after the iPhone beta as decided Nov 28.
+- The translation a tester flagged (#676). Nikhil texted the friend on Dec 1 asking for a screenshot of the line; waiting. The Gurbani translations come from BaniDB under named translators; only the app's menus and labels were drafted by AI.
+- Ideas: Android (#675, after the iPhone beta as decided Nov 28); Bhai Gurdas Ji's vaaran and Bhai Nand Lal Ji's bani in Find by listening's search (#695).
+- R2 still holds the unused kirtan-v1 model files; deleting them needs Nikhil's OK.
 
 BaniDB approved the use of its public API for this project on Dec 1 (spec 4.1).
 
