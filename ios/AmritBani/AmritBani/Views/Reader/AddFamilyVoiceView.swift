@@ -354,9 +354,15 @@ struct AddFamilyVoiceView: View {
         work = Task {
             defer { ScreenAwake.set(false, for: awake) }
             do {
+                let began = Date()
                 let r = try await family.time(track: track, data: dataService, model: model, shownRows: shownRows) { share in
                     Task { @MainActor in box.share = share }
                 }
+                #if DEBUG
+                // Test aid for the phone round: how long the timing took on the iPhone.
+                DebugLog.append("family-timing.jsonl", ["track": r.track, "bani": r.bani, "seconds": Date().timeIntervalSince(began),
+                                                         "duration": r.duration, "lit": r.lit, "total": r.total])
+                #endif
                 step = .ready(voiceId: r.voiceId, lit: r.lit, total: r.total)
             } catch is CancellationError {
                 // The sheet closed: the recording stays, to be timed at the next launch.

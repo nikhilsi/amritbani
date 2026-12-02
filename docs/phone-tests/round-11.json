@@ -1,0 +1,176 @@
+{
+  "id": "amritbani-phone-test-round-11",
+  "title": "AmritBani phone test, round 11",
+  "meta": "Build 4's new features: Find by listening, family voices and Learn. Open AmritBani (test), the icon beside AmritBani; your TestFlight build stays as it is. You'll need a second device that can play kirtan and Japji Sahib nearby (your iPad, laptop or TV). Do one card at a time, then Copy my answers and paste them to me.",
+  "sections": [
+    {
+      "kind": "cards",
+      "title": "Find by listening",
+      "items": [
+        {
+          "id": "T47",
+          "title": "The one-time download",
+          "short": "Download",
+          "lines": [
+            "On Wi-Fi, tap the search bar, then the microphone beside the search choices.",
+            "It asks for a one-time download of 128 MB. Tap Download and wait. When it's done, iOS asks to use the microphone: allow it."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "How long did the download take, roughly?"
+        },
+        {
+          "id": "T48",
+          "title": "Real kirtan",
+          "short": "Real kirtan",
+          "lines": [
+            "On the other device, play a kirtan (a YouTube kirtan or a Gurdwara's live stream). Hold the iPhone near it.",
+            "Within about 20 to 30 seconds, up to three shabads appear, each showing the line being sung. One may be marked Likely.",
+            "Tap the one being sung. It opens at that line. Try two or three different kirtans if you can."
+          ],
+          "options": ["Found it", "Found it, not marked Likely", "Didn't find it"],
+          "notePrompt": "Which kirtan, and how long did it take?"
+        },
+        {
+          "id": "T49",
+          "title": "The paath picks up again",
+          "short": "Paath after",
+          "lines": [
+            "Play Japji Sahib in the test app. Open Find by listening: the paath pauses while it listens.",
+            "Close it with the X, then tap Play. Japji Sahib plays normally."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "title": "Family voices",
+      "items": [
+        {
+          "id": "T50",
+          "title": "Record a family voice",
+          "short": "Record",
+          "lines": [
+            "Open Japji Sahib. Tap the voice name under Play and choose Add a family voice (it's also under the gear, Voice).",
+            "Type a name, like Test, and tap Record now. The screen shows the bani's text in Gurmukhi.",
+            "Tap Start. On the other device, play Japji Sahib from the beginning, near the iPhone, for two or three minutes. Then tap Finish.",
+            "It says Getting the lines ready, then Ready, with how many lines will light."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "How many lines did it say, and how long did getting ready take?"
+        },
+        {
+          "id": "T51",
+          "title": "It plays as a voice",
+          "short": "Plays",
+          "lines": [
+            "Tap Done. Japji Sahib now plays in the new voice. The line being recited lights up as it plays, and the words too where it could.",
+            "Lines past what you recorded stay dark: that's expected."
+          ],
+          "options": ["Lights up well", "Lights up, but off", "Doesn't light"],
+          "notePrompt": "Early, late, or on the wrong lines?"
+        },
+        {
+          "id": "T52",
+          "title": "Settings, Family voices",
+          "short": "Settings",
+          "lines": [
+            "Open Settings. A Family voices row is there now. Open it: your recording is listed.",
+            "Tap the circle with three dots. Share sends the recording; try it to yourself. Send to Nikhil sends it to me with a short note; send it."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "title": "Learn",
+      "items": [
+        {
+          "id": "T53",
+          "title": "A lesson opens",
+          "short": "Opens",
+          "lines": [
+            "In Japji Sahib, choose Bhai Rajinderpal Singh as the voice, then tap Learn near Play.",
+            "It may download his recording first. Then the first line plays, with its Roman words under the Gurmukhi."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T54",
+          "title": "Recite a line",
+          "short": "Recite",
+          "lines": [
+            "Tap the microphone and read the Roman words aloud, the way the line sounded. Tap it again when you finish.",
+            "Each Roman word gets a mark: a check for right, an exclamation mark for slipped, a hollow circle for not checked. One tip shows.",
+            "Do this on five or six lines, using Next line."
+          ],
+          "options": ["Mostly right", "Too many marked slipped", "Something else"],
+          "notePrompt": "Which words were marked slipped though you said them right?"
+        },
+        {
+          "id": "T55",
+          "title": "Skip a word on purpose",
+          "short": "Skip",
+          "lines": [
+            "On a line, tap Try again and leave out one word in the middle.",
+            "The tip should name the word you skipped. Try another line, saying one word wrong instead: it should say to listen again to it."
+          ],
+          "options": ["Caught both", "Caught one", "Caught neither"],
+          "notePrompt": "What did the tips say?"
+        },
+        {
+          "id": "T56",
+          "title": "From memory",
+          "short": "Memory",
+          "lines": [
+            "After a take, tap From memory. Only the first letter of each Gurmukhi word shows.",
+            "Say the line again. When every word is right, it says Learned."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T57",
+          "title": "It picks up where you stopped",
+          "short": "Picks up",
+          "lines": [
+            "Close the lesson with the X. The button near Play now says Learning.",
+            "Tap it again: the lesson opens on the line you were on, or the next one if you'd learned it."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "Where did it open?"
+        },
+        {
+          "id": "T58",
+          "title": "Learn in the family voice",
+          "short": "Family Learn",
+          "lines": [
+            "Choose your family voice (Test) for Japji Sahib, then tap Learn.",
+            "The line plays in that recording's voice. Recite one line as before."
+          ],
+          "options": ["Works", "Doesn't work", "Something else"],
+          "notePrompt": "What happened?"
+        },
+        {
+          "id": "T59",
+          "title": "Warm or slow",
+          "short": "Warm or slow",
+          "lines": [
+            "Through all of this, did the iPhone get warm, slow or stuck anywhere?"
+          ],
+          "options": ["No", "A little", "Yes"],
+          "notePrompt": "Where?"
+        }
+      ]
+    },
+    {
+      "kind": "missed",
+      "title": "Anything else you noticed",
+      "prompt": "Looks, words, sounds, anything that felt off."
+    }
+  ]
+}

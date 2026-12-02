@@ -261,10 +261,17 @@ final class LearnLesson {
         phase = .scoring
         let (words, unchecked, fromMemory) = (line.words, notChecked, memory)
         Task {
-            let result = await Task.detached(priority: .userInitiated) { () -> (marks: [LearnScorer.Mark], tip: LearnScorer.Tip) in
+            let (result, heardText) = await Task.detached(priority: .userInitiated) { () -> ((marks: [LearnScorer.Mark], tip: LearnScorer.Tip), [String]) in
                 let heard = (try? model.words(samples)) ?? []
-                return LearnScorer.score(words, heard: heard, notChecked: unchecked)
+                return (LearnScorer.score(words, heard: heard, notChecked: unchecked), heard.map(\.text))
             }.value
+            #if DEBUG
+            // Test aid for the phone round (L7): each take's words, what was heard and the marks, to tune the bar on
+            // Nikhil's own voice. Test builds only; Application Support/learn-takes.jsonl, pulled with devicectl.
+            DebugLog.append("learn-takes.jsonl", ["row": line.row, "memory": fromMemory, "words": words, "heard": heardText,
+                                                  "notChecked": unchecked.sorted(), "marks": result.marks.map { "\($0)" },
+                                                  "tip": "\(result.tip)", "seconds": Double(samples.count) / Double(KirtanModel.sampleRate)])
+            #endif
             guard phase == .scoring, current?.row == line.row else { return }
             marks = result.marks
             tip = result.tip
