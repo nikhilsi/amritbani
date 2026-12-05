@@ -1756,6 +1756,22 @@
         }
       }
     },
+    "Hold your phone near kirtan" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपना फ़ोन कीर्तन के पास रखें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਆਪਣਾ ਫ਼ੋਨ ਕੀਰਤਨ ਦੇ ਨੇੜੇ ਰੱਖੋ"
+          }
+        }
+      }
+    },
     "Home" : {
       "localizations" : {
         "hi" : {

@@ -146,10 +146,11 @@ struct BaniReaderView: View {
                         .padding(.top, 40)
                 }
                 ForEach(items) { item in
-                    let lit = isLoaded && item.baniRow != nil && playback.litRow == item.baniRow
+                    // Follow off turns off the highlight too, not only the page moving (Nikhil, Dec 5, #712).
+                    let lit = follow && isLoaded && item.baniRow != nil && playback.litRow == item.baniRow
                     GurbaniLineView(item: item, library: library, settings: settings, theme: theme,
                                     lit: lit,
-                                    marked: isLoaded && item.baniRow != nil && playback.litRow == nil && playback.playingRow == item.baniRow,
+                                    marked: follow && isLoaded && item.baniRow != nil && playback.litRow == nil && playback.playingRow == item.baniRow,
                                     playback: lit ? playback : nil)
                         .padding(.top, item.shabadBreak ? size * 1.3 : size * 0.7)
                         .id(item.id)
@@ -177,6 +178,11 @@ struct BaniReaderView: View {
             // The line playing, lit or not: a line whose timing failed keeps the shabad in view (spec 3.3).
             guard follow, isLoaded, let row, let item = itemOfRow[row] else { return }
             // Reduce Motion: jump instead of gliding (spec 3.2).
+            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.35)) { proxy.scrollTo(item, anchor: .center) }
+        }
+        .onChange(of: follow) { _, on in
+            // Turning Follow back on goes straight to the line being recited (#712).
+            guard on, isLoaded, let row = playback.playingRow, let item = itemOfRow[row] else { return }
             withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.35)) { proxy.scrollTo(item, anchor: .center) }
         }
         .onChange(of: itemOfRow) { _, rows in

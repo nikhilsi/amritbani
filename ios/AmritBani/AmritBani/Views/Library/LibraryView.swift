@@ -27,7 +27,7 @@ struct LibraryView: View {
     @ScaledMetric(relativeTo: .largeTitle) private var headingSize: CGFloat = 34
     private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
     @State private var searchUnavailable = false
-    /// Find by listening (#689): opened from the microphone next to the search choices.
+    /// Find by listening (#689): opened from its row on Home (#711) or the microphone next to the search choices.
     @State private var findingByListening = false
 
     var theme: AppTheme { themeManager.currentTheme }
@@ -117,6 +117,32 @@ struct LibraryView: View {
                             .padding(.vertical, 2)
                         }
                     }
+                }
+                .listRowBackground(theme.cardBackgroundColor)
+
+                // Find by listening gets a row of its own, so people know it's there (a tester, Dec 5; Nikhil's
+                // option A, #711). The microphone beside the search choices stays too.
+                Section {
+                    Button { findingByListening = true } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "waveform")
+                                .font(.title2)
+                                .foregroundStyle(theme.accentColor)
+                                .accessibilityHidden(true)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Find by listening")
+                                    .font(.headline)
+                                    .foregroundStyle(theme.primaryTextColor)
+                                Text("Hold your phone near kirtan")
+                                    .font(.footnote)
+                                    .foregroundStyle(theme.secondaryTextColor)
+                            }
+                            Spacer(minLength: 0)
+                        }
+                        .padding(.vertical, 2)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
                 }
                 .listRowBackground(theme.cardBackgroundColor)
 

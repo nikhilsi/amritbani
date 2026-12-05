@@ -105,10 +105,11 @@ struct PageReaderView: View {
                     .id("top")
 
                     ForEach(items) { item in
-                        let lit = isLoaded && playback.litLineId == item.line.id
+                        // Follow off turns off the highlight too, not only the page moving (Nikhil, Dec 5, #712).
+                        let lit = follow && isLoaded && playback.litLineId == item.line.id
                         GurbaniLineView(item: item, library: library, settings: settings, theme: theme,
                                         lit: lit,
-                                        marked: (isLoaded && playback.litLineId == nil && playback.playingLineId == item.line.id)
+                                        marked: (follow && isLoaded && playback.litLineId == nil && playback.playingLineId == item.line.id)
                                             || (holdFollow && item.line.id == focusLine),
                                         playback: lit ? playback : nil)
                             .padding(.top, item.shabadBreak ? size * 1.3 : size * 0.7)
@@ -143,6 +144,17 @@ struct PageReaderView: View {
                     proxy.scrollTo(lineAnchor(id), anchor: .center)
                 } else {
                     proxy.scrollTo("top", anchor: .top)
+                }
+            }
+            .onChange(of: follow) { _, on in
+                // Turning Follow back on goes straight to the line being recited, turning the page if it's on
+                // another one (#712). It also ends a hold on a line opened from search.
+                guard on, isLoaded, let id = playback.playingLineId else { return }
+                holdFollow = false
+                if let place = dataService.index?.locate(id), place.source == source, place.page != number {
+                    number = place.page
+                } else {
+                    withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.35)) { proxy.scrollTo(lineAnchor(id), anchor: .center) }
                 }
             }
             .onChange(of: playback.playingLineId) { _, id in
