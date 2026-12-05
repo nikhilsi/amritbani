@@ -23,6 +23,7 @@ struct LibraryView: View {
     @State private var shownKey = ""
     @State private var debugQueryDone = false
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @ScaledMetric(relativeTo: .largeTitle) private var headingSize: CGFloat = 34
     private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
     @State private var searchUnavailable = false
@@ -222,7 +223,10 @@ struct LibraryView: View {
 
     /// The three ways to search, with an example of the one chosen (phone test round 5, Nikhil's S1).
     private var searchChoices: some View {
-        VStack(spacing: 6) {
+        // An iPhone turned sideways has room for the keyboard and little else, so the example line goes
+        // and the box gets tighter there (box review, finding 1).
+        let roomy = verticalSizeClass != .compact
+        return VStack(spacing: 6) {
             HStack(spacing: 10) {
                 Picker("Search by", selection: $searchMode) {
                     Text("First letters").tag(SearchLogic.Mode.firstLetters)
@@ -237,28 +241,45 @@ struct LibraryView: View {
                         .foregroundStyle(theme.accentColor)
                         .frame(minWidth: 44, minHeight: 44)        // a full-size target (review finding 7)
                 }
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)   // box review, finding 2
                 .accessibilityLabel("Find by listening")
             }
-            Text(searchExample)
+            if roomy {
+                // All three examples take their place and only the chosen one shows, so the box keeps one
+                // height when the way to search changes and the results don't jump (box review, finding 3).
+                ZStack {
+                    ForEach(SearchLogic.Mode.allCases) { mode in
+                        Text(searchExample(mode))
+                            .opacity(mode == searchMode ? 1 : 0)
+                            .accessibilityHidden(mode != searchMode)
+                    }
+                }
                 .font(.footnote)
                 .foregroundStyle(theme.secondaryTextColor)
                 .multilineTextAlignment(.center)
+                // At the largest text sizes the example would fill the box (box review, finding 2).
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+            }
         }
         .padding(.horizontal, 12)
-        .padding(.vertical, 10)
-        .frame(maxWidth: .infinity)
+        .padding(.vertical, roomy ? 10 : 4)
+        // On iPad the field is small, at the top right, so the box sits under it at a width that fits the
+        // choices (box review, finding 5).
+        .frame(maxWidth: isPad ? 460 : .infinity)
         // One rounded box in the search field's own glass, so the choices read as part of search and not
         // as more of the page (Nikhil, Dec 5).
         .modifier(SearchChoicesBox(theme: theme))
         .padding(.horizontal, 8)
-        .padding(.vertical, 6)
+        .padding(.vertical, roomy ? 6 : 2)
+        .frame(maxWidth: .infinity, alignment: isPad ? .trailing : .center)
         // The page's color behind the box, down past the search field, so results never show through the
-        // gap between the box and the field.
+        // gap between the box and the field. iOS 26's safeAreaBar was tried for its fade (box review,
+        // finding 6) and let the results show through that gap.
         .background(theme.backgroundColor)
     }
 
-    private var searchExample: String {
-        switch searchMode {
+    private func searchExample(_ mode: SearchLogic.Mode) -> String {
+        switch mode {
         case .firstLetters: String(localized: "ssnh finds sochai soch na hoviee")
         case .roman: String(localized: "Words as they sound, like waheguru or sat naam")
         case .english: String(localized: "Words from the translation, like true name")
@@ -411,7 +432,7 @@ struct LibraryView: View {
 }
 
 /// The box around the search choices: the search field's Liquid Glass on iOS 26 and later, where the field
-/// is glass at the bottom; a frosted material with a hairline edge on iOS 17 and 18.
+/// is glass at the bottom; on iOS 17 and 18, the card color with a hairline edge (box review, finding 7).
 private struct SearchChoicesBox: ViewModifier {
     let theme: AppTheme
 
@@ -420,7 +441,7 @@ private struct SearchChoicesBox: ViewModifier {
             content.glassEffect(.regular, in: .rect(cornerRadius: 24, style: .continuous))
         } else {
             content
-                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .background(theme.cardBackgroundColor, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .strokeBorder(theme.secondaryTextColor.opacity(0.25), lineWidth: 0.5))
         }
