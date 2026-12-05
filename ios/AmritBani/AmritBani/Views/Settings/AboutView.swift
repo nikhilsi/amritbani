@@ -46,7 +46,7 @@ struct AboutView: View {
                 section(String(localized: "Font"), String(localized: "Gurbani is set in Sant Lipi. Shabad OS made this font for Gurbani and shares it under the SIL Open Font License."))
 
                 divider
-                section(String(localized: "Privacy"), String(localized: "AmritBani does not collect anything about you. Your settings and your place in each bani stay on your phone. The app uses the internet for two things only: recordings and today's Hukamnama."))
+                section(String(localized: "Privacy"), String(localized: "AmritBani does not collect anything about you. Your settings, your place in each bani and your family voices stay on your phone. The app uses the internet for three things only: recordings, today's Hukamnama, and the one-time download for Find by listening."))
 
                 divider
                 linkRow(String(localized: "Write to us: support@amritbani.app"), url: "mailto:support@amritbani.app")

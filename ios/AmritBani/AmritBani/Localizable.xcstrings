@@ -638,18 +638,18 @@
         }
       }
     },
-    "AmritBani does not collect anything about you. Your settings and your place in each bani stay on your phone. The app uses the internet for two things only: recordings and today's Hukamnama." : {
+    "AmritBani does not collect anything about you. Your settings, your place in each bani and your family voices stay on your phone. The app uses the internet for three things only: recordings, today's Hukamnama, and the one-time download for Find by listening." : {
       "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "अमृत बाणी ऐप आपके बारे में कुछ भी इकट्ठा नहीं करता। आपकी सेटिंग्स और हर बाणी में आपकी जगह आपके फ़ोन में ही रहती हैं। ऐप इंटरनेट सिर्फ़ दो कामों के लिए इस्तेमाल करता है: रिकॉर्डिंग और आज का हुकमनामा।"
+            "value" : "अमृत बाणी ऐप आपके बारे में कुछ भी इकट्ठा नहीं करता। आपकी सेटिंग्स, हर बाणी में आपकी जगह और आपके परिवार की आवाज़ें आपके फ़ोन में ही रहती हैं। ऐप इंटरनेट सिर्फ़ तीन कामों के लिए इस्तेमाल करता है: रिकॉर्डिंग, आज का हुकमनामा, और “सुनकर खोजें” के लिए एक बार का डाउनलोड।"
           }
         },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਐਪ ਤੁਹਾਡੇ ਬਾਰੇ ਕੁਝ ਵੀ ਇਕੱਠਾ ਨਹੀਂ ਕਰਦੀ। ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ ਅਤੇ ਹਰ ਬਾਣੀ ਵਿੱਚ ਤੁਹਾਡੀ ਥਾਂ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ। ਐਪ ਇੰਟਰਨੈੱਟ ਸਿਰਫ਼ ਦੋ ਕੰਮਾਂ ਲਈ ਵਰਤਦੀ ਹੈ: ਰਿਕਾਰਡਿੰਗਾਂ ਅਤੇ ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ।"
+            "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਐਪ ਤੁਹਾਡੇ ਬਾਰੇ ਕੁਝ ਵੀ ਇਕੱਠਾ ਨਹੀਂ ਕਰਦੀ। ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ, ਹਰ ਬਾਣੀ ਵਿੱਚ ਤੁਹਾਡੀ ਥਾਂ ਅਤੇ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਦੀਆਂ ਆਵਾਜ਼ਾਂ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ। ਐਪ ਇੰਟਰਨੈੱਟ ਸਿਰਫ਼ ਤਿੰਨ ਕੰਮਾਂ ਲਈ ਵਰਤਦੀ ਹੈ: ਰਿਕਾਰਡਿੰਗਾਂ, ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ, ਅਤੇ “ਸੁਣ ਕੇ ਲੱਭੋ” ਲਈ ਇੱਕ ਵਾਰ ਦਾ ਡਾਊਨਲੋਡ।"
           }
         }
       }
