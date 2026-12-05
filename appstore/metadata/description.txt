@@ -1,0 +1,20 @@
+AmritBani is a free Gurbani app. Read along while the paath plays. The line being recited is highlighted, word by word. You can change the whole app's language to English, Punjabi or Hindi, menus included.
+
+- Sri Guru Granth Sahib Ji, the Dasam Granth and the daily banis are all in the app. Reading works without the internet.
+- Tap Play on a shabad, a bani, the morning Nitnem or a whole book.
+- It keeps playing with your phone locked, while you use other apps and in the car.
+- It remembers where you stopped. Next time you pick up from there.
+- Slow the paath down or speed it up.
+- Find a shabad from kirtan. Hold your phone near the kirtan and tap the shabad it shows.
+- Record an elder in your family reciting a bani. Their voice then plays in the app. Children can learn the bani in it.
+- Learn: hear a line, say it, and see which words were right.
+- Search by the first letter of each word, in Roman letters or in English.
+- Today's Hukamnama from Sri Harmandir Sahib.
+- Make the text bigger or smaller. It also follows your iPhone's text size.
+
+It's free. There are no ads and no sign-in. AmritBani collects nothing about you.
+
+Sources:
+- Gurbani text and translations: BaniDB, from the Khalis Foundation.
+- Daily banis: recordings from the Khalis Foundation.
+- Whole books: Master Darshan Singh Ji, and Prof Satnam Singh Sethi for Sri Guru Granth Sahib Ji.
