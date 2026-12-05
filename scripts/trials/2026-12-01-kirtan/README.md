@@ -117,6 +117,22 @@ So at the 0.10 bar, about 97% of sure answers name a shabad the raagi was singin
 
 So the kirtan model times paath about as well as Apple's recognizer. One recording, Bhai Rajinderpal Singh's Japji Sahib, came out poorly (35% within 1 s). That's to look into.
 
+## Part 6: five YouTube kirtans for phone round 11 (Dec 5, 2026)
+
+(`youtube.py`, `youtube.json`.) Five kirtans on YouTube, each titled with its shabad, picked so Nikhil can check Find by listening on his iPhone (round 11, card T48) against a known answer. Each was saved with yt-dlp and run on the Mac the way the app listens: every 5 seconds over the last 30 seconds, from the start to the end, with the model copy the app downloads. "Likely" is the app's bar, a lead of more than 0.10.
+
+| Kirtan | Should find | Right shabad first | Likely | Likely and wrong |
+|---|---|---|---|---|
+| Tati Vao Na Lagai, Bhai Harjinder Singh | Ang 819 | 82 of 107 (77%) | 74, from 75 s | 3, around 5:30 (Ang 1110) |
+| Mera Baid Guru Govinda, Bhai Rai Singh Ji | Ang 618 | 76 of 82 (93%) | 75, from 25 s | none |
+| Koi Bole Ram Ram, Bhai Jaswinder Singh Ji | Ang 885 | 20 of 55 (36%) | 6, from 25 s | none |
+| Thir Ghar Baiso, Bhai Sarabjit Singh Ji | Ang 201 | 96 of 105 (91%) | 92, from 10 s | none |
+| Mitar Pyare Nu, Bhai Harjinder Singh Ji (live, with an orchestra) | Dasam Granth page 711 | 7 of 83 (8%) | none | none |
+
+- Tati Vao Na Lagai was picked as a hard case: about ten other shabads share its words. It found Ang 819 once the singing started. The three wrong Likely checks name Tukhari Mahalla 1 (Ang 1110); not checked by ear whether a line from it was quoted there.
+- Mitar Pyare Nu is four lines long. The model heard pieces of it ("ਪਿਆਰੇ", "ਹਾਲ", "ਬਿਨ ਰੋਗੁ") among words that aren't in it, and too few rare words for the search to settle on it. It never marked anything Likely, so a listener sees no false answer, only no answer.
+- The tracks' first 10 to 50 seconds are spoken or instrumental, where nothing should be found.
+
 ## What it means now
 
 - With a model trained on kirtan (184 MB, MIT) and Kirtan Saathi's search, the phone can find the shabad from kirtan playing nearby. On the benchmark that took about 10 to 30 seconds of listening, on three recordings of four.
@@ -135,4 +151,5 @@ So the kirtan model times paath about as well as Apple's recognizer. One recordi
 - `coreml_convert.py`: converts the model to Core ML and checks it against the original. Writes the .mlpackage files into data/raw/tools/kirtan-model (not committed).
 - `bench.py`: the model and the search on the public benchmark. Writes `bench.json`, or `bench-coreml.json` with `--coreml`.
 - `sure.py`: the sure rule on 27 more titled tracks (data/raw/kirtan-trial2, not committed). Writes `sure.json`.
+- `youtube.py`: the five YouTube kirtans of part 6. Writes `youtube.json`. The audio is in data/raw/kirtan-youtube (not committed).
 - `paath_timing.py`: the kirtan model timing recited paath against Khalis's hand-made line starts. Writes `paath_timing.json`. The benchmark and its audio are fetched into data/raw/kirtan-bench (not committed).
