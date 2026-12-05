@@ -136,10 +136,10 @@ So the kirtan model times paath about as well as Apple's recognizer. One recordi
 ## What it means now
 
 - With a model trained on kirtan (184 MB, MIT) and Kirtan Saathi's search, the phone can find the shabad from kirtan playing nearby. On the benchmark that took about 10 to 30 seconds of listening, on three recordings of four.
-- Still to settle before any app code:
-  - Running it on Apple's own engine: done on the Mac (part 3), 128 MB, as accurate as the original. Its speed on an iPhone is still to measure.
-  - Where the 128 MB download comes from: Apple-hosted asset packs or our R2.
-  - The "sure" rule: checked on 27 more recordings (part 4). About 97% of sure answers are right. Lines from outside the two books can still fool it.
+- What was left to settle before any app code, and how it went (the app's Find by listening, docs/listen-spec.md, shipped in build 4 on Dec 5):
+  - Running it on Apple's own engine: done on the Mac (part 3), 128 MB, as accurate as the original. The app ships the 32-bit-math copy (kirtan-v2). On Nikhil's iPhone in phone round 11 it found a kirtan played from YouTube, and the phone didn't get warm or slow.
+  - Where the 128 MB download comes from: our R2, at audio.amritbani.app (Nikhil, Dec 1), checked by SHA-256.
+  - The "sure" rule: checked on 27 more recordings (part 4). About 97% of sure answers are right. Lines from outside the two books can still fool it, so the app always lets the listener tap the shabad.
 
 ## Files
 

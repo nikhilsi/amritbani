@@ -69,6 +69,10 @@ Passed: downloading a voice (T34), listening with no internet, and the right mes
 
 All three passed: a length change while Rehras Sahib plays (Taksal moves to Bhai Jarnail Singh from about the same line; Buddha Dal pauses with No recording at this length and keeps the place), Continue after the app was fully closed (Ang 201, the same line), and today's Hukamnama with the phone offline. Steps 6 (#641), 8 (#643) and 9 (#644) close.
 
+## Round 10, Dec 1: the word being recited, by ear
+
+Passed: on Nikhil's iPhone, the lit word kept up with the recitation ("yes, it does"). The Settings line "While the paath plays" and the Help entry for Highlight each word were approved the same day. The answers weren't saved as a page, only in the session's notes.
+
 ## Round 11, Dec 5: build 4's new features
 
 On an optimized debug build of ec71a63 (the search choices box included), iOS 27.2.1. The kirtan and Japji Sahib played from the laptop next to the iPhone.

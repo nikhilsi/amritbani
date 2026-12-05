@@ -13,4 +13,4 @@ The question: can the kirtan model, run on the phone, mark each word of a line a
 | 0.45 | 90.3% | 88.3% | 96.8% | 8.2% |
 | 0.55 | 92.5% | 71.8% | 94.8% | 5.4% |
 
-**So:** Learn scores with the strict alignment at a bar of 0.45 to start. About one correct word in ten is marked as a slip here, but these "learners" are other trained reciters with their own way of saying the words; a learner copying the voice they learn from should be closer. The bar gets tuned on Nikhil's takes in the iPhone trial, as the spec's L7 says.
+**So:** Learn scores with the strict alignment at a bar of 0.45 to start. About one correct word in ten is marked as a slip here, but these "learners" are other trained reciters with their own way of saying the words; a learner copying the voice they learn from should be closer. The bar gets tuned on Nikhil's takes in the iPhone trial, as the spec's L7 says. Phone round 11 (Dec 5) logged one take on the iPhone: 11 of 13 words Right, the last two Not checked, none wrongly marked Slipped. One take is too few to move the bar, so it stays at 0.45.

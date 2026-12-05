@@ -1,6 +1,6 @@
 # App text waiting for Nikhil's OK
 
-**Superseded Nov 29, 2026.** Nikhil found the sentences below broke his writing rules (comma joins, payoff clauses). Every sentence and phrase in the app was rewritten under the rules and approved card by card: docs/app-text-review-2.json is the approved text, and it is built into the app. The TestFlight texts are in appstore/metadata. This file stays as the record of where each string lives; its wording is the old wording.
+**Superseded Nov 29, 2026.** Nikhil found the sentences below broke his writing rules (comma joins, payoff clauses). Every sentence and phrase in the app was rewritten under the rules and approved card by card: docs/app-text-review-2.json is the approved text, and it is built into the app. The TestFlight texts are in appstore/metadata. This file stays as the record of where each string lives; its wording is the old wording. It covers the screens built by Nov 29. The words for later screens are in their specs: the word highlight (spec.md 3.2), Find by listening (listen-spec.md), family voices (family-voice-spec.md) and Learn (learn-spec.md).
 
 Drafted Nov 28, 2026 (steps 5 and 6). The first two sections are already in the build and can change once he's read them. The Help entries aren't built yet. Rule: app text gets his OK (CenterEye writing-rules, rule 28).
 
@@ -37,7 +37,7 @@ Drafted Nov 28, 2026 (steps 5 and 6). The first two sections are already in the 
 
 | On an ang holding the book's saved line, before playing | Continue from: *the saved line* · Top of the ang (the Dasam Granth: Top of the page) |
 
-The book screens have no "Start over"; "Play from Ang 1" plays from the top. That doesn't fully protect a Sehaj Paath's place, though: the book keeps one place, and any Play or line tap anywhere in it moves the place once it plays (step 8 review, finding 5). Whether to keep a separate Sehaj Paath place is Nikhil's call.
+The book screens have no "Start over"; "Play from Ang 1" plays from the top. That doesn't fully protect a Sehaj Paath's place, though: the book keeps one place, and any Play or line tap anywhere in it moves the place once it plays (step 8 review, finding 5). Whether to keep a separate Sehaj Paath place was Nikhil's call. He chose one in phone round 3.
 
 ## Settings, Downloads (step 8, built)
 
@@ -66,14 +66,14 @@ After round 8: on a phone with "Allow More Data on 5G" on, iOS treats 5G like Wi
 | The gear, on Home and the lists | opens Settings (VoiceOver: Settings) |
 | The gear, on a bani, an ang, a Dasam Granth page or the Hukamnama | opens Options (VoiceOver: Options) |
 | Options panel | Options · Done · Voice · Under each line: Roman letters, Hindi letters, Word meanings (Punjabi), Pause marks · Translation: English, Hindi, Punjabi, None, then the translators · Text size: Smaller, Larger · Length (on a bani whose length varies) · All settings |
-| Home list (Nikhil's option A, after round 5) | Three groups, no headers. First: Continue and the Hukamnama. Second, one line each: Morning · *5 banis*, Evening · *Rehras Sahib*, Night · *Kirtan Sohila*, For hard times · *Dukh Bhanjani Sahib*, For peace · *Sukhmani Sahib* (a set's one bani, or its count). Third: All banis · *104*, Sri Guru Granth Sahib Ji · *1430 angs*, Dasam Granth · *1428 pages*. Gone from Home: the Favorites row (the heart), the Sets, Banis and book headers, the bani names under each set, and Browse by raag, Browse by composition, Go to an ang and Go to a page (each book's own screen has them). |
+| Home list (Nikhil's option A, after round 5) | Three groups, no headers. First: Continue and the Hukamnama. Second, one line each: Morning · *5 banis*, Evening · *Rehras Sahib*, Night · *Kirtan Sohila*, For hard times · *Dukh Bhanjani Sahib*, For peace · *Sukhmani Sahib* (a set's one bani, or its count). Third: All banis · *104*, Sri Guru Granth Sahib Ji · *1430 angs*, Dasam Granth · *1428 pages*. Gone from Home: the Favorites row (the heart), the Sets, Banis and book headers, the bani names under each set, and Browse by raag, Browse by composition, Go to an ang and Go to a page (each book's own screen has them). Since Dec 5 (build 5, #711), Find by listening has a group of its own after the first: a sound-wave icon, Find by listening · Hold your phone near kirtan. |
 
 ## Search (step 9, built)
 
 | Where | Text |
 |---|---|
 | Home, the search bar (phone test round 4, as in GitaVani) | the search field; the results take the home list's place while you type. On iPhone with iOS 26 or later the bar is at the bottom; elsewhere it's at the top. |
-| From the first tap, next to the field (phone test round 5): just above the keyboard, and the search bar on iPhone with iOS 26 or later; at the top on iPad | First letters · Roman · English, and under them: ssnh finds sochai soch na hoviee · Words as they sound, like waheguru or sat naam · Words from the translation, like true name |
+| From the first tap, next to the field (phone test round 5): just above the keyboard, and the search bar on iPhone with iOS 26 or later; at the top on iPad | First letters · Roman · English, and under them: ssnh finds sochai soch na hoviee · Words as they sound, like waheguru or sat naam · Words from the translation, like true name. Since Dec 5 they sit in one rounded box in the search field's glass (on iOS 17 and 18, the card color with a thin edge), with a microphone for Find by listening beside the three choices. |
 | Search field | First letters, like ਸਸਨਹ or ssnh · Words in Roman letters · English words |
 | A result | *the line in Gurmukhi* · *its Roman letters* · Ang *1* (or Dasam Granth, page *45*) |
 | Nothing found | No lines found |
@@ -119,7 +119,7 @@ Nothing lights and a tap on a line doesn't play, since the recording is sung (sp
 | Search, when its index can't be read | Search isn't available in this build. |
 | Favorites, empty | No favorites yet · Touch and hold a line on any ang or bani, then Add to Favorites. |
 
-## Help entries (not built yet)
+## Help entries (drafted Nov 28, before they were built)
 
 - **Reading options.** The gear in any reader holds the voice, the letters, the translation and translator, word meanings, text size and, where it varies, the length. All settings is at the bottom.
 - **Turning pages.** On an ang or a Dasam Granth page, swipe sideways or use the buttons at the bottom.

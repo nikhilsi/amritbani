@@ -10,7 +10,7 @@
 
 AmritBani is a free Gurbani app for iPhone. You read along while the paath plays. The line being recited lights up.
 
-It is made first for Nikhil's friend, a Sikh who listens to Nitnem every morning while getting ready. A small circle of 10 to 20 testers comes next, all on iPhone. It is a gift: no ads, no accounts, no tracking, no in-app purchases.
+It is made first for Nikhil's friend, a Sikh who listens to Nitnem every morning while getting ready. Testers came next, through TestFlight from Nov 30. Version 1.0 was submitted to the App Store on Dec 5. It is a gift: no ads, no accounts, no tracking, no in-app purchases.
 
 It is derived from GitaVani (nikhilsi/gitavani, live on the App Store). GitaVani's themes, settings, about, onboarding and help screens are the starting point. Three big parts are new code:
 
@@ -34,9 +34,9 @@ Nikhil's call (Nov 28): the first cut is the full app. There is no cut-down vers
 
 ### 3.1 The library
 
-Two kinds of text, each with its own rule (Nikhil, Nov 28). Gurbani lines show Gurmukhi first, with the chosen letters and translation under each line (3.2). Everything else (names, menus, labels) shows English first, with the Gurmukhi beside or under it where there's room. Not every tester reads Gurmukhi, the friend included (he says most Sikhs do, and his family does). Gurmukhi readers still see the names they know. The home screen header is ਅੰਮ੍ਰਿਤ ਬਾਣੀ with "AmritBani" under it; set rows list their banis in English; raag rows read "Siree Raag  ਸਿਰੀ ਰਾਗੁ  Angs 14 to 93". English bani names come from a hand-made list in the library file for the banis people use most. BaniDB has only lowercase transliterations ("japujee saahib").
+Two kinds of text, each with its own rule (Nikhil, Nov 28). Gurbani lines show Gurmukhi first, with the chosen letters and translation under each line (3.2). Everything else (names, menus, labels) shows English first, with the Gurmukhi beside or under it where there's room. Not every tester reads Gurmukhi, the friend included (he says most Sikhs do, and his family does). Gurmukhi readers still see the names they know. The home screen's title is "AmritBani", with ਅੰਮ੍ਰਿਤ ਬਾਣੀ as the heading under it; a set row shows its one bani's name or its count of banis ("Morning · 5 banis", after phone round 5); raag rows read "Sri Raag  ਸਿਰੀ ਰਾਗੁ  Angs 14 to 93". English bani names come from a hand-made list in the library file for the banis people use most. BaniDB has only lowercase transliterations ("japujee saahib").
 
-App language (Nikhil, Nov 28): English, Punjabi and Hindi, through the iPhone's own per-app language, with a Language row in Settings that opens it. A phone set to Punjabi or Hindi opens AmritBani in that language. Names follow the app language, menus and bani names alike: in Punjabi, ਜਪੁਜੀ ਸਾਹਿਬ comes first; in Hindi, जपुजी साहिब. BaniDB has every bani name in Gurmukhi and Hindi letters. Raag names come in Gurmukhi and English; in Hindi each raag shows its Gurmukhi heading in Hindi letters, converted letter by letter with BaniDB's own rules (the same conversion gives all 104 of BaniDB's Hindi bani names exactly). All app text is in one String Catalog. The Punjabi and Hindi translations went in on Nov 29, before the wider TestFlight, because the friend's following is largely Punjabi and many aren't at ease in English (Nikhil, Nov 29). Claude drafted them; GPT and Gemini cross-checked the key words. No native reader checks them first: testers tell us what reads wrong. Word choices: Sikh terms in their usual spelling (ਤੁਕ for a line, ਮਰਯਾਦਾ for tradition, ਪਦ ਅਰਥ for word meanings, ਵਿਸਰਾਮ ਚਿੰਨ੍ਹ for pause marks); phone words as people see them on their phones (ਸੈਟਿੰਗਾਂ, ਡਾਊਨਲੋਡ). Reciters and translators are written in each script. Until the reader chooses, the choices under each line follow the app language: the translation is in the app's language, Hindi letters start on in Hindi, and Roman letters start on only in English. A line with no translation in the chosen language shows the English one (BaniDB has no Hindi on the Dasam Granth). Short rows that name a line (Continue, search results, favorites) use the reader's letters: Roman in English, Hindi letters in Hindi, Gurmukhi in Punjabi. This is separate from the translation under each Gurbani line (3.2), which has its own setting.
+App language (Nikhil, Nov 28): English, Punjabi and Hindi, through the iPhone's own per-app language, with a Language row in Settings that opens it. A note under the row says to add Punjabi or Hindi to the iPhone first, since iOS shows the choice only then (build 4). A phone set to Punjabi or Hindi opens AmritBani in that language. Names follow the app language, menus and bani names alike: in Punjabi, ਜਪੁਜੀ ਸਾਹਿਬ comes first; in Hindi, जपुजी साहिब. BaniDB has every bani name in Gurmukhi and Hindi letters. Raag names come in Gurmukhi and English; in Hindi each raag shows its Gurmukhi heading in Hindi letters, converted letter by letter with BaniDB's own rules (the same conversion gives all 104 of BaniDB's Hindi bani names exactly). All app text is in one String Catalog. The Punjabi and Hindi translations went in on Nov 29, before the wider TestFlight, because the friend's following is largely Punjabi and many aren't at ease in English (Nikhil, Nov 29). Claude drafted them; GPT and Gemini cross-checked the key words. No native reader checks them first: testers tell us what reads wrong. Word choices: Sikh terms in their usual spelling (ਤੁਕ for a line, ਮਰਯਾਦਾ for tradition, ਪਦ ਅਰਥ for word meanings, ਵਿਸਰਾਮ ਚਿੰਨ੍ਹ for pause marks); phone words as people see them on their phones (ਸੈਟਿੰਗਾਂ, ਡਾਊਨਲੋਡ). Reciters and translators are written in each script. Until the reader chooses, the choices under each line follow the app language: the translation is in the app's language, Hindi letters start on in Hindi, and Roman letters start on only in English. A line with no translation in the chosen language shows the English one (BaniDB has no Hindi on the Dasam Granth). Short rows that name a line (Continue, search results, favorites) use the reader's letters: Roman in English, Hindi letters in Hindi, Gurmukhi in Punjabi. This is separate from the translation under each Gurbani line (3.2), which has its own setting.
 
 Four ways in, on the home screen:
 
@@ -49,7 +49,8 @@ Also on the home screen:
 
 - **Today's Hukamnama** from Sri Harmandir Sahib. The app fetches only today's shabad IDs from BaniDB and shows the text from the bundle. It keeps the last one with its date and shows that one when a fetch fails or the phone is offline. The date follows Amritsar, so in North America it changes during the evening. The screen says which day it is for.
 - **A Continue banner** for whatever was playing last.
-- **Search.** Three ways, all offline from an index the pipeline builds: the first letter of each word (the usual way in Gurbani apps), Roman letters, and English words.
+- **Search.** Three ways, all offline from an index the pipeline builds: the first letter of each word (the usual way in Gurbani apps), Roman letters, and English words. Since Dec 5 the three choices sit in one rounded box next to the search field, with a microphone for Find by listening.
+- **Find by listening** (5), a row of its own under the Hukamnama since Dec 5 (#711).
 - **Favorites.**
 
 ### 3.2 The reading screen
@@ -99,7 +100,7 @@ Every set, bani and book remembers its place on its own. The home banner and eac
 
 ### 3.5 Speed
 
-0.25x, 0.5x, 0.75x, 1x, 1.25x, 1.5x and 2x (Nikhil's list from Nov 11, plus 0.75x added Nov 28). The friend and Urmila both asked for this.
+0.25x, 0.5x, 0.75x, 1x, 1.25x, 1.5x and 2x (Nikhil's list from Nov 11, plus 0.75x added Nov 28). The friend and a family member both asked for this.
 
 - The voice keeps its natural pitch at every speed. Every player item gets the `.timeDomain` pitch setting. The `.lowQualityZeroLatency` setting snaps to fixed rates and can't do 0.25x or 0.75x.
 - The speed holds after a pause, including Play from the lock screen. That needs AVPlayer's `defaultRate`, since `play()` alone resets the speed to 1x.
@@ -136,7 +137,7 @@ GitaVani's Learn doesn't carry over as it is. Its own spec section, written befo
 
 - *The practice unit.* One line. A GitaVani verse is 2 to 4 lines, but a Japji pauri can be 10 or more.
 - *The audio.* GitaVani reads a bundled file. AmritBani's recordings are remote, one track per bani, so Learn downloads the track first and keeps it with the other downloads.
-- *The scoring.* GitaVani scores Roman letters built from Devanagari, with Sanskrit rules. BaniDB gives every line in Hindi letters, so the same path can take Gurbani. The rules need a review for Gurbani pronunciation.
+- *The scoring.* GitaVani scores Roman letters built from Devanagari, with Sanskrit rules. BaniDB gives every line in Hindi letters, so the same path can take Gurbani. The rules need a review for Gurbani pronunciation. Settled in learn-spec L4: Learn scores BaniDB's Roman letters with the timing's sound keys, since the Hindi letters keep vowel marks that aren't spoken.
 - *Word meanings.* BaniDB's Punjabi word meanings are free text ("ਸੋਚੈ = ..."). They need parsing into word parts.
 - *The audio session.* Opening Learn stops any playback, since Learn switches the session to recording.
 - *An iPhone trial first.* The Nov 28 trials ran on the Mac only.
@@ -199,10 +200,10 @@ Python scripts in `scripts/`, the way GitaVani builds its data. Pure Python, no 
 **Audio:**
 
 - `fetch_khalis.py` reads Khalis's manifests and downloads their tracks and timing files into `data/raw/audio/` (not committed).
-- `fetch_book_audio.py` downloads the whole-book parts (Master Darshan Singh Ji from archive.org, checked against its MD5s; Prof Sethi from SikhNet, checked against the sizes the server gives). `prepare_book_audio.py` converts every non-Khalis file to AAC `.m4a` with Apple's encoder at a constant bitrate, mono, with its index at the front, so seeking lands exactly: 64 kbps for Master Darshan Singh Ji, and 24 kbps at 11 kHz for Prof Sethi, the same as his sources (a 32 kbps copy was 30% bigger for nothing you can hear). It then transcribes them with both recognizers. `align_book_audio.py` finds where each part starts in the book and where each ang starts, and makes line timings (4.4).
+- `fetch_book_audio.py` downloads the whole-book parts (Master Darshan Singh Ji from archive.org, checked against its MD5s; Prof Sethi from SikhNet, checked against the sizes the server gives). `prepare_book_audio.py` converts every whole-book file to AAC `.m4a` with Apple's encoder at a constant bitrate, with its index at the front, so seeking lands exactly: 128 kbps stereo for Master Darshan Singh Ji (64 kbps mono at first, changed after phone round 3), and 24 kbps mono at 11 kHz for Prof Sethi, the same as his sources (a 32 kbps copy was 30% bigger for nothing you can hear). It then transcribes them with both recognizers. `align_book_audio.py` finds where each part starts in the book and where each ang starts, and makes line timings (4.4).
 - `import_timings.py` turns Khalis's timing files and our own into the app's timing format, keyed by line ID (4.4). Its results are committed in `data/timings/` (each track's timings, `tracks.json` with pass rates and measured lengths, `agreement.json`).
 - `calibrate_timing.py` measures our own tool against Khalis's timings and records the pass rule (`data/timings/calibration.json`).
-- `upload_audio.py` copies the tracks to the R2 bucket. Creating the bucket and each upload batch get Nikhil's go.
+- `upload_audio.py` copies the daily banis' tracks to the R2 bucket, `upload_book_audio.py` the whole books' and `upload_kirtan_model.py` Find by listening's model. `fetch_untimed_audio.py` fetches, converts and uploads the recordings with no timings (Dukh Bhanjani Sahib). Creating the bucket and each upload batch get Nikhil's go.
 
 ### 4.3 Audio
 
@@ -295,7 +296,7 @@ The reviewer's cautions on the trial check are taken as design inputs. A start o
 - Every word stays lit at least 0.15 s, since the app's clock ticks every 0.1 s. Crowded words move later, and the last ones move earlier if they'd run past the line's end. A line too short for that lights whole.
 - The app lights a word only when the lit entry has as many word times as the line has spoken Gurmukhi words. Timings that don't fit the text light nothing.
 - Results (Dec 1, after the review, `data/timings/words.json`): 90.3% of lit lines have word times. That's 83.6% in the daily banis and 90.4% to 91.2% in each book voice. Apple's times are used on 92% of them.
-- How accurate the words are isn't known yet. There's no hand-made answer for words. Where both recognizers heard a word, their starts are within 0.25 s only about half the time (50.6%), and the median word lasts 0.42 s. So a lit word can run around half a word early or late. The line rule's own 0.22 s error doesn't carry over: words are much shorter than lines. The check that counts is by ear on the phone, before build 4 goes out. Answers to the review: [reviews/2026-12-01-word-highlight-review.md](reviews/2026-12-01-word-highlight-review.md).
+- How accurate the words are isn't known yet. There's no hand-made answer for words. Where both recognizers heard a word, their starts are within 0.25 s only about half the time (50.6%), and the median word lasts 0.42 s. So a lit word can run around half a word early or late. The line rule's own 0.22 s error doesn't carry over: words are much shorter than lines. The check that counts is by ear on the phone, before build 4 goes out. It passed Nikhil's by-ear check in phone round 10 (Dec 1). Answers to the review: [reviews/2026-12-01-word-highlight-review.md](reviews/2026-12-01-word-highlight-review.md).
 
 **Step 7 results (Nov 29).** Done: every ang and every Dasam Granth page has an audio start in every voice, and each recording's pass rate is recorded in `data/timings/books/`. `validate_app_data.py` passes.
 
@@ -321,7 +322,7 @@ The reviewer's cautions on the trial check are taken as design inputs. A start o
 ## 5. How it's built
 
 - **Platform:** iPhone first, iOS 17 or later, SwiftUI with `@Observable` and UserDefaults, as GitaVani. iPad works as a larger iPhone. Android later, in Kotlin and Compose. Native rather than React Native was researched and decided on Nov 28 ([decision record](decisions/2026-11-28-native-vs-react-native.md)), to be looked at again at the Android step.
-- **No external packages.** SwiftUI, Foundation, AVFoundation, MediaPlayer and UIKit only, as GitaVani. The Sant Lipi font ships as a resource, not a package.
+- **No external packages.** Apple's frameworks only: SwiftUI, Foundation, AVFoundation, MediaPlayer and UIKit, as GitaVani, plus Core ML for Find by listening's model, and CoreText, CryptoKit, Network and UniformTypeIdentifiers. The Sant Lipi font ships as a resource, not a package.
 - **Starting point:** a new Xcode project that copies GitaVani's theme system, settings, onboarding, help and about screens, then adapts them. The player, the following reader, the share card and the timing pipeline are new (section 1). The code is copied rather than shared. Each app stays simple on its own.
 - **Player:**
   - One `PlaybackService` holds the playlist: the tracks for a request (a line range, a bani, a set or a book) and the current index. It is plain Swift, so tests can run it without AVFoundation.
@@ -348,7 +349,7 @@ Each step becomes a CenterEye task with what done means.
 7. **Audio for the whole books.** Downloading Master Darshan Singh Ji's parts and Prof Sethi's angs (on Nikhil's go), converting, finding part and ang starts, line timings and upload. Done when every ang has an audio start and a recorded pass rate.
 8. **Book playback.** Play all on each book, Continue by ang, switching voice.
 9. **The rest of the library.** Search, Favorites, share card, Hukamnama, Downloads screen, Dukh Bhanjani Sahib without timings.
-10. **Learn.** Its spec section and a trial first, then the lesson screens (3.7). Built Dec 1 after a Mac trial; the iPhone trial comes in build 4's phone round.
+10. **Learn.** Its spec section and a trial first, then the lesson screens (3.7). Built Dec 1 after a Mac trial; the iPhone trial ran in phone round 11 (Dec 5).
 11. **Website.** amritbani.app with a landing page, privacy and support, the way gitavani.app works.
 12. **Breaker pass, phone walk, TestFlight.** A separate agent attacks the finished app. Nikhil walks it on his phone. Then it goes to the friend and the testers through TestFlight (on Nikhil's go). The App Store comes on Nikhil's go.
 

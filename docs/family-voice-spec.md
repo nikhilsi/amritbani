@@ -1,6 +1,6 @@
-# Family voices: AmritBani's spec section, draft
+# Family voices: AmritBani's spec section
 
-**Status:** The plan was agreed by Nikhil on Dec 1, 2026 ("more evolved than i had imagined. but good yes"), and the screen's words below the same day ("yes good for now"). Built Dec 1. Task #667. It ships in build 4 (#660), with word-by-word, Find by listening and Learn, in one drop.
+**Status:** The plan was agreed by Nikhil on Dec 1, 2026 ("more evolved than i had imagined. but good yes"), and the screen's words below the same day ("yes good for now"). Built Dec 1. Task #667. It shipped to testers in build 4 (#660) on Dec 5, with word-by-word, Find by listening and Learn, in one drop, and is in build 5, submitted to the App Store the same day.
 
 **Why:** a friend asked to record his mother's paath and have her be the voice in the app: "It would be a great way to pass generations down with prayers." With Learn (#645), a child can then learn a line in a grandparent's voice and practice it.
 
@@ -44,6 +44,8 @@
 
 The first version played back as the voice "Test" with the line and word lit.
 
+On Nikhil's iPhone in phone round 11 (Dec 5): 36 seconds of Japji Sahib recorded from a laptop's speaker, timed in 1.7 s with 9 lines lit, played back with the lines lit, and sent with Share and Send to Nikhil.
+
 ## The screen's words (approved Dec 1)
 
 Added after the review and approved by Nikhil the same day ("yes ok"): the Settings row's second line, "Recordings your family made", and, when closing mid-recording, "Delete this recording?" with Delete and Keep recording. The microphone-denied message and "This couldn't start. Try again." are Find by listening's approved lines, reused.
@@ -68,9 +70,9 @@ Added after the review and approved by Nikhil the same day ("yes ok"): the Setti
 - Help entry, **Family voices**: "In a bani, tap the voice name and choose Add a family voice. Record someone in your family, or choose a recording you have. AmritBani lights up each line as they recite."
 - The Send to Nikhil note: "AmritBani family voice: {bani}, {name}, {minutes} min. {n} of {total} lines lit. App {version}, iOS {version}."
 
-The microphone permission line already says the app records paath when you choose (approved for Find by listening).
+The microphone permission line says the app records paath (approved for Find by listening, then shortened to cover Learn on Dec 1: "AmritBani uses the microphone to find a shabad from kirtan, record paath, and hear you recite in Learn.").
 
-## Not settled here
+## Since settled
 
-- The website's privacy page gets one update for the microphone and family recordings before build 4 (drafted for Nikhil's OK).
+- The website's privacy page: updated for the microphone and family recordings in words Nikhil approved, live on Dec 5. It says family voices stay on the phone and in its iCloud backup.
 - Learn's own questions (docs/learn-spec.md) were answered Dec 1, and Learn was built.

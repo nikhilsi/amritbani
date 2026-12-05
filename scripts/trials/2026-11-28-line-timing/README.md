@@ -25,4 +25,4 @@ The question: can we find when each line starts in a Gurbani recording that has 
 
 ## Running it again
 
-The scripts import GitaVani's `scripts/build_chant_data.py` for its sound key and alignment. They look for a GitaVani checkout next to this repo (`../gitavani`), or wherever the `GITAVANI_SCRIPTS` environment variable points. The real pipeline will carry its own copy.
+The scripts import GitaVani's `scripts/build_chant_data.py` for its sound key and alignment. They look for a GitaVani checkout next to this repo (`../gitavani`), or wherever the `GITAVANI_SCRIPTS` environment variable points. The pipeline now carries its own copy (scripts/audio_tools.py).
