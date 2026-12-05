@@ -244,9 +244,16 @@ struct LibraryView: View {
                 .foregroundStyle(theme.secondaryTextColor)
                 .multilineTextAlignment(.center)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 8)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
         .frame(maxWidth: .infinity)
+        // One rounded box in the search field's own glass, so the choices read as part of search and not
+        // as more of the page (Nikhil, Dec 5).
+        .modifier(SearchChoicesBox(theme: theme))
+        .padding(.horizontal, 8)
+        .padding(.vertical, 6)
+        // The page's color behind the box, down past the search field, so results never show through the
+        // gap between the box and the field.
         .background(theme.backgroundColor)
     }
 
@@ -399,6 +406,23 @@ struct LibraryView: View {
                 Spacer()
                 info
             }
+        }
+    }
+}
+
+/// The box around the search choices: the search field's Liquid Glass on iOS 26 and later, where the field
+/// is glass at the bottom; a frosted material with a hairline edge on iOS 17 and 18.
+private struct SearchChoicesBox: ViewModifier {
+    let theme: AppTheme
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26, *) {
+            content.glassEffect(.regular, in: .rect(cornerRadius: 24, style: .continuous))
+        } else {
+            content
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(theme.secondaryTextColor.opacity(0.25), lineWidth: 0.5))
         }
     }
 }
