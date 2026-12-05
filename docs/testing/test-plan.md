@@ -1,0 +1,97 @@
+# AmritBani test plan
+
+**Started:** December 5, 2026 (#714). This is the list of everything the app does, from the spec ([docs/spec.md](../spec.md)) and the feature specs, with how each part is tested. It's also the current feature list: when a feature changes, this file changes in the same commit.
+
+## How we test
+
+Each layer catches a different kind of problem.
+
+| Code | Layer | What it catches | Runs |
+|---|---|---|---|
+| L | Logic tests (`cd ios/AmritBaniTests && swift test`, 74 today) | Wrong rules: timing, search, scoring, playlists, places | Every change |
+| D | Data checks (`scripts/validate_app_data.py`, pipeline tests, contrast check) | Missing or broken text, timings, word times, colors | Every data build |
+| U | UI tests (XCUITest, to build) | A feature that doesn't work when a person uses it | Every change to a screen; all of them before a build goes out |
+| S | Sweeps (to build) | Cut-off text, missing labels, poor contrast, layout that breaks in a theme, language, text size or on iPad | Before a build goes out |
+| E | Claude exploring with AXe (to set up) | Things that don't fit together: an icon here but not there, wording, layout | Before each phone round |
+| P | Phone round with Nikhil | What needs a person: the real microphone in a room, sound, feel | Before a build goes out, smaller than before |
+| R | Independent code review (an Opus agent) | Bugs in the code itself | Every change |
+| C | Promise check | A build that doesn't match the spec, the store listing or what Nikhil told testers | Before every build goes out |
+
+"Today" below says what covers a feature now. "Plan" is what the setup adds. Where no automatic test can reach (sound through the air, how something feels), the plan says P.
+
+## Home and finding things
+
+| Feature | Today | Plan |
+|---|---|---|
+| Home: the header, Continue, Hukamnama, the Find by listening row, the sets, All banis, the two books | P (rounds 4 to 7) | U: each row opens its screen. S |
+| Sets: Morning, Evening, Night, For hard times, For peace; Play all moves bani to bani | L (playlists), P (round 2) | U: a set's screen opens and plays |
+| All banis, in the library file's groups | P (round 4) | U: opens, a bani opens from it |
+| Sri Guru Granth Sahib Ji by raag then ang; Go to an ang | P (rounds 3, 4) | U: raag to ang to the page |
+| Dasam Granth by composition then page; Further compositions | P (round 7) | U |
+| Today's Hukamnama: fetched, kept, shown offline with its date | P (round 9) | U: opens; offline shows the last one |
+| Search by first letters, Roman letters or English; results open at the line; Back keeps the search, the house clears it | L (SearchLogic), P (rounds 4 to 6) | U: "ssnh" finds Ang 1 and opens it (Simulator; no typing on the iPhone yet) |
+| The search choices box above the bottom search field | R, screenshots | U: the box shows when search opens. S: themes, large text, sideways, iPad |
+| Favorites: touch and hold a line to save; the heart opens Favorites | P (round 4) | U |
+| Share a line as a picture card | P (round 4) | U: the share sheet opens |
+
+## Reading
+
+| Feature | Today | Plan |
+|---|---|---|
+| Gurmukhi in Sant Lipi, every character drawn | D (character list), a character-check screen | S: the character-check screen in each theme |
+| Roman or Hindi letters, a translation and translator picker, Punjabi word meanings, English when a translation is missing | L (ReaderLogic) | U: switching each in Options changes the page |
+| Pause marks (visraam), shown lightly, with a switch | L, D (contrast) | U |
+| Text size; it follows the iPhone's text size | Simulator check (Dec 5) | S: largest sizes; U: the size buttons |
+| Four themes with a highlight color each | D (contrast) | S: every main screen in each theme |
+| Pauri and shabad breaks | P (round 3) | S (screenshots) |
+| Accessibility: the margin bar on the lit line, Reduce Motion, VoiceOver labels | R | S: Apple's accessibility audit on every main screen |
+
+## Listening
+
+| Feature | Today | Plan |
+|---|---|---|
+| Play a line, shabad, bani, set or whole book | L (playlists), P | U: Play on a bani and a book page |
+| The lit line and the lit word; Settings' Highlight each word | L (word times), P (round 10) | U: a line is lit while playing; off in Settings leaves the line lit |
+| Follow on scrolls and lights; off does neither; on jumps back | R, Simulator screenshots | U: off, nothing lit; on, the line is lit and in view |
+| Tap a line to play from it; Previous and Next by line | L, P (round 2) | U |
+| Lock screen, Control Center, headphones; calls and Siri pause | P (round 1) | P (no automatic way to lock a device in a test) |
+| Speed from 0.25x to 2x, natural pitch, kept after a pause | P (rounds 1, 3) | U: the speed changes and stays. P for the sound |
+| Continue where you stopped, by line, after a voice or length change | L (places), P (rounds 3, 9) | U: play, close, reopen, Continue |
+| Several reciters per bani and per book; the fallback when a voice lacks a length | L (voice rule), P (rounds 1, 2, 9) | U: choosing another voice keeps playing |
+| Tradition length: SGPC, Medium, Taksal, Buddha Dal; the one-time note | L (length filter), P (round 9) | U |
+| Downloads: per voice and whole books, Wi-Fi only, free-space check, remove | P (round 8) | U: the Downloads screen lists and removes. P for real downloads |
+| Recordings with no timing (Dukh Bhanjani Sahib): text shown, nothing lit | P (round 4) | U |
+| The Sehaj Paath place, apart from browsing | L, P (round 3) | U |
+
+## Find by listening, family voices, Learn
+
+| Feature | Today | Plan |
+|---|---|---|
+| Find by listening: the one-time model download, listening, the top three, Likely, tap opens at the line | L (search and model match Python), Mac trials, P (round 11) | U: fed a known kirtan file (`-ABListenFile`), Ang 201 shows as Likely. P for the real microphone |
+| The paath pauses while listening and plays again after | R, P (round 11) | U |
+| Family voices: add by recording or choosing a file, the timing, playing as a voice, Settings' list with Share, Send to Nikhil and Remove | L (PaathTiming matches Python), Simulator timing, P (round 11) | U: add from a file (`-ABTimeVoice`), it plays with lines lit, Remove asks first. P for recording |
+| Learn: the button's states, a lesson, marks, tips, from memory, progress, a family voice | L (LearnScorer), Mac trial, P (round 11) | U: a lesson opens on line 1 and Next line moves on. P for a learner's voice |
+
+## Settings and the rest
+
+| Feature | Today | Plan |
+|---|---|---|
+| The whole app in English, Punjabi or Hindi; the Language row and its hint | R (language review), P | S: every main screen in Punjabi and Hindi, flagging cut-off text |
+| Onboarding, Help, About | P | U: each opens. C: Help matches what the app does |
+| Settings rows | P | U |
+| The launch clean-up of old downloads | L (its list), P (round 6) | L |
+
+## The first UI tests
+
+1. Follow: Japji Sahib playing; Follow off leaves no line lit; Follow on lights the line and brings it into view.
+2. Find by listening: open it from the Home row, feed the Thir Ghar Baiso recording, and check Ang 201 shows as Likely.
+3. Search: "ssnh" with First letters finds Ang 1, and the result opens the page.
+4. Languages: Home, a bani and Settings in Punjabi and Hindi, with screenshots kept.
+5. Accessibility: Apple's audit on Home, Japji Sahib, Settings and Find by listening.
+
+## What still needs a person
+
+- The microphone hearing kirtan or paath across a room.
+- How the recitations sound, at every speed.
+- The lock screen, Control Center, headphones and the car.
+- Whether it feels right.
