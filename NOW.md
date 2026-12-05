@@ -4,11 +4,11 @@
 
 What's active and what governs the next steps. What shipped is in [CHANGELOG.md](CHANGELOG.md).
 
-## Phase: 1.0 in App Review; setting up deep testing (#714)
+## Phase: 1.0 pulled from App Review to ship with this round's fixes; deep testing (#714, #710)
 
-- AmritBani 1.0 (build 5) was submitted for App Review on December 5, about 1:30 PM PT, and releases on its own once Apple approves. Apple says up to 48 hours; its answer comes by email.
-- Build 5 is also with the TestFlight testers (Family Testers and the public link).
-- When Apple answers: if approved, Nikhil texts the friend the App Store link. If rejected, the reason becomes a task.
+- Build 5 was submitted to the App Store on December 5 at about 1:30 PM PT. Nikhil pulled it back at about 3:20 PM ("I think I rushed it"). The listing, screenshots, privacy answers, price and countries stay set in App Store Connect.
+- Fixed since build 5 and committed: the search box's sound-wave button (#713), the About screen's privacy text (#715), and the accessibility audit's findings (deeper accents in Sattva, Parchment and Lotus, readable button labels, full-size tap areas, the player at large text sizes). The test build with all of it is on Nikhil's iPhone.
+- Build 5 is with the TestFlight testers. Next comes build 6, to testers and the App Store, on Nikhil's go after the testing below.
 
 ## Active
 
@@ -23,9 +23,8 @@ What's active and what governs the next steps. What shipped is in [CHANGELOG.md]
 
 Kept alongside: the logic tests, the data validator, the independent code review, and a smaller phone round for what needs a person.
 
-## Next release
+## Waiting
 
-- #713: the search box's Find by listening button uses the sound-wave icon, like the Home row.
 - #676: the translation a tester flagged. Waiting on a screenshot of the line. The Gurbani translations come from BaniDB under named translators.
 - Ideas: Android (#675), and Bhai Gurdas Ji's vaaran and Bhai Nand Lal Ji's bani in Find by listening's search (#695).
 
@@ -46,6 +45,7 @@ Kept alongside: the logic tests, the data validator, the independent code review
 - Downloads use Wi-Fi only, and each daily-bani voice downloads as a whole (Nov 29).
 - Website on Cloudflare since Dec 4: files in nikhilsi/websites, folder amritbani, published by hand. Google Analytics on the site only.
 - App Store: free, all countries but China mainland, automatic release (Dec 5).
+- Bugs and fixes get fixed now, not filed for later, unless Nikhil says to defer one (Dec 5).
 
 ## Approvals (Nikhil, Nov 28)
 
