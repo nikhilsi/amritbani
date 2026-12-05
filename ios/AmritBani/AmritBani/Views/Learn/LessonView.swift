@@ -130,6 +130,7 @@ struct LessonView: View {
                     }
                 }
                 .buttonStyle(.borderedProminent)
+                .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
                 .tint(theme.accentColor)
             }
             Spacer()
@@ -150,6 +151,7 @@ struct LessonView: View {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 }
                 .buttonStyle(.borderedProminent)
+                .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
                 .tint(theme.accentColor)
                 Spacer()
             }
@@ -167,6 +169,7 @@ struct LessonView: View {
                     .foregroundStyle(theme.primaryTextColor)
                 Button("Close") { dismiss() }
                     .buttonStyle(.borderedProminent)
+                    .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
                     .tint(theme.accentColor)
                 Spacer()
             }
@@ -316,6 +319,7 @@ struct LessonView: View {
             }
             Button("Next line") { lesson.next() }
                 .buttonStyle(lesson.tip == .allRight ? AnyPrimitiveButtonStyle(.borderedProminent) : AnyPrimitiveButtonStyle(.bordered))
+                .foregroundStyle(lesson.tip == .allRight ? theme.onAccentColor : theme.accentColor)   // readable either way (#714)
                 .disabled(lesson.phase == .recording || lesson.phase == .scoring || lesson.phase == .preparing)
         }
         .tint(theme.accentColor)

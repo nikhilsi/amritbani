@@ -2,7 +2,8 @@ import SwiftUI
 
 /// GitaVani's four themes, plus a highlight and a margin bar for the line being recited (spec 3.2).
 /// Contrast is checked by scripts/check_theme_contrast.py (text at least 4.5:1, the bar at least 3:1
-/// against the highlight).
+/// against the highlight). The accent colors text and icons too, so it passes 4.5:1 on the page and on
+/// cards: Apple's accessibility audit found it below that in Sattva, Parchment and Lotus (#714, Dec 5).
 struct AppTheme {
     let name: String
     let displayName: String
@@ -24,7 +25,7 @@ extension AppTheme {
         backgroundColor: Color(red: 1.0, green: 1.0, blue: 1.0),
         primaryTextColor: Color(red: 0.102, green: 0.102, blue: 0.102),
         secondaryTextColor: Color(red: 0.4, green: 0.4, blue: 0.4),
-        accentColor: Color(red: 0.0, green: 0.502, blue: 0.502),
+        accentColor: Color(red: 0.0, green: 0.484, blue: 0.484),
         cardBackgroundColor: Color(red: 0.96, green: 0.96, blue: 0.96),
         highlightColor: Color(red: 0.851, green: 0.941, blue: 0.937),
         highlightBarColor: Color(red: 0.0, green: 0.502, blue: 0.502)
@@ -35,8 +36,8 @@ extension AppTheme {
         displayName: String(localized: "Parchment"),
         backgroundColor: Color(red: 0.961, green: 0.941, blue: 0.91),
         primaryTextColor: Color(red: 0.243, green: 0.173, blue: 0.11),
-        secondaryTextColor: Color(red: 0.478, green: 0.396, blue: 0.322),
-        accentColor: Color(red: 0.757, green: 0.471, blue: 0.09),
+        secondaryTextColor: Color(red: 0.468, green: 0.388, blue: 0.316),
+        accentColor: Color(red: 0.572, green: 0.356, blue: 0.068),
         cardBackgroundColor: Color(red: 0.929, green: 0.906, blue: 0.867),
         highlightColor: Color(red: 0.965, green: 0.875, blue: 0.718),
         highlightBarColor: Color(red: 0.62, green: 0.37, blue: 0.05)
@@ -60,7 +61,7 @@ extension AppTheme {
         backgroundColor: Color(red: 1.0, green: 0.961, blue: 0.902),
         primaryTextColor: Color(red: 0.29, green: 0.11, blue: 0.11),
         secondaryTextColor: Color(red: 0.47, green: 0.37, blue: 0.27),
-        accentColor: Color(red: 0.86, green: 0.33, blue: 0.0),
+        accentColor: Color(red: 0.722, green: 0.277, blue: 0.0),
         cardBackgroundColor: Color(red: 0.976, green: 0.929, blue: 0.863),
         highlightColor: Color(red: 0.988, green: 0.851, blue: 0.69),
         highlightBarColor: Color(red: 0.74, green: 0.27, blue: 0.0)

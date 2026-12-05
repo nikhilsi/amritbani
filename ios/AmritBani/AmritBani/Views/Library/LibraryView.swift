@@ -62,6 +62,7 @@ struct LibraryView: View {
                                         .font(.footnote)
                                         .foregroundStyle(theme.secondaryTextColor)
                                         .lineLimit(1)
+                                        .accessibilityIdentifier("home.preview")   // a one-line preview, cut short on purpose (#714)
                                 }
                             }
                             .padding(.vertical, 2)
@@ -84,6 +85,7 @@ struct LibraryView: View {
                                             .font(.footnote)
                                             .foregroundStyle(theme.secondaryTextColor)
                                             .lineLimit(1)
+                                            .accessibilityIdentifier("home.preview")   // a one-line preview, cut short on purpose (#714)
                                     } else if let seconds = playback.places.place(forBani: id)?.seconds, seconds >= 1 {
                                         // A recording with no line timings: the time (step 9 review, finding 11).
                                         Text(String(format: "%d:%02d", Int(seconds) / 60, Int(seconds) % 60))
@@ -106,11 +108,13 @@ struct LibraryView: View {
                                         .font(GurmukhiFont.font(size: 18 * settings.dynamicTypeScale))
                                         .foregroundStyle(theme.primaryTextColor)
                                         .lineLimit(2)
+                                        .accessibilityIdentifier("home.preview")   // a one-line preview, cut short on purpose (#714)
                                     if !line.r.isEmpty {
                                         Text(line.r)
                                             .font(.footnote)
                                             .foregroundStyle(theme.secondaryTextColor)
                                             .lineLimit(1)
+                                            .accessibilityIdentifier("home.preview")   // a one-line preview, cut short on purpose (#714)
                                     }
                                 }
                             }
@@ -266,7 +270,7 @@ struct LibraryView: View {
                 .pickerStyle(.segmented)
                 // Find by listening (#689): another way to find a shabad, so it sits with the ways to search.
                 Button { findingByListening = true } label: {
-                    Image(systemName: "mic.fill")
+                    Image(systemName: "waveform")      // the same sound wave as the Home row (#713)
                         .font(.title3)
                         .foregroundStyle(theme.accentColor)
                         .frame(minWidth: 44, minHeight: 44)        // a full-size target (review finding 7)

@@ -43,6 +43,13 @@ def main():
         checks = [
             ("primary on background", ratio(col["primaryTextColor"], col["backgroundColor"]), 4.5),
             ("secondary on background", ratio(col["secondaryTextColor"], col["backgroundColor"]), 4.5),
+            # Text sits on cards too (Home's rows, Find by listening's results), and the accent colors text
+            # and icons (Continue, Follow, the speed, the voice): Apple's accessibility audit found the accent
+            # below 4.5:1 in Sattva, Parchment and Lotus on Dec 5 (#714).
+            ("primary on card", ratio(col["primaryTextColor"], col["cardBackgroundColor"]), 4.5),
+            ("secondary on card", ratio(col["secondaryTextColor"], col["cardBackgroundColor"]), 4.5),
+            ("accent on background", ratio(col["accentColor"], col["backgroundColor"]), 4.5),
+            ("accent on card", ratio(col["accentColor"], col["cardBackgroundColor"]), 4.5),
             ("primary on highlight", ratio(col["primaryTextColor"], col["highlightColor"]), 4.5),
             ("bar on highlight", ratio(col["highlightBarColor"], col["highlightColor"]), 3.0),
             # Pause marks color Gurbani words, which are large text (20 points and up): 3:1. Light pauses use

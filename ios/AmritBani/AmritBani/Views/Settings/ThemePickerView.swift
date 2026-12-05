@@ -4,6 +4,7 @@ struct ThemePickerView: View {
     let themeManager: ThemeManager
 
     var theme: AppTheme { themeManager.currentTheme }
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -11,7 +12,8 @@ struct ThemePickerView: View {
                 .font(.headline)
                 .foregroundStyle(theme.primaryTextColor)
 
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+            // One column at the largest text sizes, so a name like Parchment isn't broken across lines (#714).
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: typeSize.isAccessibilitySize ? 1 : 2), spacing: 12) {
                 ForEach(AppTheme.all, id: \.name) { t in
                     Button {
                         withAnimation(.easeInOut(duration: 0.3)) {

@@ -155,6 +155,7 @@ struct AddFamilyVoiceView: View {
     private var recordButton: some View {
         Button("Record now") { ask(.record) }
             .buttonStyle(.borderedProminent)
+            .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
     }
 
     private var chooseButton: some View {
@@ -219,6 +220,7 @@ struct AddFamilyVoiceView: View {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 }
                 .buttonStyle(.borderedProminent)
+                .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
             }
         default:
             VStack(spacing: 10) {
@@ -249,14 +251,17 @@ struct AddFamilyVoiceView: View {
                 .buttonStyle(.bordered)
             Button("Finish") { recorder.finish() }
                 .buttonStyle(.borderedProminent)
+                .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
         case .paused:
             Button("Resume") { recorder.resume() }
                 .buttonStyle(.borderedProminent)
+                .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
             Button("Finish") { recorder.finish() }
                 .buttonStyle(.bordered)
         default:
             Button("Start") { Task { await recorder.start(playback: playback) } }
                 .buttonStyle(.borderedProminent)
+                .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
         }
     }
 
@@ -320,6 +325,7 @@ struct AddFamilyVoiceView: View {
                     }
                 }
                 .buttonStyle(.borderedProminent)
+                .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
                 .tint(theme.accentColor)
             }
             Spacer()
@@ -389,6 +395,7 @@ struct AddFamilyVoiceView: View {
                 dismiss()
             }
             .buttonStyle(.borderedProminent)
+            .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
             .tint(theme.accentColor)
             Spacer()
         }
@@ -403,6 +410,7 @@ struct AddFamilyVoiceView: View {
                 if retry {
                     Button("Try again") { startTiming() }
                         .buttonStyle(.borderedProminent)
+                        .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
                 }
                 Button("Close") { close() }
                     .buttonStyle(.bordered)

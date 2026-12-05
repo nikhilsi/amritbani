@@ -58,11 +58,15 @@ struct PlayerBar: View {
             } else if let continueLine {
                 HStack(spacing: 12) {
                     Text("Continue from: \(continueLine)")
-                        .lineLimit(1)
+                        .lineLimit(3)               // not cut off at large text sizes (accessibility audit, #714)
                         .foregroundStyle(theme.secondaryTextColor)
                     Spacer(minLength: 4)
-                    Button(startOverLabel, action: onStartOver)
-                        .foregroundStyle(theme.accentColor)
+                    Button(action: onStartOver) {
+                        Text(startOverLabel)
+                            .frame(minHeight: 44)   // a full-size tap area (accessibility audit, #714)
+                            .contentShape(Rectangle())
+                    }
+                    .foregroundStyle(theme.accentColor)
                 }
                 .font(.footnote)
             }
@@ -71,6 +75,8 @@ struct PlayerBar: View {
                 Spacer(minLength: 8)
                 Button { timed ? playback.previousLine() : playback.skip(-15) } label: {
                     Image(systemName: timed ? "backward.end.fill" : "gobackward.15").font(.title2)
+                        .frame(minWidth: 44, minHeight: 44)     // a full-size tap area (#714)
+                        .contentShape(Rectangle())
                 }
                 .disabled(!isLoaded)
                 .accessibilityLabel(timed ? "Previous line" : "Back 15 seconds")
@@ -90,17 +96,23 @@ struct PlayerBar: View {
                 .accessibilityIdentifier("player.play")
                 Button { timed ? playback.nextLine() : playback.skip(15) } label: {
                     Image(systemName: timed ? "forward.end.fill" : "goforward.15").font(.title2)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .disabled(!isLoaded)
                 .accessibilityLabel(timed ? "Next line" : "Forward 15 seconds")
                 Spacer(minLength: 8)
                 Button { follow.toggle() } label: {
-                    if typeSize.isAccessibilitySize {
-                        Image(systemName: follow ? "checkmark.circle.fill" : "circle")
-                    } else {
-                        Label("Follow", systemImage: follow ? "checkmark.circle.fill" : "circle")
-                            .font(.caption)
+                    Group {
+                        if typeSize.isAccessibilitySize {
+                            Image(systemName: follow ? "checkmark.circle.fill" : "circle")
+                        } else {
+                            Label("Follow", systemImage: follow ? "checkmark.circle.fill" : "circle")
+                                .font(.caption)
+                        }
                     }
+                    .frame(minWidth: 44, minHeight: 44)         // a full-size tap area (#714)
+                    .contentShape(Rectangle())
                 }
                 .accessibilityLabel("Follow along")
                 .accessibilityIdentifier("player.follow")
@@ -122,6 +134,11 @@ struct PlayerBar: View {
         .padding(.top, 10)
         .padding(.bottom, 6)
         .frame(maxWidth: .infinity)
+        // The player stops growing at the first accessibility text size, so the page keeps room to read;
+        // the Gurbani above it grows all the way (#714).
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        .accessibilityElement(children: .contain)   // the bar as a group, its buttons inside keep their names
+        .accessibilityIdentifier("player.bar")
         .background(theme.cardBackgroundColor.ignoresSafeArea(edges: .bottom))
     }
 
@@ -156,7 +173,8 @@ struct PlayerBar: View {
         if let onLearn, let learnLabel {
             Button { onLearn() } label: {
                 Label(learnLabel, systemImage: "graduationcap")
-                    .lineLimit(1)
+                    .lineLimit(2)                   // wraps at large text sizes, not cut off (#714)
+                    .multilineTextAlignment(.center)
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(theme.accentColor)
                     .padding(.horizontal, 14)
@@ -208,6 +226,10 @@ struct PlayerBar: View {
         } label: {
             Text(speedLabel(playback.speed))
                 .font(.subheadline.weight(.semibold).monospacedDigit())
+                .lineLimit(1)
+                .fixedSize()                                // "1x" never breaks onto two lines (#714)
+                .frame(minWidth: 44, minHeight: 44, alignment: .leading)   // a full-size tap area (#714)
+                .contentShape(Rectangle())
         }
         .accessibilityLabel("Speed")
         .accessibilityValue(speedLabel(playback.speed))
@@ -250,7 +272,8 @@ struct VoiceButton: View, Equatable {
             } label: {
                 HStack(spacing: 6) {
                     Text("Voice: \(localizedName(voice))")
-                        .lineLimit(1)
+                        .lineLimit(2)               // wraps at large text sizes, not cut off (#714)
+                        .multilineTextAlignment(.center)
                     Image(systemName: "chevron.down")
                         .font(.caption2.weight(.semibold))
                 }

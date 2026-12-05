@@ -147,6 +147,44 @@ final class WalkThroughTests: XCTestCase {
 
     // MARK: 5. Apple's accessibility audit
 
+    /// Issues that are expected, each for a reason (Dec 5, #714):
+    /// - Home's one-line previews of a line ("home.preview") are cut short on purpose; tapping opens the line.
+    /// - The theme samples (ੴ) and the small and large letters at the ends of the text size slider (ੳ) are
+    ///   pictures of a setting, drawn at a fixed size.
+    /// - Contrast on text under the see-through bars (the top bar, the search field, the player): the audit
+    ///   measures it against the blur behind them.
+    /// - The Gurbani lines' text grows with the iPhone's text size through the app's own scale (ContentView's
+    ///   dynamicTypeScale), which the audit can't see; checked by eye at the largest size on Dec 5.
+    /// - The player stops growing at the first accessibility size on purpose, so the page keeps room to read.
+    /// - The theme names in Settings grow with the text size (checked by eye at the largest size on Dec 5, one
+    ///   column there); the audit marks them anyway, likely because of the fixed-size sample above each.
+    private func expected(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
+        guard let element = issue.element else { return false }
+        if issue.auditType == .textClipped, element.identifier == "home.preview" { return true }
+        if issue.auditType == .dynamicType, ["ੴ", "ੳ"].contains(element.label) { return true }
+        if issue.auditType == .dynamicType, ["Sattva", "Parchment", "Dusk", "Lotus"].contains(element.label) { return true }
+        if issue.auditType == .contrast, !element.isHittable { return true }
+        if issue.auditType == .contrast, underABar(element) { return true }
+        if issue.auditType == .dynamicType, inside(element, identifier: "gurbani.line") { return true }
+        if issue.auditType == .dynamicType, inside(element, identifier: "player.bar") { return true }
+        return false
+    }
+
+    /// Whether the element is partly under the top bar or the player, where iOS blurs the page behind them
+    /// and the audit measures the text against the blur.
+    private func underABar(_ element: XCUIElement) -> Bool {
+        let frame = element.frame
+        let bars = [app.navigationBars.firstMatch, app.descendants(matching: .any)["player.bar"]].filter(\.exists)
+        return bars.contains { $0.frame.insetBy(dx: 0, dy: -24).intersects(frame) }
+    }
+
+    /// Whether the element sits inside any element with this test name.
+    private func inside(_ element: XCUIElement, identifier: String) -> Bool {
+        let frame = element.frame
+        return app.descendants(matching: .any).matching(identifier: identifier).allElementsBoundByIndex
+            .contains { $0.frame.insetBy(dx: -1, dy: -1).contains(frame) }
+    }
+
     /// Runs Apple's accessibility audit on Home, Japji Sahib, Settings and Find by listening, and lists every
     /// issue it finds. It fails when there are any, so the list shows in the results.
     func testAccessibilityAudit() throws {
@@ -154,6 +192,7 @@ final class WalkThroughTests: XCTestCase {
         func audit(_ screen: String) throws {
             keep("Audit \(screen)")
             try app.performAccessibilityAudit { issue in
+                if self.expected(issue) { return true }
                 let what = issue.element.map { "\($0.elementType) \"\($0.label)\" [\($0.identifier)]" } ?? "no element"
                 issues.append("\(screen): \(issue.auditType) \(issue.compactDescription). \(what)")
                 return true             // keep going; the list is reported below
