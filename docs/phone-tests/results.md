@@ -68,3 +68,17 @@ Passed: downloading a voice (T34), listening with no internet, and the right mes
 ## Round 9, Nov 29: the last checks for steps 6, 8 and 9
 
 All three passed: a length change while Rehras Sahib plays (Taksal moves to Bhai Jarnail Singh from about the same line; Buddha Dal pauses with No recording at this length and keeps the place), Continue after the app was fully closed (Ang 201, the same line), and today's Hukamnama with the phone offline. Steps 6 (#641), 8 (#643) and 9 (#644) close.
+
+## Round 11, Dec 5: build 4's new features
+
+On an optimized debug build of ec71a63 (the search choices box included), iOS 27.2.1. The kirtan and Japji Sahib played from the laptop next to the iPhone.
+
+Passed:
+- **Find by listening:** the one-time model download (T47), a real kirtan from YouTube found and opened at its line (T48), and Japji Sahib playing normally after closing the listener (T49). For T48, five titled YouTube kirtans were also run on the Mac the way the app listens ([kirtan trial, part 6](../../scripts/trials/2026-12-01-kirtan/README.md)): four find their shabad, Mitar Pyare Nu doesn't.
+- **Family voices:** recording Japji Sahib from the laptop's speaker (T50), playing it back with the lines lit (T51), and Share and Send to Nikhil from Settings (T52). The recording that came through is 36 seconds of AAC mono, clearly Japji Sahib from the Mool Mantar. Timing it took 1.7 s on the iPhone and lit 9 lines (family-timing.jsonl).
+- **Learn:** a lesson opens (T53), a take is marked (T54), it picks up where it stopped (T57), it plays a family voice (T58). The one take logged (learn-takes.jsonl): the Mool Mantar, 11 of 13 words Right, the last two Not checked, no word wrongly marked Slipped.
+- **Warm or slow (T59):** no.
+
+Skipped: T56, a take from memory (Nikhil doesn't read Gurmukhi). T55, a planted skip and a wrong word, was answered as caught, but only one Learn take was made, so the phone logged no planted mistake.
+
+One take is too few to move Learn's 0.45 bar; it stays as the Mac trial set it.
