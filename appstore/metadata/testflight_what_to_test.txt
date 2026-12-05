@@ -1,10 +1,8 @@
-Thank you for testing AmritBani. This update has four new things:
+Thank you for testing AmritBani. This update makes the app easier to use:
 
-- Each word now lights up as it is recited.
-- Find a shabad from kirtan. Tap the search bar, then the microphone. Hold your phone near the kirtan. Tap the shabad when it shows.
-- Record an elder in your family reciting a bani. It would be a great way to pass generations down with prayers. Their voice stays with your family, and children can learn the bani in it. Open a bani, tap the voice name under Play and choose Add a family voice.
-- Learn. Tap Learn near Play. Listen to a line and say it. The app shows which words were right.
-
-The first time you use the last three, the app downloads one file of 128 MB. Use Wi-Fi.
+- Colors are easier to read in every theme.
+- Buttons are bigger and easier to tap.
+- The app works better when your iPhone's text is set large.
+- Find by listening now also has a sound-wave button next to the search box.
 
 To tell us anything, take a screenshot and choose Share Beta Feedback, or write to support@amritbani.app.

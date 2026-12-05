@@ -30,7 +30,7 @@ True. They name "Find by listening on the home screen" and Learn's microphone, b
 
 ## Website privacy page
 
-**Out of date:** "AmritBani listens only when you tap the microphone or Record." Find by listening has a sound-wave button since #713, so "the microphone" now fits only Learn. New wording drafted for Nikhil's OK.
+**Was out of date:** "AmritBani listens only when you tap the microphone or Record." Find by listening has a sound-wave button since #713. Fixed the same day: it now says "AmritBani listens only when you ask it to", which stays true as buttons change (Nikhil's wording call; live on amritbani.app).
 
 The rest is true: family voices stay on the phone and in iCloud backup, the one 128 MB download, nothing heard leaves the phone.
 
@@ -40,4 +40,4 @@ Help's Following along and Find by listening entries match the app (Dec 5 wordin
 
 ## TestFlight notes
 
-Build 4's note said "Tap the search bar, then the microphone." It's already sent and stays as the record of build 4. Build 6 gets its own note, drafted for Nikhil's OK.
+Build 4's note said "Tap the search bar, then the microphone." It went out with build 4 and stays as sent. Build 6's note (approved Dec 5) is in appstore/metadata/testflight_what_to_test.txt.
