@@ -2,7 +2,7 @@
 
 **Last Updated:** December 5, 2026
 
-## Phase: build 4 is with testers; App Store submission next (#710)
+## Phase: AmritBani 1.0 submitted to the App Store, waiting for Apple (#710)
 
 Nikhil tests on his iPhone one card at a time ([results](docs/phone-tests/results.md)); fixes go in between rounds.
 
@@ -27,7 +27,7 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 
 Build 4 is built and passed phone round 11: every feature, every review answered, every line of text approved by Nikhil. What's left is the release steps.
 
-**Where to pick up:** phone round 11 passed on Dec 5 ([results](docs/phone-tests/results.md)). The website's privacy page for the microphone and family voices went live on Dec 5 (nikhilsi/websites 0595a59, in plain words Nikhil approved). The tester note is approved (appstore/metadata/testflight_what_to_test.txt). Build 1.0 (4) was uploaded on Dec 5 at 11:52 AM and was in testing for Family Testers and the public link by about 12:15 PM (#660 closed). Next: AmritBani 1.0 on the App Store (#710; Nikhil, Dec 5: "Let's get this out"). The friend's first feedback on build 4 is fixed first, by Nikhil's call: Follow off now stops the highlight too (#712) and Find by listening has a row on Home (#711), committed a2d7710 and 8c045cc, review running, on Nikhil's iPhone in the test build. Then build 5 to testers and the App Store: listing text for his OK, screenshots (taken on build 4; Home needs a retake for the new row), forms, review notes, his check before Submit.
+**Where to pick up:** phone round 11 passed on Dec 5 ([results](docs/phone-tests/results.md)). The website's privacy page for the microphone and family voices went live on Dec 5 (nikhilsi/websites 0595a59, in plain words Nikhil approved). The tester note is approved (appstore/metadata/testflight_what_to_test.txt). Build 1.0 (4) was uploaded on Dec 5 at 11:52 AM and was in testing for Family Testers and the public link by about 12:15 PM (#660 closed). AmritBani 1.0 (build 5) was submitted for App Review on Dec 5, 2026, about 2:05 PM PT, set to release automatically once approved; Apple says up to 48 hours. Build 5 is build 4 plus the friend's two fixes, Follow off stopping the highlight (#712) and Find by listening's row on Home (#711), both reviewed. Listing: appstore/metadata and appstore/screenshots; free in 174 countries (all but China mainland); 4+; Data Not Collected. Next: Apple's answer; then text the friend the App Store link. Build 4 stays with the TestFlight testers.
 
 The friend's first feedback came in on Nov 30. What build 4 holds:
 
