@@ -1,6 +1,6 @@
 # Now
 
-**Last Updated:** December 1, 2026
+**Last Updated:** December 5, 2026
 
 ## Phase: build 4 built, waiting on its phone round
 
@@ -36,6 +36,7 @@ The friend's first feedback came in on Nov 30. What build 4 holds:
 3. Family voices (#667, [spec](docs/family-voice-spec.md)): a family member's paath as a voice. Record with the text on screen or choose a recording; it joins the bani's voices; the phone times it with the kirtan model and the pipeline's own steps ported to Swift; saved before its timing, in iCloud backup; Share, and Send to Nikhil in test builds. Timed in the Simulator: Japji Sahib 336 lines lit, median 0.20 s from Khalis's hand-made starts. Reviewed ([answers](docs/reviews/2026-12-01-family-voices-review.md)). Left: the phone round. No sample is coming from the family.
 4. Learn (#645, [spec](docs/learn-spec.md)): hear a line in the chosen voice (a family voice too), recite it, see each word marked Right, Slipped or Not checked, then once from memory; progress remembered. Listens with the kirtan model, so iOS 17 too. Mac trial ([README](scripts/trials/2026-12-01-learn/README.md)): 90% of correct words Right, 88% of wrong and 97% of skipped words caught. Reviewed ([answers](docs/reviews/2026-12-01-learn-review.md)). Left: Nikhil's own takes to tune the marking.
 5. The Language row hint, always shown under the Language row (the app can't tell when it's needed).
+6. The search choices in one box (Dec 5, from Nikhil at the start of round 11): First letters, Roman, English, the microphone and the example line sat on the page's color above the bottom search field and read as page content. They now sit in one rounded box in the search field's own glass (a frosted material on iOS 17 and 18). Apple has no native spot for search choices beside the bottom field. Committed 56b57d5; its independent review is running. Not in the round 11 test build.
 
 After the phone round, for build 4 (#660): fix what it finds; the website's privacy page for the microphone and family recordings (draft in a comment on #660) for Nikhil's OK; the tester note for his OK; then the TestFlight upload (pre-approved) and Apple's beta review. One drop, no date (Nikhil, Dec 1: respect testers' time).
 
