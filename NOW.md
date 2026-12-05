@@ -27,7 +27,7 @@ The spec ([docs/spec.md](docs/spec.md)) is approved and was revised after an ind
 
 Build 4 is built and passed phone round 11: every feature, every review answered, every line of text approved by Nikhil. What's left is the release steps.
 
-**Where to pick up:** phone round 11 passed on Dec 5 ([results](docs/phone-tests/results.md)). The website's privacy page for the microphone and family voices went live on Dec 5 (nikhilsi/websites 0595a59, in plain words Nikhil approved). Next: the tester note for his OK, then the TestFlight upload.
+**Where to pick up:** phone round 11 passed on Dec 5 ([results](docs/phone-tests/results.md)). The website's privacy page for the microphone and family voices went live on Dec 5 (nikhilsi/websites 0595a59, in plain words Nikhil approved). The tester note is approved (appstore/metadata/testflight_what_to_test.txt). Build 1.0 (4) was uploaded on Dec 5 at 11:52 AM; next is Beta App Review for Family Testers and the public link. Nikhil is weighing the App Store submission with the same build.
 
 The friend's first feedback came in on Nov 30. What build 4 holds:
 
