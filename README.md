@@ -29,7 +29,7 @@ Read along while the paath plays. The line being recited lights up, word by word
 
 ## Status
 
-Version 1.0 is with testers on TestFlight and is being submitted to the App Store (December 2026). [NOW.md](NOW.md) has the details, and [docs/spec.md](docs/spec.md) is the spec.
+Version 1.0 was submitted to the App Store on December 5, 2026, and is with testers on TestFlight. [CHANGELOG.md](CHANGELOG.md) says what shipped, [NOW.md](NOW.md) what's active, and [docs/spec.md](docs/spec.md) is the spec.
 
 ## Sources
 
