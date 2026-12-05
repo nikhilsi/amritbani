@@ -2620,18 +2620,18 @@
         }
       }
     },
-    "Open a bani or an ang and tap Play. The line being recited is highlighted. The page moves with it. Tap any line to play from there. Turn off Follow to read ahead." : {
+    "Open a bani or an ang and tap Play. The line being recited is highlighted. The page moves with it. Tap any line to play from there. Turn off Follow to read on your own. The highlight stops and the page stays still." : {
       "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "कोई बाणी या अंग खोलें और “चलाएँ” दबाएँ। जिस पंक्ति का पाठ हो रहा हो, वह उभरकर दिखती है। पन्ना पाठ के साथ चलता है। किसी भी पंक्ति को दबाएँ, पाठ वहीं से चलेगा। आगे पढ़ने के लिए “साथ चलें” बंद करें।"
+            "value" : "कोई बाणी या अंग खोलें और “चलाएँ” दबाएँ। जिस पंक्ति का पाठ हो रहा हो, वह उभरकर दिखती है। पन्ना पाठ के साथ चलता है। किसी भी पंक्ति को दबाएँ, पाठ वहीं से चलेगा। अपने आप पढ़ने के लिए “साथ चलें” बंद करें। फिर कोई पंक्ति उभरती नहीं और पन्ना नहीं हिलता।"
           }
         },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ਕੋਈ ਬਾਣੀ ਜਾਂ ਅੰਗ ਖੋਲ੍ਹੋ ਅਤੇ “ਚਲਾਓ” ਦਬਾਓ। ਜਿਸ ਤੁਕ ਦਾ ਪਾਠ ਹੋ ਰਿਹਾ ਹੋਵੇ, ਉਹ ਉੱਭਰ ਕੇ ਦਿਸਦੀ ਹੈ। ਪੰਨਾ ਪਾਠ ਦੇ ਨਾਲ ਚੱਲਦਾ ਹੈ। ਕਿਸੇ ਵੀ ਤੁਕ ਨੂੰ ਦਬਾਓ, ਪਾਠ ਉੱਥੋਂ ਚੱਲੇਗਾ। ਅੱਗੇ ਪੜ੍ਹਨ ਲਈ “ਨਾਲ ਚੱਲੋ” ਬੰਦ ਕਰੋ।"
+            "value" : "ਕੋਈ ਬਾਣੀ ਜਾਂ ਅੰਗ ਖੋਲ੍ਹੋ ਅਤੇ “ਚਲਾਓ” ਦਬਾਓ। ਜਿਸ ਤੁਕ ਦਾ ਪਾਠ ਹੋ ਰਿਹਾ ਹੋਵੇ, ਉਹ ਉੱਭਰ ਕੇ ਦਿਸਦੀ ਹੈ। ਪੰਨਾ ਪਾਠ ਦੇ ਨਾਲ ਚੱਲਦਾ ਹੈ। ਕਿਸੇ ਵੀ ਤੁਕ ਨੂੰ ਦਬਾਓ, ਪਾਠ ਉੱਥੋਂ ਚੱਲੇਗਾ। ਆਪਣੇ ਆਪ ਪੜ੍ਹਨ ਲਈ “ਨਾਲ ਚੱਲੋ” ਬੰਦ ਕਰੋ। ਫਿਰ ਕੋਈ ਤੁਕ ਉੱਭਰਦੀ ਨਹੀਂ ਅਤੇ ਪੰਨਾ ਨਹੀਂ ਹਿੱਲਦਾ।"
           }
         }
       }
@@ -3818,18 +3818,18 @@
         }
       }
     },
-    "Tap the search bar, then the microphone, while kirtan is playing near you. After a few seconds AmritBani shows the shabads it may be. Tap the one being sung to open it. The first time, it downloads 128 MB over Wi-Fi." : {
+    "Tap Find by listening on the home screen while kirtan is playing near you. After a few seconds AmritBani shows the shabads it may be. Tap the one being sung to open it. The first time, it downloads 128 MB over Wi-Fi." : {
       "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "जब आपके पास कीर्तन चल रहा हो, खोज पट्टी दबाएँ, फिर माइक्रोफ़ोन। कुछ सेकंड बाद अमृत बाणी वे शबद दिखाती है जो हो सकते हैं। जो शबद गाया जा रहा है, उसे दबाकर खोलें। पहली बार यह वाई-फ़ाई से 128 MB डाउनलोड करती है।"
+            "value" : "जब आपके पास कीर्तन चल रहा हो, मुख्य पृष्ठ पर “सुनकर खोजें” दबाएँ। कुछ सेकंड बाद अमृत बाणी वे शबद दिखाती है जो हो सकते हैं। जो शबद गाया जा रहा है, उसे दबाकर खोलें। पहली बार यह वाई-फ़ाई से 128 MB डाउनलोड करती है।"
           }
         },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ਜਦੋਂ ਤੁਹਾਡੇ ਨੇੜੇ ਕੀਰਤਨ ਚੱਲ ਰਿਹਾ ਹੋਵੇ, ਖੋਜ ਪੱਟੀ ਦਬਾਓ, ਫਿਰ ਮਾਈਕ੍ਰੋਫ਼ੋਨ। ਕੁਝ ਸਕਿੰਟਾਂ ਬਾਅਦ ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਉਹ ਸ਼ਬਦ ਦਿਖਾਉਂਦੀ ਹੈ ਜੋ ਹੋ ਸਕਦੇ ਹਨ। ਜੋ ਸ਼ਬਦ ਗਾਇਆ ਜਾ ਰਿਹਾ ਹੈ, ਉਸ ਨੂੰ ਦਬਾ ਕੇ ਖੋਲ੍ਹੋ। ਪਹਿਲੀ ਵਾਰ ਇਹ ਵਾਈ-ਫਾਈ ਰਾਹੀਂ 128 MB ਡਾਊਨਲੋਡ ਕਰਦੀ ਹੈ।"
+            "value" : "ਜਦੋਂ ਤੁਹਾਡੇ ਨੇੜੇ ਕੀਰਤਨ ਚੱਲ ਰਿਹਾ ਹੋਵੇ, ਮੁੱਖ ਪੰਨੇ ਉੱਤੇ “ਸੁਣ ਕੇ ਲੱਭੋ” ਦਬਾਓ। ਕੁਝ ਸਕਿੰਟਾਂ ਬਾਅਦ ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਉਹ ਸ਼ਬਦ ਦਿਖਾਉਂਦੀ ਹੈ ਜੋ ਹੋ ਸਕਦੇ ਹਨ। ਜੋ ਸ਼ਬਦ ਗਾਇਆ ਜਾ ਰਿਹਾ ਹੈ, ਉਸ ਨੂੰ ਦਬਾ ਕੇ ਖੋਲ੍ਹੋ। ਪਹਿਲੀ ਵਾਰ ਇਹ ਵਾਈ-ਫਾਈ ਰਾਹੀਂ 128 MB ਡਾਊਨਲੋਡ ਕਰਦੀ ਹੈ।"
           }
         }
       }

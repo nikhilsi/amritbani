@@ -15,13 +15,13 @@ struct HelpView: View {
         HelpItem(
             icon: "play.circle",
             title: String(localized: "Following along"),
-            description: String(localized: "Open a bani or an ang and tap Play. The line being recited is highlighted. The page moves with it. Tap any line to play from there. Turn off Follow to read ahead.")
+            description: String(localized: "Open a bani or an ang and tap Play. The line being recited is highlighted. The page moves with it. Tap any line to play from there. Turn off Follow to read on your own. The highlight stops and the page stays still.")
         ),
         // #689: Nikhil approved this text on Dec 1, 2026.
         HelpItem(
             icon: "mic",
             title: String(localized: "Find by listening"),
-            description: String(localized: "Tap the search bar, then the microphone, while kirtan is playing near you. After a few seconds AmritBani shows the shabads it may be. Tap the one being sung to open it. The first time, it downloads 128 MB over Wi-Fi.")
+            description: String(localized: "Tap Find by listening on the home screen while kirtan is playing near you. After a few seconds AmritBani shows the shabads it may be. Tap the one being sung to open it. The first time, it downloads 128 MB over Wi-Fi.")
         ),
         // #645: Nikhil approved this text on Dec 1, 2026.
         HelpItem(

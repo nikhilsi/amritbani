@@ -78,7 +78,7 @@ The banis and sets play Khalis's recordings (4.3). The whole books play Master D
 
 While it plays:
 
-- The line being recited lights up and the page scrolls with it. A Follow switch turns the scrolling off so you can read ahead.
+- The line being recited lights up and the page scrolls with it. Turning Follow off stops both: the page stays still and nothing lights up, so you can read on your own. Turning it back on goes straight to the line being recited (Nikhil, Dec 5, after a tester expected the highlight to stop too, #712).
 - Tap any line to play from there.
 - Inside the app, Previous and Next move by line. In a set, they also step to the previous or next bani.
 - It keeps playing with the phone locked. The lock screen, Control Center and headphones show the bani's or ang's name. They can play, pause, and skip back or forward 15 seconds.
