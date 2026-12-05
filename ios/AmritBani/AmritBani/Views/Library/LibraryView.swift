@@ -142,7 +142,6 @@ struct LibraryView: View {
                         .padding(.vertical, 2)
                         .contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain)
                 }
                 .listRowBackground(theme.cardBackgroundColor)
 

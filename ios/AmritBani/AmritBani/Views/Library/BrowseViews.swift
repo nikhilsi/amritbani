@@ -137,6 +137,12 @@ struct SetPlayerView: View {
                 guard follow, playback.setKey == set.key, let bani, set.banis.contains(bani) else { return }
                 shown = bani
             }
+            // Turning Follow back on goes to the bani being recited, which may have moved on while it was off
+            // (#712 review, finding 1).
+            .onChange(of: follow) { _, on in
+                guard on, playback.setKey == set.key, let bani = playback.now?.baniId, set.banis.contains(bani) else { return }
+                shown = bani
+            }
             // Next, Previous or the lock screen moved to another bani: follow even with Follow off, or the
             // screen stays on a bani whose controls are off (step 6 review, finding 5).
             .onChange(of: playback.jumps) { _, _ in

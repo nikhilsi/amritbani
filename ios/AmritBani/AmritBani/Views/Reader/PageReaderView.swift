@@ -149,9 +149,13 @@ struct PageReaderView: View {
             .onChange(of: follow) { _, on in
                 // Turning Follow back on goes straight to the line being recited, turning the page if it's on
                 // another one (#712). It also ends a hold on a line opened from search.
-                guard on, isLoaded, let id = playback.playingLineId else { return }
+                // Before the recording's first line, its first line, as the jumps handler does (#712 review,
+                // finding 2).
+                guard on, isLoaded, let id = playback.playingLineId ?? playback.entries.first?.lineId else { return }
                 holdFollow = false
                 if let place = dataService.index?.locate(id), place.source == source, place.page != number {
+                    // Started a line early from this page: stay until the recitation reaches it (finding 3).
+                    if let earliest = earliestPage, place.page < earliest { return }
                     number = place.page
                 } else {
                     withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.35)) { proxy.scrollTo(lineAnchor(id), anchor: .center) }
