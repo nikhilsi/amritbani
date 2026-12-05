@@ -28,6 +28,11 @@ def lum(rgb):
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
 
 
+def mix(top, under, alpha):
+    """A color drawn at this opacity over another."""
+    return tuple(alpha * t + (1 - alpha) * u for t, u in zip(top, under))
+
+
 def ratio(a, b):
     la, lb = sorted((lum(a), lum(b)), reverse=True)
     return (la + 0.05) / (lb + 0.05)
@@ -50,6 +55,11 @@ def main():
             ("secondary on card", ratio(col["secondaryTextColor"], col["cardBackgroundColor"]), 4.5),
             ("accent on background", ratio(col["accentColor"], col["backgroundColor"]), 4.5),
             ("accent on card", ratio(col["accentColor"], col["cardBackgroundColor"]), 4.5),
+            # Filled buttons: black or white on the accent, whichever has more contrast (onAccentColor).
+            ("on-accent on accent", max(ratio((0, 0, 0), col["accentColor"]), ratio((1, 1, 1), col["accentColor"])), 4.5),
+            # Outlined buttons (.bordered) fill with the accent at about 18% (25% in Dusk) over the page or a
+            # card, and their label is the primary text color (borderedLabel, #714 review).
+            ("primary on outlined button", min(ratio(col["primaryTextColor"], mix(col["accentColor"], col[bg], 0.25)) for bg in ("backgroundColor", "cardBackgroundColor")), 4.5),
             ("primary on highlight", ratio(col["primaryTextColor"], col["highlightColor"]), 4.5),
             ("bar on highlight", ratio(col["highlightBarColor"], col["highlightColor"]), 3.0),
             # Pause marks color Gurbani words, which are large text (20 points and up): 3:1. Light pauses use

@@ -75,8 +75,9 @@ extension AppTheme {
 }
 
 extension AppTheme {
-    /// Text drawn on the accent color: black or white, whichever has more contrast with it. White on the
-    /// accent failed in Dusk, Parchment and Lotus (breaker finding 9).
+    /// Text drawn on the accent color: black or white, whichever has more contrast with it (breaker finding 9).
+    /// Since the accents were deepened on Dec 5 (#714) it's white in Sattva, Parchment and Lotus, black in
+    /// Dusk.
     var onAccentColor: Color {
         var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
         UIColor(accentColor).getRed(&r, green: &g, blue: &b, alpha: &a)

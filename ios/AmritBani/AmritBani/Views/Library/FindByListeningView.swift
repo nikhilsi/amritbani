@@ -104,10 +104,11 @@ struct FindByListeningView: View {
                     }
                 }
                     .buttonStyle(.borderedProminent)
-                    .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
+                    .filledLabel(theme)                     // readable on the accent, gray when disabled (#714)
                     .tint(theme.accentColor)
                 Button("Not now") { dismiss() }
                     .buttonStyle(.bordered)
+                    .borderedLabel(theme)                   // readable on the button's light fill (#714)
             }
         }
     }
@@ -124,7 +125,7 @@ struct FindByListeningView: View {
                 if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
             }
             .buttonStyle(.borderedProminent)
-            .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
+            .filledLabel(theme)                     // readable on the accent, gray when disabled (#714)
             .tint(theme.accentColor)
         case .failed:
             Text("This couldn't start. Try again.")
@@ -159,7 +160,7 @@ struct FindByListeningView: View {
                 Button("Stop") { listener.stop() }
                     .buttonStyle(.borderedProminent)
                     .tint(theme.accentColor)
-                    .foregroundStyle(theme.onAccentColor)   // readable on the accent (accessibility audit, #714)
+                    .filledLabel(theme)                     // readable on the accent, gray when disabled (#714)
             } else {
                 // Only when nothing stood out in the whole listen, not just in its last look (review finding 7),
                 // and only after a look was taken: a listen stopped in its first seconds just offers Try again.
@@ -175,7 +176,7 @@ struct FindByListeningView: View {
     private var againButton: some View {
         Button("Try again") { Task { await start() } }
             .buttonStyle(.borderedProminent)
-            .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
+            .filledLabel(theme)                     // readable on the accent, gray when disabled (#714)
             .tint(theme.accentColor)
     }
 

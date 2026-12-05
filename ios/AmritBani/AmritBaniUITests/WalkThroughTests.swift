@@ -147,35 +147,100 @@ final class WalkThroughTests: XCTestCase {
 
     // MARK: 5. Apple's accessibility audit
 
-    /// Issues that are expected, each for a reason (Dec 5, #714):
+    /// Runs Apple's accessibility audit on Home, Japji Sahib, Settings and Find by listening, in each of the
+    /// four themes, and lists every issue it finds that isn't expected (below). It fails when there are any,
+    /// so the list shows in the results.
+    func testAccessibilityAudit() throws {
+        var issues: [String] = []
+        for theme in ["sattva", "parchment", "dusk", "lotus"] {
+            func audit(_ screen: String) throws {
+                keep("Audit \(theme) \(screen)")
+                try app.performAccessibilityAudit { issue in
+                    if self.expected(issue) { return true }
+                    let what = issue.element.map { "\($0.elementType) \"\($0.label)\" [\($0.identifier)] at \($0.frame.integral)" } ?? "no element"
+                    let bar = self.app.descendants(matching: .any)["player.bar"]
+                    let barText = bar.exists ? " (player at \(bar.frame.integral))" : ""
+                    issues.append("\(theme) \(screen): \(issue.auditType) \(issue.compactDescription). \(what)\(barText)")
+                    return true         // keep going; the list is reported below
+                }
+            }
+            let themed = ["-selectedTheme", theme]
+            launch(themed)
+            XCTAssertTrue(app.buttons["home.findByListening"].waitForExistence(timeout: 20))
+            try audit("Home")
+            app.terminate()
+            launch(themed + ["-ABOpen", "bani:2"])
+            XCTAssertTrue(app.descendants(matching: .any)["gurbani.line"].firstMatch.waitForExistence(timeout: 20))
+            try audit("Japji Sahib")
+            app.terminate()
+            launch(themed + ["-ABOpen", "settings"])
+            sleep(2)
+            try audit("Settings")
+            app.terminate()
+            launch(themed + ["-ABListen"])
+            sleep(3)
+            try audit("Find by listening")
+            app.terminate()
+        }
+
+        let report = XCTAttachment(string: issues.isEmpty ? "No issues." : issues.joined(separator: "\n"))
+        report.name = "Accessibility issues"
+        report.lifetime = .keepAlways
+        add(report)
+        XCTAssertTrue(issues.isEmpty, "\(issues.count) accessibility issues:\n" + issues.joined(separator: "\n"))
+    }
+
+    /// Issues that are expected, each for a reason (Dec 5, #714, narrowed after its review):
     /// - Home's one-line previews of a line ("home.preview") are cut short on purpose; tapping opens the line.
     /// - The theme samples (ੴ) and the small and large letters at the ends of the text size slider (ੳ) are
     ///   pictures of a setting, drawn at a fixed size.
-    /// - Contrast on text under the see-through bars (the top bar, the search field, the player): the audit
-    ///   measures it against the blur behind them.
+    /// - The theme names in Settings grow with the text size (checked by eye at the largest size on Dec 5, one
+    ///   column there); the audit marks them anyway, likely because of the fixed-size sample above each.
     /// - The Gurbani lines' text grows with the iPhone's text size through the app's own scale (ContentView's
     ///   dynamicTypeScale), which the audit can't see; checked by eye at the largest size on Dec 5.
     /// - The player stops growing at the first accessibility size on purpose, so the page keeps room to read.
-    /// - The theme names in Settings grow with the text size (checked by eye at the largest size on Dec 5, one
-    ///   column there); the audit marks them anyway, likely because of the fixed-size sample above each.
+    /// - Contrast on page content passing under the top bar, the search field or the player, or off the
+    ///   screen, which the audit measures against the bar or iOS's scroll-edge fade. Text in the clear
+    ///   reading area, and anything drawn on a bar, is always checked.
     private func expected(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
         guard let element = issue.element else { return false }
-        if issue.auditType == .textClipped, element.identifier == "home.preview" { return true }
-        if issue.auditType == .dynamicType, ["ੴ", "ੳ"].contains(element.label) { return true }
-        if issue.auditType == .dynamicType, ["Sattva", "Parchment", "Dusk", "Lotus"].contains(element.label) { return true }
-        if issue.auditType == .contrast, !element.isHittable { return true }
-        if issue.auditType == .contrast, underABar(element) { return true }
-        if issue.auditType == .dynamicType, inside(element, identifier: "gurbani.line") { return true }
-        if issue.auditType == .dynamicType, inside(element, identifier: "player.bar") { return true }
-        return false
+        switch issue.auditType {
+        case .textClipped:
+            return element.identifier == "home.preview"
+        case .dynamicType:
+            return ["ੴ", "ੳ", "Sattva", "Parchment", "Dusk", "Lotus"].contains(element.label)
+                || inside(element, identifier: "gurbani.line") || inside(element, identifier: "player.bar")
+        case .contrast:
+            return underASeeThroughBar(element)
+        default:
+            return false
+        }
     }
 
-    /// Whether the element is partly under the top bar or the player, where iOS blurs the page behind them
-    /// and the audit measures the text against the blur.
-    private func underABar(_ element: XCUIElement) -> Bool {
+    /// Whether the element is page content passing under a bar or off the screen: not wholly inside the clear
+    /// reading area between the top bar and the player or the search field (with 16 points for the fade iOS
+    /// draws at the scroll edge). An element drawn on a bar itself is never skipped.
+    private func underASeeThroughBar(_ element: XCUIElement) -> Bool {
         let frame = element.frame
-        let bars = [app.navigationBars.firstMatch, app.descendants(matching: .any)["player.bar"]].filter(\.exists)
-        return bars.contains { $0.frame.insetBy(dx: 0, dy: -24).intersects(frame) }
+        let window = app.windows.firstMatch.frame
+        var top = window.minY, bottom = window.maxY
+        if app.navigationBars.firstMatch.exists {
+            top = max(top, app.navigationBars.firstMatch.frame.maxY + 16)
+        }
+        for below in [app.descendants(matching: .any)["player.bar"], app.searchFields.firstMatch] where below.exists {
+            bottom = min(bottom, below.frame.minY - 16)
+        }
+        // On a bar means inside its accessibility tree, not just within its frame: a page line scrolled under
+        // the player lies within the player's frame but isn't part of it.
+        let onABar = [app.navigationBars.firstMatch, app.descendants(matching: .any)["player.bar"], app.searchFields.firstMatch]
+            .contains { bar in
+                bar.exists && (element.label.isEmpty
+                    ? bar.frame.contains(frame)
+                    : bar.descendants(matching: .any).matching(NSPredicate(format: "label == %@", element.label)).firstMatch.exists)
+            }
+        if onABar { return false }
+        let clear = CGRect(x: window.minX, y: top, width: window.width, height: max(0, bottom - top))
+        return !clear.contains(frame)
     }
 
     /// Whether the element sits inside any element with this test name.
@@ -183,41 +248,5 @@ final class WalkThroughTests: XCTestCase {
         let frame = element.frame
         return app.descendants(matching: .any).matching(identifier: identifier).allElementsBoundByIndex
             .contains { $0.frame.insetBy(dx: -1, dy: -1).contains(frame) }
-    }
-
-    /// Runs Apple's accessibility audit on Home, Japji Sahib, Settings and Find by listening, and lists every
-    /// issue it finds. It fails when there are any, so the list shows in the results.
-    func testAccessibilityAudit() throws {
-        var issues: [String] = []
-        func audit(_ screen: String) throws {
-            keep("Audit \(screen)")
-            try app.performAccessibilityAudit { issue in
-                if self.expected(issue) { return true }
-                let what = issue.element.map { "\($0.elementType) \"\($0.label)\" [\($0.identifier)]" } ?? "no element"
-                issues.append("\(screen): \(issue.auditType) \(issue.compactDescription). \(what)")
-                return true             // keep going; the list is reported below
-            }
-        }
-        launch()
-        XCTAssertTrue(app.buttons["home.findByListening"].waitForExistence(timeout: 20))
-        try audit("Home")
-        app.terminate()
-        launch(["-ABOpen", "bani:2"])
-        XCTAssertTrue(app.descendants(matching: .any)["gurbani.line"].firstMatch.waitForExistence(timeout: 20))
-        try audit("Japji Sahib")
-        app.terminate()
-        launch(["-ABOpen", "settings"])
-        sleep(2)
-        try audit("Settings")
-        app.terminate()
-        launch(["-ABListen"])
-        sleep(3)
-        try audit("Find by listening")
-
-        let report = XCTAttachment(string: issues.isEmpty ? "No issues." : issues.joined(separator: "\n"))
-        report.name = "Accessibility issues"
-        report.lifetime = .keepAlways
-        add(report)
-        XCTAssertTrue(issues.isEmpty, "\(issues.count) accessibility issues:\n" + issues.joined(separator: "\n"))
     }
 }

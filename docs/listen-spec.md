@@ -9,7 +9,7 @@
 
 ## What the listener sees
 
-1. **A row on Home,** under Continue and the Hukamnama: a sound-wave icon, "Find by listening" and "Hold your phone near kirtan" (Nikhil, Dec 5, #711, after a tester said it needed to be more prominent). **A microphone beside the search choices** opens it too, in the same rounded box (since Dec 5); they appear once the search bar is tapped. (Agreed Dec 1: it's another way to find a shabad.)
+1. **A row on Home,** under Continue and the Hukamnama: a sound-wave icon, "Find by listening" and "Hold your phone near kirtan" (Nikhil, Dec 5, #711, after a tester said it needed to be more prominent). **A sound-wave button beside the search choices** opens it too (a microphone until Dec 5, #713), in the same rounded box (since Dec 5); they appear once the search bar is tapped. (Agreed Dec 1: it's another way to find a shabad.)
 2. **The first time:** the model downloads once, 128 MB, on Wi-Fi, like a whole book. It shows its progress and is listed in Downloads with its size, where it can be removed.
 3. **Listening:** after about 10 seconds, the three most likely shabads appear. Each shows the line being sung, in Gurmukhi, and its ang or page. (Nikhil, Dec 1: the line being sung, not the shabad's first line, since those are the words the listener is hearing.) The list updates every 5 seconds as more is heard. When one leads clearly, it's marked as the likely one.
 4. **Tap a shabad** to open it at the line being sung, marked, the way search results open. Nothing plays: the kirtan is coming from outside the phone.

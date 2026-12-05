@@ -75,7 +75,7 @@ struct GurbaniLineView: View {
         .accessibilityIdentifier("gurbani.line")        // for UI tests (#714)
     }
 
-    /// The Gurmukhi with pause marks: the word before a main pause in the darker accent, the word before a
+    /// The Gurmukhi with pause marks: the word before a main pause in the bar color (close to the accent since Dec 5), the word before a
     /// light pause in the secondary text color. Both pass contrast in every theme (check_theme_contrast.py),
     /// and they stay distinct where a theme's bar color is its accent. The word being recited is drawn in
     /// the page's color on the bar's color (#673).

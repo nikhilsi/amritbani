@@ -155,12 +155,13 @@ struct AddFamilyVoiceView: View {
     private var recordButton: some View {
         Button("Record now") { ask(.record) }
             .buttonStyle(.borderedProminent)
-            .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
+            .filledLabel(theme)                     // readable on the accent, gray when disabled (#714)
     }
 
     private var chooseButton: some View {
         Button("Choose a recording") { ask(.choose) }
             .buttonStyle(.bordered)
+            .borderedLabel(theme)                   // readable on the button's light fill (#714)
     }
 
     /// Asks before replacing this voice's recording of this bani (F3), then goes on.
@@ -220,7 +221,7 @@ struct AddFamilyVoiceView: View {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 }
                 .buttonStyle(.borderedProminent)
-                .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
+                .filledLabel(theme)                     // readable on the accent, gray when disabled (#714)
             }
         default:
             VStack(spacing: 10) {
@@ -249,19 +250,21 @@ struct AddFamilyVoiceView: View {
         case .recording:
             Button("Pause") { recorder.pause() }
                 .buttonStyle(.bordered)
+                .borderedLabel(theme)                   // readable on the button's light fill (#714)
             Button("Finish") { recorder.finish() }
                 .buttonStyle(.borderedProminent)
-                .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
+                .filledLabel(theme)                     // readable on the accent, gray when disabled (#714)
         case .paused:
             Button("Resume") { recorder.resume() }
                 .buttonStyle(.borderedProminent)
-                .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
+                .filledLabel(theme)                     // readable on the accent, gray when disabled (#714)
             Button("Finish") { recorder.finish() }
                 .buttonStyle(.bordered)
+                .borderedLabel(theme)                   // readable on the button's light fill (#714)
         default:
             Button("Start") { Task { await recorder.start(playback: playback) } }
                 .buttonStyle(.borderedProminent)
-                .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
+                .filledLabel(theme)                     // readable on the accent, gray when disabled (#714)
         }
     }
 
@@ -325,7 +328,7 @@ struct AddFamilyVoiceView: View {
                     }
                 }
                 .buttonStyle(.borderedProminent)
-                .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
+                .filledLabel(theme)                     // readable on the accent, gray when disabled (#714)
                 .tint(theme.accentColor)
             }
             Spacer()
@@ -395,7 +398,7 @@ struct AddFamilyVoiceView: View {
                 dismiss()
             }
             .buttonStyle(.borderedProminent)
-            .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
+            .filledLabel(theme)                     // readable on the accent, gray when disabled (#714)
             .tint(theme.accentColor)
             Spacer()
         }
@@ -410,10 +413,11 @@ struct AddFamilyVoiceView: View {
                 if retry {
                     Button("Try again") { startTiming() }
                         .buttonStyle(.borderedProminent)
-                        .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
+                        .filledLabel(theme)                     // readable on the accent, gray when disabled (#714)
                 }
                 Button("Close") { close() }
                     .buttonStyle(.bordered)
+                    .borderedLabel(theme)                   // readable on the button's light fill (#714)
             }
             .tint(theme.accentColor)
             Spacer()

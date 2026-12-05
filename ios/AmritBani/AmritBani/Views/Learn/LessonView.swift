@@ -130,7 +130,7 @@ struct LessonView: View {
                     }
                 }
                 .buttonStyle(.borderedProminent)
-                .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
+                .filledLabel(theme)                     // readable on the accent, gray when disabled (#714)
                 .tint(theme.accentColor)
             }
             Spacer()
@@ -151,7 +151,7 @@ struct LessonView: View {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 }
                 .buttonStyle(.borderedProminent)
-                .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
+                .filledLabel(theme)                     // readable on the accent, gray when disabled (#714)
                 .tint(theme.accentColor)
                 Spacer()
             }
@@ -169,7 +169,7 @@ struct LessonView: View {
                     .foregroundStyle(theme.primaryTextColor)
                 Button("Close") { dismiss() }
                     .buttonStyle(.borderedProminent)
-                    .foregroundStyle(theme.onAccentColor)   // black or white, whichever reads on the accent (#714)
+                    .filledLabel(theme)                     // readable on the accent, gray when disabled (#714)
                     .tint(theme.accentColor)
                 Spacer()
             }
@@ -308,18 +308,21 @@ struct LessonView: View {
         WordFlow(spacing: 10) {
             Button("Hear again") { lesson.hear() }
                 .buttonStyle(.bordered)
+                .borderedLabel(theme)                   // readable on the button's light fill (#714)
                 .disabled(lesson.phase != .ready && lesson.phase != .scored)
             if lesson.phase == .scored {
                 Button("Try again") { lesson.tryAgain() }
                     .buttonStyle(.bordered)
+                    .borderedLabel(theme)                   // readable on the button's light fill (#714)
                 if !lesson.memory {
                     Button("From memory") { lesson.fromMemory() }
                         .buttonStyle(.bordered)
+                        .borderedLabel(theme)                   // readable on the button's light fill (#714)
                 }
             }
             Button("Next line") { lesson.next() }
                 .buttonStyle(lesson.tip == .allRight ? AnyPrimitiveButtonStyle(.borderedProminent) : AnyPrimitiveButtonStyle(.bordered))
-                .foregroundStyle(lesson.tip == .allRight ? theme.onAccentColor : theme.accentColor)   // readable either way (#714)
+                .modifier(ButtonLabel(color: lesson.tip == .allRight ? theme.onAccentColor : theme.primaryTextColor))   // readable either way, gray when disabled (#714)
                 .disabled(lesson.phase == .recording || lesson.phase == .scoring || lesson.phase == .preparing)
         }
         .tint(theme.accentColor)
