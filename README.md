@@ -1,16 +1,35 @@
 # AmritBani
 
-A free Gurbani app for iPhone. No ads, no accounts, no tracking.
+A free Gurbani app for iPhone and iPad. No ads, no sign-in, no tracking. The whole app works in English, Punjabi or Hindi.
 
-Read Sri Guru Granth Sahib Ji, the Dasam Granth and the daily banis while the paath plays. The line being recited is highlighted.
+Read along while the paath plays. The line being recited lights up, word by word.
 
-- Tap Play on a shabad, a bani, the whole morning Nitnem or a whole book.
-- The app remembers where you stopped. Next time you pick up from there.
-- Slow the recitation down or speed it up. The voice keeps its natural pitch.
+## What it does
+
+**Read**
+- Sri Guru Granth Sahib Ji, the Dasam Granth and over a hundred banis, all in the app. Reading works offline.
+- Browse Sri Guru Granth Sahib Ji by raag or ang, and the Dasam Granth by composition.
+- Roman or Hindi letters and a translation under each line, from several translators in English, Punjabi and Hindi, or Punjabi word meanings.
+- Pause marks (visraam), text size that follows the iPhone's, and four color themes.
+
+**Listen**
+- Play a shabad, a bani, the morning Nitnem or a whole book. Sri Guru Granth Sahib Ji's Play all is a Sehaj Paath you can stretch over weeks.
+- Several reciters for most daily banis, and two for Sri Guru Granth Sahib Ji.
+- Rehras Sahib, Chaupai Sahib, Kirtan Sohila and Aarti at each tradition's length (SGPC, Medium, Taksal, Buddha Dal).
+- Keeps playing with the phone locked, in the background and in the car. Remembers where you stopped, down to the line. Speed from 0.25x to 2x.
+- Follow scrolls the page and lights the line; turn it off to read on your own.
+- Download any reciter or a whole book to listen offline.
+
+**Find, record and learn**
+- Find by listening: hold the phone near kirtan and tap the shabad being sung. A kirtan-trained speech model runs on the phone.
+- Search by first letters, Roman letters or English.
+- Family voices: record anyone reciting a bani, and it plays as a voice with its lines lit, timed on the phone.
+- Learn: hear a line, recite it, and see each word marked, then once from memory.
+- Favorites, sharing a line as a picture, and today's Hukamnama from Sri Harmandir Sahib.
 
 ## Status
 
-The first TestFlight build is out to a small group of testers (November 29, 2026). [NOW.md](NOW.md) has the details, and [docs/spec.md](docs/spec.md) is the spec.
+Version 1.0 is with testers on TestFlight and is being submitted to the App Store (December 2026). [NOW.md](NOW.md) has the details, and [docs/spec.md](docs/spec.md) is the spec.
 
 ## Sources
 
