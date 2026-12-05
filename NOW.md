@@ -58,7 +58,7 @@ BaniDB approved the use of its public API for this project on Dec 1 (spec 4.1).
 - App language in English, Punjabi and Hindi through iOS's per-app language. Names follow it (spec 3.1). The translations went in on Nov 29 (#657), moved up from P4 because the friend's following is largely Punjabi. No native reader checks them first: the testers' feedback is the check (Nikhil, Nov 29).
 - The spec's nine open questions are answered (spec section 8).
 - Nikhil asks the friend about his recordings once a beta is in his hands.
-- Website (Nov 29): GitHub Pages like gitavani.app, repo omsparkllc/amritbani-site, DNS in the OmSpark Cloudflare account, Google Analytics property amritbani.app, OmSpark LLC as publisher.
+- Website (Nov 29; on Cloudflare since Dec 4, files in nikhilsi/websites folder amritbani, published by hand; the old repo omsparkllc/amritbani-site is archived), DNS in the OmSpark Cloudflare account, Google Analytics property amritbani.app, OmSpark LLC as publisher.
 - TestFlight (Nov 29): builds 1 and 2 are English only; build 3 adds Punjabi and Hindi (#657). Build 2 came out of beta review unreviewed and build 3 went in instead, so the family testers and the public link start with Punjabi and Hindi. Learn comes after TestFlight. Testers: the friend and his family first, by email invite. More people join through the public link.
 - Downloads (Nov 29): whole downloads use Wi-Fi only, and each daily-bani voice downloads as a whole, not bani by bani, for now.
 
