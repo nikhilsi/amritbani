@@ -142,6 +142,7 @@ struct LibraryView: View {
                         .padding(.vertical, 2)
                         .contentShape(Rectangle())
                     }
+                    .accessibilityIdentifier("home.findByListening")
                 }
                 .listRowBackground(theme.cardBackgroundColor)
 
@@ -152,6 +153,7 @@ struct LibraryView: View {
                         NavigationLink(value: Route.set(set.key)) {
                             labelRow(title: set.displayName, detail: setDetail(set))
                         }
+                        .accessibilityIdentifier("home.set.\(set.key)")
                     }
                 }
                 .listRowBackground(theme.cardBackgroundColor)
@@ -160,12 +162,15 @@ struct LibraryView: View {
                     NavigationLink(value: Route.allBanis) {
                         labelRow(title: String(localized: "All banis"), detail: String(library.banis.count))
                     }
+                    .accessibilityIdentifier("home.allBanis")
                     NavigationLink(value: Route.raags) {
                         labelRow(title: String(localized: "Sri Guru Granth Sahib Ji"), detail: String(localized: "1430 angs"))
                     }
+                    .accessibilityIdentifier("home.granth")
                     NavigationLink(value: Route.dasam) {
                         labelRow(title: String(localized: "Dasam Granth"), detail: String(localized: "1428 pages"))
                     }
+                    .accessibilityIdentifier("home.dasam")
                 }
                 .listRowBackground(theme.cardBackgroundColor)
             }
@@ -268,6 +273,7 @@ struct LibraryView: View {
                 }
                 .dynamicTypeSize(...DynamicTypeSize.accessibility1)   // box review, finding 2
                 .accessibilityLabel("Find by listening")
+                .accessibilityIdentifier("search.listen")
             }
             if roomy {
                 // All three examples take their place and only the chosen one shows, so the box keeps one

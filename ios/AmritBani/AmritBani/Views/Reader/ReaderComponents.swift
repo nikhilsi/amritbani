@@ -72,6 +72,7 @@ struct GurbaniLineView: View {
         .accessibilityHidden(line.r.isEmpty && (translation ?? "").isEmpty)    // the ❁ separators (breaker finding 13)
         .accessibilityAddTraits(item.heading ? .isHeader : [])
         .accessibilityAddTraits(lit || marked ? .isSelected : [])
+        .accessibilityIdentifier("gurbani.line")        // for UI tests (#714)
     }
 
     /// The Gurmukhi with pause marks: the word before a main pause in the darker accent, the word before a

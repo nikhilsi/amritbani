@@ -216,6 +216,7 @@ struct FindByListeningView: View {
             .overlay(RoundedRectangle(cornerRadius: 10).stroke(likely ? theme.accentColor : .clear, lineWidth: 2))
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier(likely ? "listen.result.likely" : "listen.result")
     }
 
     private func start() async {

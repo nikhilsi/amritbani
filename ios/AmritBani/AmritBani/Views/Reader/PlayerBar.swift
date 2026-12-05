@@ -87,6 +87,7 @@ struct PlayerBar: View {
                 }
                 .padding(.horizontal, 18)
                 .accessibilityLabel(isLoaded && playback.isPlaying ? "Pause" : "Play")
+                .accessibilityIdentifier("player.play")
                 Button { timed ? playback.nextLine() : playback.skip(15) } label: {
                     Image(systemName: timed ? "forward.end.fill" : "goforward.15").font(.title2)
                 }
@@ -102,6 +103,7 @@ struct PlayerBar: View {
                     }
                 }
                 .accessibilityLabel("Follow along")
+                .accessibilityIdentifier("player.follow")
                 .accessibilityValue(follow ? "On" : "Off")
                 .opacity(timed ? 1 : 0)                 // keeps the bar's layout when hidden
                 .disabled(!timed)

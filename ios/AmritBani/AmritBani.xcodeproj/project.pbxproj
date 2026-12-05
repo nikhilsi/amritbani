@@ -6,8 +6,19 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		FFF82BD33F7E534E4BDDF7A2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 94BB07332F3C81D1004DBBA6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 94BB073A2F3C81D1004DBBA6;
+			remoteInfo = AmritBani;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		94BB073B2F3C81D1004DBBA6 /* AmritBani.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AmritBani.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		889596002C000ECAE06BCED0 /* AmritBaniUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AmritBaniUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -16,10 +27,22 @@
 			path = AmritBani;
 			sourceTree = "<group>";
 		};
+		274D095F964DE920057E3CC8 /* AmritBaniUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AmritBaniUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		94BB07382F3C81D1004DBBA6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		37BDDA91279A6930107F6CDF /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -33,6 +56,7 @@
 			isa = PBXGroup;
 			children = (
 				94BB073D2F3C81D1004DBBA6 /* AmritBani */,
+				274D095F964DE920057E3CC8 /* AmritBaniUITests */,
 				94BB073C2F3C81D1004DBBA6 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +65,7 @@
 			isa = PBXGroup;
 			children = (
 				94BB073B2F3C81D1004DBBA6 /* AmritBani.app */,
+				889596002C000ECAE06BCED0 /* AmritBaniUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -71,6 +96,29 @@
 			productReference = 94BB073B2F3C81D1004DBBA6 /* AmritBani.app */;
 			productType = "com.apple.product-type.application";
 		};
+		57510CD00BE8C603A5966E76 /* AmritBaniUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E05B5C4083390F88ECAFE101 /* Build configuration list for PBXNativeTarget "AmritBaniUITests" */;
+			buildPhases = (
+				66FD47462785C12E59A07189 /* Sources */,
+				37BDDA91279A6930107F6CDF /* Frameworks */,
+				9ACA0F80A4122D5F4DCB5F24 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3B7D81B0C940D3333CF36317 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				274D095F964DE920057E3CC8 /* AmritBaniUITests */,
+			);
+			name = AmritBaniUITests;
+			packageProductDependencies = (
+			);
+			productName = AmritBaniUITests;
+			productReference = 889596002C000ECAE06BCED0 /* AmritBaniUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -83,6 +131,10 @@
 				TargetAttributes = {
 					94BB073A2F3C81D1004DBBA6 = {
 						CreatedOnToolsVersion = 26.2;
+					};
+					57510CD00BE8C603A5966E76 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = 94BB073A2F3C81D1004DBBA6;
 					};
 				};
 			};
@@ -103,12 +155,20 @@
 			projectRoot = "";
 			targets = (
 				94BB073A2F3C81D1004DBBA6 /* AmritBani */,
+				57510CD00BE8C603A5966E76 /* AmritBaniUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		94BB07392F3C81D1004DBBA6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9ACA0F80A4122D5F4DCB5F24 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -147,7 +207,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		66FD47462785C12E59A07189 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3B7D81B0C940D3333CF36317 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 94BB073A2F3C81D1004DBBA6 /* AmritBani */;
+			targetProxy = FFF82BD33F7E534E4BDDF7A2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		94BB07442F3C81D4004DBBA6 /* Debug */ = {
@@ -345,6 +420,40 @@
 			};
 			name = Release;
 		};
+		E15BC3C8E7939B73CE0A4995 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = F66D7QPY4N;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nikhilsi.AmritBaniUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = AmritBani;
+			};
+			name = Debug;
+		};
+		FDC261A6941978CA70CF1B91 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = F66D7QPY4N;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nikhilsi.AmritBaniUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = AmritBani;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -362,6 +471,15 @@
 			buildConfigurations = (
 				94BB07472F3C81D4004DBBA6 /* Debug */,
 				94BB07482F3C81D4004DBBA6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E05B5C4083390F88ECAFE101 /* Build configuration list for PBXNativeTarget "AmritBaniUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E15BC3C8E7939B73CE0A4995 /* Debug */,
+				FDC261A6941978CA70CF1B91 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
