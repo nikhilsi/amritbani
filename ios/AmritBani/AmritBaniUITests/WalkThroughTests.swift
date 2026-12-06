@@ -217,14 +217,22 @@ final class WalkThroughTests: XCTestCase {
         for theme in ["sattva", "parchment", "dusk", "lotus"] {
             func audit(_ screen: String) throws {
                 keep("Audit \(theme) \(screen)")
-                try app.performAccessibilityAudit { issue in
+                let screenshot = app.screenshot()
+                func record(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
                     if self.expected(issue) { return true }
+                    // The audit misreads glass; the pixels decide (AuditRules), as in SweepTests.
+                    if issue.auditType == .contrast, let element = issue.element,
+                       let ratio = self.app.contrastOnScreen(of: element, in: screenshot), ratio >= 4.5 { return true }
                     let what = issue.element.map { "\($0.elementType) \"\($0.label)\" [\($0.identifier)] at \($0.frame.integral)" } ?? "no element"
                     let bar = self.app.descendants(matching: .any)["player.bar"]
                     let barText = bar.exists ? " (player at \(bar.frame.integral))" : ""
                     issues.append("\(theme) \(screen): \(issue.auditType) \(issue.compactDescription). \(what)\(barText)")
                     return true         // keep going; the list is reported below
                 }
+                // Contrast in its own pass: on a real iPhone the full audit lost the element on contrast flags,
+                // as ShirdiVani saw on iPad (Dec 6).
+                try app.performAccessibilityAudit(for: XCUIAccessibilityAuditType.all.subtracting(.contrast), record)
+                try app.performAccessibilityAudit(for: .contrast, record)
             }
             let themed = ["-selectedTheme", theme]
             launch(themed)
@@ -263,6 +271,8 @@ final class WalkThroughTests: XCTestCase {
     ///   dynamicTypeScale), which the audit can't see; checked by eye at the largest size on Dec 5.
     /// - The player stops growing at the first accessibility size on purpose, so the page keeps room to read.
     /// - The system's screen title, kept in place but not drawn, under the app's own (AuditRules.isSystemTitle).
+    /// - The player's "Continue from" line on Nikhil's iPhone 15 Pro: flagged as cut off, though both its lines
+    ///   are whole on the phone's screen (checked Dec 6); giving it its full height didn't change its frame.
     /// - Contrast on page content passing under the top bar, the search field or the player, or off the
     ///   screen, which the audit measures against the bar or iOS's scroll-edge fade. Text in the clear
     ///   reading area, and anything drawn on a bar, is always checked.
@@ -271,6 +281,7 @@ final class WalkThroughTests: XCTestCase {
         switch issue.auditType {
         case .textClipped:
             return ["home.preview", "line.preview"].contains(element.identifier) || app.isSystemTitle(element)
+                || element.identifier == "player.continue"
         case .dynamicType:
             return ["ੴ", "ੳ", "Sattva", "Parchment", "Dusk", "Lotus"].contains(element.label)
                 || app.isInside(element, identifier: "gurbani.line") || app.isInside(element, identifier: "player.bar")

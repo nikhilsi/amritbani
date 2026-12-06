@@ -58,6 +58,7 @@ struct PlayerBar: View {
                 HStack(spacing: 12) {
                     Text("Continue from: \(continueLine)")
                         .lineLimit(3)               // not cut off at large text sizes (accessibility audit, #714)
+                        .accessibilityIdentifier("player.continue")
                         .foregroundStyle(theme.secondaryTextColor)
                     Spacer(minLength: 4)
                     Button(action: onStartOver) {

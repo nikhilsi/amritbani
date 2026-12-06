@@ -105,7 +105,7 @@ Run them all: `cd ios/AmritBani && xcodebuild test -project AmritBani.xcodeproj 
 - Apple's contrast audit misreads text on iOS 26's see-through glass. When it flags contrast, the test measures the text's own pixels in the screenshot (the two largest color groups in each text's frame, and the faintest text in a row), and the pixels decide. What they overrule is listed in the "Contrast the screenshot overruled" attachment.
 - Text flagged as cut off fails, unless a person has already looked at that exact flag and found the text whole: those are in AmritBaniUITests/SweepReviewed.swift and listed again in "Sweep, looked at before". Most are Punjabi and Hindi words whose vowel marks reach past the line the audit measures. Looking at each one on Dec 5 found the Family voices title really cut off in Punjabi and Hindi; screen titles now shrink to fit. A new flag needs a look at its screenshot before it goes on the list.
 
-**Device run:** the same tests on Nikhil's iPhone (Dec 5, before the sixth test existed: 3 passed, 2 skipped as planned). The search test on Home skips when today's Hukamnama hasn't loaded, since it comes from the internet.
+**Device run:** the same tests on Nikhil's iPhone (an iPhone 15 Pro). Dec 6: 4 passed, 2 skipped as planned (Find by listening reads a file on the Mac; typing is blocked by Apple's device bug). The phone must be unlocked with its screen on, or the run times out "enabling automation mode". On the phone the full audit lost the element on contrast flags, so the audit now runs contrast in its own pass, with the same pixel check as the sweeps. The search test on Home skips when today's Hukamnama hasn't loaded, since it comes from the internet.
 
 ## What still needs a person
 
