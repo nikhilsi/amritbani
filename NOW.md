@@ -25,7 +25,6 @@ Deep testing (#714) is set up and closed on Dec 6. Before each build: the logic 
 
 ## Open
 
-- R2 still holds the unused kirtan-v1 model files; deleting them needs Nikhil's OK.
 - A tester asked whether the app follows the iPhone's own text size. It does (checked in the sweeps at three sizes, Dec 5 and 6), and build 6's text asked him to try it with large text.
 - Planned before launch and not done: a Gurmukhi reader in the friend's family checking the library's English bani names, groups and Dasam Granth start pages. The family has used the app since November 30.
 
