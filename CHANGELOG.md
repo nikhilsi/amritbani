@@ -4,7 +4,20 @@ What shipped, newest first. [NOW.md](NOW.md) holds what's active.
 
 ## 1.0
 
-Submitted to the App Store on December 5, 2026, about 1:30 PM PT, with build 5, set to release once Apple approves. Free in 174 countries (all but China mainland), rated 4+, Data Not Collected. The listing is in [appstore/metadata](appstore/metadata) and [appstore/screenshots](appstore/screenshots).
+Submitted to the App Store on December 6, 2026, about 10:11 AM PT, with build 6, set to release once Apple approves. Build 5 went in on December 5 and was pulled back that afternoon to ship with the fixes below. Free in 174 countries (all but China mainland), rated 4+, Data Not Collected. The listing is in [appstore/metadata](appstore/metadata) and [appstore/screenshots](appstore/screenshots) (retaken December 6).
+
+### Build 6 (December 6, 2026): App Store, and TestFlight testers
+
+The first deep test pass (#714) and what it found, all fixed ([test plan](docs/testing/test-plan.md), [reviews](docs/reviews/2026-12-05-sweep-fixes-review.md)):
+
+- Colors easier to read: deeper accents in Sattva, Parchment and Lotus; darker headings and notes; button labels that stay readable and keep their dimmed look when switched off.
+- Bigger tap areas: the player's controls, About's links, Settings' Translation choice, Downloads' buttons, onboarding's Skip.
+- Large text: screen titles shrink to fit instead of being cut off; Downloads stacks its buttons under the words; About's name grows; the player and Follow fit at every size.
+- The search box's sound-wave button for Find by listening (#713), and Help's matching icon.
+- With search open, leaving Home and coming back no longer turns search back on.
+- About's privacy text names family voices and the model download (#715); the share card's app name is easier to read.
+
+Checked by six UI walk-throughs, sweeps of fifteen screens in three languages, three text sizes and four themes on iPhone and iPad, a run on Nikhil's iPhone, and independent reviews.
 
 ### Build 5 (December 5, 2026): App Store, and TestFlight testers
 
