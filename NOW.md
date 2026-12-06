@@ -24,7 +24,7 @@ Deep testing (#714) is set up and closed on Dec 6. Before each build: the logic 
 ## Open
 
 - A tester asked whether the app follows the iPhone's own text size. It does (checked in the sweeps at three sizes, Dec 5 and 6), and build 6's text asked him to try it with large text.
-- Planned before launch and not done: a Gurmukhi reader in the friend's family checking the library's English bani names, groups and Dasam Granth start pages. The family has used the app since November 30.
+- The Gurmukhi reader planned for library.json was replaced on Dec 6 by checks against BaniDB's own text (docs/testing/library-check-2026-12-06.md, scripts/check_library.py): the 17 Dasam Granth start pages, the groups and the sets are right. One name is imprecise: bani 67, "Raag Ramkali (Bhagat Bani)", also holds the Sadd and Rai Balvand and Satta's Var. Renaming it waits on Nikhil's wording.
 
 ## Decided
 
@@ -63,6 +63,7 @@ Deep testing (#714) is set up and closed on Dec 6. Before each build: the logic 
 - `python3 -m unittest discover -s scripts/tests`: the audio pipeline and the word times (29 tests).
 - `python3 -I scripts/word_timings.py` after any change to line timings, then build_app_data.py. The validator fails a recording with lit lines and no word times.
 - `python3 scripts/validate_app_data.py` after every data build.
+- `python3 -I scripts/check_library.py` after any change to scripts/data/library.json: the Dasam Granth start pages and the groups against BaniDB's text (about a minute).
 - `cd ios/AmritBaniTests && swift test`: the app's logic, the bundled data, the timing and search ports against Python, and Learn's scorer (74 tests).
 - `python3 scripts/check_theme_contrast.py`: text, highlight, pause-mark and button colors in all four themes.
 - `cd ios/AmritBani && xcodebuild test -project AmritBani.xcodeproj -scheme AmritBani -destination 'id=<Simulator or iPhone>'`: the UI walk-throughs and sweeps (about 50 minutes on a Simulator; the phone runs the walk-throughs only). See docs/testing/test-plan.md for reading the results.

@@ -297,7 +297,7 @@
     "106": "Malar ki Var Mahala 1",
     "107": "Kanra ki Var Mahala 4"
   },
-  "_bani_names_en_note": "English names for every bani (spec 3.1). BaniDB has only lowercase transliterations. Written Nov 28, 2026 from common gutka spellings; a Gurmukhi reader in the friend's family checks them before launch.",
+  "_bani_names_en_note": "English names for every bani (spec 3.1). BaniDB has only lowercase transliterations. Written Nov 28, 2026 from common gutka spellings. Compared one by one with BaniDB's transliterations on Dec 6, 2026 (docs/testing/library-check-2026-12-06.md): all match in meaning.",
   "raag_names_en": {
     "1": "Japji Sahib",
     "2": "So Dar",
@@ -431,7 +431,7 @@
       ]
     }
   ],
-  "_dasam_compositions_note": "Start pages found Nov 28, 2026 from each composition's title line in BaniDB's Dasam Granth text (for example 'ਅਥ ਬਚਿਤ੍ਰ ਨਾਟਕ ਗ੍ਰੰਥ ਲਿਖ੍ਯਤੇ ॥' on page 39). Most start mid-page; the app opens the page. Page 1428 holds the appended compositions (Ugardanti, Sri Bhagauti Astotar). Checked by a Gurmukhi reader before launch. 'Further compositions' (page 1428) lists its three compositions, which BaniDB also has as banis: Ugardanti (53, the page's first 308 lines) and the two Sri Bhagauti Astotars (25, 26).",
+  "_dasam_compositions_note": "Start pages found Nov 28, 2026 from each composition's title line in BaniDB's Dasam Granth text (for example 'ਅਥ ਬਚਿਤ੍ਰ ਨਾਟਕ ਗ੍ਰੰਥ ਲਿਖ੍ਯਤੇ ॥' on page 39). Most start mid-page; the app opens the page. Page 1428 holds the appended compositions (Ugardanti, Sri Bhagauti Astotar). Checked against each composition's opening in BaniDB's text by scripts/check_library.py (Dec 6, 2026). 'Further compositions' (page 1428) lists its three compositions, which BaniDB also has as banis: Ugardanti (53, the page's first 308 lines) and the two Sri Bhagauti Astotars (25, 26).",
   "translators": {
     "en": [
       [
