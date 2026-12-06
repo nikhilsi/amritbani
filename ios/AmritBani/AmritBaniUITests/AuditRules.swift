@@ -3,29 +3,42 @@ import UIKit
 
 /// Rules the accessibility audits share (WalkThroughTests and SweepTests), Dec 5, #714.
 extension XCUIApplication {
-    /// Whether the element is page content passing under a bar or off the screen, which the audit measures
-    /// against the bar. At the top: reaching up under the top bar. At the bottom: reaching into the player or
-    /// the search field, or the 16 points above them where iOS fades the page out. Only a bar that can be
-    /// tapped counts, so the page's player behind an open panel doesn't hide the panel's own rows (review,
-    /// Dec 5). An element in a bar's own accessibility tree is never skipped.
+    /// Whether the element is page content passing under a bar, which the audit measures against the bar: most
+    /// of its visible part lies under the top bar, or under the player or the search field at the bottom, or
+    /// in the 16 points above them where iOS fades the page out. Only bars that can be tapped count, so the
+    /// player behind an open panel doesn't hide the panel's rows (review, Dec 5), and only bars in the lower
+    /// half count as bottom bars: on iPad the search field sits in the top bar (ShirdiVani's review, Dec 5).
+    /// "Most" so a row fully drawn just above a bar, or a tall block that only touches one, is still checked.
+    /// An element in a bar's own accessibility tree is never skipped.
     func isUnderABar(_ element: XCUIElement) -> Bool {
         let frame = element.frame
         let window = windows.firstMatch.frame
         let topBar = navigationBars.firstMatch
-        let lowerBars = [descendants(matching: .any)["player.bar"], searchFields.firstMatch]
+        let candidates = [descendants(matching: .any)["player.bar"], searchFields.firstMatch]
         // On a bar means inside its accessibility tree, not just within its frame: a page line scrolled under
         // the player lies within the player's frame but isn't part of it.
-        let onABar = ([topBar] + lowerBars).contains { bar in
+        let onABar = ([topBar] + candidates).contains { bar in
             bar.exists && (element.label.isEmpty
                 ? bar.frame.contains(frame)
                 : bar.descendants(matching: .any).matching(NSPredicate(format: "label == %@", element.label)).firstMatch.exists)
         }
         if onABar { return false }
-        if frame.minY < window.minY || frame.maxY > window.maxY { return true }
-        if topBar.exists && topBar.isHittable && frame.minY < topBar.frame.maxY { return true }
-        return lowerBars.contains { bar in
-            bar.exists && bar.isHittable && frame.maxY > bar.frame.minY - 16
+        let visible = frame.intersection(window)
+        guard !visible.isNull, visible.height > 0 else { return true }     // wholly off the screen
+        // The covered bands, top to bottom, as spans of height (the bars cross the whole width).
+        var bands: [ClosedRange<CGFloat>] = []
+        if topBar.exists && topBar.isHittable { bands.append(window.minY...topBar.frame.maxY) }
+        for bar in candidates where bar.exists && bar.isHittable && bar.frame.midY > window.midY {
+            bands.append((bar.frame.minY - 16)...window.maxY)
         }
+        // How much of the visible part the bands cover, counting overlaps once.
+        var covered: CGFloat = 0
+        var reached = visible.minY
+        for band in bands.sorted(by: { $0.lowerBound < $1.lowerBound }) {
+            let low = max(band.lowerBound, reached), high = min(band.upperBound, visible.maxY)
+            if high > low { covered += high - low; reached = high }
+        }
+        return covered >= visible.height / 2
     }
 
     /// The contrast of the element's text as drawn, from the screenshot, or nil when it can't be measured.

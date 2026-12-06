@@ -55,3 +55,13 @@ Nits, all fixed:
 - The test plan's device-run line now says it came before the sixth test.
 
 Also from that run: the Options panel's "cut off" flags that name no element change from run to run. They're rows the panel cuts off at its lower edge. They go to the looked-at list on that screen only.
+
+## From ShirdiVani's review of its copy of these tests
+
+ShirdiVani's own reviewer, reading our AuditRules, found a hole in `isUnderABar`. On iPad, Home's search field sits in the top bar. Counted as a bottom bar, it put almost the whole screen in the "fade above it" band, so contrast flags on iPad Home would have been skipped. The same review raised two traps in its copy:
+- a fixed margin skipped a row fully drawn just above the search field;
+- a tall text that touched any edge was never checked.
+
+Fixed: only bars in the lower half of the screen count as bottom bars. An element is skipped only when most of its visible part lies under the top bar, or under a bottom bar and the 16 points above it. The contrast audits pass on iPhone and iPad with the stricter rule.
+
+Its last point, a known-failure sample that stops failing once the app is fixed, doesn't apply here. The method was checked once, by hand, on saved screenshots of the old faint headings. The tests don't carry a fixed sample.
