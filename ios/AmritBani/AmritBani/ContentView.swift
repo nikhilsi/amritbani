@@ -145,7 +145,11 @@ struct ContentView: View {
         #endif
     }
 
+    /// Opens a screen, putting the keyboard away first. With Home's search open and the keyboard still up as
+    /// Home went away, iOS turned the search back on, empty, after the house (found by ShirdiVani's search
+    /// review, Dec 5). Doing it once the screen had changed was too late there.
     private func navigate(_ route: Route) {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
         navigationPath.append(route)
     }
 

@@ -230,8 +230,7 @@ struct BaniReaderView: View {
         .onAppear { ScreenAwake.set(keepAwake, for: awakeHolder) }
         .onDisappear { ScreenAwake.set(false, for: awakeHolder) }
         .background(theme.backgroundColor)
-        .navigationTitle(name)
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle(name, theme: theme)
         .toolbarBackground(theme.backgroundColor, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .appToolbar(gear: .options { optionsBinding.wrappedValue = currentOptions })
@@ -304,8 +303,7 @@ struct BaniReaderView: View {
                     .padding()
                 }
                 .background(theme.backgroundColor)
-                .navigationTitle("Tradition length")
-                .navigationBarTitleDisplayMode(.inline)
+                .screenTitle("Tradition length", theme: theme)
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Done") { showLengthPicker = false }

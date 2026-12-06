@@ -72,8 +72,7 @@ struct SettingsView: View {
             .padding()
         }
         .background(theme.backgroundColor)
-        .navigationTitle("Settings")
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle("Settings", theme: theme)
         .toolbarBackground(theme.backgroundColor, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
     }
@@ -133,10 +132,11 @@ struct SettingsView: View {
             Text(label)
                 .font(.subheadline)
                 .fontWeight(selected ? .semibold : .regular)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
+                .padding(.vertical, 8)                          // room around a word that wraps at the largest sizes
+                .frame(maxWidth: .infinity, minHeight: 44)     // the whole segment is the tap area (the sweep, #714)
                 .background(selected ? theme.accentColor : Color.clear)
                 .foregroundStyle(selected ? theme.onAccentColor : theme.secondaryTextColor)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])

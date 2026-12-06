@@ -69,8 +69,7 @@ struct SetView: View {
         }
         .scrollContentBackground(.hidden)
         .background(theme.backgroundColor)
-        .navigationTitle(set.displayName)
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle(set.displayName, theme: theme)
     }
 
     /// Play the whole set, from its saved place or from the top, and open its player.
@@ -178,8 +177,7 @@ struct BaniListView: View {
         }
         .scrollContentBackground(.hidden)
         .background(theme.backgroundColor)
-        .navigationTitle("Banis")
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle("Banis", theme: theme)
     }
 }
 
@@ -257,8 +255,7 @@ struct RaagListView: View {
         }
         .scrollContentBackground(.hidden)
         .background(theme.backgroundColor)
-        .navigationTitle(String(localized: "Sri Guru Granth Sahib Ji"))
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle(String(localized: "Sri Guru Granth Sahib Ji"), theme: theme)
         .goToPageAlert(isPresented: $showGoTo, source: "G", navigate: navigate)
     }
 }
@@ -295,8 +292,7 @@ struct RaagView: View {
             .frame(maxWidth: .infinity)
         }
         .background(theme.backgroundColor)
-        .navigationTitle(raag.name.isEmpty ? String(localized: "Raag") : raag.name)
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle(raag.name.isEmpty ? String(localized: "Raag") : raag.name, theme: theme)
     }
 }
 
@@ -326,8 +322,7 @@ struct DasamCompositionView: View {
             .frame(maxWidth: .infinity)
         }
         .background(theme.backgroundColor)
-        .navigationTitle(composition.displayName)
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle(composition.displayName, theme: theme)
     }
 }
 
@@ -424,8 +419,7 @@ struct DasamView: View {
         }
         .scrollContentBackground(.hidden)
         .background(theme.backgroundColor)
-        .navigationTitle(String(localized: "Dasam Granth"))
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle(String(localized: "Dasam Granth"), theme: theme)
         .goToPageAlert(isPresented: $showGoTo, source: "D", navigate: navigate)
     }
 }

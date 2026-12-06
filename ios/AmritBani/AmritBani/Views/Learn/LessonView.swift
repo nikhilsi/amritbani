@@ -58,8 +58,7 @@ struct LessonView: View {
                 }
             }
             .background(theme.backgroundColor)
-            .navigationTitle(baniName)
-            .navigationBarTitleDisplayMode(.inline)
+            .screenTitle(baniName, theme: theme)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { dismiss() } label: { Image(systemName: "xmark") }

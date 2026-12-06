@@ -34,8 +34,7 @@ struct FindByListeningView: View {
                 .frame(maxWidth: .infinity)
             }
             .background(theme.backgroundColor)
-            .navigationTitle("Find by listening")
-            .navigationBarTitleDisplayMode(.inline)
+            .screenTitle("Find by listening", theme: theme)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { dismiss() } label: { Image(systemName: "xmark") }

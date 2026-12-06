@@ -45,7 +45,7 @@ struct ReadingOptionsSheet: View {
         NavigationStack {
             Form {
                 if options.voices.count > 1 || options.onAddFamilyVoice != nil {
-                    Section("Voice") {
+                    Section {
                         if options.voices.count > 1 {
                             ForEach(options.voices) { v in
                                 checkRow(localizedName(v.name), checked: options.voiceId.map { $0 == v.id } ?? (v.name == options.voice)) { options.onChooseVoice(v.id) }
@@ -56,20 +56,24 @@ struct ReadingOptionsSheet: View {
                                 addAfterClose = true
                                 dismiss()
                             } label: {
-                                Label("Add a family voice", systemImage: "plus")
+                                // The words in the text color: the accent on this gray row is about 3.3:1 in
+                                // Sattva (the sweep, Dec 5). The plus keeps the accent.
+                                HStack(spacing: 12) {
+                                    Image(systemName: "plus").foregroundStyle(theme.accentColor)
+                                    Text("Add a family voice").foregroundStyle(Color.primary)
+                                }
                             }
-                            .tint(theme.accentColor)
                         }
-                    }
+                    } header: { header("Voice") }
                 }
-                Section("Under each line") {
+                Section {
                     Toggle("Roman letters", isOn: $settings.showRoman)
                     Toggle("Hindi letters", isOn: $settings.showHindi)
                     Toggle("Word meanings (Punjabi)", isOn: $settings.showWordMeanings)
                     Toggle("Pause marks", isOn: $settings.showVisraam)
-                }
+                } header: { header("Under each line") }
                 .tint(theme.accentColor)
-                Section("Translation") {
+                Section {
                     Picker("Translation", selection: $settings.translationLanguage) {
                         Text("English").tag("en")
                         Text("Hindi").tag("hi")
@@ -84,8 +88,8 @@ struct ReadingOptionsSheet: View {
                             }
                         }
                     }
-                }
-                Section("Text size") {
+                } header: { header("Translation") }
+                Section {
                     HStack {
                         Button { settings.changeFontSize(by: -2) } label: { Label("Smaller", systemImage: "minus") }
                             .disabled(settings.fontSize <= AppSettings.fontSizeRange.lowerBound)
@@ -94,11 +98,11 @@ struct ReadingOptionsSheet: View {
                             .disabled(settings.fontSize >= AppSettings.fontSizeRange.upperBound)
                     }
                     .buttonStyle(.borderless)
-                }
+                } header: { header("Text size") }
                 if options.showsLength {
-                    Section("Length") {
+                    Section {
                         TraditionLengthPicker(settings: settings, theme: theme)
-                    }
+                    } header: { header("Length") }
                 }
                 Section {
                     Button("All settings") {
@@ -107,8 +111,7 @@ struct ReadingOptionsSheet: View {
                     }
                 }
             }
-            .navigationTitle("Options")
-            .navigationBarTitleDisplayMode(.inline)
+            .screenTitle("Options", theme: theme)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
@@ -118,6 +121,12 @@ struct ReadingOptionsSheet: View {
         .tint(theme.accentColor)
         .presentationDetents([.medium, .large])
         .onDisappear { if addAfterClose { options.onAddFamilyVoice?() } }
+    }
+
+    /// A section's heading. The system's gray is about 3.2:1 on this see-through panel in the light themes
+    /// (the sweep, Dec 5); 70% of the text color is about 7:1 in light and dark.
+    private func header(_ title: LocalizedStringKey) -> some View {
+        Text(title).foregroundStyle(Color.primary.opacity(0.7))
     }
 
     private func checkRow(_ title: String, checked: Bool, action: @escaping () -> Void) -> some View {

@@ -19,7 +19,7 @@ struct HelpView: View {
         ),
         // #689: Nikhil approved this text on Dec 1, 2026.
         HelpItem(
-            icon: "mic",
+            icon: "waveform",
             title: String(localized: "Find by listening"),
             description: String(localized: "Tap Find by listening on the home screen while kirtan is playing near you. After a few seconds AmritBani shows the shabads it may be. Tap the one being sung to open it. The first time, it downloads 128 MB over Wi-Fi.")
         ),
@@ -155,8 +155,7 @@ struct HelpView: View {
             .padding()
         }
         .background(theme.backgroundColor)
-        .navigationTitle("Help")
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle("Help", theme: theme)
         .toolbarBackground(theme.backgroundColor, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
     }

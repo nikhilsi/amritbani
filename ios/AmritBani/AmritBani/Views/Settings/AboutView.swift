@@ -54,8 +54,7 @@ struct AboutView: View {
             .padding()
         }
         .background(theme.backgroundColor)
-        .navigationTitle("About")
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle("About", theme: theme)
         .toolbarBackground(theme.backgroundColor, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
     }
@@ -87,6 +86,9 @@ struct AboutView: View {
                     .font(.caption)
                     .foregroundStyle(theme.accentColor)
             }
+            // The whole row is the tap area, at least 44 points tall (the sweep found BaniDB's at 18).
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
         }
         .accessibilityLabel(title)
     }

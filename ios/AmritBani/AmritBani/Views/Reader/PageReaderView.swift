@@ -240,8 +240,7 @@ struct PageReaderView: View {
         .onAppear { ScreenAwake.set(keepAwake, for: awakeHolder) }
         .onDisappear { ScreenAwake.set(false, for: awakeHolder) }
         .background(theme.backgroundColor)
-        .navigationTitle(title)
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle(title, theme: theme)
         .toolbarBackground(theme.backgroundColor, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .appToolbar(gear: .options { showOptions = true })

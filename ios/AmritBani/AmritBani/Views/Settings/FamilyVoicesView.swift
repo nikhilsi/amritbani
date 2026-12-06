@@ -22,11 +22,12 @@ struct FamilyVoicesView: View {
                 }
             } footer: {
                 Text("Family voices stay on this \(device) and in its iCloud backup.")
+                    .foregroundStyle(theme.secondaryTextColor)   // the system gray is under 4.5:1 on the light themes
             }
         }
         .scrollContentBackground(.hidden)
         .background(theme.backgroundColor)
-        .navigationTitle("Family voices")
+        .screenTitle("Family voices", theme: theme)
         .confirmationDialog(removing.map { String(localized: "Remove \($0.name)'s recording of \(baniName($0))? It's deleted from this \(device).") } ?? "",
                             isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }),
                             titleVisibility: .visible, presenting: removing) { r in

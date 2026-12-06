@@ -59,29 +59,29 @@ struct DownloadsView: View {
             Section {
                 ForEach(banis) { row($0) }
             } header: {
-                Text("Daily banis")
+                Text("Daily banis").foregroundStyle(theme.secondaryTextColor)
             }
             if !books.isEmpty {
                 Section {
                     ForEach(books) { row($0) }
                 } header: {
-                    Text("Whole books")
+                    Text("Whole books").foregroundStyle(theme.secondaryTextColor)
                 }
             }
             Section {
                 modelRow
             } header: {
-                Text("Find by listening")
+                Text("Find by listening").foregroundStyle(theme.secondaryTextColor)
             }
             Section {
             } footer: {
                 Text(String(localized: "Downloads wait for Wi-Fi. They keep going when the \(device) is locked. Free space on this \(device): \(size(free))."))
+                    .foregroundStyle(theme.secondaryTextColor)   // the system gray is under 4.5:1 on the light themes
             }
         }
         .scrollContentBackground(.hidden)
         .background(theme.backgroundColor)
-        .navigationTitle("Downloads")
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle("Downloads", theme: theme)
         .alert("Not enough space", isPresented: Binding(get: { shortOfSpace != nil }, set: { if !$0 { shortOfSpace = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -171,16 +171,13 @@ struct DownloadsView: View {
             }
             Spacer(minLength: 8)
             if waiting {
-                Button("Stop") { downloads.stopAll(g.tracks) }
-                    .buttonStyle(.borderless)
+                rowButton("Stop") { downloads.stopAll(g.tracks) }
             } else {
                 if stored < g.total {
-                    Button("Download") { start(g, stored: stored) }
-                        .buttonStyle(.borderless)
+                    rowButton("Download") { start(g, stored: stored) }
                 }
                 if stored > 0 {
-                    Button("Remove") { removing = g }
-                        .buttonStyle(.borderless)
+                    rowButton("Remove") { removing = g }
                         .foregroundStyle(theme.secondaryTextColor)
                 }
             }
@@ -219,26 +216,33 @@ struct DownloadsView: View {
             Spacer(minLength: 8)
             switch kirtanModel.state {
             case .downloading, .compiling:
-                Button("Stop") { kirtanModel.cancel() }
-                    .buttonStyle(.borderless)
+                rowButton("Stop") { kirtanModel.cancel() }
             case .ready:
-                Button("Remove") { removingModel = true }
-                    .buttonStyle(.borderless)
+                rowButton("Remove") { removingModel = true }
                     .foregroundStyle(theme.secondaryTextColor)
             default:
-                Button("Download") {
+                rowButton("Download") {
                     if let message = KirtanModelStore.shortOfSpace {
                         shortOfSpace = message
                     } else {
                         kirtanModel.download(baseURL: dataService.audio?.baseUrl ?? "https://audio.amritbani.app/")
                     }
                 }
-                .buttonStyle(.borderless)
             }
         }
         .font(.subheadline.weight(.medium))
         .tint(theme.accentColor)
         .listRowBackground(theme.cardBackgroundColor)
+    }
+
+    /// A row's text button with a full-size tap area: at least 44 points (the sweep found 19, #714).
+    private func rowButton(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.borderless)
     }
 
     /// The free-space check, then the download (spec 3.6). Counts what's already queued, and leaves

@@ -73,8 +73,7 @@ struct AddFamilyVoiceView: View {
                 }
             }
             .background(theme.backgroundColor)
-            .navigationTitle("Add a family voice")
-            .navigationBarTitleDisplayMode(.inline)
+            .screenTitle("Add a family voice", theme: theme)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {

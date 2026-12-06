@@ -46,7 +46,7 @@ struct LibraryView: View {
                 // What's now: the place to pick up, and today's Hukamnama (Nikhil's home option A).
                 Section {
                     if let book = continueBook {
-                        NavigationLink(value: Route.page(book.source, book.page)) {
+                        homeRow(Route.page(book.source, book.page)) {
                             HStack(spacing: 12) {
                                 Image(systemName: playback.isPlaying && playback.setKey == book.key ? "speaker.wave.2.fill" : "play.circle")
                                     .font(.title2)
@@ -68,7 +68,7 @@ struct LibraryView: View {
                             .padding(.vertical, 2)
                         }
                     } else if let id = playback.lastBani, let summary = dataService.baniSummary(id: id) {
-                        NavigationLink(value: continueRoute(bani: id)) {
+                        homeRow(continueRoute(bani: id)) {
                             HStack(spacing: 12) {
                                 Image(systemName: playback.isPlaying && playback.now?.baniId == id ? "speaker.wave.2.fill" : "play.circle")
                                     .font(.title2)
@@ -98,7 +98,7 @@ struct LibraryView: View {
                         }
                     }
                     if let today = hukamnama.current {
-                        NavigationLink(value: Route.hukamnama) {
+                        homeRow(Route.hukamnama) {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Hukamnama · \(today.dayName)")
                                     .font(.caption.weight(.semibold))
@@ -154,7 +154,7 @@ struct LibraryView: View {
                 // subtitles, and each book's Browse and Go to live on its own screen (Nikhil's option A).
                 Section {
                     ForEach(library.sets) { set in
-                        NavigationLink(value: Route.set(set.key)) {
+                        homeRow(Route.set(set.key)) {
                             labelRow(title: set.displayName, detail: setDetail(set))
                         }
                         .accessibilityIdentifier("home.set.\(set.key)")
@@ -163,15 +163,15 @@ struct LibraryView: View {
                 .listRowBackground(theme.cardBackgroundColor)
 
                 Section {
-                    NavigationLink(value: Route.allBanis) {
+                    homeRow(Route.allBanis) {
                         labelRow(title: String(localized: "All banis"), detail: String(library.banis.count))
                     }
                     .accessibilityIdentifier("home.allBanis")
-                    NavigationLink(value: Route.raags) {
+                    homeRow(Route.raags) {
                         labelRow(title: String(localized: "Sri Guru Granth Sahib Ji"), detail: String(localized: "1430 angs"))
                     }
                     .accessibilityIdentifier("home.granth")
-                    NavigationLink(value: Route.dasam) {
+                    homeRow(Route.dasam) {
                         labelRow(title: String(localized: "Dasam Granth"), detail: String(localized: "1428 pages"))
                     }
                     .accessibilityIdentifier("home.dasam")
@@ -222,13 +222,12 @@ struct LibraryView: View {
             }
         }
         // The title says you're home (phone test round 4).
-        .navigationTitle("AmritBani")
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle("AmritBani", theme: theme)
         .toolbarBackground(theme.backgroundColor, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
-                NavigationLink(value: Route.help) {
+                Button { navigate(.help) } label: {
                     Image(systemName: "questionmark.circle")
                 }
                 .accessibilityLabel("Help")
@@ -348,10 +347,9 @@ struct LibraryView: View {
         } else {
             Section {
                 ForEach(hits, id: \.self) { id in
-                    // A button that puts the keyboard away before it opens the line: with the keyboard still
-                    // up, iOS switched the search back on after the house (navigation re-review, finding 1).
+                    // A button, so navigate() puts the keyboard away before it opens the line: with the keyboard
+                    // still up, iOS switched the search back on after the house (navigation re-review, finding 1).
                     Button {
-                        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
                         navigate(.line(id))
                     } label: {
                         HStack {
@@ -443,6 +441,24 @@ struct LibraryView: View {
     private func setDetail(_ set: BaniSet) -> String {
         guard set.banis.count != 1 else { return dataService.baniSummary(id: set.banis[0])?.name ?? "" }
         return String(localized: "\(set.banis.count) banis")
+    }
+
+    /// A Home row that opens a screen. A button, not a NavigationLink, so navigate() puts the keyboard away
+    /// before the screen changes: with search open and the keyboard up, iOS turned search back on, empty, after
+    /// the house (found by ShirdiVani's search review, Dec 5; testSearchClosesWhenLeavingHome). The chevron
+    /// matches the search results'.
+    private func homeRow<Label: View>(_ route: Route, @ViewBuilder label: () -> Label) -> some View {
+        Button { navigate(route) } label: {
+            HStack(spacing: 8) {
+                label()
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(theme.secondaryTextColor.opacity(0.6))
+                    .accessibilityHidden(true)
+            }
+            .contentShape(Rectangle())
+        }
     }
 
     /// A name with its detail at the right; at the largest text sizes the detail goes under the name, so

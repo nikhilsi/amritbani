@@ -49,7 +49,6 @@ struct FavoritesView: View {
             }
         }
         .background(theme.backgroundColor)
-        .navigationTitle("Favorites")
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle("Favorites", theme: theme)
     }
 }

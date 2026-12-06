@@ -39,7 +39,6 @@ struct PlayerBar: View {
     /// test round 2, the same cause as the voice menu in round 1).
     @State private var sliderValue: Double = 0
     @State private var dragging = false
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(spacing: 8) {
@@ -103,13 +102,12 @@ struct PlayerBar: View {
                 .accessibilityLabel(timed ? "Next line" : "Forward 15 seconds")
                 Spacer(minLength: 8)
                 Button { follow.toggle() } label: {
-                    Group {
-                        if typeSize.isAccessibilitySize {
-                            Image(systemName: follow ? "checkmark.circle.fill" : "circle")
-                        } else {
-                            Label("Follow", systemImage: follow ? "checkmark.circle.fill" : "circle")
-                                .font(.caption)
-                        }
+                    // The word where it fits (the iPad at any size), else the icon alone (#714).
+                    ViewThatFits(in: .horizontal) {
+                        Label("Follow", systemImage: follow ? "checkmark.circle.fill" : "circle")
+                            .font(.caption)
+                            .fixedSize()
+                        Image(systemName: follow ? "checkmark.circle.fill" : "circle")
                     }
                     .frame(minWidth: 44, minHeight: 44)         // a full-size tap area (#714)
                     .contentShape(Rectangle())

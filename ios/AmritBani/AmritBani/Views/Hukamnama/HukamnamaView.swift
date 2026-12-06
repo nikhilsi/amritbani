@@ -58,8 +58,7 @@ struct HukamnamaView: View {
             .frame(maxWidth: .infinity)
         }
         .background(theme.backgroundColor)
-        .navigationTitle("Hukamnama")
-        .navigationBarTitleDisplayMode(.inline)
+        .screenTitle("Hukamnama", theme: theme)
         .appToolbar(gear: .options { showOptions = true })
         .sheet(isPresented: $showOptions) {
             ReadingOptionsSheet(library: library, settings: settings, options: ReadingOptions(lines: items.map(\.line)), theme: theme)
