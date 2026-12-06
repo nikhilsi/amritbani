@@ -4,16 +4,14 @@
 
 What's active and what governs the next steps. What shipped is in [CHANGELOG.md](CHANGELOG.md).
 
-## Phase: 1.0 (build 6) in App Review; build 6 with testers
+## Phase: 1.0 live on the App Store
 
-- AmritBani 1.0, build 6, was submitted for App Review on Dec 6, 2026 at about 10:11 AM PT, set to release automatically once approved. Apple says up to 48 hours; its answer comes by email. Build 5 was submitted Dec 5 and pulled back the same afternoon to ship with this round's fixes.
-- Build 6 is in TestFlight with the approved note, for Family Testers (which holds the public link) and Nikhil's group. Beta review passed the same morning. A text for the friend, asking for a test pass, was handed to Nikhil to send.
-- The App Store listing has new screenshots (iPhone 6.3" and iPad 13", Dec 6). The description, keywords, review notes, privacy answers and price are as approved on Dec 5.
-- When Apple answers: if approved, Nikhil texts the friend the App Store link. If rejected, the reason gets fixed right away.
+- AmritBani 1.0 (build 6) passed App Review and went live on December 6, 2026, at 2:38 PM PT, in 174 countries: https://apps.apple.com/app/id6840794868. Search on the App Store may take a day to find it; the link works now. Nikhil has a text with the link for the friend.
+- Build 6 is also in TestFlight for Family Testers and Nikhil's group.
 
 ## Active
 
-- Waiting for Apple's App Review answer on 1.0 (build 6).
+- Check that "AmritBani" finds the app in App Store search after a day or so.
 - The friend's test pass on build 6 (he has the text, Dec 6). Anything he finds gets fixed right away.
 
 Deep testing (#714) is set up and closed on Dec 6. Before each build: the logic tests, the UI tests and sweeps on the Simulators "AB iPhone 17" and "AB iPad 13" (and a brand-new one now and then), a look at every sweep screenshot at the two largest sizes, a run on Nikhil's iPhone, the promise check, and an independent review. The details are in docs/testing/test-plan.md. The shared CenterEye card ios-testing carries the lessons to the other iPhone apps. ShirdiVani's own setup is its #719.

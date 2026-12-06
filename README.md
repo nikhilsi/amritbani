@@ -29,7 +29,7 @@ Read along while the paath plays. The line being recited lights up, word by word
 
 ## Status
 
-Version 1.0 (build 6) was submitted to the App Store on December 6, 2026, and is with testers on TestFlight. [CHANGELOG.md](CHANGELOG.md) says what shipped, [NOW.md](NOW.md) what's active, and [docs/spec.md](docs/spec.md) is the spec.
+Version 1.0 is on the App Store since December 6, 2026: [AmritBani - Gurbani Paath](https://apps.apple.com/app/id6840794868). Testers get builds through TestFlight. [CHANGELOG.md](CHANGELOG.md) says what shipped, [NOW.md](NOW.md) what's active, and [docs/spec.md](docs/spec.md) is the spec.
 
 ## Sources
 

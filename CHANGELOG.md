@@ -4,7 +4,7 @@ What shipped, newest first. [NOW.md](NOW.md) holds what's active.
 
 ## 1.0
 
-Submitted to the App Store on December 6, 2026, about 10:11 AM PT, with build 6, set to release once Apple approves. Build 5 went in on December 5 and was pulled back that afternoon to ship with the fixes below. Free in 174 countries (all but China mainland), rated 4+, Data Not Collected. The listing is in [appstore/metadata](appstore/metadata) and [appstore/screenshots](appstore/screenshots) (retaken December 6).
+Live on the App Store since December 6, 2026, 2:38 PM PT: https://apps.apple.com/app/id6840794868. Submitted with build 6 at about 10:11 AM PT the same day, released automatically on approval. Build 5 went in on December 5 and was pulled back that afternoon to ship with the fixes below. Free in 174 countries (all but China mainland), rated 4+, Data Not Collected. The listing is in [appstore/metadata](appstore/metadata) and [appstore/screenshots](appstore/screenshots) (retaken December 6).
 
 ### Build 6 (December 6, 2026): App Store, and TestFlight testers
 
