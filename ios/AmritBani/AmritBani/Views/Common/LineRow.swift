@@ -20,6 +20,7 @@ struct LineRow: View {
                         .font(.footnote)
                         .foregroundStyle(theme.secondaryTextColor)
                         .lineLimit(2)
+                        .accessibilityIdentifier("line.preview")   // two lines at most, on purpose: tapping opens the line
                 }
             }
             if let place {

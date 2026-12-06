@@ -12,18 +12,24 @@ struct AboutView: View {
         Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
     }
 
+    // The name at the top grows with the iPhone's text size like everything under it (it was a fixed size;
+    // found in ShirdiVani's copy, Dec 5).
+    @ScaledMetric(relativeTo: .largeTitle) private var iconSize: CGFloat = 40
+    @ScaledMetric(relativeTo: .title2) private var nameSize: CGFloat = 24
+    @ScaledMetric(relativeTo: .title3) private var gurmukhiNameSize: CGFloat = 20
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 VStack(spacing: 8) {
                     Image(systemName: "drop.fill")
-                        .font(.system(size: 40))
+                        .font(.system(size: iconSize))
                         .foregroundStyle(theme.accentColor)
                     Text("AmritBani")
-                        .font(.system(size: 24, weight: .bold, design: .serif))
+                        .font(.system(size: nameSize, weight: .bold, design: .serif))
                         .foregroundStyle(theme.primaryTextColor)
                     Text("ਅੰਮ੍ਰਿਤ ਬਾਣੀ")
-                        .font(GurmukhiFont.font(size: 20))
+                        .font(GurmukhiFont.font(size: gurmukhiNameSize))
                         .foregroundStyle(theme.secondaryTextColor)
                     Text("Version \(appVersion) (\(buildNumber))")
                         .font(.caption)

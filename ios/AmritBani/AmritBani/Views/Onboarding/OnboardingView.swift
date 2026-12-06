@@ -70,15 +70,21 @@ struct OnboardingView: View {
             .padding(.bottom, 40)
 
             if currentPage < pages.count - 1 {
-                Button("Skip") {
+                // A full-size tap area, and darker than the system gray (about 3.4:1 on white; found in
+                // ShirdiVani's copy, Dec 5).
+                Button {
                     onComplete()
+                } label: {
+                    Text("Skip")
+                        .font(.subheadline)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .padding(.bottom, 20)
+                .foregroundStyle(Color.primary.opacity(0.7))
+                .padding(.bottom, 4)
             } else {
                 Spacer()
-                    .frame(height: 40)
+                    .frame(height: 48)
             }
         }
         .background(Color(.systemBackground))

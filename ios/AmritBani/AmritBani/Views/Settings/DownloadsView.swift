@@ -23,6 +23,7 @@ struct DownloadsView: View {
     @State private var monitor: NWPathMonitor?
     /// Find by listening's kirtan model (#689): 128 MB, downloaded once.
     @Environment(KirtanModelStore.self) private var kirtanModel
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var removingModel = false
 
     fileprivate struct Group: Identifiable {
@@ -143,7 +144,7 @@ struct DownloadsView: View {
         _ = downloads.changes                       // refresh as files land
         let stored = downloads.bytesStored(g.tracks)
         let waiting = g.tracks.contains { downloads.queued.contains($0.track) }
-        return HStack(spacing: 12) {
+        return rowLayout {
             VStack(alignment: .leading, spacing: 2) {
                 Text(g.title)
                     .font(.headline)
@@ -169,7 +170,7 @@ struct DownloadsView: View {
                         .foregroundStyle(theme.secondaryTextColor)
                 }
             }
-            Spacer(minLength: 8)
+            if !stacked { Spacer(minLength: 8) }
             if waiting {
                 rowButton("Stop") { downloads.stopAll(g.tracks) }
             } else {
@@ -190,7 +191,7 @@ struct DownloadsView: View {
     /// The kirtan model's row (#689), in the same words as the recordings' rows.
     private var modelRow: some View {
         let total = Int64(KirtanModelStore.downloadBytes)
-        return HStack(spacing: 12) {
+        return rowLayout {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Find by listening")
                     .font(.headline)
@@ -213,7 +214,7 @@ struct DownloadsView: View {
                     EmptyView()
                 }
             }
-            Spacer(minLength: 8)
+            if !stacked { Spacer(minLength: 8) }
             switch kirtanModel.state {
             case .downloading, .compiling:
                 rowButton("Stop") { kirtanModel.cancel() }
@@ -233,6 +234,15 @@ struct DownloadsView: View {
         .font(.subheadline.weight(.medium))
         .tint(theme.accentColor)
         .listRowBackground(theme.cardBackgroundColor)
+    }
+
+    /// A row: the words, then its buttons beside them, or under them from the largest standard text size up,
+    /// where side by side broke words mid-word ("Down-load", "Rajinder-pal"; found in ShirdiVani's copy and the
+    /// sweep, Dec 5).
+    private var stacked: Bool { typeSize >= .xxxLarge }
+
+    private var rowLayout: AnyLayout {
+        stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
     }
 
     /// A row's text button with a full-size tap area: at least 44 points (the sweep found 19, #714).

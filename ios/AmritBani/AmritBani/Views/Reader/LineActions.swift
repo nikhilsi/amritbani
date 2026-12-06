@@ -107,7 +107,7 @@ struct ShareCardView: View {
             }
             Text("AmritBani")
                 .font(.system(size: 11, weight: .medium))
-                .foregroundStyle(theme.accentColor.opacity(0.7))
+                .foregroundStyle(theme.accentColor)    // the full accent: at 70% it was about 2.9:1 (found in ShirdiVani's copy)
                 .padding(.top, 6)
         }
         .padding(32)
