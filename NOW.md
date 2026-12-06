@@ -9,7 +9,7 @@ What's active and what governs the next steps. What shipped is in [CHANGELOG.md]
 - Build 5 was submitted to the App Store on December 5 at about 1:30 PM PT. Nikhil pulled it back at about 3:20 PM ("I think I rushed it"). The listing, screenshots, privacy answers, price and countries stay set in App Store Connect.
 - Fixed since build 5: the search box's sound-wave button (#713), the About screen's privacy text (#715), and the accessibility audit's findings (deeper accents in Sattva, Parchment and Lotus, readable button labels, full-size tap areas, the player at large text sizes). The sweeps then found more, fixed Dec 5: Help's Find by listening icon was still a microphone; tap areas in About's links, Settings' Translation choice and Downloads' buttons; headings in Options and Downloads, and the notes under Downloads and Family voices, too faint; the "Add a family voice" row's words too faint; Follow lost its word on iPad at large sizes; screen titles cut off with "..." (Family voices in Punjabi and Hindi, Sri Guru Granth Sahib Ji), now shrinking to fit. And from the ShirdiVani session: with search open, opening anything but a result and coming home turned search back on with the keyboard up. Its accessibility round pointed to four more, all fixed: Downloads broke words mid-word at the largest sizes (the buttons now go under the words), About's name didn't grow with text size, Onboarding's Skip was small and faint, and the share card's app name was too faint.
 - The privacy page's microphone line now says the app "listens only when you ask it to" (live Dec 5). Build 6's TestFlight note is approved (appstore/metadata/testflight_what_to_test.txt).
-- Build 5 is with the TestFlight testers. Next comes build 6, to testers and the App Store, on Nikhil's go after the testing below.
+- Build 6 (1.0, build 6) uploaded Dec 6, 9:38 AM PT, with every fix above; Apple is processing it. Next: its TestFlight note and groups, and the new App Store screenshots (retaken Dec 6, in appstore/screenshots), once App Store Connect is signed in again in Chrome. Then the tests on Nikhil's iPhone (it has to be unlocked; the Dec 6 try timed out turning on automation), and the App Store submission with his check before.
 
 ## Active
 
@@ -65,8 +65,8 @@ Kept alongside: the logic tests, the data validator, the independent code review
 - `docs/data-notes.md` lists BaniDB and Khalis data issues to report.
 - Audio tools on this Mac (not in the app): ffmpeg, the Swift transcriber (`scripts/tools/transcribe.swift`), whisper.cpp (model in `data/raw/tools/`), and yt-dlp (for the kirtan trials).
 - Raw data backup: the private repo nikhilsi/amritbani-backup, in Git LFS. Run `python3 -I scripts/archive_raw.py push` after changing data/raw.
-- Builds and uploads: bump CURRENT_PROJECT_VERSION, archive Release, then `xcodebuild -exportArchive` with an app-store-connect, upload ExportOptions plist and `-allowProvisioningUpdates`. Build 5 is the latest.
-- Store screenshots: `tools/store-screenshots/take.sh` on a Simulator (iPhone at 1206x2622, iPad 13 inch).
+- Builds and uploads: bump CURRENT_PROJECT_VERSION, archive Release, then `xcodebuild -exportArchive` with an app-store-connect, upload ExportOptions plist and `-allowProvisioningUpdates`. Build 6 is the latest.
+- Store screenshots: `tools/store-screenshots/take.sh` on a Simulator (iPhone at 1206x2622, iPad 13 inch). Clear test leftovers first: launch once with `-ABFavorites ""` (the sweep saves two favorites), and retake Find by listening if the microphone pill shows at the top.
 
 ## Tests
 
