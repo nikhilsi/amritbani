@@ -270,7 +270,7 @@ final class WalkThroughTests: XCTestCase {
         guard let element = issue.element else { return false }
         switch issue.auditType {
         case .textClipped:
-            return element.identifier.hasSuffix("preview") || app.isSystemTitle(element)
+            return ["home.preview", "line.preview"].contains(element.identifier) || app.isSystemTitle(element)
         case .dynamicType:
             return ["ੴ", "ੳ", "Sattva", "Parchment", "Dusk", "Lotus"].contains(element.label)
                 || app.isInside(element, identifier: "gurbani.line") || app.isInside(element, identifier: "player.bar")

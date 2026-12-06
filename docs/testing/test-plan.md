@@ -96,6 +96,11 @@ Run them all: `cd ios/AmritBani && xcodebuild test -project AmritBani.xcodeproj 
 
 **Sweeps (SweepTests):** fifteen screens and sheets (Onboarding, Home, Japji Sahib, Ang 618, Options, Learn, Add a family voice, Find by listening, Settings, Downloads, Family voices, Favorites, Hukamnama, Help, About). `testSweep` runs each in English, Punjabi and Hindi at three text sizes (default, XXXL, AX-XL), with a screenshot and Apple's audit for cut-off text, labels and tap areas. At AX-XL it looks again after one swipe up, since the first screenful hides the rows lower down. `testThemes` runs each in all four themes for contrast. Run both on an iPhone and an iPad Simulator, then look at the screenshots at the two largest sizes: on Dec 5 the eye found broken Downloads rows the audit didn't flag.
 
+**State that changes the screens:**
+- A fresh Simulator differs from a used one. Japji Sahib opens at its title with no saved place, Learn shows its download note until Find by listening's model is downloaded, and `-ABFavorites` (the Favorites screen) saves two favorites for later launches.
+- The sweep pins the Hukamnama to Dec 6's (`-ABHukamnama`), so it doesn't change with the day.
+- New flags from a different state fail until someone looks at their pictures.
+
 **Expected issues** are written in the tests with their reasons (WalkThroughTests' `expected`, and AuditRules.swift, which both share). Two need a word:
 - Apple's contrast audit misreads text on iOS 26's see-through glass. When it flags contrast, the test measures the text's own pixels in the screenshot (the two largest color groups in each text's frame, and the faintest text in a row), and the pixels decide. What they overrule is listed in the "Contrast the screenshot overruled" attachment.
 - Text flagged as cut off fails, unless a person has already looked at that exact flag and found the text whole: those are in AmritBaniUITests/SweepReviewed.swift and listed again in "Sweep, looked at before". Most are Punjabi and Hindi words whose vowel marks reach past the line the audit measures. Looking at each one on Dec 5 found the Family voices title really cut off in Punjabi and Hindi; screen titles now shrink to fit. A new flag needs a look at its screenshot before it goes on the list.

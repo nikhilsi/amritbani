@@ -3,10 +3,13 @@
 /// screenshot and, if the text is whole, adds it.
 ///
 /// Looked at on Dec 5 and 6, 2026 (#714), from the iPhone and iPad runs, by cropping each flagged element. Most are
-/// Punjabi and Hindi words whose vowel marks reach past the line the audit measures. "No element" ones are rows
-/// the Options panel cuts off at its lower edge, which scroll into view. "Add a family voice" in English is whole
+/// Punjabi and Hindi words whose vowel marks reach past the line the audit measures. Flags with no element on the Options
+/// panel, and on the readers' scrolled looks, are handled in SweepTests instead (rows cut off by an edge). "Add a family voice" in English is whole
 /// at every size; it may be the panel's slightly shrunk drawing at the medium height (unproven). The Family
 /// voices title was really cut off in Punjabi and Hindi, so it isn't here: it was fixed (screenTitle).
+/// A fresh Simulator adds flags a used one doesn't show: Japji Sahib opens at its title (no saved place),
+/// with Learn's button reading "सीखें", and Learn shows its download note (no model yet). The iPhone ones
+/// are here, looked at on Dec 6.
 let reviewedClipping: Set<String> = [
     "iPad en AX-XL Settings (scrolled): Dusk",
     "iPad en AX-XL Settings (scrolled): Lotus",
@@ -84,6 +87,9 @@ let reviewedClipping: Set<String> = [
     "iPhone hi AX-XL Home: जपुजी साहिब",
     "iPhone hi AX-XL Home: जारी रखें",
     "iPhone hi AX-XL Hukamnama (scrolled): सहु नेड़ै धन कंमलीए बाहरु किआ ढूढेहि ॥",
+    "iPhone hi AX-XL Japji Sahib: जपुजी साहिब",
+    "iPhone hi AX-XL Learn (scrolled): “सीखें” के लिए 128 MB का एक बार का डाउनलोड चाहिए, वही जो “सुनकर खोजें” इस्तेमाल करता है। डाउनलोड वाई-फ़ाई इस्तेमाल करता है।",
+    "iPhone hi AX-XL Learn: “सीखें” के लिए 128 MB का एक बार का डाउनलोड चाहिए, वही जो “सुनकर खोजें” इस्तेमाल करता है। डाउनलोड वाई-फ़ाई इस्तेमाल करता है।",
     "iPhone hi AX-XL Onboarding (scrolled): छोड़ें",
     "iPhone hi AX-XL Onboarding: छोड़ें",
     "iPhone hi AX-XL Options: हो गया",
@@ -98,7 +104,10 @@ let reviewedClipping: Set<String> = [
     "iPhone hi XXXL Home: जपुजी साहिब",
     "iPhone hi XXXL Home: जारी रखें",
     "iPhone hi XXXL Hukamnama: सहु नेड़ै धन कंमलीए बाहरु किआ ढूढेहि ॥",
+    "iPhone hi XXXL Japji Sahib: जपुजी साहिब",
     "iPhone hi XXXL Japji Sahib: साथ चलें",
+    "iPhone hi XXXL Japji Sahib: सीखें",
+    "iPhone hi XXXL Learn: “सीखें” के लिए 128 MB का एक बार का डाउनलोड चाहिए, वही जो “सुनकर खोजें” इस्तेमाल करता है। डाउनलोड वाई-फ़ाई इस्तेमाल करता है।",
     "iPhone hi XXXL Onboarding: छोड़ें",
     "iPhone hi XXXL Options: no element",
     "iPhone hi XXXL Options: परिवार की आवाज़ जोड़ें",
@@ -111,12 +120,16 @@ let reviewedClipping: Set<String> = [
     "iPhone hi default Home: जपुजी साहिब",
     "iPhone hi default Home: जारी रखें",
     "iPhone hi default Hukamnama: सहु नेड़ै धन कंमलीए बाहरु किआ ढूढेहि ॥",
+    "iPhone hi default Japji Sahib: जपुजी साहिब",
     "iPhone hi default Japji Sahib: साथ चलें",
+    "iPhone hi default Japji Sahib: सीखें",
+    "iPhone hi default Learn: “सीखें” के लिए 128 MB का एक बार का डाउनलोड चाहिए, वही जो “सुनकर खोजें” इस्तेमाल करता है। डाउनलोड वाई-फ़ाई इस्तेमाल करता है।",
     "iPhone hi default Onboarding: छोड़ें",
     "iPhone hi default Options: no element",
     "iPhone hi default Options: परिवार की आवाज़ जोड़ें",
     "iPhone hi default Options: हो गया",
     "iPhone hi default Settings: सत्त्व",
+    "iPhone pa AX-XL Options (scrolled): ਵਿਸਰਾਮ ਚਿੰਨ੍ਹ",
     "iPhone pa AX-XL Options: no element",
     "iPhone pa AX-XL Options: ਹੋ ਗਿਆ",
     "iPhone pa AX-XL Settings (scrolled): ਕਾਗਜ਼",

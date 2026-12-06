@@ -26,11 +26,31 @@ final class HukamnamaService {
 
     init() {
         current = UserDefaults.standard.data(forKey: Self.key).flatMap { try? JSONDecoder().decode(Hukamnama.self, from: $0) }
+        #if DEBUG
+        // Test aid: launch with "-ABHukamnama 2026-12-06:30905-30925" (a date, then its first and last line
+        // IDs) to show that day's and never fetch, so tests see the same screen every day (review, Dec 6).
+        if let pin = Self.pinned { current = pin }
+        #endif
     }
+
+    #if DEBUG
+    private static let pinned: Hukamnama? = {
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.firstIndex(of: "-ABHukamnama"), i + 1 < args.count else { return nil }
+        let parts = args[i + 1].split(separator: ":")
+        let date = parts.first?.split(separator: "-").compactMap { Int($0) } ?? []
+        let ids = parts.count > 1 ? parts[1].split(separator: "-").compactMap { Int($0) } : []
+        guard date.count == 3, ids.count == 2, ids[0] <= ids[1] else { return nil }
+        return Hukamnama(year: date[0], month: date[1], day: date[2], lineIds: Array(ids[0]...ids[1]), isLatest: true)
+    }()
+    #endif
 
     /// Fetch when the one kept isn't today's in Amritsar or wasn't the newest, at most every 30 minutes
     /// (BaniDB caches it for 30). A failed fetch keeps the last one.
     func refresh() async {
+        #if DEBUG
+        if Self.pinned != nil { return }
+        #endif
         guard Date().timeIntervalSince(lastTry) > 30 * 60 || current == nil else { return }
         if let current, current.isLatest, current.dateMatches(Self.amritsarToday()) { return }
         lastTry = Date()

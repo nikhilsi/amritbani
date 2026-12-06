@@ -74,9 +74,24 @@ ShirdiVani's session listed eight things its round found, for us to check in our
 2. **About's name** was a fixed 24 points. Fixed: the icon, the name and the Gurmukhi name grow with the text size (`@ScaledMetric`).
 3. **Downloads at the largest sizes** broke words mid-word: "Down-load", "Re-move", the reciter's name hyphenated and cut short, in English and Punjabi. Apple's audit didn't flag it, and our screenshots showed it. Fixed: from XXXL up, the buttons go under the words. XXXL broke too ("Rajinder-pal"), so the switch isn't only at the accessibility sizes.
 4. **The player's times flagged for dynamic type.** Doesn't apply: ours sit inside the player, which caps its text size and is on the expected list.
-5. **iPad losing the element on contrast flags in a full audit.** Doesn't apply: our contrast pass already runs on its own.
+5. **iPad losing the element on contrast flags in a full audit.** Doesn't apply to the sweep's contrast pass, which runs on its own. WalkThroughTests' audit runs in full on iPhone, where an unnamed flag fails the test, so nothing is hidden.
 6. **The pixel check.** Our buttons with one text are measured as themselves already. Counting the 0.5% against non-background pixels isn't needed: wide headings and rows measure right with the background as the largest group. Answered, not changed.
 7. **VoiceOver focus moving to the first result.** Doesn't apply: ours doesn't move focus.
 8. **The share card's app name** was the accent at 70%. Fixed: the full accent. The audit can't see inside the card's image.
 
 Looking at every largest-size screenshot after that, and adding Onboarding, Favorites and Hukamnama to the sweep, found nothing else broken. Favorites' Roman letters line is two lines at most on purpose, so it's marked as a preview like Home's. The sweep now also looks after one swipe up at AX-XL. It waits for the page to stop moving, and saves each flagged element's own picture at the moment of the audit. Crops of a screenshot taken before the audit showed the wrong spot after scrolling, since the audit can move the page. All 113 flagged elements in the last run (iPhone and iPad) were looked at in those pictures and are whole. One case is worth a word: the Hukamnama's Hindi line is drawn wider than its accessibility frame. iOS draws Devanagari in a fallback font, and the frame comes out narrower. The line itself shows whole and in place on screen.
+
+## Review of fcc43f1 and eb4eed9
+
+An independent review of the last two commits ran testSweep on a brand-new Simulator. It found 1 must-fix, 3 should-fix and 4 nits; all are fixed or answered.
+
+1. **Must fix: the Hukamnama flags on the reviewed list were tied to Dec 6's Hukamnama.** Its Hindi lines are flagged every day, under each day's words. Fixed: a debug launch argument, `-ABHukamnama 2026-12-06:30905-30925`, shows that day's and never fetches. The sweep passes it on every launch, so the screen is the same every day.
+2. **Should fix: a fresh Simulator raised 9 flags a used one doesn't.** Japji Sahib opens at its title with no saved place, and Learn's button reads "सीखें" instead of "सीखना जारी". Learn shows its download note with no model downloaded. I looked at each in the reviewer's run, and all are whole. Added for iPhone, and the test plan says what state changes the screens.
+3. **Should fix: on Options, the swipe made the panel taller instead of scrolling.** Fixed: Options gets a second swipe.
+4. **Should fix: the unnamed-flag rule on the readers was too broad.** Fixed: on Japji Sahib and Ang 618 it applies only to the scrolled look. The list's header comment is corrected.
+
+Nits:
+- **Onboarding's last page:** the 48-point spacer matched Skip only up to AX-XL. Fixed: the last page keeps Skip in place, hidden, switched off and hidden from VoiceOver, so the button above never moves.
+- **The preview rule:** fixed. It names the two previews exactly.
+- **Item 5 above:** reworded.
+- **`-ABFavorites` saves favorites for good.** Answered: no test depends on it. The test plan notes it.

@@ -43,9 +43,11 @@ final class SweepTests: XCTestCase {
         ("AX-XL", "UICTContentSizeCategoryAccessibilityXL"),
     ]
 
-    /// Every screen but onboarding starts past onboarding.
+    /// Every screen but onboarding starts past onboarding, and every launch shows the same Hukamnama
+    /// (Dec 6's), so the screen and its flags don't change with the day (review, Dec 6).
     private func onboarded(_ screen: (name: String, arguments: [String])) -> [String] {
-        screen.arguments.contains("-hasSeenOnboarding") ? [] : ["-hasSeenOnboarding", "YES"]
+        (screen.arguments.contains("-hasSeenOnboarding") ? [] : ["-hasSeenOnboarding", "YES"])
+            + ["-ABHukamnama", "2026-12-06:30905-30925"]
     }
 
     func testSweep() throws {
@@ -66,7 +68,12 @@ final class SweepTests: XCTestCase {
                     // first screenful hid the rows lower down, where layouts break first).
                     let views = size.name == "AX-XL" ? ["", " (scrolled)"] : [""]
                     for view in views {
-                        if !view.isEmpty { app.swipeUp(); sleep(3) }    // until the page stops moving
+                        if !view.isEmpty {
+                            app.swipeUp()
+                            // On the Options panel the first swipe only makes the panel taller (review, Dec 6).
+                            if screen.name == "Options" { sleep(2); app.swipeUp() }
+                            sleep(3)                                    // until the page stops moving
+                        }
                         let label = "\(language) \(size.name) \(screen.name)\(view)"
                         let shot = XCTAttachment(screenshot: app.screenshot())
                         shot.name = label
@@ -95,16 +102,17 @@ final class SweepTests: XCTestCase {
         var found: [String] = [], seen: [String] = []
         try app.performAccessibilityAudit(for: [.textClipped, .sufficientElementDescription, .hitRegion]) { issue in
             if let element = issue.element, issue.auditType == .textClipped,
-               element.identifier.hasSuffix("preview") { return true }   // cut short on purpose
+               ["home.preview", "line.preview"].contains(element.identifier) { return true }   // cut short on purpose
             let what = issue.element.map { "\($0.elementType) \"\($0.label)\" [\($0.identifier)] at \($0.frame.integral)" } ?? "no element"
             let line = "\(label): \(issue.auditType) \(issue.compactDescription). \(what)"
             // Flags a person has looked at (SweepReviewed.swift) are listed again; new ones fail.
             let device = UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone"
             let key = "\(device) \(label): \(issue.element?.label ?? "no element")"
             // The Options panel cuts its rows off at its lower edge until they're scrolled up, and a
-            // scrolled page cuts lines at the screen's edge and under the player; the audit flags them
-            // without naming one, and which ones changes from run to run (Dec 5).
-            let panelEdge = issue.element == nil && ["Options", "Japji Sahib", "Ang 618"].contains(screen)
+            // reader scrolled by the sweep cuts lines at the screen's edge and under the player; the audit
+            // flags them without naming one, and which ones changes from run to run (Dec 5 and 6).
+            let panelEdge = issue.element == nil
+                && (screen == "Options" || (label.hasSuffix("(scrolled)") && ["Japji Sahib", "Ang 618"].contains(screen)))
             // The system's title, kept but not drawn (AuditRules.isSystemTitle), is skipped outright.
             if issue.auditType == .textClipped, let element = issue.element, self.app.isSystemTitle(element) { return true }
             // The flagged element's own picture, taken now: a crop of the screenshot taken before the

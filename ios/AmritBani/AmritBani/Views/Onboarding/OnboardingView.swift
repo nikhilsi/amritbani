@@ -69,23 +69,23 @@ struct OnboardingView: View {
             .padding(.horizontal, 24)
             .padding(.bottom, 40)
 
-            if currentPage < pages.count - 1 {
-                // A full-size tap area, and darker than the system gray (about 3.4:1 on white; found in
-                // ShirdiVani's copy, Dec 5).
-                Button {
-                    onComplete()
-                } label: {
-                    Text("Skip")
-                        .font(.subheadline)
-                        .frame(minWidth: 44, minHeight: 44)
-                        .contentShape(Rectangle())
-                }
-                .foregroundStyle(Color.primary.opacity(0.7))
-                .padding(.bottom, 4)
-            } else {
-                Spacer()
-                    .frame(height: 48)
+            // A full-size tap area, and darker than the system gray (about 3.4:1 on white; found in
+            // ShirdiVani's copy, Dec 5). On the last page it's there but hidden, so the button above stays
+            // put at every text size (review, Dec 6).
+            let last = currentPage == pages.count - 1
+            Button {
+                onComplete()
+            } label: {
+                Text("Skip")
+                    .font(.subheadline)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(Rectangle())
             }
+            .foregroundStyle(Color.primary.opacity(0.7))
+            .padding(.bottom, 4)
+            .opacity(last ? 0 : 1)
+            .disabled(last)
+            .accessibilityHidden(last)
         }
         .background(Color(.systemBackground))
     }
