@@ -26,6 +26,25 @@ final class WalkThroughTests: XCTestCase {
         app.launch()
     }
 
+    /// On the Simulator, play the daily banis from the repo's own copies (data/raw/audio/khalis, the same files
+    /// as audio.amritbani.app's daily/ folder; 4002, the default voice's Japji Sahib, checked by its checksum on
+    /// Dec 5), so a slow network can't fail a walk-through (ios-testing card). A device streams as usual, and so
+    /// does a copy of the repo without data/raw (it isn't in git; the backup repo holds it).
+    private func localAudio() throws -> [String] {
+        #if targetEnvironment(simulator)
+        let source = repoRoot.appendingPathComponent("data/raw/audio/khalis")
+        guard FileManager.default.fileExists(atPath: source.appendingPathComponent("4002.m4a").path) else { return [] }
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("amritbani-audio", isDirectory: true)
+        try? FileManager.default.removeItem(at: folder)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try FileManager.default.createSymbolicLink(at: folder.appendingPathComponent("daily"), withDestinationURL: source)
+        addTeardownBlock { try? FileManager.default.removeItem(at: folder) }
+        return ["-ABBaseURL", folder.absoluteString]
+        #else
+        return []
+        #endif
+    }
+
     private func keep(_ name: String) {
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = name
@@ -53,8 +72,8 @@ final class WalkThroughTests: XCTestCase {
     // MARK: 1. Follow (#712)
 
     /// Follow on lights the recited line; off lights nothing; on again lights it and brings it into view.
-    func testFollowOffStopsTheHighlight() {
-        launch(["-ABOpen", "bani:2", "-ABPlay", "125"])
+    func testFollowOffStopsTheHighlight() throws {
+        launch(["-ABOpen", "bani:2", "-ABPlay", "125"] + (try localAudio()))
         let follow = app.buttons["player.follow"]
         XCTAssertTrue(follow.waitForExistence(timeout: 20), "the player shows Follow")
         if (follow.value as? String) == "Off" { follow.tap() }
@@ -71,6 +90,49 @@ final class WalkThroughTests: XCTestCase {
         XCTAssertTrue(lit.waitForExistence(timeout: 10), "with Follow on again, a line is lit")
         XCTAssertTrue(lit.isHittable, "turning Follow on brings the recited line into view")
         keep("3 Follow on again")
+    }
+
+    // MARK: 1b. Leaving Home with search open
+
+    /// With search open on Home, going anywhere but a result and then home again leaves search closed, with no
+    /// keyboard. iOS turned search back on, empty, after the house, when the keyboard was still up as the screen
+    /// changed (found in ShirdiVani's copy of Home, Dec 5). On an iPhone with the keyboard up, the rows near the
+    /// top are the ones a person can reach, so the test uses the Hukamnama row.
+    func testSearchClosesWhenLeavingHome() throws {
+        launch()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 20))
+        let hukamnama = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Hukamnama'")).firstMatch
+        guard hukamnama.waitForExistence(timeout: 15) else {
+            throw XCTSkip("Today's Hukamnama comes from the internet, and it didn't load")
+        }
+        let doors: [(String, XCUIElement)] = [("the Hukamnama row", hukamnama)]
+        for (name, door) in doors {
+            search.tap()
+            XCTAssertTrue(waitForFocus(search, true), "search opens")
+            XCTAssertTrue(door.waitForExistence(timeout: 5), "\(name) is there while searching")
+            door.tap()
+            let home = app.navigationBars.buttons["Home"]
+            XCTAssertTrue(home.waitForExistence(timeout: 10), "\(name) opened")
+            home.tap()
+            XCTAssertTrue(app.buttons["home.findByListening"].waitForExistence(timeout: 10), "back home from \(name)")
+            sleep(1)
+            XCTAssertFalse(hasFocus(app.searchFields.firstMatch), "after \(name) and the house, search stays closed")
+            keep("Home after \(name)")
+        }
+    }
+
+    private func hasFocus(_ element: XCUIElement) -> Bool {
+        (element.value(forKey: "hasKeyboardFocus") as? Bool) ?? false
+    }
+
+    private func waitForFocus(_ element: XCUIElement, _ focused: Bool) -> Bool {
+        let deadline = Date().addingTimeInterval(5)
+        while Date() < deadline {
+            if hasFocus(element) == focused { return true }
+            usleep(200_000)
+        }
+        return false
     }
 
     // MARK: 2. Find by listening (#689, #711)
@@ -199,6 +261,7 @@ final class WalkThroughTests: XCTestCase {
     /// - The Gurbani lines' text grows with the iPhone's text size through the app's own scale (ContentView's
     ///   dynamicTypeScale), which the audit can't see; checked by eye at the largest size on Dec 5.
     /// - The player stops growing at the first accessibility size on purpose, so the page keeps room to read.
+    /// - The system's screen title, kept in place but not drawn, under the app's own (AuditRules.isSystemTitle).
     /// - Contrast on page content passing under the top bar, the search field or the player, or off the
     ///   screen, which the audit measures against the bar or iOS's scroll-edge fade. Text in the clear
     ///   reading area, and anything drawn on a bar, is always checked.
@@ -206,47 +269,15 @@ final class WalkThroughTests: XCTestCase {
         guard let element = issue.element else { return false }
         switch issue.auditType {
         case .textClipped:
-            return element.identifier == "home.preview"
+            return element.identifier == "home.preview" || app.isSystemTitle(element)
         case .dynamicType:
             return ["ੴ", "ੳ", "Sattva", "Parchment", "Dusk", "Lotus"].contains(element.label)
-                || inside(element, identifier: "gurbani.line") || inside(element, identifier: "player.bar")
+                || app.isInside(element, identifier: "gurbani.line") || app.isInside(element, identifier: "player.bar")
+                || app.isSystemTitle(element)
         case .contrast:
-            return underASeeThroughBar(element)
+            return app.isUnderABar(element)
         default:
             return false
         }
-    }
-
-    /// Whether the element is page content passing under a bar or off the screen: not wholly inside the clear
-    /// reading area between the top bar and the player or the search field (with 16 points for the fade iOS
-    /// draws at the scroll edge). An element drawn on a bar itself is never skipped.
-    private func underASeeThroughBar(_ element: XCUIElement) -> Bool {
-        let frame = element.frame
-        let window = app.windows.firstMatch.frame
-        var top = window.minY, bottom = window.maxY
-        if app.navigationBars.firstMatch.exists {
-            top = max(top, app.navigationBars.firstMatch.frame.maxY + 16)
-        }
-        for below in [app.descendants(matching: .any)["player.bar"], app.searchFields.firstMatch] where below.exists {
-            bottom = min(bottom, below.frame.minY - 16)
-        }
-        // On a bar means inside its accessibility tree, not just within its frame: a page line scrolled under
-        // the player lies within the player's frame but isn't part of it.
-        let onABar = [app.navigationBars.firstMatch, app.descendants(matching: .any)["player.bar"], app.searchFields.firstMatch]
-            .contains { bar in
-                bar.exists && (element.label.isEmpty
-                    ? bar.frame.contains(frame)
-                    : bar.descendants(matching: .any).matching(NSPredicate(format: "label == %@", element.label)).firstMatch.exists)
-            }
-        if onABar { return false }
-        let clear = CGRect(x: window.minX, y: top, width: window.width, height: max(0, bottom - top))
-        return !clear.contains(frame)
-    }
-
-    /// Whether the element sits inside any element with this test name.
-    private func inside(_ element: XCUIElement, identifier: String) -> Bool {
-        let frame = element.frame
-        return app.descendants(matching: .any).matching(identifier: identifier).allElementsBoundByIndex
-            .contains { $0.frame.insetBy(dx: -1, dy: -1).contains(frame) }
     }
 }

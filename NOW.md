@@ -7,7 +7,8 @@ What's active and what governs the next steps. What shipped is in [CHANGELOG.md]
 ## Phase: 1.0 pulled from App Review to ship with this round's fixes; deep testing (#714, #710)
 
 - Build 5 was submitted to the App Store on December 5 at about 1:30 PM PT. Nikhil pulled it back at about 3:20 PM ("I think I rushed it"). The listing, screenshots, privacy answers, price and countries stay set in App Store Connect.
-- Fixed since build 5 and committed: the search box's sound-wave button (#713), the About screen's privacy text (#715), and the accessibility audit's findings (deeper accents in Sattva, Parchment and Lotus, readable button labels, full-size tap areas, the player at large text sizes). The test build with all of it is on Nikhil's iPhone.
+- Fixed since build 5: the search box's sound-wave button (#713), the About screen's privacy text (#715), and the accessibility audit's findings (deeper accents in Sattva, Parchment and Lotus, readable button labels, full-size tap areas, the player at large text sizes). The sweeps then found more, fixed Dec 5: Help's Find by listening icon was still a microphone; tap areas in About's links, Settings' Translation choice and Downloads' buttons; headings in Options and Downloads, and the notes under Downloads and Family voices, too faint; the "Add a family voice" row's words too faint; Follow lost its word on iPad at large sizes; screen titles cut off with "..." (Family voices in Punjabi and Hindi, Sri Guru Granth Sahib Ji), now shrinking to fit. And from the ShirdiVani session: with search open, opening anything but a result and coming home turned search back on with the keyboard up.
+- The privacy page's microphone line now says the app "listens only when you ask it to" (live Dec 5). Build 6's TestFlight note is approved (appstore/metadata/testflight_what_to_test.txt).
 - Build 5 is with the TestFlight testers. Next comes build 6, to testers and the App Store, on Nikhil's go after the testing below.
 
 ## Active
@@ -17,9 +18,10 @@ What's active and what governs the next steps. What shipped is in [CHANGELOG.md]
 1. A test plan, docs/testing/test-plan.md: every feature in the spec and how it's tested (automatically, by Claude exploring, or by Nikhil on the phone). It doubles as the current feature list.
 2. AXe installed, and labels (accessibility identifiers) on the app's controls.
 3. A UI test target with the first five walk-through tests, on the Simulator.
-4. The same tests on Nikhil's iPhone. No typing in device runs until Apple fixes its typing bug.
-5. Sweeps: the four themes, Punjabi and Hindi, the largest text sizes, iPad, with Apple's accessibility audit; one script and a short report.
-6. The iOS testing card, then ShirdiVani.
+4. Done Dec 5: the same tests on Nikhil's iPhone (3 passed, 2 skipped on purpose: no typing on devices until Apple fixes its typing bug, and Find by listening reads a file on the Mac).
+5. Done Dec 5: sweeps (SweepTests) of twelve screens in three languages, three text sizes and four themes, on iPhone and iPad. See the test plan.
+6. Done Dec 5: the CenterEye card ios-testing, for all the iPhone app areas, written with the ShirdiVani session. ShirdiVani sets up its own testing after its word highlight (#716), and ports this week's shared-screen fixes.
+7. Done Dec 5: the promise check before build 6 (docs/testing/promise-check-2026-12-05.md).
 
 Kept alongside: the logic tests, the data validator, the independent code review, and a smaller phone round for what needs a person.
 

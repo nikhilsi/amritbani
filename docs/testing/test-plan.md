@@ -10,9 +10,9 @@ Each layer catches a different kind of problem.
 |---|---|---|---|
 | L | Logic tests (`cd ios/AmritBaniTests && swift test`, 74 today) | Wrong rules: timing, search, scoring, playlists, places | Every change |
 | D | Data checks (`scripts/validate_app_data.py`, pipeline tests, contrast check) | Missing or broken text, timings, word times, colors | Every data build |
-| U | UI tests (XCUITest, to build) | A feature that doesn't work when a person uses it | Every change to a screen; all of them before a build goes out |
-| S | Sweeps (to build) | Cut-off text, missing labels, poor contrast, layout that breaks in a theme, language, text size or on iPad | Before a build goes out |
-| E | Claude exploring with AXe (to set up) | Things that don't fit together: an icon here but not there, wording, layout | Before each phone round |
+| U | UI tests (`AmritBaniUITests/WalkThroughTests`, six walk-throughs) | A feature that doesn't work when a person uses it | Every change to a screen; all of them, on the Simulator and Nikhil's iPhone, before a build goes out |
+| S | Sweeps (`AmritBaniUITests/SweepTests`) | Cut-off text, missing labels, small tap areas and poor contrast, in any theme, language or text size, on iPhone and iPad | Before a build goes out |
+| E | Claude exploring with AXe, and looking at the sweeps' screenshots | Things that don't fit together: an icon here but not there, wording, layout | Before each phone round |
 | P | Phone round with Nikhil | What needs a person: the real microphone in a room, sound, feel | Before a build goes out, smaller than before |
 | R | Independent code review (an Opus agent) | Bugs in the code itself | Every change |
 | C | Promise check | A build that doesn't match the spec, the store listing or what Nikhil told testers | Before every build goes out |
@@ -81,13 +81,26 @@ Each layer catches a different kind of problem.
 | Settings rows | P | U |
 | The launch clean-up of old downloads | L (its list), P (round 6) | L |
 
-## The first UI tests
+## The UI tests
 
-1. Follow: Japji Sahib playing; Follow off leaves no line lit; Follow on lights the line and brings it into view.
-2. Find by listening: open it from the Home row, feed the Thir Ghar Baiso recording, and check Ang 201 shows as Likely.
-3. Search: "ssnh" with First letters finds Ang 1, and the result opens the page.
+Run them all: `cd ios/AmritBani && xcodebuild test -project AmritBani.xcodeproj -scheme AmritBani -destination 'id=<Simulator or iPhone>'`. Read results with `xcrun xcresulttool get test-results summary --path <bundle>`, and the screenshots with `export attachments`.
+
+**Walk-throughs (WalkThroughTests):**
+
+1. Follow: Japji Sahib playing; Follow off leaves no line lit; Follow on lights the line and brings it into view. On the Simulator it plays the repo's own copy of the recording (identical to the one online, by checksum), so the network can't fail it.
+2. Find by listening: open it from the Home row, feed the Thir Ghar Baiso recording, and check Ang 201 shows as Likely. Simulator only.
+3. Search: "ssnh" with First letters finds Ang 1, and the result opens the page. Simulator only (Apple's typing bug on devices, FB24932647).
 4. Languages: Home, a bani and Settings in Punjabi and Hindi, with screenshots kept.
-5. Accessibility: Apple's audit on Home, Japji Sahib, Settings and Find by listening.
+5. Accessibility: Apple's audit on Home, Japji Sahib, Settings and Find by listening, in all four themes.
+6. Leaving Home with search open: open search, tap the Hukamnama row, then the house; search stays closed with no keyboard. iOS used to turn it back on (found in ShirdiVani's copy of Home, Dec 5).
+
+**Sweeps (SweepTests):** twelve screens and sheets (Home, Japji Sahib, Ang 618, Options, Learn, Add a family voice, Find by listening, Settings, Downloads, Family voices, Help, About). `testSweep` runs each in English, Punjabi and Hindi at three text sizes (default, XXXL, AX-XL), with a screenshot and Apple's audit for cut-off text, labels and tap areas. `testThemes` runs each in all four themes for contrast. Run both on an iPhone and an iPad Simulator.
+
+**Expected issues** are written in the tests with their reasons (WalkThroughTests' `expected`, and AuditRules.swift, which both share). Two need a word:
+- Apple's contrast audit misreads text on iOS 26's see-through glass. When it flags contrast, the test measures the text's own pixels in the screenshot (the two largest color groups in each text's frame, and the faintest text in a row), and the pixels decide. What they overrule is listed in the "Contrast the screenshot overruled" attachment.
+- Text flagged as cut off fails, unless a person has already looked at that exact flag and found the text whole: those are in AmritBaniUITests/SweepReviewed.swift and listed again in "Sweep, looked at before". Most are Punjabi and Hindi words whose vowel marks reach past the line the audit measures. Looking at each one on Dec 5 found the Family voices title really cut off in Punjabi and Hindi; screen titles now shrink to fit. A new flag needs a look at its screenshot before it goes on the list.
+
+**Device run:** the same tests on Nikhil's iPhone (Dec 5, before the sixth test existed: 3 passed, 2 skipped as planned). The search test on Home skips when today's Hukamnama hasn't loaded, since it comes from the internet.
 
 ## What still needs a person
 
