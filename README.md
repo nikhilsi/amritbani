@@ -17,7 +17,7 @@ Read along while the paath plays. The line being recited lights up, word by word
 - Several reciters for most daily banis, and two for Sri Guru Granth Sahib Ji.
 - Rehras Sahib, Chaupai Sahib, Kirtan Sohila and Aarti at each tradition's length (SGPC, Medium, Taksal, Buddha Dal).
 - Keeps playing with the phone locked, in the background and in the car. Remembers where you stopped, down to the line. Speed from 0.25x to 2x.
-- Follow scrolls the page and lights the line; turn it off to read on your own.
+- Follow scrolls the page and lights the line and word; turn it off to read on your own.
 - Download any reciter or a whole book to listen offline.
 
 **Find, record and learn**
@@ -29,7 +29,7 @@ Read along while the paath plays. The line being recited lights up, word by word
 
 ## Status
 
-Version 1.0 was submitted to the App Store on December 5, 2026, and is with testers on TestFlight. [CHANGELOG.md](CHANGELOG.md) says what shipped, [NOW.md](NOW.md) what's active, and [docs/spec.md](docs/spec.md) is the spec.
+Version 1.0 (build 6) was submitted to the App Store on December 6, 2026, and is with testers on TestFlight. [CHANGELOG.md](CHANGELOG.md) says what shipped, [NOW.md](NOW.md) what's active, and [docs/spec.md](docs/spec.md) is the spec.
 
 ## Sources
 
@@ -43,7 +43,7 @@ Version 1.0 was submitted to the App Store on December 5, 2026, and is with test
 1. Clone this repo.
 2. Restore the raw sources: `python3 -I scripts/archive_raw.py pull`. They live in the private repo nikhilsi/amritbani-backup, so this needs access to it, plus `gh` and Git LFS. Without access, fetch the text again with `python3 scripts/fetch_banidb.py`. BaniDB's text may have changed since.
 3. Build the app's data: `python3 scripts/build_app_data.py`, then check it with `python3 scripts/validate_app_data.py`.
-4. Open `ios/AmritBani/AmritBani.xcodeproj` in Xcode and run it. The logic tests run with `cd ios/AmritBaniTests && swift test`.
+4. Open `ios/AmritBani/AmritBani.xcodeproj` in Xcode and run it. The logic tests run with `cd ios/AmritBaniTests && swift test`; the UI tests and sweeps are described in [docs/testing/test-plan.md](docs/testing/test-plan.md).
 
 The recordings the app plays are on Cloudflare R2, at audio.amritbani.app. The raw audio is needed only to time or encode the books again. After changing anything in data/raw, run `python3 -I scripts/archive_raw.py push`.
 

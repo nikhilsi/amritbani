@@ -13,17 +13,10 @@ What's active and what governs the next steps. What shipped is in [CHANGELOG.md]
 
 ## Active
 
-**Deep testing (#714).** Nikhil, Dec 5: the testing has been weak. Set it up here, learn from it, then write an iOS testing card the other iPhone apps use; ShirdiVani's full test pass comes next.
+- Waiting for Apple's App Review answer on 1.0 (build 6).
+- The friend's test pass on build 6 (he has the text, Dec 6). Anything he finds gets fixed right away.
 
-1. A test plan, docs/testing/test-plan.md: every feature in the spec and how it's tested (automatically, by Claude exploring, or by Nikhil on the phone). It doubles as the current feature list.
-2. AXe installed, and labels (accessibility identifiers) on the app's controls.
-3. A UI test target with the first five walk-through tests, on the Simulator.
-4. Done Dec 5: the same tests on Nikhil's iPhone (3 passed, 2 skipped on purpose: no typing on devices until Apple fixes its typing bug, and Find by listening reads a file on the Mac).
-5. Done Dec 5: sweeps (SweepTests) of twelve screens in three languages, three text sizes and four themes, on iPhone and iPad. See the test plan.
-6. Done Dec 5: the CenterEye card ios-testing, for all the iPhone app areas, written with the ShirdiVani session. ShirdiVani sets up its own testing after its word highlight (#716), and ports this week's shared-screen fixes.
-7. Done Dec 5: the promise check before build 6 (docs/testing/promise-check-2026-12-05.md).
-
-Kept alongside: the logic tests, the data validator, the independent code review, and a smaller phone round for what needs a person.
+Deep testing (#714) is set up and closed on Dec 6. Before each build: the logic tests, the UI tests and sweeps on the Simulators "AB iPhone 17" and "AB iPad 13" (and a brand-new one now and then), a look at every sweep screenshot at the two largest sizes, a run on Nikhil's iPhone, the promise check, and an independent review. The details are in docs/testing/test-plan.md. The shared CenterEye card ios-testing carries the lessons to the other iPhone apps. ShirdiVani's own setup is its #719.
 
 ## Waiting
 
@@ -33,7 +26,7 @@ Kept alongside: the logic tests, the data validator, the independent code review
 ## Open
 
 - R2 still holds the unused kirtan-v1 model files; deleting them needs Nikhil's OK.
-- A tester asked whether the app follows the iPhone's own text size. It does in the Simulator (checked Dec 5); he'll try again.
+- A tester asked whether the app follows the iPhone's own text size. It does (checked in the sweeps at three sizes, Dec 5 and 6), and build 6's text asked him to try it with large text.
 - Planned before launch and not done: a Gurmukhi reader in the friend's family checking the library's English bani names, groups and Dasam Granth start pages. The family has used the app since November 30.
 
 ## Decided
@@ -74,4 +67,5 @@ Kept alongside: the logic tests, the data validator, the independent code review
 - `python3 -I scripts/word_timings.py` after any change to line timings, then build_app_data.py. The validator fails a recording with lit lines and no word times.
 - `python3 scripts/validate_app_data.py` after every data build.
 - `cd ios/AmritBaniTests && swift test`: the app's logic, the bundled data, the timing and search ports against Python, and Learn's scorer (74 tests).
-- `python3 scripts/check_theme_contrast.py`: text, highlight and pause-mark colors in all four themes.
+- `python3 scripts/check_theme_contrast.py`: text, highlight, pause-mark and button colors in all four themes.
+- `cd ios/AmritBani && xcodebuild test -project AmritBani.xcodeproj -scheme AmritBani -destination 'id=<Simulator or iPhone>'`: the UI walk-throughs and sweeps (about 50 minutes on a Simulator; the phone runs the walk-throughs only). See docs/testing/test-plan.md for reading the results.
