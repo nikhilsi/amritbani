@@ -18,6 +18,7 @@ final class SweepTests: XCTestCase {
     }
 
     private let screens: [(name: String, arguments: [String])] = [
+        ("Onboarding", ["-hasSeenOnboarding", "NO"]),
         ("Home", []),
         ("Japji Sahib", ["-ABOpen", "bani:2"]),
         ("Ang 618", ["-ABOpen", "page:G:618"]),
@@ -28,6 +29,8 @@ final class SweepTests: XCTestCase {
         ("Settings", ["-ABOpen", "settings"]),
         ("Downloads", ["-ABOpen", "downloads"]),
         ("Family voices", ["-ABOpen", "family-voices"]),
+        ("Favorites", ["-ABFavorites", "3241,3240", "-ABOpen", "favorites"]),
+        ("Hukamnama", ["-ABOpen", "hukamnama"]),
         ("Help", ["-ABOpen", "help"]),
         ("About", ["-ABOpen", "about"]),
     ]
@@ -40,6 +43,11 @@ final class SweepTests: XCTestCase {
         ("AX-XL", "UICTContentSizeCategoryAccessibilityXL"),
     ]
 
+    /// Every screen but onboarding starts past onboarding.
+    private func onboarded(_ screen: (name: String, arguments: [String])) -> [String] {
+        screen.arguments.contains("-hasSeenOnboarding") ? [] : ["-hasSeenOnboarding", "YES"]
+    }
+
     func testSweep() throws {
         var issues: [String] = []
         var byEye: [String] = []
@@ -47,37 +55,24 @@ final class SweepTests: XCTestCase {
             for size in sizes {
                 for screen in screens {
                     app = XCUIApplication()
-                    app.launchArguments = ["-hasSeenOnboarding", "YES", "-UIPreferredContentSizeCategoryName", size.category]
+                    app.launchArguments = onboarded(screen) + ["-UIPreferredContentSizeCategoryName", size.category]
                     if language != "en" {
                         app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", "\(language)_IN"]
                     }
                     app.launchArguments += screen.arguments
                     app.launch()
                     sleep(screen.name == "Learn" ? 8 : 4)
-                    let label = "\(language) \(size.name) \(screen.name)"
-                    let shot = XCTAttachment(screenshot: app.screenshot())
-                    shot.name = label
-                    shot.lifetime = .keepAlways
-                    add(shot)
-                    try app.performAccessibilityAudit(for: [.textClipped, .sufficientElementDescription, .hitRegion]) { issue in
-                        if let element = issue.element, issue.auditType == .textClipped,
-                           element.identifier == "home.preview" { return true }   // cut short on purpose
-                        let what = issue.element.map { "\($0.elementType) \"\($0.label)\" [\($0.identifier)] at \($0.frame.integral)" } ?? "no element"
-                        let line = "\(label): \(issue.auditType) \(issue.compactDescription). \(what)"
-                        // Flags a person has looked at (SweepReviewed.swift) are listed again; new ones fail.
-                        let device = UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone"
-                        let key = "\(device) \(label): \(issue.element?.label ?? "no element")"
-                        // The Options panel cuts its rows off at its lower edge until they're scrolled up; the
-                        // audit flags them without naming one, and which ones changes from run to run (Dec 5).
-                        let panelEdge = issue.element == nil && screen.name == "Options"
-                        // The system's title, kept but not drawn (AuditRules.isSystemTitle), is skipped outright.
-                        if issue.auditType == .textClipped, let element = issue.element, self.app.isSystemTitle(element) { return true }
-                        if issue.auditType == .textClipped && (reviewedClipping.contains(key) || panelEdge) {
-                            byEye.append(line)
-                        } else {
-                            issues.append(line)
-                        }
-                        return true
+                    // At the largest size, the lower half too: a second look after one swipe up (Dec 5: the
+                    // first screenful hid the rows lower down, where layouts break first).
+                    let views = size.name == "AX-XL" ? ["", " (scrolled)"] : [""]
+                    for view in views {
+                        if !view.isEmpty { app.swipeUp(); sleep(3) }    // until the page stops moving
+                        let label = "\(language) \(size.name) \(screen.name)\(view)"
+                        let shot = XCTAttachment(screenshot: app.screenshot())
+                        shot.name = label
+                        shot.lifetime = .keepAlways
+                        add(shot)
+                        try audit(label: label, screen: screen.name, issues: &issues, byEye: &byEye)
                     }
                     app.terminate()
                 }
@@ -94,13 +89,50 @@ final class SweepTests: XCTestCase {
         XCTAssertTrue(issues.isEmpty, "\(issues.count) sweep issues:\n" + issues.joined(separator: "\n"))
     }
 
+    /// The audit for cut-off text, labels and tap areas on what's on screen now. Flags a person has looked at
+    /// (SweepReviewed.swift) are listed again; new ones fail.
+    private func audit(label: String, screen: String, issues: inout [String], byEye: inout [String]) throws {
+        var found: [String] = [], seen: [String] = []
+        try app.performAccessibilityAudit(for: [.textClipped, .sufficientElementDescription, .hitRegion]) { issue in
+            if let element = issue.element, issue.auditType == .textClipped,
+               element.identifier.hasSuffix("preview") { return true }   // cut short on purpose
+            let what = issue.element.map { "\($0.elementType) \"\($0.label)\" [\($0.identifier)] at \($0.frame.integral)" } ?? "no element"
+            let line = "\(label): \(issue.auditType) \(issue.compactDescription). \(what)"
+            // Flags a person has looked at (SweepReviewed.swift) are listed again; new ones fail.
+            let device = UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone"
+            let key = "\(device) \(label): \(issue.element?.label ?? "no element")"
+            // The Options panel cuts its rows off at its lower edge until they're scrolled up, and a
+            // scrolled page cuts lines at the screen's edge and under the player; the audit flags them
+            // without naming one, and which ones changes from run to run (Dec 5).
+            let panelEdge = issue.element == nil && ["Options", "Japji Sahib", "Ang 618"].contains(screen)
+            // The system's title, kept but not drawn (AuditRules.isSystemTitle), is skipped outright.
+            if issue.auditType == .textClipped, let element = issue.element, self.app.isSystemTitle(element) { return true }
+            // The flagged element's own picture, taken now: a crop of the screenshot taken before the
+            // audit can show the wrong spot, since the audit may move the page (Dec 6).
+            if issue.auditType == .textClipped, let element = issue.element, element.exists {
+                let picture = XCTAttachment(screenshot: element.screenshot())
+                picture.name = "Flagged: \(label): \(element.label)"
+                picture.lifetime = .keepAlways
+                self.add(picture)
+            }
+            if issue.auditType == .textClipped && (reviewedClipping.contains(key) || panelEdge) {
+                seen.append(line)
+            } else {
+                found.append(line)
+            }
+            return true
+        }
+        issues += found
+        byEye += seen
+    }
+
     func testThemes() throws {
         var issues: [String] = []
         var overruled: [String] = []
         for theme in ["sattva", "parchment", "dusk", "lotus"] {
             for screen in screens {
                 app = XCUIApplication()
-                app.launchArguments = ["-hasSeenOnboarding", "YES", "-selectedTheme", theme,
+                app.launchArguments = onboarded(screen) + ["-selectedTheme", theme,
                                        "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL",
                                        "-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + screen.arguments
                 app.launch()

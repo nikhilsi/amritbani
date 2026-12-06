@@ -253,7 +253,8 @@ final class WalkThroughTests: XCTestCase {
     }
 
     /// Issues that are expected, each for a reason (Dec 5, #714, narrowed after its review):
-    /// - Home's one-line previews of a line ("home.preview") are cut short on purpose; tapping opens the line.
+    /// - Previews of a line, on Home ("home.preview") and in lists ("line.preview"), are cut short on purpose;
+    ///   tapping opens the line.
     /// - The theme samples (ੴ) and the small and large letters at the ends of the text size slider (ੳ) are
     ///   pictures of a setting, drawn at a fixed size.
     /// - The theme names in Settings grow with the text size (checked by eye at the largest size on Dec 5, one
@@ -269,7 +270,7 @@ final class WalkThroughTests: XCTestCase {
         guard let element = issue.element else { return false }
         switch issue.auditType {
         case .textClipped:
-            return element.identifier == "home.preview" || app.isSystemTitle(element)
+            return element.identifier.hasSuffix("preview") || app.isSystemTitle(element)
         case .dynamicType:
             return ["ੴ", "ੳ", "Sattva", "Parchment", "Dusk", "Lotus"].contains(element.label)
                 || app.isInside(element, identifier: "gurbani.line") || app.isInside(element, identifier: "player.bar")

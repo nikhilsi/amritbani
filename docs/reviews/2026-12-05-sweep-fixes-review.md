@@ -65,3 +65,18 @@ ShirdiVani's own reviewer, reading our AuditRules, found a hole in `isUnderABar`
 Fixed: only bars in the lower half of the screen count as bottom bars. An element is skipped only when most of its visible part lies under the top bar, or under a bottom bar and the 16 points above it. The contrast audits pass on iPhone and iPad with the stricter rule.
 
 Its last point, a known-failure sample that stops failing once the app is fixed, doesn't apply here. The method was checked once, by hand, on saved screenshots of the old faint headings. The tests don't carry a fixed sample.
+
+## From ShirdiVani's accessibility round
+
+ShirdiVani's session listed eight things its round found, for us to check in our copy of the shell. Checked in our code:
+
+1. **Onboarding's Skip** was small text in the system gray. Fixed: a 44-point tap area at 70% of the text color.
+2. **About's name** was a fixed 24 points. Fixed: the icon, the name and the Gurmukhi name grow with the text size (`@ScaledMetric`).
+3. **Downloads at the largest sizes** broke words mid-word: "Down-load", "Re-move", the reciter's name hyphenated and cut short, in English and Punjabi. Apple's audit didn't flag it, and our screenshots showed it. Fixed: from XXXL up, the buttons go under the words. XXXL broke too ("Rajinder-pal"), so the switch isn't only at the accessibility sizes.
+4. **The player's times flagged for dynamic type.** Doesn't apply: ours sit inside the player, which caps its text size and is on the expected list.
+5. **iPad losing the element on contrast flags in a full audit.** Doesn't apply: our contrast pass already runs on its own.
+6. **The pixel check.** Our buttons with one text are measured as themselves already. Counting the 0.5% against non-background pixels isn't needed: wide headings and rows measure right with the background as the largest group. Answered, not changed.
+7. **VoiceOver focus moving to the first result.** Doesn't apply: ours doesn't move focus.
+8. **The share card's app name** was the accent at 70%. Fixed: the full accent. The audit can't see inside the card's image.
+
+Looking at every largest-size screenshot after that, and adding Onboarding, Favorites and Hukamnama to the sweep, found nothing else broken. Favorites' Roman letters line is two lines at most on purpose, so it's marked as a preview like Home's. The sweep now also looks after one swipe up at AX-XL. It waits for the page to stop moving, and saves each flagged element's own picture at the moment of the audit. Crops of a screenshot taken before the audit showed the wrong spot after scrolling, since the audit can move the page. All 113 flagged elements in the last run (iPhone and iPad) were looked at in those pictures and are whole. One case is worth a word: the Hukamnama's Hindi line is drawn wider than its accessibility frame. iOS draws Devanagari in a fallback font, and the frame comes out narrower. The line itself shows whole and in place on screen.
