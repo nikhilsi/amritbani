@@ -57,7 +57,8 @@ struct PlayerBar: View {
             } else if let continueLine {
                 HStack(spacing: 12) {
                     Text("Continue from: \(continueLine)")
-                        .lineLimit(3)               // not cut off at large text sizes (accessibility audit, #714)
+                        .lineLimit(3)               // three lines at most: a pointer to the place, which the page
+                                                    // shows in full; a long line ends in "..." at AX-XL (#714)
                         .accessibilityIdentifier("player.continue")
                         .foregroundStyle(theme.secondaryTextColor)
                     Spacer(minLength: 4)

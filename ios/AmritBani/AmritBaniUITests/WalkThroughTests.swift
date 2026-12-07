@@ -271,8 +271,9 @@ final class WalkThroughTests: XCTestCase {
     ///   dynamicTypeScale), which the audit can't see; checked by eye at the largest size on Dec 5.
     /// - The player stops growing at the first accessibility size on purpose, so the page keeps room to read.
     /// - The system's screen title, kept in place but not drawn, under the app's own (AuditRules.isSystemTitle).
-    /// - The player's "Continue from" line on Nikhil's iPhone 15 Pro: flagged as cut off, though both its lines
-    ///   are whole on the phone's screen (checked Dec 6); giving it its full height didn't change its frame.
+    /// - The player's "Continue from" line (player.continue), three lines at most on purpose: it points to the
+    ///   place to continue, which the page shows in full, and the player stays short at the largest text sizes.
+    ///   At AX-XL a long line ends in "..." (Ang 618, Dec 6); on Nikhil's iPhone 15 Pro it was flagged though whole.
     /// - Contrast on page content passing under the top bar, the search field or the player, or off the
     ///   screen, which the audit measures against the bar or iOS's scroll-edge fade. Text in the clear
     ///   reading area, and anything drawn on a bar, is always checked.

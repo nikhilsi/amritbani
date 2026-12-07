@@ -11,6 +11,8 @@ What's active and what governs the next steps. What shipped is in [CHANGELOG.md]
 
 ## Active
 
+- **The next release (1.1):** docs/release-1.1.md lists the fixes made since 1.0. They ship together when Nikhil calls it; nothing goes to the store before then.
+
 - Check that "AmritBani" finds the app in App Store search after a day or so.
 - The friend's test pass on build 6 (he has the text, Dec 6). Anything he finds gets fixed right away.
 
@@ -24,7 +26,7 @@ Deep testing (#714) is set up and closed on Dec 6. Before each build: the logic 
 ## Open
 
 - A tester asked whether the app follows the iPhone's own text size. It does (checked in the sweeps at three sizes, Dec 5 and 6), and build 6's text asked him to try it with large text.
-- The Gurmukhi reader planned for library.json was replaced on Dec 6 by checks against BaniDB's own text (docs/testing/library-check-2026-12-06.md, scripts/check_library.py): the 17 Dasam Granth start pages, the groups and the sets are right. One name is imprecise: bani 67, "Raag Ramkali (Bhagat Bani)", also holds the Sadd and Rai Balvand and Satta's Var. Renaming it waits on Nikhil's wording.
+- The Gurmukhi reader planned for library.json was replaced on Dec 6 by checks against BaniDB's own text (docs/testing/library-check-2026-12-06.md, scripts/check_library.py): the 17 Dasam Granth start pages, the groups and the sets are right. Bani 67's English name was imprecise and is fixed for 1.1.
 
 ## Decided
 

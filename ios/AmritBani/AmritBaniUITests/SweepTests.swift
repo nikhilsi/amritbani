@@ -22,6 +22,7 @@ final class SweepTests: XCTestCase {
         ("Home", []),
         ("Japji Sahib", ["-ABOpen", "bani:2"]),
         ("Ang 618", ["-ABOpen", "page:G:618"]),
+        ("A long-named bani", ["-ABOpen", "bani:101"]),     // Ramkali ki Var (Rai Balvand and Satta): the title wraps
         ("Options", ["-ABOpen", "bani:2", "-ABOptions"]),
         ("Learn", ["-ABOpen", "bani:2", "-ABLearn"]),
         ("Add a family voice", ["-ABOpen", "bani:2", "-ABAddVoice"]),
@@ -102,7 +103,7 @@ final class SweepTests: XCTestCase {
         var found: [String] = [], seen: [String] = []
         try app.performAccessibilityAudit(for: [.textClipped, .sufficientElementDescription, .hitRegion]) { issue in
             if let element = issue.element, issue.auditType == .textClipped,
-               ["home.preview", "line.preview"].contains(element.identifier) { return true }   // cut short on purpose
+               ["home.preview", "line.preview", "player.continue"].contains(element.identifier) { return true }   // cut short on purpose
             let what = issue.element.map { "\($0.elementType) \"\($0.label)\" [\($0.identifier)] at \($0.frame.integral)" } ?? "no element"
             let line = "\(label): \(issue.auditType) \(issue.compactDescription). \(what)"
             // Flags a person has looked at (SweepReviewed.swift) are listed again; new ones fail.

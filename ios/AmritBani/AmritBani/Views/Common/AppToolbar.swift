@@ -76,7 +76,7 @@ extension View {
 }
 
 extension View {
-    /// A screen's title in the top bar, shrinking to fit instead of being cut off with "...". Between the back,
+    /// A screen's title in the top bar, on up to two lines and shrinking to fit, instead of being cut off with "...". Between the back,
     /// home, heart and gear buttons there's about 125 points: Family voices in Punjabi and Hindi didn't fit (the
     /// sweep, Dec 5, #714), nor do names like Sri Guru Granth Sahib Ji. The navigation title stays set, for the
     /// back button and its menu. The text stops growing at the largest standard size, as the system's own does.
@@ -113,11 +113,20 @@ private struct ScreenTitle: View {
     let theme: AppTheme
 
     var body: some View {
-        text
-            .font(.headline)
+        // One line at the bar's usual size when it fits; else two smaller lines, which the bar's height holds.
+        // Shrinking one line wasn't enough for long bani names ("Ramkali ki Var (Rai Balvand and Satta)").
+        ViewThatFits(in: .horizontal) {
+            text
+                .font(.headline)
+                .lineLimit(1)
+            text
+                .font(.footnote.weight(.semibold))
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .minimumScaleFactor(0.7)
+                .fixedSize(horizontal: false, vertical: true)
+        }
             .foregroundStyle(theme.primaryTextColor)
-            .lineLimit(1)
-            .minimumScaleFactor(0.6)
             .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             .accessibilityHidden(true)
     }
