@@ -5,11 +5,11 @@ What the next App Store release carries, since 1.0 (build 6) went live on Decemb
 ## For people using the app
 
 - **A bani's English name.** Bani 67 was "Raag Ramkali (Bhagat Bani)", but it also holds the Sadd and Rai Balvand and Satta's Var. It's now "Raag Ramkali (Sadd, Var and Bhagat Bani)", approved by Nikhil on Dec 6. Punjabi and Hindi show BaniDB's own name, so they don't change. Found by the library check (docs/testing/library-check-2026-12-06.md).
-- **Long titles are no longer cut off.** Names like "Ramkali ki Var (Rai Balvand and Satta)" and "Sri Bhagauti Astotar (Sri Hazur Sahib)" ended in "..." in the top bar, even shrunk. A title that doesn't fit on one line now takes two smaller lines (Dec 6).
+- **Long titles are no longer cut off.** Names like "Ramkali ki Var (Rai Balvand and Satta)" and "Sri Bhagauti Astotar (Sri Hazur Sahib)" ended in "..." in the top bar, even shrunk. A title that doesn't fit on one line now takes two smaller lines, which stay at the standard size so they fit even on a 375-point iPhone (SE, mini) at the largest text sizes (Dec 6, checked on an iPhone SE).
 
 ## Behind the scenes
 
-- The library check (scripts/check_library.py) checks the hand-made library against BaniDB's text: the Dasam Granth start pages and the groups.
+- The library check (scripts/check_library.py) checks the hand-made library against BaniDB's text: each Dasam Granth opening on its start page and no other, and every line of each book group's banis in that book.
 - The player's "Continue from" line has a test name (player.continue). It stays three lines at most: at the largest text size a long line ends in "...", on purpose, since the page above shows it in full and the player stays short (Dec 6).
 - The sweep opens a bani with a long name (Ramkali ki Var), so the screenshot review covers long titles.
 

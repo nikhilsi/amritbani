@@ -123,8 +123,11 @@ private struct ScreenTitle: View {
                 .font(.footnote.weight(.semibold))
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
-                .minimumScaleFactor(0.7)
+                .minimumScaleFactor(0.6)
                 .fixedSize(horizontal: false, vertical: true)
+                // The two lines stay at the standard size: grown with the text, long names were still cut off on
+                // 375-point iPhones (SE, mini, Display Zoom) at XXL and up (review of 80384e9).
+                .dynamicTypeSize(...DynamicTypeSize.large)
         }
             .foregroundStyle(theme.primaryTextColor)
             .dynamicTypeSize(...DynamicTypeSize.xxxLarge)

@@ -102,8 +102,11 @@ final class SweepTests: XCTestCase {
     private func audit(label: String, screen: String, issues: inout [String], byEye: inout [String]) throws {
         var found: [String] = [], seen: [String] = []
         try app.performAccessibilityAudit(for: [.textClipped, .sufficientElementDescription, .hitRegion]) { issue in
+            // Cut short on purpose: Home's and the lists' previews always; the player's "Continue from" line only
+            // at the accessibility sizes, where three lines can't hold a long one (review of 80384e9).
             if let element = issue.element, issue.auditType == .textClipped,
-               ["home.preview", "line.preview", "player.continue"].contains(element.identifier) { return true }   // cut short on purpose
+               ["home.preview", "line.preview"].contains(element.identifier)
+                || (element.identifier == "player.continue" && label.contains("AX-")) { return true }
             let what = issue.element.map { "\($0.elementType) \"\($0.label)\" [\($0.identifier)] at \($0.frame.integral)" } ?? "no element"
             let line = "\(label): \(issue.auditType) \(issue.compactDescription). \(what)"
             // Flags a person has looked at (SweepReviewed.swift) are listed again; new ones fail.

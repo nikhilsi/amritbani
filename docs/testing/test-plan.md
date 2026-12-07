@@ -96,6 +96,8 @@ Run them all: `cd ios/AmritBani && xcodebuild test -project AmritBani.xcodeproj 
 
 **Sweeps (SweepTests):** fifteen screens and sheets (Onboarding, Home, Japji Sahib, Ang 618, Options, Learn, Add a family voice, Find by listening, Settings, Downloads, Family voices, Favorites, Hukamnama, Help, About). `testSweep` runs each in English, Punjabi and Hindi at three text sizes (default, XXXL, AX-XL), with a screenshot and Apple's audit for cut-off text, labels and tap areas. At AX-XL it looks again after one swipe up, since the first screenful hides the rows lower down. `testThemes` runs each in all four themes for contrast. Run both on an iPhone and an iPad Simulator, then look at the screenshots at the two largest sizes: on Dec 5 the eye found broken Downloads rows the audit didn't flag.
 
+**Titles on a small iPhone:** the drawn screen title is hidden from VoiceOver, so the audits can't measure it. Before a build, open the longest-named banis (67, 101 and 26) on "AB iPhone SE" (375 points wide) at the default size, XXXL and AX-XL, and look at the top bar. On Dec 6 long names were still cut off there after they fit on a 402-point iPhone.
+
 **State that changes the screens:**
 - A fresh Simulator differs from a used one. Japji Sahib opens at its title with no saved place, Learn shows its download note until Find by listening's model is downloaded, and `-ABFavorites` (the Favorites screen) saves two favorites for later launches.
 - The sweep pins the Hukamnama to Dec 6's (`-ABHukamnama`), so it doesn't change with the day.
