@@ -4,7 +4,9 @@
 
 What's active and what governs the next steps. What shipped is in [CHANGELOG.md](CHANGELOG.md).
 
-## Phase: 1.0 live on the App Store
+## Phase: 1.0 live on the App Store; paused Dec 7 for other priorities
+
+- **Paused on December 7, 2026** while Nikhil focuses elsewhere. Everything is committed and pushed, and the full test pass was green that morning: 8 of 8 on iPhone, 3 of 3 on iPad. To resume, read this file, docs/release-1.1.md and the latest amritbani checkpoint.
 
 - AmritBani 1.0 (build 6) passed App Review and went live on December 6, 2026, at 2:38 PM PT, in 174 countries: https://apps.apple.com/app/id6840794868. Search on the App Store may take a day to find it; the link works now. Nikhil has a text with the link for the friend.
 - Build 6 is also in TestFlight for Family Testers and Nikhil's group.
