@@ -13,10 +13,10 @@ What's active and what governs the next steps. What shipped is in [CHANGELOG.md]
 
 - **The next release (1.1):** docs/release-1.1.md lists the fixes made since 1.0. They ship together when Nikhil calls it; nothing goes to the store before then.
 
-- Check that "AmritBani" finds the app in App Store search after a day or so.
-- The friend's test pass on build 6 (he has the text, Dec 6). Anything he finds gets fixed right away.
+- The friend's test pass on build 6 (he has the text, Dec 6). Anything he finds gets fixed right away. As of Dec 7, 6:30 AM PT: 5 installs and 4 sessions of build 6 in TestFlight, no crashes and no feedback.
+- App Store search finds the app for "AmritBani" since Dec 7 (7th in the US, 5th in Canada, not yet in India's top 10; behind similarly named apps). Not yet in the top 10 for "Gurbani Paath". New apps usually climb with downloads.
 
-Deep testing (#714) is set up and closed on Dec 6. Before each build: the logic tests, the UI tests and sweeps on the Simulators "AB iPhone 17" and "AB iPad 13" (and a brand-new one now and then), a look at every sweep screenshot at the two largest sizes, a run on Nikhil's iPhone, the promise check, and an independent review. The details are in docs/testing/test-plan.md. The shared CenterEye card ios-testing carries the lessons to the other iPhone apps. ShirdiVani's own setup is its #719.
+Deep testing (#714) is set up and closed on Dec 6. Before each build: the logic tests, the UI tests and sweeps on the Simulators "AB iPhone 17" and "AB iPad 13" (and a brand-new one now and then), the longest titles on "AB iPhone SE", a look at every sweep screenshot at the two largest sizes, a run on Nikhil's iPhone, the promise check, and an independent review. The details are in docs/testing/test-plan.md. The shared CenterEye card ios-testing carries the lessons to the other iPhone apps. ShirdiVani's own setup is its #719.
 
 ## Waiting
 
