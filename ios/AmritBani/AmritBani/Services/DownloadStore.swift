@@ -44,6 +44,7 @@ final class DownloadStore {
     /// Recordings asked for in Settings that the play-ahead download was already fetching: left to it, and handed
     /// to the background session if it ends without the file.
     @ObservationIgnored private var handed: [Int: (track: AudioTrack, baseURL: String)] = [:]
+    @ObservationIgnored private var watching: Set<Int> = []
     /// Recordings removed in Settings: the bani or set still playing doesn't bring them back. The next thing
     /// played starts fresh.
     @ObservationIgnored private var removedWhilePlaying: Set<Int> = []
@@ -84,7 +85,7 @@ final class DownloadStore {
     /// for aren't in it, so they're kept.
     func refreshQueued() {
         // A call still making its tasks may have some the listing misses, so its tasks count as made since.
-        let asked = min(calls, (starting.values.map(\.call).min() ?? .max) - 1)
+        let asked = DownloadProgress.asked(calls: calls, making: starting.values.map(\.call))
         background.getAllTasks { [weak self] tasks in
             let live = tasks.filter { $0.state == .running || $0.state == .suspended }.compactMap { t in
                 BackgroundDownloads.parse(t.taskDescription).map {
@@ -266,11 +267,13 @@ final class DownloadStore {
     /// The play-ahead download doesn't report as it goes, so the Downloads line looks at it twice a second while a
     /// recording is left to it.
     private func watchHanded(_ track: Int) {
+        guard watching.insert(track).inserted else { return }
         Task { [weak self] in
             while self?.handed[track] != nil {
                 self?.progressTick += 1
                 try? await Task.sleep(for: .milliseconds(500))
             }
+            self?.watching.remove(track)
         }
     }
 

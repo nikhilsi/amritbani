@@ -203,6 +203,38 @@ final class WalkThroughTests: XCTestCase {
         keep("Follow off, carried on")
     }
 
+    /// Paused on Ang 1, then a line on Ang 3 opened from Favorites and played there, paused, and back: Ang 1's Play
+    /// starts from Ang 1, not from Ang 3 under it (second review, finding 1).
+    func testBackOnAPagePlayStartsFromIt() throws {
+        try simulatorOnly()
+        launch(["-followAlong", "NO", "-ABFavorites", "100", "-ABOpen", "page:G:1"] + (try localBook()))
+        let play = app.buttons["player.play"], slider = app.sliders["Position"]
+        let line = app.descendants(matching: .any).matching(identifier: "gurbani.line").element(boundBy: 1)
+        XCTAssertTrue(line.waitForExistence(timeout: 20))
+        line.tap()
+        XCTAssertTrue(slider.waitForExistence(timeout: 15), "playing on Ang 1")
+        play.tap()
+        app.navigationBars.buttons["Favorites"].tap()
+        let row = app.descendants(matching: .any).matching(NSPredicate(format: "label ENDSWITH '. Ang 3'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        row.tap()
+        XCTAssertTrue(app.staticTexts["Ang 3"].firstMatch.waitForExistence(timeout: 10))
+        play.tap()
+        XCTAssertTrue(slider.waitForExistence(timeout: 15))
+        sleep(2)
+        XCTAssertGreaterThan(seconds(slider.value as? String), 220, "playing from Ang 3")
+        play.tap()
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.navigationBars.staticTexts["Favorites"].waitForExistence(timeout: 10) || app.staticTexts["Favorites"].waitForExistence(timeout: 2))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.staticTexts["Ang 1"].firstMatch.waitForExistence(timeout: 10))
+        play.tap()
+        XCTAssertTrue(slider.waitForExistence(timeout: 15))
+        sleep(2)
+        XCTAssertLessThan(seconds(slider.value as? String), 100, "playing from Ang 1")
+        keep("Back on Ang 1")
+    }
+
     /// "4:12" in seconds.
     private func seconds(_ clock: String?) -> Int {
         (clock ?? "").split(separator: ":").compactMap { Int($0) }.reduce(0) { $0 * 60 + $1 }
@@ -286,37 +318,38 @@ final class WalkThroughTests: XCTestCase {
     /// The Downloads line moves while files are still arriving and never goes back, and Stop ends it. Needs the
     /// internet: the Dasam Granth (3.2 GB), stopped after about 10 seconds, and what landed removed, however the
     /// test ends.
-    func testTheDownloadLineMoves() async throws {
+    func testTheDownloadLineMoves() throws {
         try simulatorOnly()
-        let answer = try? await URLSession.shared.data(from: URL(string: "https://audio.amritbani.app/models/kirtan-v2/manifest.json")!)
-        try XCTSkipIf(answer == nil, "No internet")
-        await MainActor.run {
-            launch(["-ABOpen", "downloads", "-ABRemove", "dasam-dgs"])      // from nothing, and it stops one left running
+        let answered = expectation(description: "the server answers")
+        URLSession.shared.dataTask(with: URL(string: "https://audio.amritbani.app/models/kirtan-v2/manifest.json")!) { data, _, _ in
+            if data != nil { answered.fulfill() }
+        }.resume()
+        try XCTSkipIf(XCTWaiter().wait(for: [answered], timeout: 15) != .completed, "No internet")
+        func removeAll() {
+            launch(["-ABOpen", "downloads", "-ABRemove", "dasam-dgs"])      // stops one left running, too
             _ = app.staticTexts["Downloads"].waitForExistence(timeout: 15)
             sleep(1)
             app.terminate()
-            addTeardownBlock { @MainActor [self] in
-                launch(["-ABOpen", "downloads", "-ABRemove", "dasam-dgs"])
-                sleep(2)
-            }
-            launch(["-ABOpen", "downloads", "-ABDownload", "dasam-dgs"])
-            let line = app.descendants(matching: .any)["downloads.progress.dasam-dgs"]
-            for _ in 0..<3 where !line.exists { app.swipeUp() }
-            XCTAssertTrue(line.waitForExistence(timeout: 10), "the row says it's downloading")
-            var seen: [Double] = []
-            for _ in 0..<5 {
-                seen.append(megabytes(line.label))
-                sleep(2)
-            }
-            keep("Downloading")
-            XCTAssertGreaterThan(seen.last ?? 0, seen.first ?? 0, "the line moves: \(seen)")
-            XCTAssertEqual(seen, seen.sorted(), "and never goes back: \(seen)")
-            app.buttons["Stop"].firstMatch.tap()
-            XCTAssertTrue(waitUntilGone(app.descendants(matching: .any).matching(identifier: "downloads.progress.dasam-dgs"), timeout: 5), "Stop ends it")
-            sleep(3)
-            XCTAssertFalse(line.exists, "and it stays stopped")
-            keep("Stopped")
         }
+        removeAll()
+        addTeardownBlock { removeAll() }
+        launch(["-ABOpen", "downloads", "-ABDownload", "dasam-dgs"])
+        let line = app.descendants(matching: .any)["downloads.progress.dasam-dgs"]
+        for _ in 0..<3 where !line.exists { app.swipeUp() }
+        XCTAssertTrue(line.waitForExistence(timeout: 10), "the row says it's downloading")
+        var seen: [Double] = []
+        for _ in 0..<5 {
+            seen.append(megabytes(line.label))
+            sleep(2)
+        }
+        keep("Downloading")
+        XCTAssertGreaterThan(seen.last ?? 0, seen.first ?? 0, "the line moves: \(seen)")
+        XCTAssertEqual(seen, seen.sorted(), "and never goes back: \(seen)")
+        app.buttons["Stop"].firstMatch.tap()
+        XCTAssertTrue(waitUntilGone(app.descendants(matching: .any).matching(identifier: "downloads.progress.dasam-dgs"), timeout: 5), "Stop ends it")
+        sleep(3)
+        XCTAssertFalse(line.exists, "and it stays stopped")
+        keep("Stopped")
     }
 
     /// The first figure in "Downloading: 59.2 MB of 3.2 GB", in megabytes. Nothing yet reads "Zero KB".

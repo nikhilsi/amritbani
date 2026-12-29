@@ -97,6 +97,9 @@ final class PlaybackService {
     /// The book is playing as the Sehaj Paath, started from Play all or Continue on the book's screen: its
     /// place is also kept apart, and looking up a shabad elsewhere doesn't move it (Nikhil, Nov 29).
     private(set) var isSehaj = false
+    /// The book page's screen that last started or resumed the playing, by its own ID: another page of the book,
+    /// left open under it, knows on the way back that the paath has moved.
+    @ObservationIgnored var startedBy: UUID?
     /// A line's place for the lock screen ("Ang 123"), set by the app; used while a book plays.
     var lineTitle: ((Int) -> String?)?
     /// A plain sentence when the recording can't play. The next Play tries again.
@@ -350,8 +353,9 @@ final class PlaybackService {
         finished = false
         jumps += 1
         restartStallTimer()
+        downloadsDue = true
         guard makeItems(at: seconds) else { return }
-        if wasPlaying { downloadAhead() } else { downloadsDue = true }
+        if wasPlaying { downloadAhead() }
         updateRemoteCommands()
         updateNowPlaying()
         if wasPlaying { play() } else { saveNow() }

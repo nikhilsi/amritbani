@@ -88,6 +88,12 @@ struct PageReaderView: View {
     /// Going by what the reader did, not by which page the line is on: with Follow off the recitation moves on
     /// while the page stays, and Pause then Play carries on there (review, finding 1).
     private var resumesHere: Bool { isLoaded && (playback.isPlaying || !leftPlace) }
+    /// The reader came to this page: is the book paused on another one? Its place is saved then, so "Continue from"
+    /// on the page it's on names the line Play goes to, a slider moved while paused included.
+    private func updateLeftPlace() {
+        leftPlace = isLoaded && !playback.isPlaying && playingPage != number
+        if leftPlace { playback.saveNow() }
+    }
     /// Keep the screen awake while reading along (spec 3.3).
     private var keepAwake: Bool { isLoaded && playback.isPlaying }
     private var savedPlace: Place? { playback.places.place(forSet: bookKey)?.place }
@@ -151,13 +157,16 @@ struct PageReaderView: View {
                 .frame(maxWidth: .infinity)
             }
             .onAppear {
+                // Opened, or back from another page that started the book since: the paath may be paused elsewhere.
+                // Back from Settings, nothing has changed (second review, finding 1).
+                if !hasAppeared || playback.startedBy != awakeHolder { updateLeftPlace() }
                 guard !hasAppeared else { return }
                 hasAppeared = true
-                leftPlace = isLoaded && !playback.isPlaying && playingPage != number
                 guard let focusLine else { return }
                 DispatchQueue.main.async { proxy.scrollTo(lineAnchor(focusLine), anchor: .center) }
             }
             .onChange(of: number) { _, _ in
+                if leftPlace, playingPage == number { leftPlace = false }        // back on the paath's page
                 // A new page: show the recited line when the page turned with the recitation, else the top.
                 if follow, !holdFollow, isLoaded, let id = playback.playingLineId, items.contains(where: { $0.line.id == id }) {
                     proxy.scrollTo(lineAnchor(id), anchor: .center)
@@ -181,6 +190,7 @@ struct PageReaderView: View {
                 }
             }
             .onChange(of: playback.playingLineId) { _, id in
+                if leftPlace, playingPage == number { leftPlace = false }        // moved here from the lock screen
                 // The line playing, lit or not: a dark line keeps the shabad in view (spec 3.3).
                 guard follow, !holdFollow, isLoaded, let id else { return }
                 let place = dataService.index?.locate(id)
@@ -230,7 +240,10 @@ struct PageReaderView: View {
                               fallbackNote: nil,
                               continueLine: resumesHere ? nil : savedLineHere.map(\.shortText),
                               onPlay: { start(savedLineHere != nil ? .resume : .page) },
-                              onResume: { holdFollow = false },      // playing ends the hold on a line opened from search
+                              onResume: {
+                                  holdFollow = false
+                                  playback.startedBy = awakeHolder
+                              },      // playing ends the hold on a line opened from search
                               onStartOver: { start(.page) },
                               startOverLabel: isGranth ? String(localized: "Top of the ang") : String(localized: "Top of the page"),
                               follow: $follow)
@@ -331,6 +344,7 @@ struct PageReaderView: View {
         if case .page = point { earliestPage = number }      // only once the load is sure (review finding 1)
         playback.load(items: dataService.bookPlaylist(book), at: at.index, setKey: bookKey, setName: bookName,
                       baseURL: audio.baseUrl, startAt: at.seconds, autoplay: true, timing: loader, sehaj: sehaj)
+        playback.startedBy = awakeHolder
         return true
     }
 
@@ -366,6 +380,7 @@ struct PageReaderView: View {
         // something plays: a line with no recording changes nothing (review finding 3).
         if isLoaded, let entry = playback.entries.first(where: { $0.lineId == item.line.id }), playback.playRow(entry.row) {
             holdFollow = false
+            playback.startedBy = awakeHolder
             playback.leaveSehaj()
             return
         }
@@ -404,6 +419,6 @@ struct PageReaderView: View {
         let next = number + step
         guard (1...lastPage).contains(next) else { return }
         number = next
-        leftPlace = isLoaded && !playback.isPlaying && playingPage != next
+        updateLeftPlace()
     }
 }

@@ -30,6 +30,10 @@ nonisolated enum DownloadProgress {
         return next
     }
 
+    /// The last downloadAll call whose tasks a listing asked for now is sure to have. A call still `making` its tasks
+    /// may have some the listing misses.
+    static func asked(calls: Int, making: [Int]) -> Int { min(calls, (making.min() ?? .max) - 1) }
+
     /// Whether Stop cancels a task the session lists for one of the stopped tracks: one already marked as stopped,
     /// or one nobody has asked for since. Download tapped right after Stop makes new tasks, which stay; the old
     /// ones still go.

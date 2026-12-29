@@ -14,7 +14,7 @@ What the next App Store release carries, since 1.0 (build 6) went live on Decemb
 - **Follow works again after Play** on a line opened from search or Favorites. Coming back to that page no longer jumps to the line again.
 - **"Continue from" always shows** when Play starts partway in. After a change to a shorter tradition length it could be missing.
 - **Hukamnama.** Touch and hold works on its lines, for Favorites and Share. It says today's "hasn't been posted" only after asking, asks again as soon as the day changes in Amritsar, and tries again when the internet comes back. Home shows no Roman letters under it in Punjabi, and Hindi letters in Hindi.
-- **Learn.** "Waiting for Wi-Fi" shows only without Wi-Fi. Slipped words are a darker orange that can be read. "Learn from here" isn't offered after the last line a lesson has; it used to open the first line.
+- **Learn.** "Waiting for Wi-Fi" shows only without Wi-Fi. Slipped words are in a color that can be read, apart from the one for Right. "Learn from here" isn't offered after the last line a lesson has; it used to open the first line.
 - **Family voices.** A voice playing while its timing finishes lights up on its own. A timing cut off by closing the app is always tried again at the next launch. Closing the sheet while a chosen file is being brought in saves nothing. The paath can't start under a recording.
 - **Small ones.** The Continue row on Home keeps up while a bani plays. Opening a bani during a line that isn't lit lands on that line. Two search results that opened an empty spot are gone. The iPad's texts say iPad. Shared text shows Punjabi translations correctly. Find by listening doesn't say "No shabad stood out" before it has looked.
 

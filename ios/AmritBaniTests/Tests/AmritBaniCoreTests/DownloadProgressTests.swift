@@ -40,6 +40,12 @@ final class DownloadProgressTests: XCTestCase {
         XCTAssertEqual(running[2]?.call, 5)
     }
 
+    func testACallStillMakingItsTasksIsntInTheListing() {
+        XCTAssertEqual(DownloadProgress.asked(calls: 5, making: []), 5)
+        XCTAssertEqual(DownloadProgress.asked(calls: 5, making: [5, 5]), 4)
+        XCTAssertEqual(DownloadProgress.asked(calls: 6, making: [6, 4]), 3)
+    }
+
     /// Stop, then Download at once: the stopped tasks go, the new ones stay.
     func testStopCancelsTheOldTasksAndLeavesNewOnes() {
         XCTAssertTrue(DownloadProgress.stops(task: 1, track: 10, ended: [1], running: [], starting: [10]), "stopped, and asked for again since")

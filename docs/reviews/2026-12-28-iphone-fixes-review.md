@@ -121,3 +121,88 @@ All 15 findings are accepted. 13 are fixed, 1 waits on words from Nikhil (5) and
 Listed bugs left for Nikhil, since they may be on purpose or need words: list a's 10, 12, 19 and 20, and list b's 4 (the words) and 14. List b's 2, all files starting at once, stays: iOS wakes a closed app only when every file is done, so a few at a time would stop with the phone locked.
 
 A second review of these fixes is below.
+
+---
+
+## Second review of the iPhone fixes, December 28, 2026
+
+Read only, at commit d7bdb1f. No builds, no Simulators. Findings come from reading the code and data; test results are from logs already in this scratchpad. Paths are under ios/AmritBani/AmritBani unless said otherwise.
+
+Result: 0 must fix, 1 should fix, 9 nits.
+
+### Should fix
+
+**1. Coming back to an ang can start the paath from another ang again (bug a2, by another road).**
+Views/Reader/PageReaderView.swift:153-159 (`onAppear`), 258 (`onChange(of: playback.isPlaying)`).
+
+`leftPlace` is worked out once, when a page view first opens. A page view stays alive under other screens, and nothing works it out again when the reader comes back.
+
+- Follow off. Play on Ang 12, then Pause, so `leftPlace` is false.
+- Tap the heart, open a favorite on Ang 500, play it, pause it. Go Back twice to Ang 12.
+- `leftPlace` is still false. The bar shows Ang 500's position, and Play carries on at Ang 500 while the page shows Ang 12. Help says Play starts from the ang on screen.
+
+With Follow on it also happens when the first page was itself opened at a line and never played there, since the hold stops it following. There Play then turns the page to Ang 500.
+
+The code before this fix got this right, since it compared the pages. Line 258 has the same gap: its comment says "with this page open", but it isn't limited to the page on screen. If iOS runs it for a covered page (not checked), a true `leftPlace` is cleared too.
+
+Fix: don't just compare pages in every `onAppear`. That would bring back the first review's finding 1 for a reader with Follow off who opens Settings and comes back. Let PlaybackService keep the ID of the page view that last started it (set in `start`, `playFrom` and `onResume`; `awakeHolder` would do as the ID). On coming back, if a different page view started it meanwhile, work out `leftPlace` as on first opening. Add a walk-through for the steps above.
+
+### Nits
+
+2. **`leftPlace` stays true when the page goes back to the paath by itself** (lines 178, 199). Paused, page turned by hand, then Follow off and on, or a skip from the lock screen. The right page shows, but the bar keeps "Continue from" with no slider. Clear it in `onChange(of: number)` when `playingPage == number`.
+3. **"Continue from" can still name one line and play another.** Paused on Ang 12, Follow off, slider moved to Ang 14, page turned to 13 and back to 12. The bar names the old line on 12, but `start(.resume)` saves first and plays Ang 14. Saving the place on a seek while paused fixes it.
+4. **`watchHanded` can run twice.** Download, Stop, Download within half a second while the same recording is still coming: the first loop is asleep, wakes to find the recording handed again, and carries on beside the second. Both end together. The only effect is extra redraws. Keep the task and cancel it first.
+5. **The download test's clean-up may not run after a failure (suspected).** WalkThroughTests' `testTheDownloadLineMoves` is now async with `continueAfterFailure = false`. XCTest stops a failed test by throwing an Objective-C exception, which I recall can crash the runner in async tests; then no teardown runs and 3.2 GB keeps downloading. A plain test with an expectation for the internet check avoids the question. Not verified.
+6. **The `asked` figure in `refreshQueued` has no test** (DownloadStore.swift:87). The test passes 4 by hand, so undoing the fix for the first review's finding 7 would still pass. Move the line into DownloadProgress.
+7. **A family voice can still resume partway with no "Continue from".** Family voices use one recording at every length. A place past the last line shown at a shorter length gives no line to name, but Play resumes by time.
+8. **Two texts still call Slipped orange:** docs/release-1.1.md:17 and the comment on `slippedColor`. It is now red in two themes and salmon in one.
+9. **The test plan is behind:** it says 88 logic tests (I count 91), and item 7 leaves out testPauseWithFollowOffKeepsThePlace.
+10. **`jump` returns before setting `downloadsDue` when the next recording can't be opened** (PlaybackService.swift, `jump`). A later Play that works then downloads nothing ahead. Very rare.
+
+### Are the answers true?
+
+- 1: true for a page that stays open. Not for one come back to (finding 1 above).
+- 2, 3, 6, 7, 8, 9, 10, 11, 12, 13: true in the code.
+- 4: true, with the doubt in nit 5.
+- 5: true. `failed` is still not shown anywhere, and it waits for words.
+- 14: true for the listing, Stop and tries, but for nit 6. I couldn't repeat the one-off `takeTimings` test; its log shows a pass.
+- 15: true, left as it is.
+
+### Checked and found sound
+
+- **`leftPlace`:**
+  - Follow on turning the page while playing: it's false and stays false.
+  - Follow off with Pause, a failed stream, a slider drag or Next: the place, the position and the message all stay.
+  - Opened from search with the book paused elsewhere: Play starts there. With the book playing: Pause then Play carries on, and the hold ends.
+  - Page turned back to where the paath is: the slider returns.
+  - Voice changed while paused: the player unloads, as before. While playing: it carries on.
+  - Lock screen Play while the reader is on another page: it carries on from the paath's place, and Pause in the app keeps it.
+  - Sehaj Paath: Pause then Play keeps it going. Only starting from another page leaves it, as before.
+  - Home's Continue and the book's Continue open with it false.
+- **`running`:** keeps what was recorded since, drops ended and stopped tasks, and can't leave a row stuck, since `ended` clears each task.
+- **`stops`:** cancels every task already stopped, and never one from the new call.
+- **`watchHanded`:** ends when the recording lands, fails, is handed over, stopped or removed, and when the store goes.
+- **`jump`:** paused, it waits for Play; playing, it orders downloads at once. The end of a recording clears the flag.
+- **`observeItem`:** in all three places `currentItem` is set before the item is observed. A queued item that failed earlier gets a fresh item, and one that fails during the change-over is reported by the first look. After a failure or `stop()`, `currentItem` is nil, so late notices do nothing.
+- **Hukamnama place:** by line, with the first line's as the fallback.
+- **Opening scroll past the last shown line:** it stays at the top. For the catalog's recordings Play starts at the top too, so they agree.
+- **Colors:** Right and Slipped are now well apart (difference 23.7 or more in every theme), and the contrast script passes.
+- **The new tests can fail:** testPauseWithFollowOffKeepsThePlace failed on the reviewed version (t-prev.txt) and passed on the fix. The DownloadProgress tests check exact results.
+
+Not checked: whether iOS runs `onChange` for a covered page, and nit 5.
+
+---
+
+## Answers to the second review
+
+1. **Back on an ang, Play started from another ang: fixed.** The player remembers which page's screen last started it. A page the reader comes back to checks again where the paath is, unless it was the one that started it. New walk-through: testBackOnAPagePlayStartsFromIt. It fails on d7bdb1f and passes on the fix.
+
+The nits:
+- `leftPlace` ends when the page and the paath meet again, however that happens: fixed.
+- "Continue from" and a slider moved while paused: fixed. The place is saved when the reader leaves its page.
+- `watchHanded` running twice: fixed.
+- The download test's async setup: fixed. It's a plain test now, and its teardown runs after a failure.
+- `asked` has a test: `DownloadProgress.asked`.
+- A family voice saved past the last line shown: "Continue from" gives the time.
+- The docs say what the colors and counts are now.
+- `jump` sets `downloadsDue` first: fixed.

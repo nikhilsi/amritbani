@@ -327,14 +327,16 @@ struct BaniReaderView: View {
     /// The saved line in the reader's letters, for "Continue from".
     private var continueLine: String? {
         guard let place = playback.places.place(forBani: baniId) else { return nil }
-        if !timed || (place.row == nil && place.lineId == nil) {
+        let row = place.row.flatMap { PlaybackLogic.continueRow(saved: $0, shown: items.compactMap(\.baniRow)) }
+        // Past the last line this length shows, the same recording still carries on from its time.
+        let pastTheEnd = place.row != nil && row == nil && !items.isEmpty
+        if !timed || pastTheEnd || (place.row == nil && place.lineId == nil) {
             // No line to name: the time (Continue resumes by time, spec 3.3), and only for this same
             // recording, since another one starts from its top (step 9 review, finding 11).
             guard place.track == recording?.track else { return nil }
             let s = Int(place.seconds)
             return s > 0 ? String(format: "%d:%02d", s / 60, s % 60) : nil
         }
-        let row = place.row.flatMap { PlaybackLogic.continueRow(saved: $0, shown: items.compactMap(\.baniRow)) }
         let item = items.first { row != nil && $0.baniRow == row } ?? items.first { $0.line.id == place.lineId }
         return item.map { $0.line.shortText }
     }
