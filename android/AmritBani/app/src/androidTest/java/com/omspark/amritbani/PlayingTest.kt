@@ -3,6 +3,7 @@ package com.omspark.amritbani
 import android.content.ComponentName
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.performClick
 import androidx.media3.common.Player
@@ -71,6 +72,19 @@ class PlayingTest : WalkThrough() {
         text("ਜਾਪੁ ਸਾਹਿਬ").assertIsDisplayed()
         assertNull("a finished bani starts from the top next time", onMain { playback.places.bani(2) })
         assertEquals(4, onMain { playback.places.set("morning")?.baniId })
+    }
+
+    /** The set moved on while Favorites was open: its screen is on the bani playing when it comes back. */
+    @Test fun aSetsScreenCatchesUpAfterAnotherScreen() {
+        open("set-player:morning")
+        tapPlay()
+        waitFor("it plays") { playback.isPlaying && playback.time > 0.5 }
+        button("Favorites").performClick()
+        text("No favorites yet").assertIsDisplayed()
+        onMain { playback.seek(playback.duration - 2) }
+        waitFor("the second bani plays", 30) { playback.index == 1 && playback.isPlaying }
+        button("Back").performClick()
+        text("Morning · 2 of 5").assertIsDisplayed()
     }
 
     @Test fun afterASetEndsPlayStartsItAgain() {
@@ -189,6 +203,8 @@ class PlayingTest : WalkThrough() {
         open("bani:9")
         onMain { app.downloads.removeAll(app.recordings.tracks.filter { it.bani == 9 }) }
         onMain { playback.load(app.recordings.forBani(9)!!.track, "https://127.0.0.1:9/", emptyList(), 9, "Chaupai", 0.0, autoplay = true) }
+        compose.waitUntil(20_000) { compose.onAllNodes(hasText("Waiting for the internet.")).fetchSemanticsNodes().isNotEmpty() }
+        waitFor("it gives up after about a minute", 80) { playback.problem != null }
         text("The recording couldn't play. Check your internet connection. Then tap Play to try again.").assertIsDisplayed()
         assertFalse(onMain { playback.isPlaying })
     }

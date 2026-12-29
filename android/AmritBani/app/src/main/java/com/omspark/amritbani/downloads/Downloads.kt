@@ -52,7 +52,9 @@ class Downloads(private val app: AmritBaniApp) {
     private val manager = app.getSystemService(DownloadManager::class.java)
     private val prefs = app.settings.prefs
 
-    private var wanted: List<Wanted> = runCatching { Json.decodeFromString<List<Wanted>>(list.readText()) }.getOrDefault(emptyList())
+    private val disk = Dispatchers.IO.limitedParallelism(1)
+    private var saving: Job? = null
+    @Volatile private var wanted: List<Wanted> = runCatching { Json.decodeFromString<List<Wanted>>(list.readText()) }.getOrDefault(emptyList())
 
     /** Tracks asked for in Settings and not here yet. */
     var queued by mutableStateOf(wanted.mapTo(HashSet()) { it.track } as Set<Int>); private set
@@ -64,7 +66,7 @@ class Downloads(private val app: AmritBaniApp) {
     var failed by mutableStateOf(prefs.getStringSet("downloads.failed", null).orEmpty().mapNotNullTo(HashSet()) { it.toIntOrNull() } as Set<Int>)
         private set
     /** On a connection that costs nothing by the megabyte: whole downloads run only then. */
-    var onWiFi by mutableStateOf(true); private set
+    var onWiFi by mutableStateOf(false); private set
 
     private val received = HashMap<Int, Long>()
     /** What each Downloads row showed last, so its line never goes back. */
@@ -82,6 +84,7 @@ class Downloads(private val app: AmritBaniApp) {
 
     init {
         val connectivity = app.getSystemService(ConnectivityManager::class.java)
+        onWiFi = connectivity.getNetworkCapabilities(connectivity.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED) == true
         connectivity.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
             override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) =
                 set(capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED))
@@ -259,9 +262,15 @@ class Downloads(private val app: AmritBaniApp) {
                     states[c.getLong(id)] = State(c.getInt(status), c.getInt(reason), c.getLong(soFar), c.getString(uri)?.let { Uri.parse(it).path })
                 }
             }
+            // Android has no record of one: Cancel in its notification. That stops them all, as Stop does.
+            if (wanted.any { it.id != null && it.id !in states && File(root, it.file).length() != it.bytes }) {
+                update(emptyList())
+                manager.remove(*ids.toLongArray())
+                return
+            }
             val again = mutableListOf<Wanted>()
             val left = wanted.mapNotNull { w ->
-                val state = states[w.id ?: return@mapNotNull w] ?: return@mapNotNull w.copy(id = null)      // Android let it go
+                val state = states[w.id ?: return@mapNotNull w] ?: return@mapNotNull null       // it's in its place already
                 received[w.track] = maxOf(received[w.track] ?: 0, state.bytes)
                 when (state.status) {
                     DownloadManager.STATUS_SUCCESSFUL -> {
@@ -378,10 +387,17 @@ class Downloads(private val app: AmritBaniApp) {
         val tracks = list.mapTo(HashSet()) { it.track }
         if (tracks != queued) queued = tracks
         received.keys.retainAll(tracks)
-        val temporary = File(app.noBackupFilesDir, "downloads.json.new")
-        temporary.writeText(Json.encodeToString(list))
-        temporary.renameTo(this.list)
+        // A book's list is long, so it's written off the main thread, and only the latest one.
+        saving = app.scope.launch(disk) {
+            if (wanted !== list) return@launch
+            val temporary = File(app.noBackupFilesDir, "downloads.json.new")
+            temporary.writeText(Json.encodeToString(list))
+            temporary.renameTo(this@Downloads.list)
+        }
     }
+
+    /** Returns once what's wanted is written down. */
+    suspend fun saved() { saving?.join() }
 
     private fun markFailed(tracks: Set<Int>) {
         if (tracks == failed) return
@@ -400,6 +416,13 @@ class Downloads(private val app: AmritBaniApp) {
 /** A file asked for in Settings landed or failed. Android starts the app for this when it's closed. */
 class DownloadReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action == DownloadManager.ACTION_DOWNLOAD_COMPLETE) AmritBaniApp.of(context).downloads.check()
+        if (intent.action != DownloadManager.ACTION_DOWNLOAD_COMPLETE) return
+        val app = AmritBaniApp.of(context)
+        val pending = goAsync()                 // Android may close the app again as soon as this is done
+        app.scope.launch {
+            app.downloads.check()
+            app.downloads.saved()
+            pending.finish()
+        }
     }
 }

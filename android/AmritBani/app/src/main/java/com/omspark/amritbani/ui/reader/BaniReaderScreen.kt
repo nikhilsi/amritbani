@@ -43,7 +43,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.omspark.amritbani.AmritBaniApp
 import com.omspark.amritbani.TestLaunch
-import com.omspark.amritbani.data.Recordings
 import com.omspark.amritbani.data.BaniSet
 import com.omspark.amritbani.logic.PlaybackLogic
 import com.omspark.amritbani.logic.ReaderItem
@@ -51,10 +50,10 @@ import com.omspark.amritbani.logic.ReaderLogic
 import com.omspark.amritbani.state.TraditionLength
 import com.omspark.amritbani.theme.LocalAppTheme
 import com.omspark.amritbani.ui.AppScreen
+import com.omspark.amritbani.ui.Found
 import com.omspark.amritbani.ui.Gear
 import com.omspark.amritbani.ui.LocalApp
 import com.omspark.amritbani.ui.SantLipi
-import com.omspark.amritbani.ui.Spinner
 import com.omspark.amritbani.ui.TraditionLengthPicker
 import com.omspark.amritbani.ui.Type
 import com.omspark.amritbani.ui.loaded
@@ -81,8 +80,8 @@ fun BaniReaderScreen(bani: Int, set: BaniSet? = null, optionsHost: MutableState<
     val name = recordings.name(bani)
     val length = settings.traditionLength
 
-    val read by loaded(bani, length) { Rows(recordings.readerItems(bani, length)) }
-    val rows = read?.found
+    val read by loaded(bani, length) { Found(recordings.readerItems(bani, length)) }
+    val rows = read?.it
     val items = rows?.items.orEmpty()
     /** The place in the list of each bani row shown. */
     val itemOfRow = remember(rows) { items.withIndex().mapNotNull { (i, item) -> item.baniRow?.let { it to i } }.toMap() }
@@ -141,6 +140,8 @@ fun BaniReaderScreen(bani: Int, set: BaniSet? = null, optionsHost: MutableState<
     val loadedNow by rememberUpdatedState(isLoaded)
     /** The length the page was last opened at: coming back from another screen leaves the page where it was. */
     var openedAt by rememberSaveable { mutableStateOf<String?>(null) }
+    /** The row playing when this page last looked: on the way back, the page moves only if the paath has. */
+    var seenRow by rememberSaveable { mutableStateOf(playback.playingRow) }
     LaunchedEffect(itemOfRow) {
         if (itemOfRow.isEmpty()) return@LaunchedEffect
         if (openedAt != length.key) {
@@ -153,16 +154,19 @@ fun BaniReaderScreen(bani: Int, set: BaniSet? = null, optionsHost: MutableState<
         TestLaunch.play?.let { seconds -> TestLaunch.play = null; start(false); playback.seek(seconds) }
         // The page follows the line playing. Turning Follow back on goes straight to it.
         snapshotFlow { if (app.settings.followAlong && loadedNow) playback.playingRow else null }.withIndex().collectLatest { (n, row) ->
-            if (n == 0 && !playback.isPlaying) return@collectLatest
+            val moved = row != seenRow
+            seenRow = row
+            if (n == 0 && !moved) return@collectLatest
             itemOfRow[row ?: return@collectLatest]?.let { list.center(before + it) }
         }
     }
 
     AppScreen(
-        name, Gear.Options { options.value = currentOptions() },
+        name, Gear.Options { options.value = currentOptions() }, ready = read != null,
         bottomBar = {
             Column(if (isLoaded && playback.isPlaying) Modifier.keepScreenOn() else Modifier) {
-                if (playback.isPlaying && !isLoaded) PlayingElsewhere()
+                val elsewhere = recordings.tracks.any { it.bani == bani }       // at another length
+                if (playback.isPlaying && !isLoaded) PlayingElsewhere(atTheBottom = recording == null && !elsewhere)
                 if (recording != null) {
                     PlayerBar(PlayerBarState(
                         isLoaded, VoiceChoice(recording.voiceId, recording.voice), voices, { settings.choose(it, bani.toString()) },
@@ -176,7 +180,7 @@ fun BaniReaderScreen(bani: Int, set: BaniSet? = null, optionsHost: MutableState<
                         onAddFamilyVoice = if (app.hasSpeech) ({ addingVoice = true }) else null,
                         learnLabel = lesson?.label, onLearn = { lesson?.open(null) },
                     ))
-                } else if (recordings.tracks.any { it.bani == bani }) {
+                } else if (elsewhere) {
                     Text(tr("No recording at this length"), Modifier.fillMaxWidth().background(theme.cardBackgroundColor)
                         .windowInsetsPadding(WindowInsets.navigationBars).padding(12.dp), color = theme.secondaryTextColor, style = Type.footnote, textAlign = TextAlign.Center)
                 }
@@ -194,8 +198,7 @@ fun BaniReaderScreen(bani: Int, set: BaniSet? = null, optionsHost: MutableState<
                     if (rows?.lengthVaries == true && !settings.hasSeenLengthNote && length != TraditionLength.BUDDHA_DAL) {
                         LengthNote(name, length, onChange = { settings.hasSeenLengthNote = true; lengthPicker = true }, onOk = { settings.hasSeenLengthNote = true })
                     }
-                    if (read == null) Spinner()
-                    else if (rows == null) Text(tr("This bani couldn't be read."), Modifier.padding(top = 24.dp), color = theme.secondaryTextColor)
+                    if (rows == null) Text(tr("This bani couldn't be read."), Modifier.padding(top = 24.dp), color = theme.secondaryTextColor)
                 }
                 itemsIndexed(items, key = { _, item -> item.id }) { _, item ->
                     // Follow off turns off the highlight too, not only the page moving.
@@ -217,9 +220,6 @@ fun BaniReaderScreen(bani: Int, set: BaniSet? = null, optionsHost: MutableState<
     if (lengthPicker) LengthSheet { lengthPicker = false }
     if (addingVoice) AddFamilyVoiceSheet(bani, name, items) { addingVoice = false }
 }
-
-/** What was read for a length, so a bani that can't be read isn't mistaken for one still loading. */
-private class Rows(val found: Recordings.ReaderItems?)
 
 /** The saved line in the reader's letters, for "Continue from", or the time where there's no line to name. */
 private fun continueLine(app: AmritBaniApp, bani: Int, track: Int, timed: Boolean, items: List<ReaderItem>): String? {

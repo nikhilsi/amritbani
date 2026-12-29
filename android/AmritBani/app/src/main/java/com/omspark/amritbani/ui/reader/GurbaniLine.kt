@@ -2,6 +2,7 @@ package com.omspark.amritbani.ui.reader
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,6 +34,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -95,6 +97,11 @@ fun GurbaniLine(item: ReaderItem, actions: LineActions, modifier: Modifier = Mod
     val lit = mark == LineMark.LIT
     var menu by remember { mutableStateOf(false) }
 
+    fun openMenu() {
+        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+        menu = true
+    }
+
     val translation = shownTranslation(line, settings, library)?.text
     val word = if (lit && settings.highlightWords) litWord() else null
     // The Roman and Hindi letters and the word meanings: on the highlight the secondary color is too faint in three
@@ -112,9 +119,10 @@ fun GurbaniLine(item: ReaderItem, actions: LineActions, modifier: Modifier = Mod
     Box(modifier.padding(top = (if (item.shabadBreak) size * 1.3f else size * 0.7f).dp)) {
         Column(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
-                .combinedClickable(
-                    onLongClick = { haptics.performHapticFeedback(HapticFeedbackType.LongPress); menu = true },
-                    onClick = { actions.onPlay?.invoke() },
+                .then(
+                    if (actions.onPlay != null) Modifier.combinedClickable(onLongClick = ::openMenu, onClick = actions.onPlay)
+                    // Nothing to play: a tap does nothing, and a screen reader isn't told it does.
+                    else Modifier.pointerInput(Unit) { detectTapGestures(onLongPress = { openMenu() }) }
                 )
                 .background(if (lit) theme.highlightColor else Color.Transparent)
                 .drawBehind {

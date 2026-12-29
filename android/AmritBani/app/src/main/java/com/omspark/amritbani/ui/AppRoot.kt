@@ -1,5 +1,8 @@
 package com.omspark.amritbani.ui
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -96,7 +99,8 @@ fun AppRoot(startAt: Route? = null) {
 @Composable
 private fun Screens(controller: NavHostController, homeResets: Int) {
     val library = LocalLibrary.current
-    NavHost(controller, startDestination = Route.Home) {
+    // Short, since a tap counts only once the screen it's on has settled.
+    NavHost(controller, startDestination = Route.Home, enterTransition = { fadeIn(tween(200)) }, exitTransition = { fadeOut(tween(200)) }) {
         composable<Route.Home> { HomeScreen(homeResets) }
         composable<Route.Settings> { SettingsScreen() }
         composable<Route.Help> { HelpScreen() }

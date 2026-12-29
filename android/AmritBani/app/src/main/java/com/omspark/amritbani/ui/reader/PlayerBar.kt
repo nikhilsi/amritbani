@@ -56,13 +56,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -294,7 +297,14 @@ private fun Position() {
         Slider(
             value = shown.toFloat(), onValueChange = { dragged = it }, valueRange = 0f..length.toFloat(),
             onValueChangeFinished = { dragged?.let { playback.seek(it.toDouble()) }; dragged = null },
-            modifier = Modifier.heightIn(max = 36.dp).testTag("player.position").semantics { contentDescription = label; stateDescription = clock(shown) },
+            // For a screen reader: 15 seconds a swipe, and a new time only that often, so it doesn't talk over the paath.
+            modifier = Modifier.heightIn(max = 36.dp).testTag("player.position").clearAndSetSemantics {
+                val told = (shown / SKIP).toInt() * SKIP
+                contentDescription = label
+                stateDescription = clock(told)
+                progressBarRangeInfo = ProgressBarRangeInfo(told.toFloat(), 0f..length.toFloat(), maxOf(0, (length / SKIP).toInt() - 1))
+                setProgress { playback.seek(it.toDouble()); true }
+            },
             colors = SliderDefaults.colors(theme.accentColor, theme.accentColor, inactiveTrackColor = theme.secondaryTextColor.copy(alpha = 0.3f)),
         )
         Row(Modifier.clearAndSetSemantics {}) {
@@ -305,6 +315,8 @@ private fun Position() {
     }
 }
 
+private const val SKIP = 15.0
+
 /** 4:05, or 1:04:05 */
 fun clock(seconds: Double): String {
     val s = seconds.toInt()
@@ -313,12 +325,14 @@ fun clock(seconds: Double): String {
 
 /** Shown above a reader's player when something else is playing, so there's always a way to stop it. */
 @Composable
-fun PlayingElsewhere() {
+fun PlayingElsewhere(atTheBottom: Boolean = false) {
     val theme = LocalAppTheme.current
     val playback = LocalApp.current.playback
     val now = playback.now ?: return
     Row(Modifier.fillMaxWidth().background(theme.cardBackgroundColor)
-        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).padding(horizontal = 16.dp),
+        // With no player under it, it keeps clear of Android's own buttons.
+        .windowInsetsPadding(WindowInsets.safeDrawing.only(if (atTheBottom) WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom else WindowInsetsSides.Horizontal))
+        .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically) {
         Icon(Icons.AutoMirrored.Filled.VolumeUp, null, Modifier.size(20.dp), tint = theme.accentColor)
         Text(tr("Playing: %@", now.title), Modifier.weight(1f).padding(start = 8.dp), color = theme.secondaryTextColor, style = Type.footnote,

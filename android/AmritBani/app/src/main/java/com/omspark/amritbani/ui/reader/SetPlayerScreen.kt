@@ -15,6 +15,7 @@ import com.omspark.amritbani.data.BaniSet
 import com.omspark.amritbani.logic.PlaybackLogic
 import com.omspark.amritbani.ui.LocalApp
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.withIndex
 import kotlinx.coroutines.launch
 
 /**
@@ -30,6 +31,9 @@ fun SetPlayerScreen(set: BaniSet, startBani: Int?) {
     var chosen by rememberSaveable { mutableStateOf(startBani != null) }
     /** The set moved to another bani while a family recording or a lesson was open over this one. */
     var missedMove by remember { mutableStateOf(false) }
+    /** The bani playing, and the moves made by hand, when this screen last looked. */
+    var seenBani by rememberSaveable { mutableStateOf(playback.now?.baniId) }
+    var seenJumps by rememberSaveable { mutableIntStateOf(playback.jumps) }
     val options = remember { mutableStateOf<ReadingOptions?>(null) }
 
     /** Goes to the bani of this set that's playing. Not under an open recording or lesson: that would close it. */
@@ -42,10 +46,21 @@ fun SetPlayerScreen(set: BaniSet, startBani: Int?) {
     LaunchedEffect(Unit) {
         if (chosen && playback.setKey == set.key && playback.now?.baniId == shown) playback.keepPlace()
         chosen = false
-        // The set moved on, or Follow was turned back on.
-        launch { snapshotFlow { playback.now?.baniId to app.settings.followAlong }.drop(1).collect { (_, follow) -> if (follow) showPlaying() } }
+        // The set moved on, here or while another screen was open, or Follow was turned back on.
+        launch {
+            snapshotFlow { playback.now?.baniId to app.settings.followAlong }.withIndex().collect { (n, now) ->
+                val (bani, follow) = now
+                if (follow && (n > 0 || bani != seenBani)) showPlaying()
+                seenBani = bani
+            }
+        }
         // Next, Previous or the lock screen moved it: follow even with Follow off.
-        launch { snapshotFlow { playback.jumps }.drop(1).collect { showPlaying() } }
+        launch {
+            snapshotFlow { playback.jumps }.collect {
+                if (it != seenJumps) showPlaying()
+                seenJumps = it
+            }
+        }
         // A recording or lesson closed: catch up, only if the set moved on meanwhile and is still playing.
         launch {
             snapshotFlow { playback.isHeld }.drop(1).collect { held ->

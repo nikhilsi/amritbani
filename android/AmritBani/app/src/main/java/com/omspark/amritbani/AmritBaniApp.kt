@@ -3,6 +3,7 @@ package com.omspark.amritbani
 import android.app.ActivityManager
 import android.app.Application
 import android.content.Context
+import android.content.res.Configuration
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -67,6 +68,16 @@ class AmritBaniApp : Application() {
     /** Another app language, chosen in Settings. The letters and translation nobody chose follow it. */
     fun changeLanguage(language: String) {
         settings.prefs.edit().putString("appLanguage", language).apply()
+        useLanguage(language)
+    }
+
+    /** The phone's language changed, and nobody chose one here. */
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        Strings.chosen(this).let { if (it != strings.language) useLanguage(it) }
+    }
+
+    private fun useLanguage(language: String) {
         strings = Strings.load(this, language)
         settingsNow.value = AppSettings(this, strings)
     }

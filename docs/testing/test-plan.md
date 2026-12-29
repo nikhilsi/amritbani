@@ -8,9 +8,9 @@ Each layer catches a different kind of problem.
 
 | Code | Layer | What it catches | Runs |
 |---|---|---|---|
-| L | Logic tests (`cd ios/AmritBaniTests && swift test`, 92 today) | Wrong rules: timing, search, scoring, playlists, places | Every change |
+| L | Logic tests (`cd ios/AmritBaniTests && swift test`, 94 today) | Wrong rules: timing, search, scoring, playlists, places | Every change |
 | D | Data checks (`scripts/validate_app_data.py`, pipeline tests, contrast check) | Missing or broken text, timings, word times, colors | Every data build |
-| U | UI tests (`AmritBaniUITests/WalkThroughTests`, six walk-throughs) | A feature that doesn't work when a person uses it | Every change to a screen; all of them, on the Simulator and Nikhil's iPhone, before a build goes out |
+| U | UI tests (`AmritBaniUITests/WalkThroughTests`, 21 walk-throughs) | A feature that doesn't work when a person uses it | Every change to a screen; all of them, on the Simulator and Nikhil's iPhone, before a build goes out |
 | S | Sweeps (`AmritBaniUITests/SweepTests`) | Cut-off text, missing labels, small tap areas and poor contrast, in any theme, language or text size, on iPhone and iPad | Before a build goes out |
 | E | Claude exploring with AXe, and looking at the sweeps' screenshots | Things that don't fit together: an icon here but not there, wording, layout | Before each phone round |
 | P | Phone round with Nikhil | What needs a person: the real microphone in a room, sound, feel | Before a build goes out, smaller than before |
@@ -118,3 +118,21 @@ Run them all: `cd ios/AmritBani && xcodebuild test -project AmritBani.xcodeproj 
 - How the recitations sound, at every speed.
 - The lock screen, Control Center, headphones and the car.
 - Whether it feels right.
+
+## Android (#675)
+
+The Android app follows the same list. What's different is how it's run:
+
+| Code | On Android | Run it |
+|---|---|---|
+| L, D | Unit tests: the Swift tests' cases and fixtures, checks over all the built data, every text in three languages | `cd android/AmritBani && ./gradlew testDebugUnitTest` |
+| U | Walk-throughs on the emulator, with real recordings: PlayingTest, ReadingTest, DownloadsTest, AudioTest, SpeechTest | `scripts/android-emulator.sh start ab-api37-pixel8a`, then `scripts/android-test.sh` (or name the classes) |
+| S | Google's accessibility checks on 13 screens in Sattva and Dusk (AccessibilityTest), and pictures of every main screen to look at | `scripts/android-sweep.sh <en, pa or hi> <theme> <text size> <folder>` |
+| Colors | The same contrast check, which also fails when Android's colors differ from the iPhone's | `python3 scripts/check_theme_contrast.py` |
+
+- Before a release: all of it on Android 17, the walk-throughs again on Android 8 (ab-api26-pixel2), a look at the tablet and at the 16 KB image, and the shrunk release build opened and played, since shrinking can break what debug builds hide.
+- The emulator needs the internet and stays silent. It uses port 5576 only.
+- Android 8's emulator has 2 GB of memory, so the speech features don't show there, as planned for small phones.
+- Debug builds take launch options for tests (TestLaunch.kt), as the iPhone's `-AB` ones.
+
+**Still needs a person on Android:** kirtan and paath heard by a real microphone across a room, headphones and the car, how it sounds, how fast the speech model is on a cheap phone, and TalkBack.

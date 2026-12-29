@@ -50,6 +50,7 @@ import com.omspark.amritbani.logic.ReaderItem
 import com.omspark.amritbani.logic.ReaderLogic
 import com.omspark.amritbani.theme.LocalAppTheme
 import com.omspark.amritbani.ui.AppScreen
+import com.omspark.amritbani.ui.Found
 import com.omspark.amritbani.ui.Gear
 import com.omspark.amritbani.ui.LocalApp
 import com.omspark.amritbani.ui.LocalLibrary
@@ -100,7 +101,9 @@ fun PageReaderScreen(source: String, start: Int, focusLine: Int?) {
     val items = remember(page) { ReaderLogic.items(page?.lines.orEmpty()) }
     val title = tr(if (isGranth) "Ang %@" else "Page %@", number)
 
-    val book by loaded(source, settings.preferredVoices[bookKey]) { recordings.book(source) }
+    val bookRead by loaded(source, settings.preferredVoices[bookKey]) { Found(recordings.book(source)) }
+    val book = bookRead?.it
+    val latestBook by rememberUpdatedState(book)
     val voices = remember(source) { recordings.bookVoices(source).map { VoiceChoice(it.voiceId, it.voice) } }
     /** This book is the one in the player, in the voice chosen now. */
     val isLoaded = playback.setKey == bookKey && book != null && playback.now?.track?.voiceId == book?.voiceId
@@ -156,7 +159,7 @@ fun PageReaderScreen(source: String, start: Int, focusLine: Int?) {
     fun play(point: StartPoint): Boolean {
         earliestPage = null
         earlyStartRow = null
-        val book = book ?: return false
+        val book = latestBook ?: return false
         var at: BookSpot? = null
         when (point) {
             StartPoint.PageTop -> {}
@@ -225,7 +228,7 @@ fun PageReaderScreen(source: String, start: Int, focusLine: Int?) {
         }
         if (opened) TestLaunch.play?.let { seconds ->
             TestLaunch.play = null
-            while (book == null) delay(50)
+            while (latestBook == null) delay(50)
             play(StartPoint.PageTop)
             if (seconds > 0) playback.skip(seconds)
         }
@@ -237,10 +240,14 @@ fun PageReaderScreen(source: String, start: Int, focusLine: Int?) {
     }
     LaunchedEffect(number) { if (leftPlace && pageOf(currentLine()) == number) leftPlace = false }       // back on the paath's page
 
+    /** The line playing when this page last looked: on the way back, the page moves only if the paath has. */
+    var seenLine by rememberSaveable { mutableStateOf(playback.playingLineId) }
     LaunchedEffect(items) {
         launch {
             snapshotFlow { playback.playingLineId }.withIndex().collectLatest { (n, id) ->
-                if (n == 0 && (opening || !playback.isPlaying)) return@collectLatest
+                val moved = id != seenLine
+                seenLine = id
+                if (n == 0 && !moved) return@collectLatest
                 if (leftPlace && pageOf(currentLine()) == number) leftPlace = false        // moved here from the lock screen
                 // Not at the end of the book, when the clock goes back to 0:00 of its last recording.
                 if (!settings.followAlong || holdFollow || !loadedNow || playback.startsOver || id == null) return@collectLatest
@@ -299,7 +306,7 @@ fun PageReaderScreen(source: String, start: Int, focusLine: Int?) {
     }
 
     AppScreen(
-        title, Gear.Options { options = true },
+        title, Gear.Options { options = true }, ready = page != null && bookRead != null,
         bottomBar = {
             Column(if (isLoaded && playback.isPlaying) Modifier.keepScreenOn() else Modifier) {
                 if (playback.isPlaying && !isLoaded) PlayingElsewhere()

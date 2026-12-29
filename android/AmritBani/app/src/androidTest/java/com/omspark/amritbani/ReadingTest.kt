@@ -1,9 +1,11 @@
 package com.omspark.amritbani
 
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onFirst
@@ -12,6 +14,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeUp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -59,6 +62,26 @@ class ReadingTest : WalkThrough() {
         text("Ang 100").assertIsDisplayed()
         tag("reader").performTouchInput { swipeLeft() }
         text("Ang 101").assertIsDisplayed()
+    }
+
+    /** Reading with nothing playing, then a look at another screen: the page is where it was. */
+    @Test fun aPageStaysWhereItWasBehindAnotherScreen() {
+        for (route in listOf("bani:2", "page:G:81")) {
+            open(route)
+            compose.waitUntil(15_000) { compose.onAllNodes(hasTestTag("gurbani.line")).fetchSemanticsNodes().size > 2 }
+            repeat(3) { tag("reader").performTouchInput { swipeUp() } }
+            compose.waitForIdle()
+            /** The first line in view, and where it is. One kept just out of view doesn't count. */
+            fun first() = compose.onAllNodes(hasTestTag("gurbani.line")).fetchSemanticsNodes().first { it.boundsInRoot.height > 0 }
+                .let { it.config[SemanticsProperties.ContentDescription].first() to it.positionInRoot.y }
+            val before = first()
+            button("Favorites").performClick()
+            text("No favorites yet").assertIsDisplayed()
+            button("Back").performClick()
+            compose.waitUntil(15_000) { compose.onAllNodes(hasTestTag("gurbani.line")).fetchSemanticsNodes().size > 2 }
+            compose.waitForIdle()
+            assertEquals(route, before, first())
+        }
     }
 
     @Test fun aLineIsKeptInFavoritesAndTakenOut() {

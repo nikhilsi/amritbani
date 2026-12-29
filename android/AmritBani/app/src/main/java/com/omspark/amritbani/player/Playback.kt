@@ -17,6 +17,8 @@ import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.ListenableFuture
@@ -108,6 +110,8 @@ class Playback(private val app: AmritBaniApp) {
             AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(), true)
         .setHandleAudioBecomingNoisy(true)          // headphones out: pause, don't blare
         .setWakeMode(C.WAKE_MODE_NETWORK)           // the stream keeps coming with the screen off
+        // A minute of tries before it gives up, so a dead spot on the road doesn't stop the paath for good.
+        .setMediaSourceFactory(DefaultMediaSourceFactory(app).setLoadErrorHandlingPolicy(DefaultLoadErrorHandlingPolicy(15)))
         .build()
     /** What the lock screen and headphones see and press. */
     val sessionPlayer = SessionPlayer(exo, this)
@@ -522,6 +526,7 @@ class Playback(private val app: AmritBaniApp) {
             mediaItem(index + 1)?.let(exo::addMediaItem)
             duration = if (exo.duration > 0) exo.duration / 1000.0 else items[index].track.duration ?: 0.0
             moveClock(0.0)
+            if (isBook) refreshMetadata()               // the ang, also when it's the same one
         }
         saveNow()
         downloadAhead()

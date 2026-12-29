@@ -13,6 +13,17 @@ APP=com.omspark.amritbani.debug
 "${ADB[@]}" install -r -g app/build/outputs/apk/debug/app-debug.apk > /dev/null
 "${ADB[@]}" install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk > /dev/null
 
+# The kirtan SpeechTest listens for, when it's on this Mac (scripts/trials/2026-12-01-kirtan/youtube.py): 16 kHz mono sound.
+KIRTAN=../../data/raw/kirtan-youtube/iPmq5zZn4g8.wav
+if [[ -f $KIRTAN ]]; then
+  FILES=/sdcard/Android/data/$APP/files/test
+  "${ADB[@]}" shell mkdir -p "$FILES"
+  "${ADB[@]}" shell "[ -f $FILES/kirtan.pcm ]" || {
+    ffmpeg -v error -y -i "$KIRTAN" -t 125 -ac 1 -ar 16000 -f s16le "${TMPDIR:-/tmp}/kirtan.pcm"
+    "${ADB[@]}" push "${TMPDIR:-/tmp}/kirtan.pcm" "$FILES/kirtan.pcm" > /dev/null
+  }
+fi
+
 args=()
 if (( $# )); then
   names=$(printf ",com.omspark.amritbani.%s" "$@")

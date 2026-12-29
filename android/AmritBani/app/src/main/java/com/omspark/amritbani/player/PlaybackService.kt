@@ -42,7 +42,12 @@ class PlaybackService : MediaSessionService() {
             .build()
     }
 
-    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = session
+    /**
+     * None when nothing is loaded: Play on headphones can start the service after Android closed the app, and a service
+     * with nothing to play would take the app down with it.
+     */
+    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? =
+        session?.takeIf { AmritBaniApp.of(this).playback.now != null }
 
     /** Swiping the app away stops the paath and saves its place, as on the iPhone. */
     override fun onTaskRemoved(rootIntent: Intent?) {

@@ -22,7 +22,11 @@ class DownloadsTest : WalkThrough() {
     private val small: List<AudioTrack> by lazy { app.data.audio.tracks.groupBy { it.voiceId }.values.filter { it.size == 1 }.minBy { it[0].bytes } }
     private val baseUrl get() = app.data.audio.baseUrl
 
-    @Before fun removeFirst() = onMain { downloads.removeAll(small) }
+    /** Nothing left from an earlier run, a whole book included. */
+    @Before fun removeFirst() = onMain {
+        downloads.stopAll(downloads.queued.map { small[0].copy(track = it) })
+        downloads.removeAll(small)
+    }
 
     private fun records(): Int = app.getSystemService(DownloadManager::class.java).query(DownloadManager.Query()).use { it.count }
 
@@ -60,6 +64,21 @@ class DownloadsTest : WalkThrough() {
         onMain { downloads.removeAll(tracks) }
         assertEquals(0, records())
         assertTrue(onMain { downloads.queued.isEmpty() && tracks.none { downloads.localFile(it) != null } })
+    }
+
+    /** Cancel in Android's own notification stops them all. */
+    @Test fun cancelInTheNotificationIsStop() {
+        val book = app.data.book("sggs-sethi")!!
+        val tracks = book.recordings.map { AudioTrack(book, it) }
+        onMain {
+            downloads.downloadAll(tracks, baseUrl)
+            val manager = app.getSystemService(DownloadManager::class.java)
+            val ids = manager.query(DownloadManager.Query()).use { c -> generateSequence { if (c.moveToNext()) c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_ID)) else null }.toList() }
+            manager.remove(*ids.toLongArray())
+        }
+        waitFor("they stop") { downloads.queued.isEmpty() }
+        assertEquals(0, records())
+        onMain { downloads.removeAll(tracks) }
     }
 
     /** A file the server doesn't have: three tries, then the row says so, and Download asks again. */

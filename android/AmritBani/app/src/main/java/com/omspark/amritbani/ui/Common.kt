@@ -38,7 +38,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.State
+import androidx.compose.runtime.key
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
@@ -46,6 +48,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -55,6 +58,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.omspark.amritbani.AmritBaniApp
@@ -82,6 +86,9 @@ fun tr(key: String, vararg args: Any): String = LocalApp.current.strings.text(ke
 @Composable
 fun <T> loaded(vararg keys: Any?, read: suspend () -> T?): State<T?> =
     produceState<T?>(null, *keys) { value = withContext(Dispatchers.IO) { read() } }
+
+/** What a read came back with, so nothing found isn't mistaken for not read yet. */
+class Found<T>(val it: T?)
 
 /**
  * Sant Lipi, made for Gurbani (Shabad OS, SIL Open Font License 1.1). It draws the rare marks in the text that phones'
@@ -115,6 +122,10 @@ sealed interface Gear {
 /**
  * A screen: the bar with Back, the house, the title, the heart for Favorites (filled once there are some) and the gear,
  * then what's on it. [start] replaces Back and the house on Home.
+ *
+ * A reader passes [ready] false until its lines and its player are read. The screen is then made anew, measured from the
+ * top down. A list that arrived together with the bar under it would be measured before the bar, in too tall a space, and
+ * near its end it would lose its place.
  */
 @Composable
 fun AppScreen(
@@ -122,9 +133,10 @@ fun AppScreen(
     gear: Gear = Gear.Settings,
     heart: Boolean = true,
     start: (@Composable () -> Unit)? = null,
+    ready: Boolean = true,
     bottomBar: @Composable () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit,
-) {
+) = key(ready) {
     val theme = LocalAppTheme.current
     val navigator = LocalNavigator.current
     val settings = LocalApp.current.settings
@@ -143,12 +155,16 @@ fun AppScreen(
                     BarButton(Icons.AutoMirrored.Filled.ArrowBack, tr("Back"), navigator::back)
                     BarButton(Icons.Outlined.Home, tr("Home"), navigator::home)
                 }
-                Text(
-                    title, Modifier.weight(1f).padding(horizontal = 4.dp).semantics { heading() },
-                    color = theme.primaryTextColor, textAlign = TextAlign.Center, maxLines = 2,
-                    style = Type.headline.copy(lineHeight = TextStyle.Default.lineHeight),
-                    autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 17.sp, stepSize = 0.5.sp),
-                )
+                // Up to two lines, smaller to fit. It stops growing early, so the longest names aren't cut off.
+                val density = LocalDensity.current
+                CompositionLocalProvider(LocalDensity provides Density(density.density, minOf(density.fontScale, 1.3f))) {
+                    Text(
+                        title, Modifier.weight(1f).padding(horizontal = 4.dp).semantics { heading() },
+                        color = theme.primaryTextColor, textAlign = TextAlign.Center, maxLines = 2,
+                        style = Type.headline.copy(lineHeight = TextStyle.Default.lineHeight),
+                        autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 17.sp, stepSize = 0.5.sp),
+                    )
+                }
                 if (heart) BarButton(if (settings.favoriteLines.isEmpty()) Icons.Outlined.FavoriteBorder else Icons.Filled.Favorite,
                     tr("Favorites")) { navigator.open(Route.Favorites) }
                 when (gear) {
@@ -158,8 +174,8 @@ fun AppScreen(
                 }
             }
         },
-        bottomBar = bottomBar,
-        content = content,
+        bottomBar = { if (ready) bottomBar() },
+        content = { if (ready) content(it) else Spinner(Modifier.padding(it)) },
     )
 }
 
