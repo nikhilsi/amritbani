@@ -26,6 +26,9 @@ object SearchKeys {
         }
     }
 
+    /** A curly apostrophe as a straight one: keyboards type "lord’s", and the translations use both. */
+    fun english(s: String): String = s.replace('\u2019', '\'').replace('\u2018', '\'')
+
     /** Lowercase in English whatever the phone's language, so an I never becomes a dotless one. */
     fun lower(s: String): String = s.lowercase(java.util.Locale.ROOT)
 

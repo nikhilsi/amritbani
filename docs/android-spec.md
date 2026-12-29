@@ -1,6 +1,6 @@
 # AmritBani for Android: Spec
 
-**Status:** version 1, December 28, 2026. Written while Nikhil slept, on his "continue as far along as possible". Decisions marked **(my pick)** are Claude's recommendations, not yet seen by him. Each can change.  
+**Status:** version 2, December 28, 2026, after one independent review (docs/reviews/2026-12-28-android-spec-review.md). Written while Nikhil slept, on his "continue as far along as possible". Decisions marked **(my pick)** are Claude's recommendations, not yet seen by him. Each can change.  
 **Task:** CenterEye #675  
 **Read with it:**
 - docs/android/2026-12-28-iphone-inventory-a.md ("IA") and -b.md ("IB"): what the iPhone app does, with every number. A snapshot from before the evening's fixes; where they differ, the Swift code on main wins.
@@ -28,11 +28,11 @@ Claude's picks, for Nikhil to change if he likes:
 |---|---|---|
 | P1 | Android 8 and later (API 26), targeting Android 17 (API 37). Versions as GitaVani's. | The same as GitaVani, already proven on Play. |
 | P2 | Version 1.1.0, versionCode 1. | It matches the iPhone's 1.1. |
-| P3 | The speech features (Find by listening, Learn, Add a family voice) show only on phones with 3 GB of memory or more. | The model needs about 400 MB while it runs. |
-| P4 | Downloads go through Android's own download service, on Wi-Fi only, a few files at a time, without a notification for each. | It keeps going with the app closed, needs no extra Google form, and is little code. |
-| P5 | Family voices aren't in Android's cloud backup. They do move to a new phone with Android's phone-to-phone copy. | Google allows 25 MB per app. Past that it stops backing up favorites and places too. The words say so (section 8). |
-| P6 | Recording needs the screen: it stays on, and leaving the app pauses the recording. | Recording in the background needs a second Google form with its own video. |
-| P7 | The app language is a choice of three in the app's own Settings, on every Android version. | Android's own screen for it exists only from Android 13. |
+| P3 | The speech features (Find by listening, Learn, Add a family voice) show only on phones that report 2.5 GB of memory or more, which is a phone sold as 3 GB. On a smaller phone their Help entries, the model's row in Downloads, the search box's sound wave button and Learn from here go too. | The model needs about 400 MB while it runs. |
+| P4 | Downloads go through Android's own download service, on Wi-Fi only, a few files at a time, with Android's one quiet notification while they run. | It keeps going with the app closed, needs no extra Google form, and is little code. Hidden downloads stop while an unplugged phone sleeps. |
+| P5 | Family voices aren't in Android's cloud backup. They do move to a new phone with Android's phone-to-phone copy, from Android 12 on. Downloads and the speech model stay out of both. | Google allows 25 MB per app. Past that it stops backing up favorites and places too. The words say so (section 8). |
+| P6 | Recording needs the screen: it stays on, and leaving the app or locking the phone pauses the recording. The screen says so. Turning the phone doesn't end a recording, a lesson or a timing. | Recording in the background needs a second Google form with its own video. |
+| P7 | The app language is a choice of three in the app's own Settings, on every Android version. Until someone chooses, it's the phone's language, as on the iPhone. | Android's own screen for it exists only from Android 13. |
 | P8 | No Send to Nikhil. Share does the same. | It was for TestFlight. |
 | P9 | No GitHub build check. The Gurbani data isn't in git, so GitHub can't build the app. The tests run on this Mac. | Simple. |
 
@@ -48,12 +48,12 @@ Claude's picks, for Nikhil to change if he likes:
 
 ## 4. The player
 
-1. A Media3 `MediaSessionService` owns one ExoPlayer, the playlist and the clock. The playlist and index are plain Kotlin; ExoPlayer holds only the current recording and the next one, as the iPhone does (RM 2).
+1. One `Playback` object, held by the Application, owns the playlist, the index, the clock, the rules and ExoPlayer. The playlist and index are plain Kotlin; ExoPlayer holds only the current recording and the next one, as the iPhone does (RM 2). The Media3 `MediaSessionService` owns only the session, so Android can end it after a long pause and the next Play starts it again.
 2. The rules are PlaybackLogic.swift and PlaybackService.swift as they are on main, 1.1 fixes included: rows not line IDs, the 0.1 s clock, places saved every 5 seconds and on pause, the Sehaj Paath's own place, a finished set starting over, `keepPlace`, `hold`, `startedBy`, `downloadsDue`.
-3. The screens and the service run in one process, so they share one `PlayerState` object. The screens send commands straight to it. A `MediaController` connects only to start the service and keep it alive the way Media3 wants. **(my pick)**
+3. The screens and the service run in one process, so the screens read `Playback` and send commands straight to it. A `MediaController` connects only to start the service and keep it alive the way Media3 wants. **(my pick)**
 4. Where a recording plays from: a family file, else a whole download, else the stream.
-5. Speech-style content would make every notification pause the paath, so use music, as GitaVani does. A call pauses it and it resumes only if it was playing. Headphones out pause it.
-6. Lock screen and notification: title (the ang or bani), the reciter, the set, the app's icon as a PNG, back and forward 15 seconds, a scrubber. Next and Previous track work from headphones only in a set. The network wake lock keeps the stream alive with the screen off.
+5. Speech-style content would make every notification pause the paath, so use music, as GitaVani does. ExoPlayer handles calls itself: it pauses, and carries on after if it was playing. The iPhone's code for that isn't ported. "Playing" on screen means playing and not held by a call. Headphones out pause it.
+6. Lock screen and notification: title (the ang or bani), the reciter, the set, the app's icon as a PNG, back and forward 15 seconds, a scrubber. A wrapper around the player sends every button through `Playback`'s rules: Next and Previous track step between a set's banis, never in a book, never while a lesson or a recording is open. The network wake lock keeps the stream alive with the screen off.
 7. Swiping the app away saves the place and stops.
 
 ## 5. The readers
@@ -68,10 +68,10 @@ Claude's picks, for Nikhil to change if he likes:
 
 ## 6. Speech
 
-1. The model is the LiteRT copy from scripts/trials/2026-12-28-android-model, about 130 to 170 MB, at models/kirtan-android-v1/ on R2, checked by SHA-256. It downloads once, on Wi-Fi, when first needed. Its size goes into the texts that say 128 MB.
-2. One `KirtanModel`: 480,000 samples in, the best piece per frame out, one run at a time, loaded for each use and let go after. Weights kept in a cache file.
+1. The model is the LiteRT copy from scripts/trials/2026-12-28-android-model, about 130 to 170 MB, at models/kirtan-android-v1/ on R2, checked by SHA-256. It downloads only when someone taps Download, on Wi-Fi, after the free space check. Its size goes into the texts that say 128 MB.
+2. One `KirtanModel`: 480,000 samples in, the best piece per frame out, one run at a time, loaded for each use and let go after. Weights kept in a cache file, which counts in the space check and goes with Remove.
 3. The microphone at 16 kHz mono into a 30-second ring: the unprocessed source where the phone has one, else voice recognition. Files are decoded with MediaCodec and resampled to 16 kHz mono (GitaVani's code, RM 4).
-4. SoundKey, KirtanDecoder, KirtanSearch, PaathTiming and LearnScorer are ported line by line and must pass the same fixtures as the Swift (IB section 2).
+4. SoundKey, KirtanDecoder, KirtanSearch, PaathTiming and LearnScorer are ported line by line and must pass the same fixtures as the Swift (IB section 2). The search keeps its keys and lists in plain number arrays: about 20 MB instead of 100.
 5. Before Learn and family voices use this copy, it's checked on recited paath: the Dec 1 trial's timing check (part 5), against the iPhone's results.
 6. Family recordings: AAC in m4a, 44.1 kHz, mono, 64 kbps, in filesDir/Voices with the iPhone's index file. Any audio file Android can decode can be chosen, WhatsApp voice notes included.
 
@@ -79,12 +79,12 @@ Claude's picks, for Nikhil to change if he likes:
 
 1. Files under getExternalFilesDir("Audio"), by their path on the server. A file counts only at its full size.
 2. **Playing ahead:** one at a time in the player's process, on any network, as DownloadStore.swift.
-3. **Whole voices and books, and the model:** Android's DownloadManager, on unmetered networks only, no notification each. At most 6 files handed over at once; a receiver hands over the next as each finishes, app open or not. What's wanted is kept in a small file, so it survives a restart.
+3. **Whole voices and books, and the model:** Android's DownloadManager, on unmetered networks only, visible while running. At most 6 files are handed over at once; a receiver hands over the next as each finishes, app open or not. What's wanted is kept in a small file that isn't backed up. Each file downloads to a waiting folder. When it finishes, the app checks its size, moves it to its place, and removes Android's record of it: Android deletes finished downloads it still has a record of after 7 days. Before a download starts, the phone must have room for it with 300 MB to spare.
 4. The row counts bytes still arriving, retries, failures and Stop as on the iPhone (DownloadProgress.swift).
 
 ## 8. New words, all drafts for Nikhil
 
-Everything else on screen is the iPhone's approved text. These differ because the iPhone's name Apple things. "phone" or "tablet" fills the device's place.
+Everything else on screen is the iPhone's approved text. These differ because the iPhone's name Apple things. "phone" or "tablet" fills the device's place. Every row has Punjabi and Hindi drafts in strings-android.json.
 
 | Where | iPhone | Android draft |
 |---|---|---|
@@ -95,22 +95,25 @@ Everything else on screen is the iPhone's approved text. These differ because th
 | Find by listening | Hold your iPhone near the kirtan. / Try holding your iPhone closer... | The same with "phone". |
 | Language row | Opens iOS Settings... and the note under it | The three languages to choose from, no note. |
 | Model size | 128 MB | The Android file's size. |
+| Downloads, footer | Downloads wait for Wi-Fi. They keep going when the iPhone is locked. | Downloads wait for Wi-Fi. They keep going when the phone is locked, faster while it's charging. |
+| Recording, under Start | (nothing) | Keep AmritBani open while you record. Leaving it or locking the phone pauses the recording. |
+| Timing a family voice | Getting the lines ready. This takes about a minute, longer for a long bani. | Getting the lines ready. This takes a few minutes, longer for a long bani. |
 
 ## 9. Google Play
 
 Every step on Nikhil's go, in the android-build card's order. What differs from GitaVani:
 1. Data safety: nothing collected. The microphone's sound never leaves the phone. Downloads only ask for files.
-2. Permissions: internet, network state, microphone, media playback service, wake lock, downloads without a notification.
+2. Permissions: internet, network state, microphone, media playback service, wake lock.
 3. One foreground service type, media playback, with its video.
-4. The privacy page names the Android app and OmSpark LLC, the microphone and downloads. Drafted for his OK.
+4. The privacy page names the Android app and OmSpark LLC, the microphone and downloads. iCloud is only about the iPhone, and today's Hukamnama comes from BaniDB. Drafted for his OK. About gets a Privacy policy link, which Google requires in the app.
 
 ## 10. Build order
 
 Each step ends with its tests passing, a commit and push, and a note on #675. One independent review per step or pair of steps.
 
 1. **Shell and data.** Gradle project, data and strings tasks, models, DataService, settings, themes, Strings, emulator scripts. Done when the app opens on Android 17 and 8 and lists the sets.
-2. **The rules.** PlaybackLogic, ReaderLogic, SearchLogic, HukamnamaLogic, DownloadProgress; SoundKey, KirtanDecoder, KirtanSearch, PaathTiming, LearnScorer. Done when the Swift tests' cases and fixtures pass in Kotlin.
-3. **Reading.** Home, browsing, both readers, options, search, favorites, share, Hukamnama, settings, help, about, onboarding.
+2. **The rules.** PlaybackLogic, ReaderLogic, SearchLogic, HukamnamaLogic, DownloadProgress; SoundKey, KirtanDecoder, KirtanSearch, PaathTiming, LearnScorer. Beside them, on the Mac: the model checked on recited paath and made smaller. Done when the Swift tests' cases and fixtures pass in Kotlin.
+3. **Reading.** First the character check on Android 8 and 17. Then Home, browsing, both readers, options, search, favorites, share, Hukamnama, settings, help, about, onboarding.
 4. **Player.** The service, lock screen, sets, books, Sehaj Paath, the player bar, Follow, places, speed, voices, lengths.
 5. **Downloads.** Playing ahead, Settings' Downloads, the launch clean-up.
 6. **Speech.** The model on R2, Find by listening, Learn, family voices.

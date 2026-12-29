@@ -43,3 +43,4 @@ android/AmritBani/**/build/
 android/AmritBani/local.properties
 android/AmritBani/keystore/
 android/AmritBani/keystore.properties
+android/AmritBani/**/.gradle/

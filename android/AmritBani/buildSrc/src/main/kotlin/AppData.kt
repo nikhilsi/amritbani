@@ -68,7 +68,7 @@ abstract class AppDataTask : DefaultTask() {
         lines(File(out, "search-roman.bin"), roman.map(SearchKeys::roman))
         lines(File(out, "search-skeleton.bin"), roman.map(SearchKeys::skeleton))
         // A line with no Gurmukhi (there are two) isn't found: its page shows nothing for it.
-        lines(File(out, "search-english.bin"), strings(search["en"]).mapIndexed { i, s -> if (fl[i].isEmpty()) "" else s })
+        lines(File(out, "search-english.bin"), strings(search["en"]).mapIndexed { i, s -> if (fl[i].isEmpty()) "" else SearchKeys.english(s) })
 
         val kirtan = json.parse(File(src, "kirtan.json")) as Map<*, *>
         write(File(out, "kirtan.bin")) {
