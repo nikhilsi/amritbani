@@ -1,6 +1,6 @@
 # Now
 
-**Last Updated:** December 5, 2026
+**Last Updated:** December 28, 2026
 
 What's active and what governs the next steps. What shipped is in [CHANGELOG.md](CHANGELOG.md).
 
@@ -13,6 +13,11 @@ What's active and what governs the next steps. What shipped is in [CHANGELOG.md]
 
 ## Active
 
+- **Android (#675), started December 28, 2026.** Kotlin and Compose, Google Play only, com.omspark.amritbani (working direction), matching the iPhone app on main with the 1.1 fixes. No app code yet.
+  - Done: the inventory of the iPhone app (docs/android/2026-12-28-iphone-inventory-a.md and -b.md), what GitaVani's Android code can give (docs/android/2026-12-28-gitavani-reuse-map.md), and the speech model trial (scripts/trials/2026-12-28-android-model).
+  - Next: Nikhil's decisions one at a time, then docs/android-spec.md, its review, and one go-ahead for the build.
+  - The inventory lists possible bugs in the iPhone app. Nothing is changed there until Nikhil has seen them.
+
 - **The next release (1.1):** docs/release-1.1.md lists the fixes made since 1.0. They ship together when Nikhil calls it; nothing goes to the store before then.
 
 - The friend's test pass on build 6 (he has the text, Dec 6). Anything he finds gets fixed right away. As of Dec 7, 6:30 AM PT: 5 installs and 4 sessions of build 6 in TestFlight, no crashes and no feedback.
@@ -23,7 +28,7 @@ Deep testing (#714) is set up and closed on Dec 6. Before each build: the logic 
 ## Waiting
 
 - #676: the translation a tester flagged. Waiting on a screenshot of the line. The Gurbani translations come from BaniDB under named translators.
-- Ideas: Android (#675), and Bhai Gurdas Ji's vaaran and Bhai Nand Lal Ji's bani in Find by listening's search (#695).
+- Idea: Bhai Gurdas Ji's vaaran and Bhai Nand Lal Ji's bani in Find by listening's search (#695).
 
 ## Open
 

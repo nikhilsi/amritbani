@@ -1,0 +1,72 @@
+{
+ "note": "The LiteRT copy on the Dec 1 benchmark, the same 662 checks as bench-coreml.json.",
+ "total": {
+  "checks": 662,
+  "first": 539,
+  "top3": 549,
+  "highest_margin_on_a_wrong_first": 0.139,
+  "wrong_over_0.10": 3
+ },
+ "cases": {
+  "IZOsmkdmmcg": {
+   "checks": 90,
+   "first": 83,
+   "top3": 85
+  },
+  "IZOsmkdmmcg_cold33": {
+   "checks": 60,
+   "first": 53,
+   "top3": 54
+  },
+  "IZOsmkdmmcg_cold66": {
+   "checks": 29,
+   "first": 24,
+   "top3": 25
+  },
+  "kZhIA8P6xWI": {
+   "checks": 59,
+   "first": 54,
+   "top3": 55
+  },
+  "kZhIA8P6xWI_cold33": {
+   "checks": 39,
+   "first": 38,
+   "top3": 39
+  },
+  "kZhIA8P6xWI_cold66": {
+   "checks": 19,
+   "first": 19,
+   "top3": 19
+  },
+  "kchMJPK9Axs": {
+   "checks": 128,
+   "first": 125,
+   "top3": 126
+  },
+  "kchMJPK9Axs_cold33": {
+   "checks": 85,
+   "first": 80,
+   "top3": 80
+  },
+  "kchMJPK9Axs_cold66": {
+   "checks": 42,
+   "first": 40,
+   "top3": 40
+  },
+  "zOtIpxMT9hU": {
+   "checks": 56,
+   "first": 12,
+   "top3": 15
+  },
+  "zOtIpxMT9hU_cold33": {
+   "checks": 37,
+   "first": 10,
+   "top3": 10
+  },
+  "zOtIpxMT9hU_cold66": {
+   "checks": 18,
+   "first": 1,
+   "top3": 1
+  }
+ }
+}
