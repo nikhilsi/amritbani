@@ -30,9 +30,13 @@ final class FamilyRecorder {
     /// Whether this recorder set the audio session, so stopping only undoes what it did.
     @ObservationIgnored private var sessionOn = false
     @ObservationIgnored private let awake = UUID()
+    /// Start was tapped and the microphone isn't on yet: a second tap does nothing.
+    @ObservationIgnored private var isStarting = false
 
     func start(playback: PlaybackService) async {
-        guard phase == .idle || phase == .denied || phase.isFailed else { return }
+        guard !isStarting, phase == .idle || phase == .denied || phase.isFailed else { return }
+        isStarting = true
+        defer { isStarting = false }
         guard await AVAudioApplication.requestRecordPermission() else {
             phase = .denied
             return
@@ -50,6 +54,7 @@ final class FamilyRecorder {
             recorder = r
             elapsed = 0
             phase = .recording
+            watchPlayback()
             ScreenAwake.set(true, for: awake)          // through the app's keeper, so the reader's own hold stays
             observer = NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil,
                                                               queue: .main) { [weak self] _ in
@@ -65,6 +70,19 @@ final class FamilyRecorder {
         } catch {
             restoreSession()
             phase = .failed(error.localizedDescription)
+        }
+    }
+
+    /// The paath started from the lock screen, Control Center or AirPods while recording: it's paused again, so it
+    /// isn't left "playing" silently under the microphone. The recording goes on.
+    private func watchPlayback() {
+        withObservationTracking { _ = playback?.isPlaying } onChange: { [weak self] in
+            guard let self else { return }
+            Task { @MainActor in
+                guard self.recorder != nil else { return }
+                if self.playback?.isPlaying == true { self.playback?.pause() }
+                self.watchPlayback()
+            }
         }
     }
 

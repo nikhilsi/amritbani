@@ -98,9 +98,11 @@ struct LessonView: View {
         while !Task.isCancelled {
             try? await Task.sleep(for: .milliseconds(400))
             if let local = downloads.localURL(for: track) { return local }
-            recordingWaitsForWiFi = downloads.queued.contains(track.track)
+            // In the background session (Settings, Downloads), which runs on Wi-Fi only.
+            let queued = downloads.queued.contains(track.track)
+            recordingWaitsForWiFi = queued && !downloads.onWiFi && !downloads.downloading.contains(track.track)
             if let share = downloads.progress(for: track) { recordingShare = share }
-            if !recordingWaitsForWiFi, !downloads.downloading.contains(track.track) { return nil }     // it ended without the file
+            if !queued, !downloads.downloading.contains(track.track) { return nil }     // it ended without the file
         }
         return nil
     }
@@ -246,7 +248,7 @@ struct LessonView: View {
     private func color(_ mark: LearnScorer.Mark) -> Color {
         switch mark {
         case .right: theme.accentColor
-        case .slipped, .skipped: .orange
+        case .slipped, .skipped: theme.slippedColor
         case .notChecked: theme.secondaryTextColor
         }
     }

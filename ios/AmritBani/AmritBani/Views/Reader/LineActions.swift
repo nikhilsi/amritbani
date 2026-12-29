@@ -58,7 +58,7 @@ struct ShareItem: Identifiable {
         renderer.scale = 3
         var text = ReaderLogic.displayGurmukhi(line.g)
         if settings.showRoman, !line.r.isEmpty { text += "\n" + line.r }
-        if let translation { text += "\n\"\(translation.text)\"" + (translator.map { " (\($0))" } ?? "") }
+        if let translation { text += "\n\"\(ReaderLogic.displayGurmukhi(translation.text))\"" + (translator.map { " (\($0))" } ?? "") }
         text += "\n\(place)\n\n" + String(localized: "Shared from AmritBani")
         return ShareItem(image: renderer.uiImage, text: text)
     }

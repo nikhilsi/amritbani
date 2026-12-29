@@ -80,7 +80,9 @@ struct LibraryView: View {
                                     Text(summary.name)
                                         .font(.headline)
                                         .foregroundStyle(theme.primaryTextColor)
-                                    if let lineId = playback.places.place(forBani: id)?.lineId, let line = dataService.line(id: lineId) {
+                                    // The line playing while it plays, so the row keeps up, else the saved line.
+                                    if let lineId = (playback.now?.baniId == id ? playback.playingLineId : nil) ?? playback.places.place(forBani: id)?.lineId,
+                                       let line = dataService.line(id: lineId) {
                                         Text(line.shortText)
                                             .font(.footnote)
                                             .foregroundStyle(theme.secondaryTextColor)
@@ -109,8 +111,8 @@ struct LibraryView: View {
                                         .foregroundStyle(theme.primaryTextColor)
                                         .lineLimit(2)
                                         .accessibilityIdentifier("home.preview")   // a one-line preview, cut short on purpose (#714)
-                                    if !line.r.isEmpty {
-                                        Text(line.r)
+                                    if let under = line.lettersUnder {
+                                        Text(under)
                                             .font(.footnote)
                                             .foregroundStyle(theme.secondaryTextColor)
                                             .lineLimit(1)

@@ -18,6 +18,13 @@ class DataService {
 
     private let dataURL: URL?
     @ObservationIgnored private var pageCache: [String: Page] = [:]
+    /// The cached pages, the one used longest ago first.
+    @ObservationIgnored private var pageOrder: [String] = []
+    /// Lines shown in rows (Favorites, search, Continue), so a long list doesn't read their pages again and again.
+    @ObservationIgnored private var lineCache: [Int: Line] = [:]
+    /// Catalog recordings' timings: a set's screen asks for its banis' on every redraw.
+    @ObservationIgnored private var timingCache: [Int: [TimingEntry]] = [:]
+    @ObservationIgnored private var loading: Task<Void, Never>?
     private var baniCache: [Int: Bani] = [:]
     private var baniOnlyCache: [String: Line]?
     @ObservationIgnored private var bookCache: [String: BookAudio] = [:]
@@ -27,8 +34,11 @@ class DataService {
 
     init() {
         dataURL = Bundle.main.resourceURL?.appendingPathComponent("Data", isDirectory: true)
-        Task { await load() }
+        loading = Task { await load() }
     }
+
+    /// Returns once the library and the line index are in, or couldn't be read.
+    func ready() async { await loading?.value }
 
     @MainActor
     private func load() async {
@@ -71,13 +81,20 @@ class DataService {
     /// One ang of Sri Guru Granth Sahib Ji ("G") or one page of the Dasam Granth ("D").
     func page(source: String, number: Int) -> Page? {
         let key = "\(source)\(number)"
-        if let cached = pageCache[key] { return cached }
+        if let cached = pageCache[key] {
+            if pageOrder.last != key, let i = pageOrder.firstIndex(of: key) {
+                pageOrder.remove(at: i)
+                pageOrder.append(key)
+            }
+            return cached
+        }
         guard let dir = dataURL else { return nil }
         let url = dir.appendingPathComponent("pages/\(source)/\(String(format: "%04d", number)).json")
         guard let page = try? Self.decode(Page.self, at: url) else { return nil }
-        // Keep memory bounded when someone turns through hundreds of pages.
-        if pageCache.count >= 60 { pageCache.removeAll(keepingCapacity: true) }
+        // Keep memory bounded when someone turns through hundreds of pages: the one used longest ago goes.
+        if pageCache.count >= 60 { pageCache[pageOrder.removeFirst()] = nil }
         pageCache[key] = page
+        pageOrder.append(key)
         return page
     }
 
@@ -125,8 +142,12 @@ class DataService {
     /// A recording's line timings, in time order. Empty when the file is missing.
     func timing(track: Int) -> [TimingEntry] {
         if FamilyVoiceStore.isFamily(track) { return family?.timing(track: track) ?? [] }
+        if let cached = timingCache[track] { return cached }
         guard let dir = dataURL else { return [] }
-        return (try? Self.decode(TrackTiming.self, at: dir.appendingPathComponent("timings/\(track).json")))?.entries ?? []
+        let entries = (try? Self.decode(TrackTiming.self, at: dir.appendingPathComponent("timings/\(track).json")))?.entries ?? []
+        if timingCache.count >= 24 { timingCache.removeAll(keepingCapacity: true) }
+        timingCache[track] = entries
+        return entries
     }
 
     /// A bani's every row, all lengths, as the family-voice timer takes them (family-voice-spec F2).
@@ -153,8 +174,12 @@ class DataService {
             }
             return baniOnlyCache?[String(id)]
         }
+        if let cached = lineCache[id] { return cached }
         guard let place = index?.locate(id) else { return nil }
-        return page(source: place.source, number: place.page)?.lines.first { $0.id == id }
+        let line = page(source: place.source, number: place.page)?.lines.first { $0.id == id }
+        if lineCache.count >= 500 { lineCache.removeAll(keepingCapacity: true) }
+        lineCache[id] = line
+        return line
     }
 
     /// A set's playlist at a length, with each bani's chosen voice (spec 3.3, 3.6).

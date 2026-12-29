@@ -1,4 +1,3 @@
-import Network
 import SwiftUI
 
 /// Settings, Downloads (spec 3.6): keep any voice on the phone for listening without the internet. Each
@@ -18,9 +17,6 @@ struct DownloadsView: View {
     @State private var books: [Group] = []
     @State private var free: Int64 = 0
     @State private var freeCheckedAt = Date.distantPast
-    /// On cellular or a hotspot, queued downloads wait for Wi-Fi (downloads review, finding 7).
-    @State private var onWiFi = true
-    @State private var monitor: NWPathMonitor?
     /// Find by listening's kirtan model (#689): 128 MB, downloaded once.
     @Environment(KirtanModelStore.self) private var kirtanModel
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -102,14 +98,12 @@ struct DownloadsView: View {
             books = bookGroups
             free = DownloadStore.freeBytes
             downloads.refreshQueued()
-            let m = NWPathMonitor()
-            m.pathUpdateHandler = { path in
-                let wifi = path.status == .satisfied && !path.isExpensive
-                DispatchQueue.main.async { onWiFi = wifi }
-            }
-            m.start(queue: .main)
-            monitor = m
             #if DEBUG
+            // Test aid: launch with "-ABRemove <row id>" to remove that row's downloads.
+            if let i = ProcessInfo.processInfo.arguments.firstIndex(of: "-ABRemove"), i + 1 < ProcessInfo.processInfo.arguments.count,
+               let g = (banis + books).first(where: { $0.id == ProcessInfo.processInfo.arguments[i + 1] }) {
+                downloads.removeAll(g.tracks)
+            }
             // Test aid: launch with "-ABDownload <row id>" (a book's key, or voice.<id>) to start that download.
             let args = ProcessInfo.processInfo.arguments
             if let i = args.firstIndex(of: "-ABDownload"), i + 1 < args.count,
@@ -127,8 +121,7 @@ struct DownloadsView: View {
             }
             #endif
         }
-        .onDisappear { monitor?.cancel() }
-        .confirmationDialog("Remove \(String(localized: "Find by listening")) (\(size(Int64(KirtanModelStore.downloadBytes)))) from this \(device)?",
+        .confirmationDialog("Remove \(String(localized: "Find by listening")) (\(modelSize)) from this \(device)?",
                             isPresented: $removingModel, titleVisibility: .visible) {
             Button("Remove", role: .destructive) { kirtanModel.remove() }
         }
@@ -144,6 +137,7 @@ struct DownloadsView: View {
         _ = downloads.changes                       // refresh as files land
         let stored = downloads.bytesStored(g.tracks)
         let waiting = g.tracks.contains { downloads.queued.contains($0.track) }
+        if !waiting { downloads.forgetShown(row: g.id) }
         return rowLayout {
             VStack(alignment: .leading, spacing: 2) {
                 Text(g.title)
@@ -152,14 +146,9 @@ struct DownloadsView: View {
                 Text("\(g.detail) · \(size(Int64(g.total)))")
                     .font(.caption)
                     .foregroundStyle(theme.secondaryTextColor)
-                if waiting && !onWiFi {
-                    Text(String(localized: "Waiting for Wi-Fi: \(size(Int64(stored))) of \(size(Int64(g.total)))"))
-                        .font(.caption)
-                        .foregroundStyle(theme.secondaryTextColor)
-                } else if waiting {
-                    Text(String(localized: "Downloading: \(size(Int64(stored))) of \(size(Int64(g.total)))"))
-                        .font(.caption)
-                        .foregroundStyle(theme.accentColor)
+                if waiting {
+                    // On cellular or a hotspot, queued downloads wait for Wi-Fi (downloads review, finding 7).
+                    DownloadingLine(downloads: downloads, row: g.id, tracks: g.tracks, total: g.total, theme: theme)
                 } else if stored == g.total {
                     Text("On this \(device)")
                         .font(.caption)
@@ -188,22 +177,25 @@ struct DownloadsView: View {
         .listRowBackground(theme.cardBackgroundColor)
     }
 
+    /// The model's size as every other text gives it, 128 MB: it's 128.98, which the formatter rounds to 129.
+    private var modelSize: String { size(Int64(KirtanModelStore.downloadBytes) / 1_000_000 * 1_000_000) }
+
     /// The kirtan model's row (#689), in the same words as the recordings' rows.
     private var modelRow: some View {
-        let total = Int64(KirtanModelStore.downloadBytes)
+        let total = Int64(KirtanModelStore.downloadBytes) / 1_000_000 * 1_000_000
         return rowLayout {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Find by listening")
                     .font(.headline)
                     .foregroundStyle(theme.primaryTextColor)
-                Text(size(total))
+                Text(modelSize)
                     .font(.caption)
                     .foregroundStyle(theme.secondaryTextColor)
                 switch kirtanModel.state {
                 case .downloading(let share, let waiting):
                     let done = Int64(share * Double(total))
-                    Text(waiting ? String(localized: "Waiting for Wi-Fi: \(size(done)) of \(size(total))")
-                                 : String(localized: "Downloading: \(size(done)) of \(size(total))"))
+                    Text(waiting ? String(localized: "Waiting for Wi-Fi: \(size(done)) of \(modelSize)")
+                                 : String(localized: "Downloading: \(size(done)) of \(modelSize)"))
                         .font(.caption)
                         .foregroundStyle(waiting ? theme.secondaryTextColor : theme.accentColor)
                 case .ready:
@@ -270,5 +262,26 @@ struct DownloadsView: View {
 
     private func size(_ bytes: Int64) -> String {
         ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
+    }
+}
+
+/// A row's progress while it downloads, counting what has arrived of files still on the way. Its own view, so
+/// the bytes arriving redraw this one line and not the list.
+private struct DownloadingLine: View {
+    let downloads: DownloadStore
+    let row: String
+    let tracks: [AudioTrack]
+    let total: Int
+    let theme: AppTheme
+
+    var body: some View {
+        _ = downloads.progressTick
+        _ = downloads.changes
+        let done = ByteCountFormatter.string(fromByteCount: Int64(downloads.bytesShown(tracks, row: row)), countStyle: .file)
+        let all = ByteCountFormatter.string(fromByteCount: Int64(total), countStyle: .file)
+        return Text(downloads.onWiFi ? String(localized: "Downloading: \(done) of \(all)") : String(localized: "Waiting for Wi-Fi: \(done) of \(all)"))
+            .font(.caption)
+            .foregroundStyle(downloads.onWiFi ? theme.accentColor : theme.secondaryTextColor)
+            .accessibilityIdentifier("downloads.progress.\(row)")
     }
 }

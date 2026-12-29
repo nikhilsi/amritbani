@@ -25,6 +25,12 @@ final class SearchLogicTests: XCTestCase {
         XCTAssertEqual(s.search("ssnhj", mode: .firstLetters), [3])
     }
 
+    /// BaniDB has two Dasam Granth lines with no Gurmukhi: a result would open a page that doesn't show them.
+    func testALineWithNoGurmukhiIsntFound() {
+        let s = SearchLogic(SearchIndex(ids: [7, 8], fl: ["", "ਜ"], r: ["", "jap"], en: ["the lord is one", "the lord is one"]))
+        XCTAssertEqual(s.search("lord one", mode: .english), [1])
+    }
+
     func testRomanWordsSpelledLoosely() {
         let s = SearchLogic(sample)
         XCTAssertEqual(s.search("gur prasad", mode: .roman), [0])

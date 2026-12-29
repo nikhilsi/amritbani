@@ -135,6 +135,197 @@ final class WalkThroughTests: XCTestCase {
         return false
     }
 
+    // MARK: 1c. The 1.1 fixes (found reading the code for Android, Dec 28)
+
+    /// On the Simulator, the first part of Sri Guru Granth Sahib Ji (Angs 1 to 25) from the repo's own copy.
+    private func localBook() throws -> [String] {
+        #if targetEnvironment(simulator)
+        let part = repoRoot.appendingPathComponent("data/raw/audio/books-m4a-128k/sggs-dgs/AGGS-01 Recital Sri Aad Guru Granth Sahib Paath.m4a")
+        guard FileManager.default.fileExists(atPath: part.path) else { return [] }
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("amritbani-book", isDirectory: true)
+        try? FileManager.default.removeItem(at: folder)
+        let books = folder.appendingPathComponent("books/sggs-dgs-128k", isDirectory: true)
+        try FileManager.default.createDirectory(at: books, withIntermediateDirectories: true)
+        try FileManager.default.createSymbolicLink(at: books.appendingPathComponent("50001.m4a"), withDestinationURL: part)
+        addTeardownBlock { try? FileManager.default.removeItem(at: folder) }
+        return ["-ABBaseURL", folder.absoluteString]
+        #else
+        return []
+        #endif
+    }
+
+    /// Paused on Ang 1, then turned to Ang 3: Play starts from Ang 3, as Help says. It used to go back to Ang 1.
+    func testPlayStartsFromTheAngOnScreen() throws {
+        launch(["-followAlong", "YES", "-ABOpen", "page:G:1", "-ABPlay", "20"] + (try localBook()))
+        let play = app.buttons["player.play"]
+        XCTAssertTrue(litLines.firstMatch.waitForExistence(timeout: 30), "a line is lit on Ang 1")
+        play.tap()
+        XCTAssertEqual(play.label, "Play", "paused")
+        app.swipeLeft()
+        XCTAssertTrue(app.staticTexts["Ang 2"].firstMatch.waitForExistence(timeout: 5))
+        app.swipeLeft()
+        XCTAssertTrue(app.staticTexts["Ang 3"].firstMatch.waitForExistence(timeout: 5))
+        play.tap()
+        XCTAssertTrue(litLines.firstMatch.waitForExistence(timeout: 30), "a line on the ang on screen is lit")
+        sleep(2)
+        XCTAssertTrue(app.staticTexts["Ang 3"].firstMatch.exists, "still on Ang 3")
+        XCTAssertFalse(app.staticTexts["Ang 1"].firstMatch.exists, "it didn't go back to Ang 1")
+        keep("Ang 3 playing")
+
+        // Paused and played on the same page, it carries on from where it stopped.
+        play.tap()
+        let slider = app.sliders["Position"]
+        XCTAssertTrue(slider.waitForExistence(timeout: 5), "paused on the page it's playing, the position shows")
+    }
+
+    /// With Follow off, the recitation moves on to another ang while the page stays. Pause, then Play, carries on
+    /// where it stopped: the page being read elsewhere isn't a new starting point (review of the 1.1 fixes, 1).
+    func testPauseWithFollowOffKeepsThePlace() throws {
+        // From a tapped line, then the slider: Play from the page's top has its own rule (earliestPage).
+        launch(["-followAlong", "NO", "-ABOpen", "page:G:1"] + (try localBook()))
+        let play = app.buttons["player.play"], slider = app.sliders["Position"]
+        let line = app.descendants(matching: .any).matching(identifier: "gurbani.line").element(boundBy: 1)
+        XCTAssertTrue(line.waitForExistence(timeout: 20))
+        line.tap()
+        XCTAssertTrue(slider.waitForExistence(timeout: 15), "playing from the line")
+        slider.adjust(toNormalizedSliderPosition: 0.1)       // about 6 minutes in; Ang 3 starts at 3:50
+        sleep(2)
+        play.tap()
+        XCTAssertEqual(play.label, "Play", "paused")
+        XCTAssertTrue(app.staticTexts["Ang 1"].firstMatch.exists, "the page stayed on Ang 1")
+        XCTAssertTrue(slider.waitForExistence(timeout: 3), "the position still shows")
+        let before = seconds(slider.value as? String)
+        XCTAssertGreaterThan(before, 235, "it was past Ang 1")
+        play.tap()
+        sleep(2)
+        XCTAssertGreaterThanOrEqual(seconds(slider.value as? String), before, "it carries on from there")
+        XCTAssertLessThan(seconds(slider.value as? String), before + 30)
+        keep("Follow off, carried on")
+    }
+
+    /// "4:12" in seconds.
+    private func seconds(_ clock: String?) -> Int {
+        (clock ?? "").split(separator: ":").compactMap { Int($0) }.reduce(0) { $0 * 60 + $1 }
+    }
+
+    /// Tests that set favorites or remove downloads run on the Simulator only: on the phone they'd replace the
+    /// listener's own.
+    private func simulatorOnly() throws {
+        #if !targetEnvironment(simulator)
+        throw XCTSkip("It would change the favorites or downloads on the phone.")
+        #endif
+    }
+
+    /// A line opened from Favorites is marked and Follow holds still. Playing ends that: only the line being
+    /// recited is marked, and it's in view. The mark used to stay, and the page stopped following.
+    func testPlayingEndsTheHoldOnAnOpenedLine() throws {
+        try simulatorOnly()
+        launch(["-followAlong", "YES", "-ABFavorites", "20", "-ABOpen", "page:G:1", "-ABPlay", "20"] + (try localBook()))
+        let play = app.buttons["player.play"]
+        XCTAssertTrue(litLines.firstMatch.waitForExistence(timeout: 30), "a line is lit on Ang 1")
+        play.tap()
+        app.navigationBars.buttons["Favorites"].tap()
+        // Its label ends with its place; the Back button is just "Ang 1".
+        let row = app.descendants(matching: .any).matching(NSPredicate(format: "label ENDSWITH '. Ang 1'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 10), "the favorite is listed")
+        row.tap()
+        XCTAssertTrue(play.waitForExistence(timeout: 10))
+        XCTAssertTrue(litLines.firstMatch.waitForExistence(timeout: 5), "the opened line is marked")
+        keep("Opened at the line")
+        play.tap()
+        let one = expectation(for: NSPredicate(format: "count == 1"), evaluatedWith: litLines)
+        XCTAssertEqual(XCTWaiter().wait(for: [one], timeout: 15), .completed, "only the recited line is marked, not the opened one too")
+        // The next line brings itself into view.
+        let first = litLines.firstMatch.label
+        let moved = expectation(for: NSPredicate(block: { [litLines] _, _ in litLines.count == 1 && litLines.firstMatch.label != first && litLines.firstMatch.isHittable }), evaluatedWith: nil)
+        XCTAssertEqual(XCTWaiter().wait(for: [moved], timeout: 45), .completed, "the page follows the recitation")
+        keep("Following again")
+    }
+
+    /// Back on a page opened at a line, after reading on and opening another screen, the page stays where it was
+    /// left. It used to jump to the line again.
+    func testComingBackDoesNotJumpToTheOpenedLine() {
+        launch(["-ABOpen", "line:23"])
+        let lines = app.descendants(matching: .any).matching(identifier: "gurbani.line")
+        XCTAssertTrue(litLines.firstMatch.waitForExistence(timeout: 20), "the opened line is marked")
+        XCTAssertTrue(litLines.firstMatch.isHittable)
+        for _ in 0..<4 { app.swipeDown() }
+        XCTAssertTrue(lines.firstMatch.isHittable, "scrolled back to the top")
+        let top = app.staticTexts["Sri Guru Granth Sahib Ji"].firstMatch
+        XCTAssertTrue(top.isHittable)
+        app.navigationBars.buttons["Favorites"].tap()
+        XCTAssertTrue(app.navigationBars.staticTexts["Favorites"].waitForExistence(timeout: 10) || app.staticTexts["Favorites"].exists)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(top.waitForExistence(timeout: 10))
+        sleep(1)
+        XCTAssertTrue(top.isHittable, "still at the top, where the reader left it")
+        keep("Back at the top")
+    }
+
+    /// A line of the Hukamnama can be kept and shared, as Help says of any line. And Home's row shows Roman
+    /// letters only in English.
+    func testHukamnamaLines() throws {
+        try simulatorOnly()
+        let pinned = ["-ABHukamnama", "2026-12-06:30905-30925"]
+        launch(pinned + ["-ABFavorites", "", "-ABOpen", "hukamnama"])
+        let line = app.descendants(matching: .any).matching(identifier: "gurbani.line").element(boundBy: 1)
+        XCTAssertTrue(line.waitForExistence(timeout: 20))
+        line.press(forDuration: 1.2)
+        XCTAssertTrue(app.buttons["Add to Favorites"].waitForExistence(timeout: 5), "touch and hold offers Favorites")
+        XCTAssertTrue(app.buttons["Share"].exists, "and Share")
+        keep("Hukamnama line menu")
+        app.terminate()
+        launch(pinned, language: "pa")
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS 'ਹੁਕਮਨਾਮਾ'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 20))
+        XCTAssertNil(row.label.rangeOfCharacter(from: CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyz")),
+                     "in Punjabi the row has no Roman letters: \(row.label)")
+        keep("Punjabi Home")
+    }
+
+    /// The Downloads line moves while files are still arriving and never goes back, and Stop ends it. Needs the
+    /// internet: the Dasam Granth (3.2 GB), stopped after about 10 seconds, and what landed removed, however the
+    /// test ends.
+    func testTheDownloadLineMoves() async throws {
+        try simulatorOnly()
+        let answer = try? await URLSession.shared.data(from: URL(string: "https://audio.amritbani.app/models/kirtan-v2/manifest.json")!)
+        try XCTSkipIf(answer == nil, "No internet")
+        await MainActor.run {
+            launch(["-ABOpen", "downloads", "-ABRemove", "dasam-dgs"])      // from nothing, and it stops one left running
+            _ = app.staticTexts["Downloads"].waitForExistence(timeout: 15)
+            sleep(1)
+            app.terminate()
+            addTeardownBlock { @MainActor [self] in
+                launch(["-ABOpen", "downloads", "-ABRemove", "dasam-dgs"])
+                sleep(2)
+            }
+            launch(["-ABOpen", "downloads", "-ABDownload", "dasam-dgs"])
+            let line = app.descendants(matching: .any)["downloads.progress.dasam-dgs"]
+            for _ in 0..<3 where !line.exists { app.swipeUp() }
+            XCTAssertTrue(line.waitForExistence(timeout: 10), "the row says it's downloading")
+            var seen: [Double] = []
+            for _ in 0..<5 {
+                seen.append(megabytes(line.label))
+                sleep(2)
+            }
+            keep("Downloading")
+            XCTAssertGreaterThan(seen.last ?? 0, seen.first ?? 0, "the line moves: \(seen)")
+            XCTAssertEqual(seen, seen.sorted(), "and never goes back: \(seen)")
+            app.buttons["Stop"].firstMatch.tap()
+            XCTAssertTrue(waitUntilGone(app.descendants(matching: .any).matching(identifier: "downloads.progress.dasam-dgs"), timeout: 5), "Stop ends it")
+            sleep(3)
+            XCTAssertFalse(line.exists, "and it stays stopped")
+            keep("Stopped")
+        }
+    }
+
+    /// The first figure in "Downloading: 59.2 MB of 3.2 GB", in megabytes. Nothing yet reads "Zero KB".
+    private func megabytes(_ label: String) -> Double {
+        let words = label.split(separator: " ").map(String.init)
+        guard let i = words.firstIndex(where: { Double($0) != nil || $0 == "Zero" }), i + 1 < words.count else { return 0 }
+        return (Double(words[i]) ?? 0) * (["KB": 0.001, "MB": 1, "GB": 1000][words[i + 1]] ?? 0)
+    }
+
     // MARK: 2. Find by listening (#689, #711)
 
     /// From the Home row, a known kirtan recording (Thir Ghar Baiso, Ang 201) is found and marked Likely, and

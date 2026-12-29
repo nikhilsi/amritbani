@@ -16,6 +16,9 @@ struct AppTheme {
     let highlightColor: Color
     /// The bar in the margin of the line being recited, so the highlight never relies on color alone.
     let highlightBarColor: Color
+    /// Learn's Slipped mark and its word: readable on the page and on cards, and well apart from the accent, which
+    /// marks Right. The system orange was about 2:1 on the light themes (found Dec 28, 2026).
+    let slippedColor: Color
 }
 
 extension AppTheme {
@@ -28,7 +31,8 @@ extension AppTheme {
         accentColor: Color(red: 0.0, green: 0.484, blue: 0.484),
         cardBackgroundColor: Color(red: 0.96, green: 0.96, blue: 0.96),
         highlightColor: Color(red: 0.851, green: 0.941, blue: 0.937),
-        highlightBarColor: Color(red: 0.0, green: 0.502, blue: 0.502)
+        highlightBarColor: Color(red: 0.0, green: 0.502, blue: 0.502),
+        slippedColor: Color(red: 0.7, green: 0.29, blue: 0.0)
     )
 
     static let parchment = AppTheme(
@@ -40,7 +44,8 @@ extension AppTheme {
         accentColor: Color(red: 0.572, green: 0.356, blue: 0.068),
         cardBackgroundColor: Color(red: 0.929, green: 0.906, blue: 0.867),
         highlightColor: Color(red: 0.965, green: 0.875, blue: 0.718),
-        highlightBarColor: Color(red: 0.62, green: 0.37, blue: 0.05)
+        highlightBarColor: Color(red: 0.62, green: 0.37, blue: 0.05),
+        slippedColor: Color(red: 0.73, green: 0.07, blue: 0.17)
     )
 
     static let dusk = AppTheme(
@@ -52,7 +57,8 @@ extension AppTheme {
         accentColor: Color(red: 0.831, green: 0.659, blue: 0.263),
         cardBackgroundColor: Color(red: 0.157, green: 0.157, blue: 0.231),
         highlightColor: Color(red: 0.227, green: 0.2, blue: 0.314),
-        highlightBarColor: Color(red: 0.831, green: 0.659, blue: 0.263)
+        highlightBarColor: Color(red: 0.831, green: 0.659, blue: 0.263),
+        slippedColor: Color(red: 1.0, green: 0.56, blue: 0.5)
     )
 
     static let lotus = AppTheme(
@@ -64,7 +70,8 @@ extension AppTheme {
         accentColor: Color(red: 0.722, green: 0.277, blue: 0.0),
         cardBackgroundColor: Color(red: 0.976, green: 0.929, blue: 0.863),
         highlightColor: Color(red: 0.988, green: 0.851, blue: 0.69),
-        highlightBarColor: Color(red: 0.74, green: 0.27, blue: 0.0)
+        highlightBarColor: Color(red: 0.74, green: 0.27, blue: 0.0),
+        slippedColor: Color(red: 0.7, green: 0.03, blue: 0.24)
     )
 
     static let all: [AppTheme] = [.sattva, .parchment, .dusk, .lotus]

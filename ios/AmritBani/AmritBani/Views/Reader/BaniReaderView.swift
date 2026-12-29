@@ -90,12 +90,19 @@ struct BaniReaderView: View {
         }
     }
 
+    /// Learn from here is offered on a line a lesson has, or one with such a line after it.
+    private func canLearn(from item: ReaderItem) -> Bool {
+        guard let last = lessonLines.last?.row else { return false }
+        return (item.baniRow ?? 0) <= last
+    }
+
     /// Opens a lesson: at a line's row (Learn from here), or where the last lesson reached.
     private func learn(from row: Int?) {
         let rows = lessonLines.map(\.row)
         let index: Int
         if let row {
-            index = rows.firstIndex { $0 >= row } ?? 0
+            guard let at = rows.firstIndex(where: { $0 >= row }) else { return }     // past the last line a lesson has
+            index = at
         } else {
             index = learnProgress.startIndex(bani: baniId, rows: rows)
         }
@@ -158,12 +165,12 @@ struct BaniReaderView: View {
                         .onTapGesture { playFrom(item) }
                         .modifier(LineMenu(line: item.line, place: sharePlace(item.line), library: library, settings: settings,
                                            theme: theme, onPlay: recording == nil || !timed ? nil : { playFrom(item) }, sharing: shareHost ?? $sharing,
-                                           onLearn: lessonLines.isEmpty ? nil : { learn(from: item.baniRow) }))
+                                           onLearn: canLearn(from: item) ? { learn(from: item.baniRow) } : nil))
                         .accessibilityActions {
                             if recording != nil && timed {
                                 Button("Play from this line") { playFrom(item) }
                             }
-                            if !lessonLines.isEmpty {
+                            if canLearn(from: item) {
                                 Button("Learn from here") { learn(from: item.baniRow) }
                             }
                         }
@@ -186,8 +193,10 @@ struct BaniReaderView: View {
             withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.35)) { proxy.scrollTo(item, anchor: .center) }
         }
         .onChange(of: itemOfRow) { _, rows in
-            // Opening the bani: show the lit line if it's playing, else the saved place (spec 3.4).
-            let row = isLoaded ? playback.litRow : playback.places.place(forBani: baniId)?.row
+            // Opening the bani: show the line playing, lit or not, else the saved place (spec 3.4).
+            // At a length without that line, the next one shown, as "Continue from" names it.
+            let row = (isLoaded ? playback.playingRow : playback.places.place(forBani: baniId)?.row)
+                .flatMap { PlaybackLogic.continueRow(saved: $0, shown: rows.keys.sorted()) }
             if let row, let item = rows[row] { proxy.scrollTo(item, anchor: .center) }
         }
         }
@@ -277,6 +286,7 @@ struct BaniReaderView: View {
                 loadFailed = true
                 return
             }
+            loadFailed = false
             items = result.items
             lengthVaries = result.lengthVaries
             var rows: [Int: Int] = [:]
@@ -324,7 +334,8 @@ struct BaniReaderView: View {
             let s = Int(place.seconds)
             return s > 0 ? String(format: "%d:%02d", s / 60, s % 60) : nil
         }
-        let item = items.first { place.row != nil && $0.baniRow == place.row } ?? items.first { $0.line.id == place.lineId }
+        let row = place.row.flatMap { PlaybackLogic.continueRow(saved: $0, shown: items.compactMap(\.baniRow)) }
+        let item = items.first { row != nil && $0.baniRow == row } ?? items.first { $0.line.id == place.lineId }
         return item.map { $0.line.shortText }
     }
 

@@ -161,4 +161,11 @@ final class StepAndSetTests: XCTestCase {
         XCTAssertEqual(entries.map(\.wordStarts), [[2.0, 2.6, 3.1], [], []])
         XCTAssertEqual(entries.map(\.row), [0, 1, 2], "the first five values read as before")
     }
+
+    /// "Continue from" at a shorter length: the saved line if it shows, else the next one that does.
+    func testContinueRow() {
+        XCTAssertEqual(PlaybackLogic.continueRow(saved: 12, shown: [1, 12, 40]), 12)
+        XCTAssertEqual(PlaybackLogic.continueRow(saved: 13, shown: [1, 12, 40]), 40)
+        XCTAssertNil(PlaybackLogic.continueRow(saved: 41, shown: [1, 12, 40]))
+    }
 }

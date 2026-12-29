@@ -105,6 +105,7 @@ struct ContentView: View {
         // finding 4); a single bani moves to its new recording. From any screen (breaker finding 7).
         .onChange(of: settings.traditionLength) { _, _ in refreshPlaying() }
         .onChange(of: settings.preferredVoices) { _, _ in refreshPlaying() }
+        .onChange(of: playback.family.recordings) { _, _ in refreshFamilyTimings() }
         #if DEBUG
         .onChange(of: dataService.isLoaded) { _, loaded in
             // Test aid for debug builds: launch with "-ABOpen <screen>" to open a screen, for screenshots.
@@ -179,7 +180,7 @@ struct ContentView: View {
                 .appToolbar(heart: false)
         case .hukamnama:
             if let today = hukamnama.current, let library = dataService.library {
-                HukamnamaView(hukamnama: today, fetchFailed: hukamnama.lastFetchFailed, library: library, dataService: dataService,
+                HukamnamaView(hukamnama: today, note: hukamnama.note, refresh: { await hukamnama.refresh() }, library: library, dataService: dataService,
                               settings: settings, theme: theme)
             }
         default:
@@ -187,6 +188,11 @@ struct ContentView: View {
                 readingDestination(route, library: library)
             }
         }
+    }
+
+    /// A family voice's timing finished: the player takes it, if that recording is loaded.
+    private func refreshFamilyTimings() {
+        playback.takeTimings({ dataService.timing(track: $0) }, tracks: dataService.tracks)
     }
 
     private func refreshPlaying() {

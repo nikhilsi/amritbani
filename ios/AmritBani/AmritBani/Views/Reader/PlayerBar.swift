@@ -19,6 +19,8 @@ struct PlayerBar: View {
     /// The saved line's Roman letters, shown before playback starts when there's a place to continue from.
     let continueLine: String?
     let onPlay: () -> Void
+    /// Called when Play carries on with what's loaded, before it plays.
+    var onResume: () -> Void = {}
     let onStartOver: () -> Void
     /// A book's page says "Top of the ang": it plays the page from its top, not the book from the start.
     var startOverLabel = String(localized: "Start over")
@@ -82,7 +84,12 @@ struct PlayerBar: View {
                 .disabled(!isLoaded)
                 .accessibilityLabel(timed ? "Previous line" : "Back 15 seconds")
                 Button {
-                    isLoaded ? playback.toggle() : onPlay()
+                    if isLoaded {
+                        if !playback.isPlaying { onResume() }
+                        playback.toggle()
+                    } else {
+                        onPlay()
+                    }
                 } label: {
                     ZStack {
                         Image(systemName: isLoaded && playback.isPlaying ? "pause.circle.fill" : "play.circle.fill")

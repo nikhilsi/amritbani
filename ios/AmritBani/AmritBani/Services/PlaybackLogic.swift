@@ -215,6 +215,12 @@ nonisolated enum PlaybackLogic {
         guard let row = place.row else { return 0 }
         return startTime(fromRow: row, in: entries) ?? 0
     }
+
+    /// The row "Continue from" names, among the rows on screen (in order): the saved row, or, when this length
+    /// doesn't show it, the next one that does, which is where the player goes on too. Nil past the last.
+    static func continueRow(saved row: Int, shown rows: [Int]) -> Int? {
+        rows.first { $0 >= row }
+    }
 }
 
 /// A saved place in a bani or book: the recording, the seconds into it, and the line playing with its

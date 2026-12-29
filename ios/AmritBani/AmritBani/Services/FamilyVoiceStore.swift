@@ -175,7 +175,8 @@ final class FamilyVoiceStore {
 
     /// At launch: time any recording whose timing was cut off (the app was closed, the model wasn't there yet).
     func timePending(data: DataService, model: KirtanModelStore) async {
-        guard model.state == .ready else { return }
+        guard model.state == .ready, !pendingRecordings.isEmpty else { return }
+        await data.ready()              // the lines come from the line index, which loads at the same time
         for r in pendingRecordings { _ = try? await time(track: r.track, data: data, model: model) }
     }
 

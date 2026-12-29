@@ -23,6 +23,11 @@ struct PageReaderView: View {
     @State private var awakeHolder = UUID()
     @State private var sharing: ShareItem?
     @State private var showOptions = false
+    /// The page has been shown: it scrolls to the line it was opened at once, not again on the way back from
+    /// another screen.
+    @State private var hasAppeared = false
+    /// The book is paused on another page, and the reader turned to this one or opened it: Play starts here.
+    @State private var leftPlace = false
     /// Opened at a line (search, favorites, the Hukamnama): the line is marked, and Follow holds still
     /// until you play or tap, so a book playing elsewhere doesn't pull the page away (review, finding 15).
     @State private var holdFollow = false
@@ -72,6 +77,17 @@ struct PageReaderView: View {
     /// This book is the one in the player, in the voice chosen now.
     private var isLoaded: Bool { playback.setKey == bookKey && playback.now?.track.voiceId == book?.voiceId }
     private var otherPlaying: Bool { playback.isPlaying && !isLoaded }
+    /// The page the recitation is on, in this book.
+    private var playingPage: Int? {
+        guard let id = playback.playingLineId ?? playback.entries.first?.lineId, let place = dataService.index?.locate(id),
+              place.source == source else { return nil }
+        return place.page
+    }
+    /// Play carries on with what's loaded, unless the reader has gone to another page since it was paused: then
+    /// Play starts from the page being read, as Help says, and the bar offers what it does before the first Play.
+    /// Going by what the reader did, not by which page the line is on: with Follow off the recitation moves on
+    /// while the page stays, and Pause then Play carries on there (review, finding 1).
+    private var resumesHere: Bool { isLoaded && (playback.isPlaying || !leftPlace) }
     /// Keep the screen awake while reading along (spec 3.3).
     private var keepAwake: Bool { isLoaded && playback.isPlaying }
     private var savedPlace: Place? { playback.places.place(forSet: bookKey)?.place }
@@ -135,6 +151,9 @@ struct PageReaderView: View {
                 .frame(maxWidth: .infinity)
             }
             .onAppear {
+                guard !hasAppeared else { return }
+                hasAppeared = true
+                leftPlace = isLoaded && !playback.isPlaying && playingPage != number
                 guard let focusLine else { return }
                 DispatchQueue.main.async { proxy.scrollTo(lineAnchor(focusLine), anchor: .center) }
             }
@@ -206,11 +225,12 @@ struct PageReaderView: View {
                         .background(theme.cardBackgroundColor)
                 }
                 if let book {
-                    PlayerBar(playback: playback, theme: theme, isLoaded: isLoaded, voice: book.voice,
+                    PlayerBar(playback: playback, theme: theme, isLoaded: resumesHere, voice: book.voice,
                               voices: voices, onChooseVoice: { settings.preferredVoices[bookKey] = $0 },
                               fallbackNote: nil,
-                              continueLine: isLoaded ? nil : savedLineHere.map(\.shortText),
+                              continueLine: resumesHere ? nil : savedLineHere.map(\.shortText),
                               onPlay: { start(savedLineHere != nil ? .resume : .page) },
+                              onResume: { holdFollow = false },      // playing ends the hold on a line opened from search
                               onStartOver: { start(.page) },
                               startOverLabel: isGranth ? String(localized: "Top of the ang") : String(localized: "Top of the page"),
                               follow: $follow)
@@ -235,6 +255,7 @@ struct PageReaderView: View {
                   let place = dataService.index?.locate(id), place.source == source, place.page != number else { return }
             number = place.page
         }
+        .onChange(of: playback.isPlaying) { _, _ in leftPlace = false }     // played, paused or failed with this page open
         .sheet(item: $sharing) { ShareSheet(item: $0) }
         .onChange(of: keepAwake) { _, awake in ScreenAwake.set(awake, for: awakeHolder) }
         .onAppear { ScreenAwake.set(keepAwake, for: awakeHolder) }
@@ -383,5 +404,6 @@ struct PageReaderView: View {
         let next = number + step
         guard (1...lastPage).contains(next) else { return }
         number = next
+        leftPlace = isLoaded && !playback.isPlaying && playingPage != next
     }
 }

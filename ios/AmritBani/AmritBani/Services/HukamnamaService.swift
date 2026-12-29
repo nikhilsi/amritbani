@@ -1,4 +1,5 @@
 import Foundation
+import Network
 
 /// Today's Hukamnama from Sri Harmandir Sahib (spec 3.1). BaniDB gives the day's shabads; AmritBani
 /// takes only their date and line IDs and shows the text from the bundle. The last one is kept with its
@@ -20,7 +21,13 @@ final class HukamnamaService {
     /// The last fetch failed (offline, or BaniDB didn't answer), so the screen can say why it shows an
     /// older one (step 9 review, finding 6).
     private(set) var lastFetchFailed = false
-    @ObservationIgnored private var lastTry = Date.distantPast
+    /// When BaniDB last answered in this run, so the screen only says today's isn't posted once it has asked.
+    private(set) var lastAnswer: Date?
+    @ObservationIgnored private var lastTry: Date?
+    /// The request under way: the launch and Home both ask, and one is enough.
+    @ObservationIgnored private var asking: Task<Void, Never>?
+    /// After a failed try, waits for the internet to come back.
+    @ObservationIgnored private var monitor: NWPathMonitor?
     private static let key = "hukamnama"
     private static let url = URL(string: "https://api.banidb.com/v2/hukamnamas/today")!
 
@@ -29,7 +36,10 @@ final class HukamnamaService {
         #if DEBUG
         // Test aid: launch with "-ABHukamnama 2026-12-06:30905-30925" (a date, then its first and last line
         // IDs) to show that day's and never fetch, so tests see the same screen every day (review, Dec 6).
-        if let pin = Self.pinned { current = pin }
+        if let pin = Self.pinned {
+            current = pin
+            lastAnswer = Date()
+        }
         #endif
     }
 
@@ -45,14 +55,34 @@ final class HukamnamaService {
     }()
     #endif
 
-    /// Fetch when the one kept isn't today's in Amritsar or wasn't the newest, at most every 30 minutes
-    /// (BaniDB caches it for 30). A failed fetch keeps the last one.
+    /// What to say under the one shown, when it isn't today's.
+    var note: HukamnamaLogic.Note? {
+        guard let current else { return nil }
+        return HukamnamaLogic.note(isTodays: current.dateMatches(Self.amritsarToday()), lastFailed: lastFetchFailed,
+                                   lastAnswer: lastAnswer, now: Date())
+    }
+
+    /// Fetch when the one kept isn't today's in Amritsar or wasn't the newest (HukamnamaLogic.shouldAsk). A failed
+    /// fetch keeps the last one, and tries again when the internet comes back.
     func refresh() async {
         #if DEBUG
         if Self.pinned != nil { return }
         #endif
-        guard Date().timeIntervalSince(lastTry) > 30 * 60 || current == nil else { return }
-        if let current, current.isLatest, current.dateMatches(Self.amritsarToday()) { return }
+        if let asking {
+            await asking.value
+            return
+        }
+        let hasTodays = current.map { $0.isLatest && $0.dateMatches(Self.amritsarToday()) } ?? false
+        guard HukamnamaLogic.shouldAsk(now: Date(), lastTry: lastTry, lastFailed: lastFetchFailed, hasOne: current != nil,
+                                       hasTodays: hasTodays) else { return }
+        // Its own task, so leaving the screen that asked doesn't cancel it and read as a failure.
+        let task = Task { await fetch() }
+        asking = task
+        await task.value
+        asking = nil
+    }
+
+    private func fetch() async {
         lastTry = Date()
         var request = URLRequest(url: Self.url, timeoutInterval: 20)
         request.setValue("application/json", forHTTPHeaderField: "Accept")
@@ -60,11 +90,35 @@ final class HukamnamaService {
               (response as? HTTPURLResponse)?.statusCode == 200,
               let today = Self.parse(data) else {
             lastFetchFailed = true
+            askWhenOnline()
             return
         }
         lastFetchFailed = false
+        lastAnswer = Date()
+        monitor?.cancel()
+        monitor = nil
         current = today
         UserDefaults.standard.set(try? JSONEncoder().encode(today), forKey: Self.key)
+    }
+
+    /// The screen says a new one comes when the phone is online, so ask then. Only on the internet coming back:
+    /// a failure while online waits for the next time the app or the screen opens.
+    private func askWhenOnline() {
+        guard monitor == nil else { return }
+        let m = NWPathMonitor()
+        var wasOffline = false
+        m.pathUpdateHandler = { [weak self] path in
+            let online = path.status == .satisfied
+            MainActor.assumeIsolated {
+                if online, wasOffline {
+                    self?.lastTry = nil
+                    Task { await self?.refresh() }
+                }
+                wasOffline = !online
+            }
+        }
+        m.start(queue: .main)
+        monitor = m
     }
 
     /// The parts of BaniDB's answer AmritBani uses: the date and every verse's line ID, in order.
@@ -85,11 +139,7 @@ final class HukamnamaService {
                          lineIds: ids, isLatest: a.isLatest ?? true)
     }
 
-    static func amritsarToday() -> DateComponents {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(identifier: "Asia/Kolkata")!
-        return calendar.dateComponents([.year, .month, .day], from: Date())
-    }
+    static func amritsarToday() -> DateComponents { HukamnamaLogic.amritsarDay(Date()) }
 }
 
 extension HukamnamaService.Hukamnama {

@@ -61,6 +61,9 @@ def main():
             # card, and their label is the primary text color (borderedLabel, #714 review).
             ("primary on outlined button", min(ratio(col["primaryTextColor"], mix(col["accentColor"], col[bg], 0.25)) for bg in ("backgroundColor", "cardBackgroundColor")), 4.5),
             ("primary on highlight", ratio(col["primaryTextColor"], col["highlightColor"]), 4.5),
+            # Learn's Slipped words sit on the page and on a card.
+            ("slipped on background", ratio(col["slippedColor"], col["backgroundColor"]), 4.5),
+            ("slipped on card", ratio(col["slippedColor"], col["cardBackgroundColor"]), 4.5),
             ("bar on highlight", ratio(col["highlightBarColor"], col["highlightColor"]), 3.0),
             # Pause marks color Gurbani words, which are large text (20 points and up): 3:1. Light pauses use
             # the secondary text color, checked above.

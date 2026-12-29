@@ -105,7 +105,7 @@ final class KirtanModelStore {
         let room = DownloadStore.freeBytes - spare
         guard room < Int64(downloadBytes) else { return nil }
         let size = { (bytes: Int64) in ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file) }
-        return String(localized: "Find by listening needs \(size(Int64(downloadBytes))). There's room for \(size(max(0, room))), leaving 300 MB free for the \(UIDevice.current.model).")
+        return String(localized: "Find by listening needs \(size(Int64(downloadBytes) / 1_000_000 * 1_000_000)). There's room for \(size(max(0, room))), leaving 300 MB free for the \(UIDevice.current.model).")
     }
 
     /// Starts the download, or does nothing when it's running or done. Files already in the staging folder

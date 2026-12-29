@@ -31,6 +31,8 @@ final class KirtanListener {
     private(set) var results: [KirtanSearch.Result] = []
     /// Seconds since listening started.
     private(set) var heard: Double = 0
+    /// A look has finished, so an empty list means nothing stood out, not that no look was taken yet.
+    private(set) var looked = false
     /// Whether any look in this listen had a likely shabad, so "No shabad stood out" isn't said after one did.
     private(set) var wasLikely = false
     /// The first result when it leads the second clearly: the "likely" one (spec, README part 4).
@@ -66,6 +68,7 @@ final class KirtanListener {
         phase = .preparing
         results = []
         heard = 0
+        looked = false
         wasLikely = false
         self.playback = playback
         var needsMicrophone = true
@@ -158,6 +161,7 @@ final class KirtanListener {
                     return search.find(KirtanSearch.heardKeys(words.map(\.text)))
                 }.value
                 guard !Task.isCancelled, self.phase == .listening else { return }
+                self.looked = true
                 // A look that heard nothing (silence, applause, a pause between shabads) keeps the last
                 // results instead of emptying the list (review finding 7).
                 if !found.isEmpty {

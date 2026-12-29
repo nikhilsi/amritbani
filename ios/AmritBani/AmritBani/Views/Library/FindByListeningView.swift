@@ -163,7 +163,7 @@ struct FindByListeningView: View {
             } else {
                 // Only when nothing stood out in the whole listen, not just in its last look (review finding 7),
                 // and only after a look was taken: a listen stopped in its first seconds just offers Try again.
-                if !listener.wasLikely, listener.heard >= KirtanListener.firstLook {
+                if !listener.wasLikely, listener.looked {
                     Text("No shabad stood out. Try holding your iPhone closer to the sound, then listen again.")
                         .foregroundStyle(theme.secondaryTextColor)
                 }

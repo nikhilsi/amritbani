@@ -8,7 +8,7 @@ Each layer catches a different kind of problem.
 
 | Code | Layer | What it catches | Runs |
 |---|---|---|---|
-| L | Logic tests (`cd ios/AmritBaniTests && swift test`, 74 today) | Wrong rules: timing, search, scoring, playlists, places | Every change |
+| L | Logic tests (`cd ios/AmritBaniTests && swift test`, 88 today) | Wrong rules: timing, search, scoring, playlists, places | Every change |
 | D | Data checks (`scripts/validate_app_data.py`, pipeline tests, contrast check) | Missing or broken text, timings, word times, colors | Every data build |
 | U | UI tests (`AmritBaniUITests/WalkThroughTests`, six walk-throughs) | A feature that doesn't work when a person uses it | Every change to a screen; all of them, on the Simulator and Nikhil's iPhone, before a build goes out |
 | S | Sweeps (`AmritBaniUITests/SweepTests`) | Cut-off text, missing labels, small tap areas and poor contrast, in any theme, language or text size, on iPhone and iPad | Before a build goes out |
@@ -68,7 +68,7 @@ Each layer catches a different kind of problem.
 | Feature | Today | Plan |
 |---|---|---|
 | Find by listening: the one-time model download, listening, the top three, Likely, tap opens at the line | L (search and model match Python), Mac trials, P (round 11) | U: fed a known kirtan file (`-ABListenFile`), Ang 201 shows as Likely. P for the real microphone |
-| The paath pauses while listening and plays again after | R, P (round 11) | U |
+| The paath pauses while listening; the person taps Play after | R, P (round 11) | U |
 | Family voices: add by recording or choosing a file, the timing, playing as a voice, Settings' list with Share, Send to Nikhil and Remove | L (PaathTiming matches Python), Simulator timing, P (round 11) | U: add from a file (`-ABTimeVoice`), it plays with lines lit, Remove asks first. P for recording |
 | Learn: the button's states, a lesson, marks, tips, from memory, progress, a family voice | L (LearnScorer), Mac trial, P (round 11) | U: a lesson opens on line 1 and Next line moves on. P for a learner's voice |
 
@@ -93,6 +93,8 @@ Run them all: `cd ios/AmritBani && xcodebuild test -project AmritBani.xcodeproj 
 4. Languages: Home, a bani and Settings in Punjabi and Hindi, with screenshots kept.
 5. Accessibility: Apple's audit on Home, Japji Sahib, Settings and Find by listening, in all four themes.
 6. Leaving Home with search open: open search, tap the Hukamnama row, then the house; search stays closed with no keyboard. iOS used to turn it back on (found in ShirdiVani's copy of Home, Dec 5).
+
+7. The 1.1 fixes (Dec 28): Play starts from the ang on screen; playing ends the hold on a line opened from Favorites; coming back to a page doesn't jump to the opened line; the Hukamnama's lines have the touch and hold menu, and Home's row has no Roman letters in Punjabi; the Downloads line moves and Stop ends it (this one uses the internet). The first four were run on the code before the fixes too, and fail there.
 
 **Sweeps (SweepTests):** fifteen screens and sheets (Onboarding, Home, Japji Sahib, Ang 618, Options, Learn, Add a family voice, Find by listening, Settings, Downloads, Family voices, Favorites, Hukamnama, Help, About). `testSweep` runs each in English, Punjabi and Hindi at three text sizes (default, XXXL, AX-XL), with a screenshot and Apple's audit for cut-off text, labels and tap areas. At AX-XL it looks again after one swipe up, since the first screenful hides the rows lower down. `testThemes` runs each in all four themes for contrast. Run both on an iPhone and an iPad Simulator, then look at the screenshots at the two largest sizes: on Dec 5 the eye found broken Downloads rows the audit didn't flag.
 

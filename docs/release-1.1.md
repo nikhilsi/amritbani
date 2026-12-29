@@ -7,6 +7,17 @@ What the next App Store release carries, since 1.0 (build 6) went live on Decemb
 - **A bani's English name.** Bani 67 was "Raag Ramkali (Bhagat Bani)", but it also holds the Sadd and Rai Balvand and Satta's Var. It's now "Raag Ramkali (Sadd, Var and Bhagat Bani)", approved by Nikhil on Dec 6. Punjabi and Hindi show BaniDB's own name, so they don't change. Found by the library check (docs/testing/library-check-2026-12-06.md).
 - **Long titles are no longer cut off.** Names like "Ramkali ki Var (Rai Balvand and Satta)" and "Sri Bhagauti Astotar (Sri Hazur Sahib)" ended in "..." in the top bar, even shrunk. A title that doesn't fit on one line now takes two smaller lines, which stay at the standard size so they fit even on a 375-point iPhone (SE, mini) at the largest text sizes (Dec 6, checked on an iPhone SE).
 
+**Found by reading the code for the Android version, fixed December 28** (the lists: docs/android/2026-12-28-iphone-inventory-a.md and -b.md; the review: docs/reviews/2026-12-28-iphone-fixes-review.md):
+
+- **Downloads.** The line moves while files are still arriving; it used to stand still until whole recordings finished. A recording that comes back wrong is tried up to three times; it used to be dropped without a word. A voice no longer ends one recording short, Stop catches everything, and Remove isn't undone by the bani still playing. Choosing another voice while paused downloads nothing until you tap Play.
+- **On any ang, Play starts from there,** as Help says. Paused on Ang 1 and turned to Ang 500, it used to go back to Ang 1.
+- **Follow works again after Play** on a line opened from search or Favorites. Coming back to that page no longer jumps to the line again.
+- **"Continue from" always shows** when Play starts partway in. After a change to a shorter tradition length it could be missing.
+- **Hukamnama.** Touch and hold works on its lines, for Favorites and Share. It says today's "hasn't been posted" only after asking, asks again as soon as the day changes in Amritsar, and tries again when the internet comes back. Home shows no Roman letters under it in Punjabi, and Hindi letters in Hindi.
+- **Learn.** "Waiting for Wi-Fi" shows only without Wi-Fi. Slipped words are a darker orange that can be read. "Learn from here" isn't offered after the last line a lesson has; it used to open the first line.
+- **Family voices.** A voice playing while its timing finishes lights up on its own. A timing cut off by closing the app is always tried again at the next launch. Closing the sheet while a chosen file is being brought in saves nothing. The paath can't start under a recording.
+- **Small ones.** The Continue row on Home keeps up while a bani plays. Opening a bani during a line that isn't lit lands on that line. Two search results that opened an empty spot are gone. The iPad's texts say iPad. Shared text shows Punjabi translations correctly. Find by listening doesn't say "No shabad stood out" before it has looked.
+
 ## Behind the scenes
 
 - The library check (scripts/check_library.py) checks the hand-made library against BaniDB's text: each Dasam Granth opening on its start page and no other, and every line of each book group's banis in that book.

@@ -295,8 +295,13 @@ struct AddFamilyVoiceView: View {
     private func bringIn(_ source: URL) {
         step = .bringingIn
         progress.share = 0
-        Task {
+        work = Task {
             let converted = await Task.detached(priority: .userInitiated) { try? FamilyVoiceStore.importAudio(from: source) }.value
+            // The sheet was closed meanwhile: nothing is saved or replaced. The file it came from is untouched.
+            if Task.isCancelled {
+                if let converted { try? FileManager.default.removeItem(at: converted) }
+                return
+            }
             guard let converted else {
                 step = .failed(String(localized: "AmritBani can't open this recording. Try one from Voice Memos."), retry: false)
                 return
@@ -357,7 +362,8 @@ struct AddFamilyVoiceView: View {
         step = .timing
         progress.share = 0
         ScreenAwake.set(true, for: awake)
-        let shownRows = Set(items.compactMap(\.baniRow))
+        // Nil, for every row, when the bani's lines aren't in yet: counted over none, the voice would play dark.
+        let shownRows = items.isEmpty ? nil : Set(items.compactMap(\.baniRow))
         let box = progress
         work = Task {
             defer { ScreenAwake.set(false, for: awake) }

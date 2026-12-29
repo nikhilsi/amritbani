@@ -2142,16 +2142,58 @@
     },
     "Listening. Hold your iPhone near the kirtan." : {
       "localizations" : {
+        "en" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Listening. Hold your iPad near the kirtan."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Listening. Hold your iPhone near the kirtan."
+                }
+              }
+            }
+          }
+        },
         "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "सुना जा रहा है। अपना आईफ़ोन कीर्तन के पास रखें।"
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "सुना जा रहा है। अपना आईपैड कीर्तन के पास रखें।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "सुना जा रहा है। अपना आईफ़ोन कीर्तन के पास रखें।"
+                }
+              }
+            }
           }
         },
         "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਸੁਣਿਆ ਜਾ ਰਿਹਾ ਹੈ। ਆਪਣਾ ਆਈਫ਼ੋਨ ਕੀਰਤਨ ਦੇ ਨੇੜੇ ਰੱਖੋ।"
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ਸੁਣਿਆ ਜਾ ਰਿਹਾ ਹੈ। ਆਪਣਾ ਆਈਪੈਡ ਕੀਰਤਨ ਦੇ ਨੇੜੇ ਰੱਖੋ।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ਸੁਣਿਆ ਜਾ ਰਿਹਾ ਹੈ। ਆਪਣਾ ਆਈਫ਼ੋਨ ਕੀਰਤਨ ਦੇ ਨੇੜੇ ਰੱਖੋ।"
+                }
+              }
+            }
           }
         }
       }
@@ -2382,16 +2424,58 @@
     },
     "No shabad stood out. Try holding your iPhone closer to the sound, then listen again." : {
       "localizations" : {
+        "en" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "No shabad stood out. Try holding your iPad closer to the sound, then listen again."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "No shabad stood out. Try holding your iPhone closer to the sound, then listen again."
+                }
+              }
+            }
+          }
+        },
         "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "कोई शबद साफ़ नहीं उभरा। आईफ़ोन को आवाज़ के और पास रखकर फिर सुनें।"
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "कोई शबद साफ़ नहीं उभरा। आईपैड को आवाज़ के और पास रखकर फिर सुनें।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "कोई शबद साफ़ नहीं उभरा। आईफ़ोन को आवाज़ के और पास रखकर फिर सुनें।"
+                }
+              }
+            }
           }
         },
         "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਕੋਈ ਸ਼ਬਦ ਸਾਫ਼ ਨਹੀਂ ਉੱਭਰਿਆ। ਆਈਫ਼ੋਨ ਨੂੰ ਆਵਾਜ਼ ਦੇ ਹੋਰ ਨੇੜੇ ਰੱਖ ਕੇ ਫਿਰ ਸੁਣੋ।"
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ਕੋਈ ਸ਼ਬਦ ਸਾਫ਼ ਨਹੀਂ ਉੱਭਰਿਆ। ਆਈਪੈਡ ਨੂੰ ਆਵਾਜ਼ ਦੇ ਹੋਰ ਨੇੜੇ ਰੱਖ ਕੇ ਫਿਰ ਸੁਣੋ।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ਕੋਈ ਸ਼ਬਦ ਸਾਫ਼ ਨਹੀਂ ਉੱਭਰਿਆ। ਆਈਫ਼ੋਨ ਨੂੰ ਆਵਾਜ਼ ਦੇ ਹੋਰ ਨੇੜੇ ਰੱਖ ਕੇ ਫਿਰ ਸੁਣੋ।"
+                }
+              }
+            }
           }
         }
       }
@@ -4258,16 +4342,58 @@
     },
     "To see Punjabi or Hindi here, add it to your iPhone first. Open the iPhone's Settings and go to General, then Language & Region. Tap Add Language. Keep your current language when the iPhone asks." : {
       "localizations" : {
+        "en" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "To see Punjabi or Hindi here, add it to your iPad first. Open the iPad's Settings and go to General, then Language & Region. Tap Add Language. Keep your current language when the iPad asks."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "To see Punjabi or Hindi here, add it to your iPhone first. Open the iPhone's Settings and go to General, then Language & Region. Tap Add Language. Keep your current language when the iPhone asks."
+                }
+              }
+            }
+          }
+        },
         "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "यहाँ पंजाबी या हिंदी देखने के लिए, पहले इसे अपने आईफ़ोन में जोड़ें। आईफ़ोन की सेटिंग्स खोलें और General, फिर Language & Region में जाएँ। Add Language दबाएँ। जब आईफ़ोन पूछे, अपनी मौजूदा भाषा ही रखें।"
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "यहाँ पंजाबी या हिंदी देखने के लिए, पहले इसे अपने आईपैड में जोड़ें। आईपैड की सेटिंग्स खोलें और General, फिर Language & Region में जाएँ। Add Language दबाएँ। जब आईपैड पूछे, अपनी मौजूदा भाषा ही रखें।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "यहाँ पंजाबी या हिंदी देखने के लिए, पहले इसे अपने आईफ़ोन में जोड़ें। आईफ़ोन की सेटिंग्स खोलें और General, फिर Language & Region में जाएँ। Add Language दबाएँ। जब आईफ़ोन पूछे, अपनी मौजूदा भाषा ही रखें।"
+                }
+              }
+            }
           }
         },
         "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਇੱਥੇ ਪੰਜਾਬੀ ਜਾਂ ਹਿੰਦੀ ਦੇਖਣ ਲਈ, ਪਹਿਲਾਂ ਇਸ ਨੂੰ ਆਪਣੇ ਆਈਫ਼ੋਨ ਵਿੱਚ ਜੋੜੋ। ਆਈਫ਼ੋਨ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ ਅਤੇ General, ਫਿਰ Language & Region ਵਿੱਚ ਜਾਓ। Add Language ਦਬਾਓ। ਜਦੋਂ ਆਈਫ਼ੋਨ ਪੁੱਛੇ, ਆਪਣੀ ਮੌਜੂਦਾ ਭਾਸ਼ਾ ਹੀ ਰੱਖੋ।"
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ਇੱਥੇ ਪੰਜਾਬੀ ਜਾਂ ਹਿੰਦੀ ਦੇਖਣ ਲਈ, ਪਹਿਲਾਂ ਇਸ ਨੂੰ ਆਪਣੇ ਆਈਪੈਡ ਵਿੱਚ ਜੋੜੋ। ਆਈਪੈਡ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ ਅਤੇ General, ਫਿਰ Language & Region ਵਿੱਚ ਜਾਓ। Add Language ਦਬਾਓ। ਜਦੋਂ ਆਈਪੈਡ ਪੁੱਛੇ, ਆਪਣੀ ਮੌਜੂਦਾ ਭਾਸ਼ਾ ਹੀ ਰੱਖੋ।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ਇੱਥੇ ਪੰਜਾਬੀ ਜਾਂ ਹਿੰਦੀ ਦੇਖਣ ਲਈ, ਪਹਿਲਾਂ ਇਸ ਨੂੰ ਆਪਣੇ ਆਈਫ਼ੋਨ ਵਿੱਚ ਜੋੜੋ। ਆਈਫ਼ੋਨ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ ਅਤੇ General, ਫਿਰ Language & Region ਵਿੱਚ ਜਾਓ। Add Language ਦਬਾਓ। ਜਦੋਂ ਆਈਫ਼ੋਨ ਪੁੱਛੇ, ਆਪਣੀ ਮੌਜੂਦਾ ਭਾਸ਼ਾ ਹੀ ਰੱਖੋ।"
+                }
+              }
+            }
           }
         }
       }

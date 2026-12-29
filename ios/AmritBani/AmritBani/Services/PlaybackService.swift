@@ -133,6 +133,8 @@ final class PlaybackService {
     private var itemObservation: NSKeyValueObservation?
     private var itemObservers: [NSObjectProtocol] = []
     private var lastSaved = Date.distantPast
+    /// What's loaded hasn't asked for its downloads yet: the next Play does.
+    private var downloadsDue = false
     /// Loads a recording's timings by track, for a playlist whose items come without them.
     private var timingLoader: ((Int) -> [TimingEntry])?
     /// The lock screen's title while a book plays, so it's updated only when the page changes.
@@ -177,7 +179,10 @@ final class PlaybackService {
         finished = false
         restartStallTimer()
         guard !items.isEmpty, makeItems(at: startAt) else { return }
-        downloadAhead()
+        // Loaded paused (another voice or length chosen while paused): nothing downloads until it plays.
+        downloads.allowPlayAhead()
+        if autoplay { downloadAhead() }
+        downloadsDue = !autoplay
         updateRemoteCommands()
         updateNowPlaying()
         if autoplay { play() }
@@ -246,9 +251,10 @@ final class PlaybackService {
     /// A whole book keeps only the one playing and the next: the book downloads in one go from Settings
     /// (spec 3.6), not by playing.
     private func downloadAhead() {
+        downloadsDue = false
         guard items.indices.contains(index) else { return }
         let order = isBook ? Array(items[index..<min(items.count, index + 2)]) : Array(items[index...] + items[..<index])
-        downloads.download(order.map(\.track).filter { !FamilyVoiceStore.isFamily($0.track) }, baseURL: baseURL)
+        downloads.download(order.map(\.track).filter { !FamilyVoiceStore.isFamily($0.track) }, baseURL: baseURL, playAhead: true)
     }
 
     /// The voice or length changed while this playlist is loaded (spec 3.4, 3.6): take the playlist
@@ -283,9 +289,23 @@ final class PlaybackService {
             guard makeItems(at: startAt) else { return }
             if wasPlaying { play() }
         }
-        if wasPlaying { downloadAhead() }
+        if wasPlaying { downloadAhead() } else { downloadsDue = true }
         updateRemoteCommands()
         updateNowPlaying()
+    }
+
+    /// A family voice loaded before its timing was done has its timings now: take them, so its lines light and
+    /// a tap plays from them without loading it again.
+    func takeTimings(_ timings: (Int) -> [TimingEntry], tracks: [AudioTrack]) {
+        var changed = false
+        for i in items.indices where items[i].entries.isEmpty && FamilyVoiceStore.isFamily(items[i].track.track) {
+            let entries = timings(items[i].track.track)
+            guard !entries.isEmpty else { continue }
+            let track = tracks.first { $0.track == items[i].track.track } ?? items[i].track
+            items[i] = Item(track: track, baniId: items[i].baniId, title: items[i].title, entries: entries)
+            if i == index { changed = true }
+        }
+        if changed { setTime(time) }
     }
 
     /// Stop treating what plays as the Sehaj Paath, leaving its place where it is: a line tapped elsewhere
@@ -331,7 +351,7 @@ final class PlaybackService {
         jumps += 1
         restartStallTimer()
         guard makeItems(at: seconds) else { return }
-        downloadAhead()
+        if wasPlaying { downloadAhead() } else { downloadsDue = true }
         updateRemoteCommands()
         updateNowPlaying()
         if wasPlaying { play() } else { saveNow() }
@@ -343,6 +363,7 @@ final class PlaybackService {
             guard !items.isEmpty, makeItems(at: time) else { return }
         }
         finished = false
+        if downloadsDue { downloadAhead() }
         try? AVAudioSession.sharedInstance().setActive(true)
         player.defaultRate = speed      // play() starts at defaultRate, so the speed survives a pause (spec 3.5)
         player.play()
@@ -473,11 +494,12 @@ final class PlaybackService {
 
     private func observeItem(_ item: AVPlayerItem) {
         // .initial too: an item queued behind another may have failed before it became the one playing.
-        itemObservation = item.observe(\.status, options: [.initial, .new]) { [weak self] item, _ in
-            let failed = item.status == .failed
-            let seconds = item.duration.seconds
+        // Each report counts only for the recording still playing: an old one's late news can't stop the new one.
+        itemObservation = item.observe(\.status, options: [.initial, .new]) { [weak self, weak item] observed, _ in
+            let failed = observed.status == .failed
+            let seconds = observed.duration.seconds
             Task { @MainActor in
-                guard let self else { return }
+                guard let self, let item, item === self.currentItem else { return }
                 if failed {
                     self.streamFailed()
                 } else if seconds.isFinite, seconds > 0 {
@@ -488,12 +510,18 @@ final class PlaybackService {
         }
         itemObservers.forEach(NotificationCenter.default.removeObserver)
         itemObservers = [
-            NotificationCenter.default.addObserver(forName: AVPlayerItem.didPlayToEndTimeNotification, object: item, queue: .main) { [weak self] _ in
-                MainActor.assumeIsolated { self?.itemEnded() }
+            NotificationCenter.default.addObserver(forName: AVPlayerItem.didPlayToEndTimeNotification, object: item, queue: .main) { [weak self, weak item] _ in
+                MainActor.assumeIsolated {
+                    guard let self, let item, item === self.currentItem else { return }
+                    self.itemEnded()
+                }
             },
             // The connection dropped mid-play.
-            NotificationCenter.default.addObserver(forName: AVPlayerItem.failedToPlayToEndTimeNotification, object: item, queue: .main) { [weak self] _ in
-                MainActor.assumeIsolated { self?.streamFailed() }
+            NotificationCenter.default.addObserver(forName: AVPlayerItem.failedToPlayToEndTimeNotification, object: item, queue: .main) { [weak self, weak item] _ in
+                MainActor.assumeIsolated {
+                    guard let self, let item, item === self.currentItem else { return }
+                    self.streamFailed()
+                }
             },
         ]
     }

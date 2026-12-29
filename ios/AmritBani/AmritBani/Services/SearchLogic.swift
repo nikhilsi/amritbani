@@ -70,7 +70,8 @@ nonisolated struct SearchLogic {
         case .english:
             let words = q.lowercased().split(whereSeparator: { !$0.isLetter && $0 != "'" }).map(String.init)
             guard !words.isEmpty else { return [] }
-            for i in english.indices where words.allSatisfy({ english[i].contains($0) }) {
+            // Not a line with no Gurmukhi (BaniDB has two in the Dasam Granth): its page shows nothing for it.
+            for i in english.indices where !gurmukhiInitials[i].isEmpty && words.allSatisfy({ english[i].contains($0) }) {
                 out.append(i)
                 if out.count >= limit { break }
             }
