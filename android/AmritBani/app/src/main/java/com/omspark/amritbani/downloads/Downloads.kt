@@ -42,7 +42,8 @@ import kotlinx.serialization.json.Json
 class Downloads(private val app: AmritBaniApp) {
     /** A file asked for in Settings. [id] is DownloadManager's, once it's handed over. */
     @Serializable
-    private data class Wanted(val track: Int, val bytes: Long, val file: String, val url: String, val id: Long? = null, val tries: Int = 1)
+    private data class Wanted(val track: Int, val bytes: Long, val file: String, val url: String, val id: Long? = null, val tries: Int = 1,
+        /** Handed over at once, whatever else is waiting: the speech model, which someone is waiting for. */ val first: Boolean = false)
 
     private val base: File = app.getExternalFilesDir(null) ?: app.filesDir
     private val root = File(base, "Audio")
@@ -206,26 +207,26 @@ class Downloads(private val app: AmritBaniApp) {
 
     // Whole downloads, asked for in Settings
 
-    fun downloadAll(tracks: List<AudioTrack>, baseUrl: String) {
+    fun downloadAll(tracks: List<AudioTrack>, baseUrl: String, first: Boolean = false) {
         val ids = tracks.mapTo(HashSet()) { it.track }
         markFailed(failed - ids)
         removedWhilePlaying = removedWhilePlaying - ids
         val have = wanted.mapTo(HashSet()) { it.track }
         update(wanted + tracks.filter { it.track !in have && localFile(it) == null }
-            .map { Wanted(it.track, it.bytes, it.file, baseUrl + it.file) })
+            .map { Wanted(it.track, it.bytes, it.file, baseUrl + it.file, first = first) })
         handOver()
     }
 
     /** Gives DownloadManager the next files, a few at a time. */
     private fun handOver() {
-        var free = AT_ONCE - wanted.count { it.id != null }
-        if (free <= 0) return
+        var free = maxOf(0, AT_ONCE - wanted.count { it.id != null })
+        if (free == 0 && wanted.none { it.first && it.id == null }) return
         update(wanted.mapNotNull { w ->
             when {
-                free == 0 || w.id != null || w.track == active -> w
+                (free == 0 && !w.first) || w.id != null || w.track == active -> w
                 File(root, w.file).length() == w.bytes -> null          // it landed meanwhile, by playing
                 else -> {
-                    free -= 1
+                    if (free > 0) free -= 1
                     enqueue(w)?.let { w.copy(id = it) } ?: w
                 }
             }

@@ -1,0 +1,474 @@
+{
+ "note": "Line starts against the answers. median_error, within_1s and checked: part 5's measure (calibrate_timing.py). app_lit: the lines the app's recipe lights, and how many of those start within 1 s of the answer.",
+ "copies": {
+  "android": {
+   "recordings": [
+    {
+     "track": 1002,
+     "what": "Japji Sahib",
+     "voice": "Bhai Jarnail Singh",
+     "words_expected": 2150,
+     "words_heard": 2000,
+     "lines": 385,
+     "app_lit": 351,
+     "app_lit_within_1s": 326,
+     "median_error": 0.2,
+     "within_1s": 0.889,
+     "checked_pass_share": 0.906,
+     "checked_close_share": 0.928
+    },
+    {
+     "track": 1004,
+     "what": "Jaap Sahib",
+     "voice": "Bhai Jarnail Singh",
+     "words_expected": 2325,
+     "words_heard": 2000,
+     "lines": 804,
+     "app_lit": 593,
+     "app_lit_within_1s": 565,
+     "median_error": 0.17,
+     "within_1s": 0.905,
+     "checked_pass_share": 0.738,
+     "checked_close_share": 0.953
+    },
+    {
+     "track": 2002,
+     "what": "Japji Sahib",
+     "voice": "Bibi Indermohan Kaur",
+     "words_expected": 2150,
+     "words_heard": 1538,
+     "lines": 385,
+     "app_lit": 219,
+     "app_lit_within_1s": 201,
+     "median_error": 0.41,
+     "within_1s": 0.756,
+     "checked_pass_share": 0.569,
+     "checked_close_share": 0.918
+    },
+    {
+     "track": 2004,
+     "what": "Jaap Sahib",
+     "voice": "Bibi Indermohan Kaur",
+     "words_expected": 2325,
+     "words_heard": 1698,
+     "lines": 807,
+     "app_lit": 426,
+     "app_lit_within_1s": 404,
+     "median_error": 0.18,
+     "within_1s": 0.851,
+     "checked_pass_share": 0.528,
+     "checked_close_share": 0.948
+    },
+    {
+     "track": 3002,
+     "what": "Japji Sahib",
+     "voice": "Giani Gurdev Singh",
+     "words_expected": 2150,
+     "words_heard": 2127,
+     "lines": 385,
+     "app_lit": 378,
+     "app_lit_within_1s": 366,
+     "median_error": 0.4,
+     "within_1s": 0.964,
+     "checked_pass_share": 0.982,
+     "checked_close_share": 0.968
+    },
+    {
+     "track": 3004,
+     "what": "Jaap Sahib",
+     "voice": "Giani Gurdev Singh",
+     "words_expected": 2325,
+     "words_heard": 2169,
+     "lines": 806,
+     "app_lit": 728,
+     "app_lit_within_1s": 710,
+     "median_error": 0.2,
+     "within_1s": 0.964,
+     "checked_pass_share": 0.903,
+     "checked_close_share": 0.975
+    },
+    {
+     "track": 4002,
+     "what": "Japji Sahib",
+     "voice": "Bhai Rajinderpal Singh",
+     "words_expected": 2150,
+     "words_heard": 1217,
+     "lines": 385,
+     "app_lit": 81,
+     "app_lit_within_1s": 49,
+     "median_error": 1.81,
+     "within_1s": 0.352,
+     "checked_pass_share": 0.213,
+     "checked_close_share": 0.61
+    },
+    {
+     "track": 4004,
+     "what": "Jaap Sahib",
+     "voice": "Bhai Rajinderpal Singh",
+     "words_expected": 2325,
+     "words_heard": 2057,
+     "lines": 805,
+     "app_lit": 486,
+     "app_lit_within_1s": 459,
+     "median_error": 0.14,
+     "within_1s": 0.885,
+     "checked_pass_share": 0.605,
+     "checked_close_share": 0.945
+    },
+    {
+     "track": 4031,
+     "what": "Sukhmani Sahib",
+     "voice": "Bhai Rajinderpal Singh",
+     "words_expected": 10366,
+     "words_heard": 3125,
+     "lines": 2018,
+     "app_lit": 31,
+     "app_lit_within_1s": 12
+    },
+    {
+     "track": 50001,
+     "what": "first hour of the book",
+     "voice": "Master Darshan Singh Ji",
+     "words_expected": 7037,
+     "words_heard": 6677,
+     "lines": 1052,
+     "app_lit": 1000,
+     "app_lit_within_1s": 968
+    }
+   ],
+   "eight_part5": {
+    "lines": 4762,
+    "placed": 4007,
+    "median_error": 0.23,
+    "p90_error": 1.21,
+    "p95_error": 2.3,
+    "within_1s_of_placed": 0.872,
+    "rules": {
+     "half_words_matched": {
+      "lines": 4762,
+      "passed": 3699,
+      "pass_share": 0.777,
+      "close_share_of_passed": 0.912
+     },
+     "half_words_and_content_check": {
+      "lines": 4762,
+      "passed": 3262,
+      "pass_share": 0.685,
+      "close_share_of_passed": 0.944
+     }
+    }
+   },
+   "eight_app": {
+    "lines": 4762,
+    "app_lit": 3262,
+    "app_lit_within_1s": 3080
+   }
+  },
+  "iphone": {
+   "recordings": [
+    {
+     "track": 1002,
+     "what": "Japji Sahib",
+     "voice": "Bhai Jarnail Singh",
+     "words_expected": 2150,
+     "words_heard": 1919,
+     "lines": 385,
+     "app_lit": 335,
+     "app_lit_within_1s": 310,
+     "median_error": 0.23,
+     "within_1s": 0.88,
+     "checked_pass_share": 0.86,
+     "checked_close_share": 0.921
+    },
+    {
+     "track": 1004,
+     "what": "Jaap Sahib",
+     "voice": "Bhai Jarnail Singh",
+     "words_expected": 2325,
+     "words_heard": 1968,
+     "lines": 804,
+     "app_lit": 590,
+     "app_lit_within_1s": 564,
+     "median_error": 0.16,
+     "within_1s": 0.918,
+     "checked_pass_share": 0.734,
+     "checked_close_share": 0.956
+    },
+    {
+     "track": 2002,
+     "what": "Japji Sahib",
+     "voice": "Bibi Indermohan Kaur",
+     "words_expected": 2150,
+     "words_heard": 1526,
+     "lines": 385,
+     "app_lit": 214,
+     "app_lit_within_1s": 197,
+     "median_error": 0.42,
+     "within_1s": 0.737,
+     "checked_pass_share": 0.556,
+     "checked_close_share": 0.921
+    },
+    {
+     "track": 2004,
+     "what": "Jaap Sahib",
+     "voice": "Bibi Indermohan Kaur",
+     "words_expected": 2325,
+     "words_heard": 1725,
+     "lines": 807,
+     "app_lit": 445,
+     "app_lit_within_1s": 424,
+     "median_error": 0.19,
+     "within_1s": 0.838,
+     "checked_pass_share": 0.545,
+     "checked_close_share": 0.943
+    },
+    {
+     "track": 3002,
+     "what": "Japji Sahib",
+     "voice": "Giani Gurdev Singh",
+     "words_expected": 2150,
+     "words_heard": 2142,
+     "lines": 385,
+     "app_lit": 382,
+     "app_lit_within_1s": 368,
+     "median_error": 0.4,
+     "within_1s": 0.964,
+     "checked_pass_share": 0.992,
+     "checked_close_share": 0.963
+    },
+    {
+     "track": 3004,
+     "what": "Jaap Sahib",
+     "voice": "Giani Gurdev Singh",
+     "words_expected": 2325,
+     "words_heard": 2176,
+     "lines": 806,
+     "app_lit": 746,
+     "app_lit_within_1s": 728,
+     "median_error": 0.2,
+     "within_1s": 0.968,
+     "checked_pass_share": 0.926,
+     "checked_close_share": 0.976
+    },
+    {
+     "track": 4002,
+     "what": "Japji Sahib",
+     "voice": "Bhai Rajinderpal Singh",
+     "words_expected": 2150,
+     "words_heard": 1222,
+     "lines": 385,
+     "app_lit": 86,
+     "app_lit_within_1s": 60,
+     "median_error": 1.68,
+     "within_1s": 0.377,
+     "checked_pass_share": 0.223,
+     "checked_close_share": 0.698
+    },
+    {
+     "track": 4004,
+     "what": "Jaap Sahib",
+     "voice": "Bhai Rajinderpal Singh",
+     "words_expected": 2325,
+     "words_heard": 2078,
+     "lines": 805,
+     "app_lit": 504,
+     "app_lit_within_1s": 474,
+     "median_error": 0.15,
+     "within_1s": 0.891,
+     "checked_pass_share": 0.627,
+     "checked_close_share": 0.941
+    },
+    {
+     "track": 4031,
+     "what": "Sukhmani Sahib",
+     "voice": "Bhai Rajinderpal Singh",
+     "words_expected": 10366,
+     "words_heard": 3234,
+     "lines": 2018,
+     "app_lit": 39,
+     "app_lit_within_1s": 12
+    },
+    {
+     "track": 50001,
+     "what": "first hour of the book",
+     "voice": "Master Darshan Singh Ji",
+     "words_expected": 7037,
+     "words_heard": 6387,
+     "lines": 1052,
+     "app_lit": 954,
+     "app_lit_within_1s": 916
+    }
+   ],
+   "eight_part5": {
+    "lines": 4762,
+    "placed": 4057,
+    "median_error": 0.24,
+    "p90_error": 1.25,
+    "p95_error": 2.88,
+    "within_1s_of_placed": 0.872,
+    "rules": {
+     "half_words_matched": {
+      "lines": 4762,
+      "passed": 3753,
+      "pass_share": 0.788,
+      "close_share_of_passed": 0.912
+     },
+     "half_words_and_content_check": {
+      "lines": 4762,
+      "passed": 3294,
+      "pass_share": 0.692,
+      "close_share_of_passed": 0.945
+     }
+    }
+   },
+   "eight_app": {
+    "lines": 4762,
+    "app_lit": 3302,
+    "app_lit_within_1s": 3125
+   }
+  },
+  "onnx": {
+   "recordings": [
+    {
+     "track": 1002,
+     "what": "Japji Sahib",
+     "voice": "Bhai Jarnail Singh",
+     "words_expected": 2150,
+     "words_heard": 1908,
+     "lines": 385,
+     "app_lit": 333,
+     "app_lit_within_1s": 309,
+     "median_error": 0.23,
+     "within_1s": 0.868,
+     "checked_pass_share": 0.836,
+     "checked_close_share": 0.929
+    },
+    {
+     "track": 1004,
+     "what": "Jaap Sahib",
+     "voice": "Bhai Jarnail Singh",
+     "words_expected": 2325,
+     "words_heard": 1969,
+     "lines": 804,
+     "app_lit": 587,
+     "app_lit_within_1s": 561,
+     "median_error": 0.17,
+     "within_1s": 0.91,
+     "checked_pass_share": 0.73,
+     "checked_close_share": 0.956
+    },
+    {
+     "track": 2002,
+     "what": "Japji Sahib",
+     "voice": "Bibi Indermohan Kaur",
+     "words_expected": 2150,
+     "words_heard": 1580,
+     "lines": 385,
+     "app_lit": 231,
+     "app_lit_within_1s": 212,
+     "median_error": 0.41,
+     "within_1s": 0.763,
+     "checked_pass_share": 0.597,
+     "checked_close_share": 0.952
+    },
+    {
+     "track": 2004,
+     "what": "Jaap Sahib",
+     "voice": "Bibi Indermohan Kaur",
+     "words_expected": 2325,
+     "words_heard": 1750,
+     "lines": 807,
+     "app_lit": 471,
+     "app_lit_within_1s": 449,
+     "median_error": 0.18,
+     "within_1s": 0.859,
+     "checked_pass_share": 0.584,
+     "checked_close_share": 0.953
+    },
+    {
+     "track": 3002,
+     "what": "Japji Sahib",
+     "voice": "Giani Gurdev Singh",
+     "words_expected": 2150,
+     "words_heard": 2139,
+     "lines": 385,
+     "app_lit": 383,
+     "app_lit_within_1s": 369,
+     "median_error": 0.4,
+     "within_1s": 0.961,
+     "checked_pass_share": 0.995,
+     "checked_close_share": 0.963
+    },
+    {
+     "track": 3004,
+     "what": "Jaap Sahib",
+     "voice": "Giani Gurdev Singh",
+     "words_expected": 2325,
+     "words_heard": 2186,
+     "lines": 806,
+     "app_lit": 740,
+     "app_lit_within_1s": 724,
+     "median_error": 0.2,
+     "within_1s": 0.971,
+     "checked_pass_share": 0.918,
+     "checked_close_share": 0.978
+    },
+    {
+     "track": 4002,
+     "what": "Japji Sahib",
+     "voice": "Bhai Rajinderpal Singh",
+     "words_expected": 2150,
+     "words_heard": 1208,
+     "lines": 385,
+     "app_lit": 80,
+     "app_lit_within_1s": 56,
+     "median_error": 1.94,
+     "within_1s": 0.353,
+     "checked_pass_share": 0.208,
+     "checked_close_share": 0.7
+    },
+    {
+     "track": 4004,
+     "what": "Jaap Sahib",
+     "voice": "Bhai Rajinderpal Singh",
+     "words_expected": 2325,
+     "words_heard": 2058,
+     "lines": 805,
+     "app_lit": 493,
+     "app_lit_within_1s": 467,
+     "median_error": 0.15,
+     "within_1s": 0.897,
+     "checked_pass_share": 0.614,
+     "checked_close_share": 0.947
+    }
+   ],
+   "eight_part5": {
+    "lines": 4762,
+    "placed": 4095,
+    "median_error": 0.24,
+    "p90_error": 1.24,
+    "p95_error": 2.61,
+    "within_1s_of_placed": 0.872,
+    "rules": {
+     "half_words_matched": {
+      "lines": 4762,
+      "passed": 3770,
+      "pass_share": 0.792,
+      "close_share_of_passed": 0.917
+     },
+     "half_words_and_content_check": {
+      "lines": 4762,
+      "passed": 3307,
+      "pass_share": 0.694,
+      "close_share_of_passed": 0.951
+     }
+    }
+   },
+   "eight_app": {
+    "lines": 4762,
+    "app_lit": 3318,
+    "app_lit_within_1s": 3147
+   }
+  }
+ }
+}

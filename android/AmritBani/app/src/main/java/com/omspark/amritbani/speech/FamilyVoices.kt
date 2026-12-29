@@ -1,6 +1,8 @@
 package com.omspark.amritbani.speech
 
 import android.content.Context
+import android.util.AtomicFile
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -10,6 +12,10 @@ import com.omspark.amritbani.data.TrackTiming
 import com.omspark.amritbani.state.TraditionLength
 import java.io.File
 import java.io.IOException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -42,17 +48,75 @@ class FamilyVoices(context: Context) {
 
     private val root = File(context.filesDir, "Voices")
     private val indexFile = File(root, "voices.json")
+    /** The recording being made now, and who and what it is. */
+    private val unfinished = File(root, "unfinished.aac")
+    private val unfinishedNote = File(root, "unfinished.json")
+    private val saving = Mutex()
     private var nextTrack = FIRST_NUMBER
     private var nextVoice = FIRST_NUMBER
 
     var recordings by mutableStateOf<List<Recording>>(emptyList()); private set
 
     init {
-        runCatching { Json.decodeFromString<Index>(indexFile.readText()) }.getOrNull()?.let {
-            nextTrack = it.nextTrack
-            nextVoice = it.nextVoice
-            recordings = it.recordings.filter { r -> File(root, r.file).exists() }
+        try {
+            if (indexFile.exists() || File(indexFile.path + ".bak").exists()) json.decodeFromString<Index>(read(indexFile)).let {
+                nextTrack = it.nextTrack
+                nextVoice = it.nextVoice
+                recordings = it.recordings.filter { r -> File(root, r.file).exists() }
+            }
+        } catch (e: Exception) {
+            // The list can't be read: it's kept aside, and new numbers start after every recording that's here.
+            Log.w("AmritBani", "The list of family voices couldn't be read", e)
+            indexFile.renameTo(File(root, "voices-unreadable-${System.currentTimeMillis()}.json"))
+            val last = root.listFiles().orEmpty().mapNotNull { Regex("(\\d{6,})\\.(?:m4a|json)$").find(it.name)?.groupValues?.get(1)?.toIntOrNull() }.maxOrNull()
+            if (last != null && last >= FIRST_NUMBER) {
+                nextTrack = last + 1
+                nextVoice = last + 1
+            }
         }
+    }
+
+    // A recording under way
+
+    @Serializable
+    private data class Note(val name: String, val bani: Int, val title: String)
+
+    /**
+     * The file a recording is made in. Who recites and which bani are written down first, so that whatever happens (a
+     * call, a full phone, Android closing the app) what was recorded is saved, now or at the next launch. Only
+     * [discardUnfinished] throws it away.
+     */
+    fun begin(name: String, bani: Int, title: String): File {
+        root.mkdirs()
+        unfinished.delete()
+        replaceFile(unfinishedNote, json.encodeToString(Note(name, bani, title)))
+        return unfinished
+    }
+
+    fun discardUnfinished() {
+        unfinished.delete()
+        unfinishedNote.delete()
+    }
+
+    /**
+     * Saves the finished recording, or one left from last time, as a voice. Null when there's none worth keeping.
+     * [replace]: the person said it replaces that voice's recording of the bani. Without that word, one left over goes
+     * beside it under its own name. Throws when it can't be saved, with everything still in place to try again. Main
+     * thread.
+     */
+    suspend fun saveUnfinished(replace: Boolean): Recording? = saving.withLock {
+        if (!unfinished.exists()) return null
+        val note = runCatching { json.decodeFromString<Note>(read(unfinishedNote)) }.getOrNull()
+        val m4a = File(root, "unfinished.m4a")
+        val duration = withContext(Dispatchers.Default) { runCatching { AudioFiles.toM4a(unfinished, m4a) }.getOrElse { if (unfinished.length() < 8000) 0.0 else throw it } }
+        if (note == null || duration < 1) {
+            m4a.delete()
+            discardUnfinished()
+            return null
+        }
+        val name = if (replace) note.name else generateSequence(1) { it + 1 }.map { if (it == 1) note.name else "${note.name} $it" }
+            .first { name -> existingVoice(name)?.let { recording(it.id, note.bani) } == null }
+        addPending(m4a, name, note.bani, note.title, duration).also { discardUnfinished() }
     }
 
     /** The recordings as tracks. They're offered at every length: the timing skips lines that weren't said. */
@@ -70,7 +134,7 @@ class FamilyVoices(context: Context) {
 
     fun timing(track: Int): List<TimingEntry> {
         if (recording(track)?.isTimed != true) return emptyList()
-        return runCatching { Json.decodeFromString<TrackTiming>(File(root, "$track.json").readText()).entries }.getOrDefault(emptyList())
+        return runCatching { json.decodeFromString<TrackTiming>(read(File(root, "$track.json"))).entries }.getOrDefault(emptyList())
     }
 
     /** The family voice with this name, any capitals, so "mataji" joins Mataji. */
@@ -103,7 +167,7 @@ class FamilyVoices(context: Context) {
     /** Keeps a recording's timing: [rows] as the catalog's timing files hold them. Null when it was removed meanwhile. */
     fun saveTiming(track: Int, rows: List<List<Double>>, duration: Double, lit: Int, total: Int): Recording? {
         val r = recording(track) ?: return null
-        replaceFile(File(root, "$track.json"), Json.encodeToString(TrackTiming(track, r.bani, rows)))
+        replaceFile(File(root, "$track.json"), json.encodeToString(TrackTiming(track, r.bani, rows)))
         val timed = r.copy(duration = duration, lit = lit, total = total, pending = false)
         write(Index(nextTrack, nextVoice, recordings.map { if (it.track == track) timed else it }))
         return timed
@@ -111,7 +175,11 @@ class FamilyVoices(context: Context) {
 
     fun remove(track: Int) {
         val r = recording(track) ?: return
-        write(Index(nextTrack, nextVoice, recordings - r))
+        // On a phone too full to write the list, the file still goes, and a listed one without its file isn't shown.
+        runCatching { write(Index(nextTrack, nextVoice, recordings - r)) }.onFailure {
+            Log.w("AmritBani", "The list of family voices couldn't be written", it)
+            recordings = recordings - r
+        }
         deleteFiles(r)
     }
 
@@ -121,20 +189,30 @@ class FamilyVoices(context: Context) {
     }
 
     private fun write(index: Index) {
-        replaceFile(indexFile, Json.encodeToString(index))
+        replaceFile(indexFile, json.encodeToString(index))
         nextTrack = index.nextTrack
         nextVoice = index.nextVoice
         recordings = index.recordings
     }
 
+    /** All of it or none of it, whatever happens while it's written. */
     private fun replaceFile(file: File, text: String) {
-        val temporary = File(file.path + ".new")
-        temporary.writeText(text)
-        if (!temporary.renameTo(file)) throw IOException("${file.name} couldn't be saved")
+        val atomic = AtomicFile(file)
+        val out = atomic.startWrite()
+        try {
+            out.write(text.toByteArray())
+            atomic.finishWrite(out)
+        } catch (e: IOException) {
+            atomic.failWrite(out)
+            throw e
+        }
     }
+
+    private fun read(file: File): String = String(AtomicFile(file).readFully())
 
     companion object {
         const val FIRST_NUMBER = 900_001
+        private val json = Json { ignoreUnknownKeys = true }
         fun isFamily(track: Int): Boolean = track >= FIRST_NUMBER
 
         /** A name made safe for a file name. */

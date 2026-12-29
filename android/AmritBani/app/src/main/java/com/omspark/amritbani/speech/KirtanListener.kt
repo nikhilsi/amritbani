@@ -11,7 +11,7 @@ import com.omspark.amritbani.BuildConfig
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -36,45 +36,56 @@ class KirtanListener(private val app: AmritBaniApp) {
     val likely: KirtanSearch.Result? get() = results.firstOrNull()?.takeIf { KirtanSearch.lead(results) > KirtanSearch.LIKELY_LEAD }
 
     private var job: Job? = null
+    private val ring = AudioRing()
+    private val microphone = Microphone(app, ring, ::stop)
+    private val focus = SoundFocus(app, ::stop)                 // a call ends the listen
 
     /** Starts listening. The model must be on the phone, and the microphone allowed. */
     fun start() {
-        if (job?.isActive == true) return
+        if (phase == Phase.PREPARING || phase == Phase.LISTENING) return
+        val before = job
         phase = Phase.PREPARING
         results = emptyList()
         looked = false
         wasLikely = false
         job = app.scope.launch {
+            before?.join()                  // a look still under way when the last listen was stopped
             try {
                 listen()
+                quiet()
                 phase = Phase.FINISHED
             } catch (e: CancellationException) {
-                phase = Phase.FINISHED
-                throw e
+                throw e                     // stop() has said so already
             } catch (e: Exception) {
                 Log.w("AmritBani", "Listening stopped", e)
+                quiet()
                 phase = Phase.FAILED
             }
         }
     }
 
-    fun stop() { job?.cancel() }
+    /** Stops at once: the microphone is off when this returns, though a look under way takes a moment to end. */
+    fun stop() {
+        quiet()
+        job?.cancel()
+        if (phase == Phase.PREPARING || phase == Phase.LISTENING) phase = Phase.FINISHED
+    }
 
-    private suspend fun listen() {
-        // The model and the search are loaded for each listen and let go when it ends.
-        val model = withContext(Dispatchers.Default) { app.model.open() }
-        val ring = AudioRing()
-        val microphone = Microphone(app, ring)
-        val focus = SoundFocus(app, ::stop)                     // a call ends the listen
-        var watch: Job? = null
-        try {
+    private fun quiet() {
+        microphone.stop()
+        focus.giveBack()
+    }
+
+    /** The model and the search are loaded for each listen and let go when it ends. */
+    private suspend fun listen() = app.model.use { model ->
+        coroutineScope {
             val search = withContext(Dispatchers.Default) { KirtanSearch.load(app.data.openRaw("kirtan.bin")) }
             app.playback.pause()
             if (!focus.take()) throw IllegalStateException("The sound is in use")
             microphone.start()
             phase = Phase.LISTENING
             // Paath started from the lock screen or headphones meanwhile: listening gives way.
-            watch = app.scope.launch { snapshotFlow { app.playback.isPlaying }.first { it }; stop() }
+            val watch = launch { snapshotFlow { app.playback.isPlaying }.first { it }; stop() }
             val began = SystemClock.elapsedRealtime()
             var elapsed = 0.0
             while (elapsed < LONGEST) {
@@ -93,11 +104,7 @@ class KirtanListener(private val app: AmritBaniApp) {
                     if (likely != null) wasLikely = true
                 }
             }
-        } finally {
-            watch?.cancel()
-            microphone.stop()
-            focus.giveBack()
-            withContext(NonCancellable + Dispatchers.Default) { model.close() }     // waits for a look under way
+            watch.cancel()
         }
     }
 

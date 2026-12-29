@@ -72,3 +72,68 @@ LiteRT, with all three features in the first Android release (Nikhil, Dec 28, 20
 - `convert.py`: the original model to LiteRT, checked against the original (largest score difference 0.0002 before the weights go to 8-bit).
 - `bench.py`, `bench-litert.json`: the benchmark, in parts that run at the same time.
 - `TrialActivity.kt`: the code of the throwaway app.
+
+## Recited paath, and a smaller file (Dec 28, later)
+
+Two things were left from the list above: the timing check on recited paath, and the file's size. Both were done on the Mac, with the same LiteRT version as the app (2.5.0), on the processor. The timing check ran through CompiledModel, as the app does; the benchmark ran through LiteRT's older Interpreter, as before. Nothing here has run on a phone or an emulator yet.
+
+### Recited paath
+
+(`paath_timing.py`, `paath-timing.json`.) Part 5 of the Dec 1 trial was run with the original 8-bit ONNX file, not with the copy the iPhone downloads. So the iPhone's copy (kirtan-v2) was run too, on the same recordings: four voices, each reading Japji Sahib and Jaap Sahib, checked against Khalis's hand-made line starts.
+
+| Copy | Median error | Placed lines within 1 s | Lines passing the check | Of those, within 1 s |
+|---|---|---|---|---|
+| Android (LiteRT) | 0.23 s | 87.2% | 68.5% | 94.4% |
+| iPhone (Core ML) | 0.24 s | 87.2% | 69.2% | 94.5% |
+| ONNX (part 5, same as on Dec 1) | 0.24 s | 87.2% | 69.4% | 95.1% |
+
+So the Android copy times recited paath about as well as the iPhone's.
+
+The same words were then put through the app's own steps (FamilyVoiceTimer and PaathTiming, in their Python form), which decide which lines light. Two long recordings were added. The hour is the start of Master Darshan Singh Ji's reading of the Sri Guru Granth Sahib. Its answers are our pipeline's line starts, not hand-made ones.
+
+| Recording | Android: lines lit | Of those, within 1 s | iPhone: lines lit | Of those, within 1 s |
+|---|---|---|---|---|
+| The eight together | 3,262 of 4,762 (69%) | 94.4% | 3,302 (69%) | 94.6% |
+| Best of the eight, Giani Gurdev Singh's Japji Sahib | 378 of 385 (98%) | 96.8% | 382 (99%) | 96.3% |
+| Worst of the eight, Bhai Rajinderpal Singh's Japji Sahib | 81 of 385 (21%) | 60.5% | 86 (22%) | 69.8% |
+| An hour, Master Darshan Singh Ji | 1,000 of 1,052 (95%) | 96.8% | 954 (91%) | 96.0% |
+| 87 minutes, Bhai Rajinderpal Singh's Sukhmani Sahib | 31 of 2,018 (2%) | 38.7% | 39 (2%) | 30.8% |
+
+Length isn't the trouble; the voice is. In Bhai Rajinderpal Singh's Sukhmani Sahib the model heard 3,125 of about 10,400 words (3,234 on the iPhone's copy), where Apple's recognizer had heard 9,993. With so few words the long-recording steps lose their place, and most of the few lines they light are wrong. Both copies do this. A family member whose voice the model hears this poorly would get a recording that is mostly dark, with some lines lit at the wrong time. The words heard against the words expected would show it (30% here, 57% on his Japji Sahib, about 72% or more on the other recordings), so the app could say it couldn't time the recording instead.
+
+Not checked: Learn's marking of a lesson, which listens to single lines, not whole recordings.
+
+### The smaller file
+
+The new file is **139.7 MB**, down from 171.0, and it gives the same answers as before: the same scores to the last digit on three test clips, the same result and the same lead on all 662 benchmark checks, and the same words at the same times on the nine recordings both were run on (the eight and Sukhmani Sahib).
+
+What the 50 MB was: each of the model's 17 layers multiplies one shared table of positions by its own small set of weights. Neither depends on the audio, so the flattening step worked out all 17 products and stored them. `convert.py` now takes them back out and stores the table and the weights, and the phone does the multiplying. The position weights stay in full precision. The file uses the same kinds of operators as before.
+
+Getting to 130 MB or below means rounding the position numbers. Four ways were tried, and each missed the bar of 3 clips:
+
+| Copy | Size | Right shabad first | In the top three | Highest lead on a wrong answer | Wrong answers over 0.10 |
+|---|---|---|---|---|---|
+| The first copy | 171.0 MB | 539 | 549 | 0.139 | 3 |
+| **Kept: tables worked out on the phone, position weights in full** | **139.7 MB** | **539** | **549** | **0.139** | **3** |
+| The same, position weights 16-bit | 130.8 MB | 533 | 547 | 0.133 | 3 |
+| The same, position weights 8-bit | 126.4 MB | 537 | 545 | 0.115 | 2 |
+| Tables stored, 8-bit, with 8-bit math | 132.1 MB | 537 | 544 | 0.139 | 3 |
+| Tables stored, 8-bit, with full-precision math | 132.1 MB | 537 | 545 | 0.139 | 3 |
+| For comparison: the iPhone's | 129 MB | 537 | 548 | 0.139 | 2 |
+
+The 16-bit copy rounds the least and still lost the most first places, so these small differences look like chance. The checks that changed are ones where the top two shabads were nearly tied (a lead of about 0.10 or less). The 126 MB copy missed by one clip and is about as good as the iPhone's, on recited paath too (69% of the eight's lines lit, 94.6% of those within a second). If 13 MB matters more than identical answers, it's the one to take: in `convert.py`, drop the rule for names that start with `position/`.
+
+The first copy's tables were in full precision by accident. The rule meant to leave out only the filter bank matched the first part of a step's name, which every step shares, so it left out every matrix step. That's fixed.
+
+What it costs, on the Mac, with the weights kept in a file as the app does:
+
+| | First copy | New copy |
+|---|---|---|
+| One window, one core | 0.49 to 0.58 s | 0.52 to 0.62 s |
+| One window, four cores | 0.25 to 0.32 s | 0.26 to 0.30 s |
+| Peak of the program's own memory | 420 to 427 MB | 430 to 435 MB |
+| The weights file LiteRT writes on first use | 115 MB | 133 MB |
+
+So the download shrinks by 31 MB, but the space used on the phone only by about 13 MB.
+
+The new file's SHA-256 is `261a2cadd2afa679034141e365d42028a2a624f99bb8b82c718d09f5dd4c8972`, and its size is 139,688,432 bytes. It was made by the last two steps of `convert.py` from the full-precision files its earlier steps had written that evening. Those earlier steps weren't run again.

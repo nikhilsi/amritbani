@@ -11,7 +11,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import com.omspark.amritbani.AmritBaniApp
 import java.io.File
-import java.util.UUID
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -20,6 +19,9 @@ import kotlinx.coroutines.launch
  * Records a family member reciting a bani, as AAC, mono, 64 kbps, with Start, Pause and Finish, as iOS's
  * FamilyRecorder.swift. A call or leaving the app pauses it, and it goes on only with Resume, so nothing is recorded
  * that wasn't meant to be.
+ *
+ * It writes plain AAC, where every moment already recorded can be played even if Android closes the app in the middle.
+ * It never deletes what it wrote: FamilyVoices looks after the file.
  */
 class FamilyRecorder(private val app: AmritBaniApp) {
     enum class Phase { IDLE, RECORDING, PAUSED, FAILED }
@@ -28,9 +30,10 @@ class FamilyRecorder(private val app: AmritBaniApp) {
     /** Seconds recorded so far. */
     var elapsed by mutableDoubleStateOf(0.0); private set
     val isGoing get() = phase == Phase.RECORDING || phase == Phase.PAUSED
+    /** False once something went wrong, a full phone perhaps: what's recorded so far can only be finished. */
+    var canResume by mutableStateOf(true); private set
 
     private var recorder: MediaRecorder? = null
-    private var file: File? = null
     private var ticker: Job? = null
     private var watch: Job? = null
     private val focus = SoundFocus(app) { pause() }
@@ -38,34 +41,33 @@ class FamilyRecorder(private val app: AmritBaniApp) {
     private var before = 0L
     private var since = 0L
 
-    fun start() {
+    fun start(file: File) {
         if (isGoing) return
         app.playback.pause()
         app.playback.keepPlace()        // Play from headphones mustn't move a finished set's screen under the recording
-        val target = File(app.cacheDir, "recording-${UUID.randomUUID()}.m4a")
         val r = if (Build.VERSION.SDK_INT >= 31) MediaRecorder(app) else @Suppress("DEPRECATION") MediaRecorder()
         try {
             if (!focus.take()) throw IllegalStateException("The sound is in use")
             r.setAudioSource(MediaRecorder.AudioSource.MIC)
-            r.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+            r.setOutputFormat(MediaRecorder.OutputFormat.AAC_ADTS)
             r.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
             r.setAudioSamplingRate(AudioFiles.RATE)
             r.setAudioChannels(1)
             r.setAudioEncodingBitRate(AudioFiles.BITS)
-            r.setOutputFile(target.path)
-            r.setOnErrorListener { _, what, extra -> Log.w(TAG, "Recording error $what $extra"); pause() }
+            r.setOutputFile(file.path)
+            r.setOnErrorListener { _, what, extra -> broke("error $what $extra") }
+            r.setOnInfoListener { _, what, extra -> if (what != MediaRecorder.MEDIA_RECORDER_INFO_UNKNOWN) broke("info $what $extra") }
             r.prepare()
             r.start()
         } catch (e: Exception) {
             Log.w(TAG, "Recording didn't start", e)
             r.release()
-            target.delete()
             focus.giveBack()
             phase = Phase.FAILED
             return
         }
         recorder = r
-        file = target
+        canResume = true
         before = 0
         since = SystemClock.elapsedRealtime()
         elapsed = 0.0
@@ -89,33 +91,26 @@ class FamilyRecorder(private val app: AmritBaniApp) {
     }
 
     fun resume() {
-        if (phase != Phase.PAUSED || !focus.take()) return
+        if (phase != Phase.PAUSED || !canResume || !focus.take()) return
         runCatching { recorder?.resume() }.onSuccess {
             since = SystemClock.elapsedRealtime()
             phase = Phase.RECORDING
-        }.onFailure { Log.w(TAG, "Couldn't resume", it) }
+        }.onFailure { broke("couldn't resume: $it") }
     }
 
-    /** Ends the recording and gives its file, or null when nothing was recorded. */
-    fun finish(): File? {
-        if (!isGoing) return null
-        val done = file
-        // It throws when it was stopped before any sound was written.
-        val whole = runCatching { recorder?.stop() }.isSuccess
-        tearDown()
-        phase = if (whole) Phase.IDLE else Phase.FAILED
-        if (!whole) done?.delete()
-        return done.takeIf { whole }
+    private fun broke(what: String) {
+        Log.w(TAG, "The recording can't go on: $what")
+        pause()
+        canResume = false
     }
 
-    /** Stops and throws the recording away. */
-    fun cancel() {
+    /** Ends the recording. What was recorded stays in the file. */
+    fun finish() {
         if (!isGoing) return
-        runCatching { recorder?.stop() }
-        file?.delete()
+        pause()
+        runCatching { recorder?.stop() }.onFailure { Log.w(TAG, "The recorder didn't stop cleanly", it) }
         tearDown()
         phase = Phase.IDLE
-        elapsed = 0.0
     }
 
     private fun tearDown() {
@@ -123,7 +118,6 @@ class FamilyRecorder(private val app: AmritBaniApp) {
         watch?.cancel()
         recorder?.release()
         recorder = null
-        file = null
         focus.giveBack()
     }
 

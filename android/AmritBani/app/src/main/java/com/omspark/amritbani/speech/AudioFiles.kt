@@ -50,9 +50,11 @@ class AudioReader(private val extractor: MediaExtractor, private val rate: Int, 
         val whole = if (format.containsKey(MediaFormat.KEY_DURATION)) format.getLong(MediaFormat.KEY_DURATION) / 1e6 else 0.0
         duration = min(whole, to) - from
         if (from > 0) extractor.seekTo(fromUs, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
+        var made: MediaCodec? = null
         codec = try {
-            MediaCodec.createDecoderByType(format.getString(MediaFormat.KEY_MIME)!!).apply { configure(format, null, null, 0); start() }
+            MediaCodec.createDecoderByType(format.getString(MediaFormat.KEY_MIME)!!).also { made = it; it.configure(format, null, null, 0); it.start() }
         } catch (e: Exception) {
+            made?.release()
             extractor.release()
             throw IOException("Android can't decode the file", e)
         }
@@ -190,8 +192,56 @@ object AudioFiles {
     const val RATE = 44_100
     const val BITS = 64_000
 
-    /** A recording's length in seconds. */
-    fun duration(file: File): Double = AudioReader(file).use { it.duration }
+    /** A recording's length in seconds, or null when the file doesn't say. */
+    fun duration(file: File): Double? = withSound(file) { format, _ ->
+        if (format.containsKey(MediaFormat.KEY_DURATION)) format.getLong(MediaFormat.KEY_DURATION) / 1e6 else null
+    }
+
+    private fun <T> withSound(file: File, work: (MediaFormat, MediaExtractor) -> T): T {
+        val extractor = MediaExtractor()
+        try {
+            extractor.setDataSource(file.path)
+            val track = (0 until extractor.trackCount).firstOrNull { extractor.getTrackFormat(it).getString(MediaFormat.KEY_MIME)?.startsWith("audio/") == true }
+                ?: throw IOException("No sound in the file")
+            extractor.selectTrack(track)
+            return work(extractor.getTrackFormat(track), extractor)
+        } finally {
+            extractor.release()
+        }
+    }
+
+    /**
+     * The recorder's plain AAC as an m4a, the same sound in a file that says how long it is and where each second is.
+     * Gives its length in seconds.
+     */
+    fun toM4a(aac: File, target: File): Double = withSound(aac) { format, extractor ->
+        val muxer = MediaMuxer(target.path, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
+        var finished = false
+        try {
+            val track = muxer.addTrack(format)
+            muxer.start()
+            val buffer = ByteBuffer.allocate(1 shl 16)
+            val info = MediaCodec.BufferInfo()
+            val rate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE)
+            var packets = 0L
+            while (true) {
+                val n = extractor.readSampleData(buffer, 0)
+                if (n < 0) break
+                // Each packet is 1024 samples, so the times are counted, not guessed from the file's size.
+                info.set(0, n, packets * 1024 * 1_000_000 / rate, MediaCodec.BUFFER_FLAG_KEY_FRAME)
+                muxer.writeSampleData(track, buffer, info)
+                packets += 1
+                extractor.advance()
+            }
+            if (packets == 0L) throw IOException("No sound in the file")
+            muxer.stop()
+            finished = true
+            packets * 1024.0 / rate
+        } finally {
+            runCatching { muxer.release() }
+            if (!finished) target.delete()
+        }
+    }
 
     /**
      * A chosen recording as AAC, mono, 64 kbps in an m4a: about 30 MB an hour, and a tap on a line lands exactly.

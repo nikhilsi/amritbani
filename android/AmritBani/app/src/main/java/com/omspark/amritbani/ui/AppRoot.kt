@@ -90,8 +90,13 @@ fun AppRoot(startAt: Route? = null) {
 
     // The voice or length changed while something is loaded, from any screen.
     LaunchedEffect(app.settings.traditionLength, app.settings.preferredVoices) { if (library != null) app.refreshPlaying() }
-    // A family voice saved before the model was here, or whose timing was cut off.
-    LaunchedEffect(library != null) { if (library != null && app.hasSpeech) app.scope.launch { app.familyTiming.timePending() } }
+    // A recording Android cut off by closing the app, then any voice whose timing was cut off or waited for the model.
+    LaunchedEffect(library != null) {
+        if (library != null && app.hasSpeech) app.scope.launch {
+            runCatching { app.family.saveUnfinished(replace = false) }
+            app.familyTiming.timePending()
+        }
+    }
     // A family voice's timing finished: the player takes it, if that recording is loaded.
     LaunchedEffect(app.family.recordings) { app.playback.takeTimings(app.family.tracks, app.recordings::timing) }
 }

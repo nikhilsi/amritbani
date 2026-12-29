@@ -74,11 +74,9 @@ fun FindByListeningSheet(onClose: () -> Unit) {
     var started by remember { mutableStateOf(false) }
     val ready = app.model.state == KirtanModelStore.State.Ready
 
-    LaunchedEffect(ready) {
-        if (ready && !started) {
-            started = true
-            microphone.ask(listener::start)
-        }
+    // Also once the microphone is allowed in Android's Settings, after a no here.
+    LaunchedEffect(ready, microphone.refused) {
+        if (ready && !microphone.refused && !started) microphone.ask { started = true; listener.start() }
     }
     DisposableEffect(Unit) { onDispose { listener.stop() } }
     // Leaving the app ends the listen, so the microphone never stays on behind the listener's back. During the download

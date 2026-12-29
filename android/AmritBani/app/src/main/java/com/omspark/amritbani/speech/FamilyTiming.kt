@@ -40,7 +40,7 @@ class FamilyTiming(private val app: AmritBaniApp) {
                         ReaderLogic.spokenWordIndices(ReaderLogic.splitWords(item.line.g), ReaderLogic.Script.GURMUKHI).size)
                 }
                 rows = lines.mapTo(HashSet()) { it.row }
-                app.model.open().use { model ->
+                app.model.use { model ->
                     AudioReader(file).use { audio -> FamilyVoiceTimer.time(audio, lines, model, { share = it.toFloat() }, { ensureActive() }) }
                 }
             }

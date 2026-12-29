@@ -13,6 +13,8 @@ import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.sin
 import kotlin.math.sqrt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
@@ -43,7 +45,7 @@ class AudioTest : WalkThrough() {
         val target = File(folder, "brought-in.m4a")
         val shares = mutableListOf<Double>()
         AudioFiles.importAudio(app, Uri.fromFile(wav(6, 48_000)), target, shares::add)
-        assertEquals(6.0, AudioFiles.duration(target), 0.1)
+        assertEquals(6.0, AudioFiles.duration(target)!!, 0.1)
         assertTrue("about 64 kbps: ${target.length()}", target.length() < 80_000)
         assertTrue(shares.last() > 0.99)
         val sound = AudioReader(target).use { it.all() }
@@ -64,23 +66,59 @@ class AudioTest : WalkThrough() {
         assertTrue(!target.exists())
     }
 
-    @Test fun theRecorderPausesAndFinishes() {
+    @Test fun theRecorderPausesAndItsRecordingIsSaved() {
         assumeTrue("recording is offered only here", app.hasSpeech)
+        val voices = app.family
+        onMain { voices.recordings.forEach { voices.remove(it.track) } }
         val recorder = FamilyRecorder(app)
-        onMain { recorder.start() }
+        onMain { recorder.start(voices.begin("Mataji", 2, "Japji Sahib")) }
         assertEquals(FamilyRecorder.Phase.RECORDING, onMain { recorder.phase })
         Thread.sleep(2000)
         onMain { recorder.pause() }
         Thread.sleep(1500)
         onMain { recorder.resume() }
         Thread.sleep(1500)
-        val file = onMain { recorder.finish() }!!
-        assertEquals("the pause isn't in it", 3.5, AudioFiles.duration(file), 0.6)
-        assertTrue(abs(recorder.elapsed - AudioFiles.duration(file)) < 0.6)
-        onMain { recorder.start() }
-        onMain { recorder.cancel() }
-        assertEquals("thrown away", 0, app.cacheDir.listFiles { f -> f.name.startsWith("recording-") && f.path != file.path }!!.size)
-        file.delete()
+        onMain { recorder.finish() }
+        val saved = runBlocking(Dispatchers.Main) { voices.saveUnfinished(replace = true) }!!
+        assertEquals("the pause isn't in it", 3.5, saved.duration, 0.6)
+        assertEquals(saved.duration, AudioFiles.duration(voices.file(saved.track)!!)!!, 0.1)
+        assertTrue(abs(recorder.elapsed - saved.duration) < 0.6)
+
+        // Android closed the app in the middle: nothing said Finish, and the next launch finds it. Mataji's recording of
+        // this bani stays, since nobody said to replace it.
+        onMain { recorder.start(voices.begin("Mataji", 2, "Japji Sahib")) }
+        Thread.sleep(2500)
+        val cutOff = File(app.filesDir, "Voices/unfinished.aac").copyTo(File(folder, "cut-off.aac"), overwrite = true)
+        onMain { recorder.finish() }
+        cutOff.copyTo(File(app.filesDir, "Voices/unfinished.aac"), overwrite = true)
+        val reopened = FamilyVoices(app)
+        val found = runBlocking(Dispatchers.Main) { reopened.saveUnfinished(replace = false) }!!
+        assertEquals("Mataji 2", found.name)
+        assertTrue("${found.duration} s", found.duration > 1.5)
+        assertEquals(2, reopened.recordings.size)
+        assertNull("saved once", runBlocking(Dispatchers.Main) { reopened.saveUnfinished(replace = false) })
+
+        // Delete is the only thing that throws one away.
+        onMain { recorder.start(voices.begin("Papaji", 2, "Japji Sahib")); recorder.finish(); voices.discardUnfinished() }
+        assertNull(runBlocking(Dispatchers.Main) { voices.saveUnfinished(replace = false) })
+        onMain { reopened.recordings.forEach { reopened.remove(it.track) }; voices.recordings.forEach { voices.remove(it.track) } }
+    }
+
+    /** A damaged list isn't written over, and new numbers start after the recordings that are here. */
+    @Test fun anUnreadableListIsKeptAside() {
+        val root = File(app.filesDir, "Voices").apply { mkdirs() }
+        FamilyVoices(app).apply { recordings.forEach { remove(it.track) } }
+        File(root, "voices.json").writeText("{ half a li")
+        val old = File(root, "Mataji, Japji Sahib 900041.m4a").apply { writeText("x") }
+        val voices = FamilyVoices(app)
+        val added = voices.addPending(File(folder, "take.m4a").apply { writeText("x") }, "Papaji", 2, "Japji Sahib", 60.0)
+        assertEquals(900_042, added.track)
+        assertTrue(old.exists())
+        val aside = root.listFiles { f -> f.name.startsWith("voices-unreadable-") }!!
+        assertEquals("{ half a li", aside.single().readText())
+        voices.remove(added.track)
+        old.delete()
+        aside.forEach { it.delete() }
     }
 
     @Test fun aFamilyVoiceIsKeptUnderANewNumberAndReplacesItsOwnOnly() {

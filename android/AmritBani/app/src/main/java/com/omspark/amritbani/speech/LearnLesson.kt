@@ -12,11 +12,16 @@ import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.exoplayer.ExoPlayer
 import com.omspark.amritbani.AmritBaniApp
+import com.omspark.amritbani.BuildConfig
 import java.io.File
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -25,8 +30,8 @@ import kotlinx.coroutines.withContext
 /**
  * One Learn lesson, as iOS's LearnLesson.swift: line by line, the voice recites the line from its recording, the
  * learner recites it back, and LearnScorer marks each word with the kirtan model's hearing. Then a take from memory; a
- * right one marks the line learned. The paath stays paused while the lesson is open. A call, unplugged headphones or
- * leaving the app ends a take and throws it away.
+ * right one marks the line learned. The paath stays paused while the lesson is open. A call or leaving the app ends a
+ * take and throws it away.
  */
 class LearnLesson(private val app: AmritBaniApp, private val bani: Int, val lines: List<LessonLine>, startIndex: Int, private val recording: File) {
     enum class Phase {
@@ -47,19 +52,20 @@ class LearnLesson(private val app: AmritBaniApp, private val bani: Int, val line
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val progress = app.learnProgress
-    private var model: KirtanModel? = null
+    @Volatile private var model: KirtanModel? = null
     private var player: ExoPlayer? = null
     private val ring = AudioRing()
-    private val microphone = Microphone(app, ring)
+    private val microphone = Microphone(app, ring) { interrupted() }
     private val focus = SoundFocus(app) { interrupted() }
     private var notChecked: Set<Int> = emptySet()
     /** Not checked for each line, worked out once from the voice's own recitation. */
-    private val known = HashMap<Int, Set<Int>>()
+    private val known = HashMap<Int, Deferred<Set<Int>>>()
     private var arriving: Job? = null
-    private var ahead: Job? = null
     private var stopPlaying: Job? = null
     private var stopTake: Job? = null
     private var closed = false
+    /** The app is in front. The voice recites, and the microphone listens, only then. */
+    private var inFront = true
 
     /** Opens the model and the recording, then the voice recites the first line. */
     fun open() {
@@ -67,24 +73,30 @@ class LearnLesson(private val app: AmritBaniApp, private val bani: Int, val line
             app.playback.pause()
             app.playback.keepPlace()        // Play from headphones mustn't move a finished set's screen under the lesson
             try {
-                val opened = withContext(Dispatchers.Default) { app.model.open() }
-                if (closed) return@launch opened.close()
-                model = opened
-                player = ExoPlayer.Builder(app)
-                    .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_SPEECH).build(), false)
-                    .setHandleAudioBecomingNoisy(true).build()
-                    .apply { setMediaItem(MediaItem.fromUri(Uri.fromFile(recording))); prepare() }
-                focus.take()
-                // The paath started from the lock screen or headphones: paused again, and any take is thrown away.
-                launch {
-                    snapshotFlow { app.playback.isPlaying }.collect { if (it) { app.playback.pause(); focus.take(); interrupted() } }
+                app.model.use { model ->
+                    begin(model)
+                    awaitCancellation()                 // the model is lent until the lesson closes
                 }
-                arrive()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.w("AmritBani", "The lesson couldn't open", e)
-                if (!closed) phase = Phase.FAILED
+                phase = Phase.FAILED
             }
         }
+    }
+
+    private fun begin(model: KirtanModel) {
+        this.model = model
+        player = ExoPlayer.Builder(app)
+            .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_SPEECH).build(), false)
+            .setHandleAudioBecomingNoisy(true).build()
+            .apply { setMediaItem(MediaItem.fromUri(Uri.fromFile(recording))); prepare() }
+        // The paath started from the lock screen or headphones: paused again, and any take is thrown away.
+        scope.launch {
+            snapshotFlow { app.playback.isPlaying }.collect { if (it) { app.playback.pause(); interrupted() } }
+        }
+        arrive()
     }
 
     fun close() {
@@ -94,12 +106,17 @@ class LearnLesson(private val app: AmritBaniApp, private val bani: Int, val line
         focus.giveBack()
         player?.release()
         player = null
-        scope.cancel()
-        val open = model
-        model = null
-        // Off the main thread: it waits for a look under way.
-        app.scope.launch(Dispatchers.Default) { open?.close() }
+        scope.cancel()                          // gives the model back too
     }
+
+    /** The app was left: a take is thrown away, and nothing recites until it's in front again. */
+    fun left() {
+        inFront = false
+        interrupted()
+        focus.giveBack()
+    }
+
+    fun cameBack() { inFront = true }
 
     /** On a new line: work out which words can't be checked, then the voice recites it. */
     private fun arrive() {
@@ -108,24 +125,22 @@ class LearnLesson(private val app: AmritBaniApp, private val bani: Int, val line
         phase = Phase.PREPARING
         clearScore()
         arriving = scope.launch {
-            notChecked = notCheckedWords(line)
+            notChecked = lookAt(line).await()
             phase = Phase.READY
             hear()
             // The next line's, while the voice recites this one, so Next line doesn't wait.
-            ahead?.cancel()
-            ahead = lines.getOrNull(index + 1)?.let { next -> scope.launch { notCheckedWords(next) } }
+            lines.getOrNull(index + 1)?.let(::lookAt)
         }
     }
 
-    private suspend fun notCheckedWords(line: LessonLine): Set<Int> {
-        known[line.row]?.let { return it }
-        val model = model ?: return emptySet()
-        return withContext(Dispatchers.Default) {
+    /** The words the model can't hear in the voice's own recitation of a line, worked out once for each line. */
+    private fun lookAt(line: LessonLine): Deferred<Set<Int>> = known.getOrPut(line.row) {
+        scope.async(Dispatchers.Default) {
             runCatching {
                 val samples = AudioReader(recording, from = line.start, to = line.end).use { it.all() }
-                LearnScorer.notChecked(line.words, model.words(samples))
+                LearnScorer.notChecked(line.words, model!!.words(samples))
             }.getOrDefault(emptySet())
-        }.also { known[line.row] = it }
+        }
     }
 
     private fun clearScore() {
@@ -139,6 +154,7 @@ class LearnLesson(private val app: AmritBaniApp, private val bani: Int, val line
         val line = current ?: return
         val player = player ?: return
         if (phase != Phase.READY && phase != Phase.SCORED) return
+        if (!inFront || !focus.take()) return               // left the app, or a call has the sound
         val before = phase
         player.seekTo((line.start * 1000).toLong())
         player.play()
@@ -146,7 +162,8 @@ class LearnLesson(private val app: AmritBaniApp, private val bani: Int, val line
         stopPlaying?.cancel()
         stopPlaying = scope.launch {
             // By its own clock: a slow start doesn't cut the line short.
-            while (player.currentPosition < (line.end + 0.15) * 1000 && player.playWhenReady && player.playbackState != ExoPlayer.STATE_ENDED) delay(30)
+            while (player.currentPosition < (line.end + 0.15) * 1000 && player.playWhenReady &&
+                player.playbackState != ExoPlayer.STATE_ENDED && player.playbackState != ExoPlayer.STATE_IDLE) delay(30)
             player.pause()
             if (phase == Phase.PLAYING) phase = before
         }
@@ -167,7 +184,7 @@ class LearnLesson(private val app: AmritBaniApp, private val bani: Int, val line
         player?.pause()
         clearScore()
         try {
-            focus.take()
+            if (!inFront || !focus.take()) throw IllegalStateException("The sound is in use")
             microphone.start()
         } catch (e: Exception) {
             Log.w("AmritBani", "The microphone didn't start", e)
@@ -197,7 +214,9 @@ class LearnLesson(private val app: AmritBaniApp, private val bani: Int, val line
         scope.launch {
             val result = withContext(Dispatchers.Default) {
                 val heard = runCatching { model.words(samples) }.getOrDefault(emptyList())
-                LearnScorer.score(line.words, heard, unchecked)
+                LearnScorer.score(line.words, heard, unchecked).also {
+                    if (BuildConfig.DEBUG) Log.i("AmritBani", "take of row ${line.row}: ${line.words}, heard ${heard.map { w -> w.text }}, not checked $unchecked, ${it.marks}, ${it.tip}")
+                }
             }
             if (phase != Phase.SCORING || current?.row != line.row) return@launch
             score = result

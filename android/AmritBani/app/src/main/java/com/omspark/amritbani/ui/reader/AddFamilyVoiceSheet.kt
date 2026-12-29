@@ -66,9 +66,11 @@ import com.omspark.amritbani.ui.deviceName
 import com.omspark.amritbani.ui.rememberMicrophonePermission
 import com.omspark.amritbani.ui.tr
 import java.io.File
+import java.io.IOException
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -82,7 +84,7 @@ private sealed interface Step {
     data object NeedsModel : Step
     data object Timing : Step
     data class Ready(val voice: Int, val lit: Int, val total: Int) : Step
-    /** [retry]: the recording is saved, and its timing can be tried again. */
+    /** [retry]: the recording is kept, and saving or timing it can be tried again. */
     data class Failed(val message: String, val retry: Boolean) : Step
 }
 
@@ -92,7 +94,8 @@ private enum class Source { RECORD, CHOOSE }
  * Add a family member's recitation of a bani as a voice, as iOS's AddFamilyVoiceView: who is reciting, then record with
  * the bani's text on screen or choose a recording, then the phone works out when each line starts, then the new voice
  * plays. A finished or chosen recording is saved at once, before its timing, so closing the screen after that keeps it.
- * Only a recording still in progress can be thrown away, and the screen asks first.
+ * Only a recording still in progress can be thrown away, and the screen asks first. If this screen goes any other way,
+ * what was recorded is saved.
  */
 @Composable
 fun AddFamilyVoiceSheet(bani: Int, baniName: String, items: List<ReaderItem>, onClose: () -> Unit) {
@@ -135,20 +138,38 @@ fun AddFamilyVoiceSheet(bani: Int, baniName: String, items: List<ReaderItem>, on
         }
     }
 
-    /** The finished recording, saved at once as this voice's recording of the bani, then timed. */
-    fun save(audio: File) {
+    val title = app.data.baniSummary(bani)?.englishName ?: baniName
+
+    /** The recording a new one replaces stops first if it's playing or queued. */
+    fun stopTheOldOne() {
+        val old = app.family.existingVoice(typed)?.let { app.family.recording(it.id, bani) } ?: return
+        if (app.playback.items.any { it.track.track == old.track }) app.playback.stop()
+    }
+
+    fun startRecording() {
         try {
-            // The recording it replaces stops first if it's playing or queued.
-            val old = app.family.existingVoice(typed)?.let { app.family.recording(it.id, bani) }
-            if (old != null && app.playback.items.any { it.track.track == old.track }) app.playback.stop()
-            val title = app.data.baniSummary(bani)?.englishName ?: baniName
-            pending = app.family.addPending(audio, typed, bani, title, AudioFiles.duration(audio)).track
-            startTiming()
-        } catch (e: Exception) {
-            Log.w("AmritBani", "The recording couldn't be saved", e)
+            recorder.start(app.family.begin(typed, bani, title))
+        } catch (e: IOException) {
+            Log.w("AmritBani", "No room to record", e)
             step = Step.Failed(couldntStart, retry = false)
         }
     }
+
+    /** The finished recording, saved at once as this voice's recording of the bani, then timed. */
+    fun saveRecording() {
+        step = Step.BringingIn
+        stopTheOldOne()
+        // Not this screen's own work: closing it now doesn't stop the saving.
+        val saved = app.scope.async { runCatching { app.family.saveUnfinished(replace = true) } }
+        scope.launch {
+            val result = saved.await()
+            pending = result.getOrNull()?.track
+            if (pending != null) return@launch startTiming()
+            Log.w("AmritBani", "The recording couldn't be saved", result.exceptionOrNull())
+            step = Step.Failed(couldntStart, retry = result.isFailure)
+        }
+    }
+
 
     /** A chosen recording: brought in as AAC off the main thread, then saved. The file it came from is untouched. */
     fun bringIn(source: Uri) {
@@ -158,7 +179,9 @@ fun AddFamilyVoiceSheet(bani: Int, baniName: String, items: List<ReaderItem>, on
             val target = File(context.cacheDir, "chosen-${UUID.randomUUID()}.m4a")
             try {
                 withContext(Dispatchers.Default) { AudioFiles.importAudio(context, source, target, { share = it.toFloat() }, { ensureActive() }) }
-                save(target)
+                stopTheOldOne()
+                pending = app.family.addPending(target, typed, bani, title, AudioFiles.duration(target) ?: 0.0).track
+                startTiming()
             } catch (e: CancellationException) {
                 target.delete()
                 throw e
@@ -185,8 +208,12 @@ fun AddFamilyVoiceSheet(bani: Int, baniName: String, items: List<ReaderItem>, on
         val holder = Any()
         app.playback.hold(true, holder)
         onDispose {
-            recorder.cancel()
             app.playback.hold(false, holder)
+            // This screen went without a word (Android remade it, or the app is closing): what was recorded is saved.
+            if (recorder.isGoing) {
+                recorder.finish()
+                app.scope.launch { runCatching { app.family.saveUnfinished(replace = false) } }
+            }
         }
     }
     WhenLeft { recorder.pause() }
@@ -211,12 +238,13 @@ fun AddFamilyVoiceSheet(bani: Int, baniName: String, items: List<ReaderItem>, on
                     SideButton(tr("Choose a recording"), enabled = typed.isNotEmpty()) { choose(Source.CHOOSE) }
                 }
             }
-            Step.Recording -> Recording(recorder, items, microphone.refused, onStart = { microphone.ask(recorder::start) }) {
-                recorder.finish()?.let(::save)
+            Step.Recording -> Recording(recorder, items, microphone.refused, onStart = { microphone.ask(::startRecording) }) {
+                recorder.finish()
+                saveRecording()
             }
             Step.BringingIn, Step.Timing -> Page(Modifier.keepScreenOn()) {
                 Text(tr("Getting the lines ready. This takes a few minutes, longer for a long bani."), color = theme.primaryTextColor, style = Type.body)
-                LinearProgressIndicator({ if (now == Step.Timing) app.familyTiming.share else share }, Modifier.fillMaxWidth().testTag("family.progress"),
+                LinearProgressIndicator({ if (now == Step.Timing) (if (app.familyTiming.track == pending) app.familyTiming.share else 0f) else share }, Modifier.fillMaxWidth().testTag("family.progress"),
                     color = theme.accentColor, trackColor = theme.secondaryTextColor.copy(alpha = 0.2f))
             }
             Step.NeedsModel -> Page { ModelDownload("Getting the lines ready needs a one-time download of 128 MB, the same one Find by listening uses. The download uses Wi-Fi.") }
@@ -233,7 +261,7 @@ fun AddFamilyVoiceSheet(bani: Int, baniName: String, items: List<ReaderItem>, on
             is Step.Failed -> Page {
                 Text(now.message, color = theme.primaryTextColor, style = Type.body)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    if (now.retry) MainButton(tr("Try again"), onClick = ::startTiming)
+                    if (now.retry) MainButton(tr("Try again")) { if (pending == null) saveRecording() else startTiming() }
                     SideButton(tr("Close"), onClick = onClose)
                 }
             }
@@ -241,7 +269,7 @@ fun AddFamilyVoiceSheet(bani: Int, baniName: String, items: List<ReaderItem>, on
         replacing?.let { source ->
             Ask(tr("%@ already has a recording of %@. Replace it?", typed, baniName), confirm = tr("Replace"), onConfirm = { go(source) }, cancel = tr("Cancel")) { replacing = null }
         }
-        if (askDelete) Ask(tr("Delete this recording?"), confirm = tr("Delete"), onConfirm = { recorder.cancel(); onClose() }, cancel = tr("Keep recording")) { askDelete = false }
+        if (askDelete) Ask(tr("Delete this recording?"), confirm = tr("Delete"), onConfirm = { recorder.finish(); app.family.discardUnfinished(); onClose() }, cancel = tr("Keep recording")) { askDelete = false }
     }
 }
 
@@ -279,7 +307,7 @@ private fun Recording(recorder: FamilyRecorder, items: List<ReaderItem>, refused
                         MainButton(tr("Finish"), onClick = onFinish)
                     }
                     FamilyRecorder.Phase.PAUSED -> {
-                        MainButton(tr("Resume"), onClick = recorder::resume)
+                        if (recorder.canResume) MainButton(tr("Resume"), onClick = recorder::resume)
                         SideButton(tr("Finish"), onClick = onFinish)
                     }
                     else -> MainButton(tr("Start"), onClick = onStart)

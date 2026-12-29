@@ -7,19 +7,20 @@ converter can't take. The app always gives it 30 seconds, so:
 1. onnxsim fixes the input at 480,000 samples and folds the size arithmetic away;
 2. Net runs what's left, node by node, as a PyTorch module with the sizes as plain numbers, and is checked
    against the original on a real clip;
-3. litert-torch converts it, and litert-quantizer makes the weights 8-bit. The first matrix step (the audio
-   front end's filter bank) stays in full precision: LiteRT can't take an 8-bit left side there.
+3. litert-torch converts it;
+4. unfold_positions takes the position tables onnxsim worked out back out of the file (31 MB less in the end);
+5. litert-quantizer makes the weights 8-bit, all but the audio front end's filter bank and the position weights.
 
 Needs its own Python environment (Mac only; nothing here ships in an app):
     python3.12 -m venv <env> && <env>/bin/pip install litert-torch onnx onnxsim onnxruntime numpy
 Usage: <env>/bin/python -I scripts/trials/2026-12-28-android-model/convert.py <folder for the files made>
 """
 import os
-import re
 import sys
 import time
 import wave
 
+import flatbuffers
 import numpy as np
 import onnx
 import torch
@@ -119,14 +120,115 @@ class Typed(torch.nn.Module):
         return self.net(audio, length.to(torch.int64))
 
 
+def unfold_positions(fixed, full, out):
+    """Takes 49 MB of worked-out numbers back out of the full-precision LiteRT file. In each of its 17 layers the
+    model multiplies one shared table of positions (1501 x 512) by that layer's own weights (512 x 512). Neither
+    depends on the audio, so onnxsim worked the product out ahead: 17 tables of 8 x 64 x 1501. This writes the shared
+    table and the weights instead, and the step that multiplies them, with operators the file already uses. The
+    numbers come out the same, so the model's answers don't change."""
+    from ai_edge_litert import schema_py_generated as tfl
+    ops, types, options = tfl.BuiltinOperator, tfl.TensorType, tfl.BuiltinOptions
+    # The shared table and each layer's weights, from the original model, by way of the product onnxsim left.
+    graph = onnx.load(MODEL).graph
+    weights = {t.name: t for t in graph.initializer}
+    made_by = {o: n for n in graph.node for o in n.output}
+    folded = {t.name: t for t in onnx.load(fixed).graph.initializer if len(t.dims) == 4 and list(t.dims)[:3] == [1, 8, 64]}
+    layers = []
+    for n in onnx.load(fixed).graph.node:
+        if n.op_type == "MatMul" and n.input[1] in folded:
+            product = made_by[made_by[made_by[n.input[1]].input[0]].input[0]]          # transpose, reshape, product
+            layers.append((nh.to_array(folded[n.input[1]])[0], nh.to_array(weights[product.input[1]])))
+    span = layers[0][0].shape[-1]
+    every = nh.to_array(weights["encoder.pos_enc.pe"])[0]
+    table = every[(len(every) - span) // 2:][:span].copy()
+    for made, w in layers:
+        if np.abs((table @ w).reshape(span, 8, 64).transpose(1, 2, 0) - made).max() > 1e-4:
+            sys.exit("a layer's position table doesn't come back from its weights")
+
+    model = tfl.ModelT.InitFromObj(tfl.Model.GetRootAs(open(full, "rb").read(), 0))
+    graph = model.subgraphs[0]
+
+    def kind(op):
+        c = model.operatorCodes[op.opcodeIndex]
+        return max(c.builtinCode, c.deprecatedBuiltinCode)
+    codes = {kind(op): op.opcodeIndex for op in graph.operators}
+
+    def tensor(name, shape, typ, data=None):
+        t = tfl.TensorT()
+        t.name, t.shape, t.type, t.buffer, t.shapeSignature = name.encode(), np.array(shape, np.int32), typ, 0, None
+        if data is not None:
+            held = tfl.BufferT()
+            held.data = np.frombuffer(np.ascontiguousarray(data).tobytes(), np.uint8)
+            model.buffers.append(held)
+            t.buffer = len(model.buffers) - 1
+        graph.tensors.append(t)
+        return len(graph.tensors) - 1
+
+    def step(code, inputs, output, option_type, option):
+        op = tfl.OperatorT()
+        op.opcodeIndex, op.inputs, op.outputs = codes[code], np.array(inputs, np.int32), np.array([output], np.int32)
+        op.builtinOptionsType, op.builtinOptions = option_type, option
+        return op
+
+    # The table plus (length - length), a zero LiteRT can't know ahead, so it never works the tables out for good.
+    length = next(i for i in graph.inputs if graph.tensors[i].type == types.INT32)
+    zero_int, zero = tensor("position/zero_int", [1], types.INT32), tensor("position/zero", [1], types.FLOAT32)
+    stored = tensor("position/table", [span, 512], types.FLOAT32, table)
+    live = tensor("position/table_live", [span, 512], types.FLOAT32)
+    cast = tfl.CastOptionsT()
+    cast.inDataType, cast.outDataType = types.INT32, types.FLOAT32
+    steps = [step(ops.SUB, [length, length], zero_int, options.SubOptions, tfl.SubOptionsT()),
+             step(ops.CAST, [zero_int], zero, options.CastOptions, cast),
+             step(ops.ADD, [stored, zero], live, options.AddOptions, tfl.AddOptionsT())]
+    shape = tensor("position/shape", [3], types.INT32, np.array([span, 8, 64], np.int32))
+    order = tensor("position/perm", [3], types.INT32, np.array([1, 2, 0], np.int32))
+    k = 0
+    for op in graph.operators:
+        old = graph.tensors[op.inputs[1]] if kind(op) == ops.BATCH_MATMUL else None
+        if old is not None and list(old.shape) == [8, 64, span] and model.buffers[old.buffer].data is not None:
+            made, w = layers[k]
+            if not np.array_equal(np.frombuffer(model.buffers[old.buffer].data.tobytes(), np.float32).reshape(made.shape), made):
+                sys.exit("layer %d's table isn't the one expected" % k)
+            own = tensor("position/%d/weights" % k, [512, 512], types.FLOAT32, w.T)
+            product = tensor("position/%d/projected" % k, [span, 512], types.FLOAT32)
+            split = tensor("position/%d/split" % k, [span, 8, 64], types.FLOAT32)
+            ready = tensor("position/%d/out" % k, [8, 64, span], types.FLOAT32)
+            reshape = tfl.ReshapeOptionsT()
+            reshape.newShape = np.array([span, 8, 64], np.int32)
+            steps += [step(ops.FULLY_CONNECTED, [live, own, -1], product, options.FullyConnectedOptions, tfl.FullyConnectedOptionsT()),
+                      step(ops.RESHAPE, [product, shape], split, options.ReshapeOptions, reshape),
+                      step(ops.TRANSPOSE, [split, order], ready, options.TransposeOptions, tfl.TransposeOptionsT())]
+            model.buffers[old.buffer].data = None
+            op.inputs = np.array([op.inputs[0], ready], np.int32)
+            k += 1
+        steps.append(op)
+    if k != len(layers):
+        sys.exit("found %d of the %d position tables" % (k, len(layers)))
+    graph.operators = steps
+    b = flatbuffers.Builder(1 << 20)
+    b.Finish(model.Pack(b), b"TFL3")
+    with open(out, "wb") as fh:
+        fh.write(b.Output())
+
+
+def to_8_bits(full, small):
+    """Makes the weights 8-bit, all but two kinds: the filter bank's, the only fixed numbers left in a
+    BATCH_MATMUL step (LiteRT can't take an 8-bit left side there), and the position weights."""
+    from litert_quantizer import qtyping, quantizer, recipe
+    q = quantizer.Quantizer(full, recipe.dynamic_wi8_afp32())
+    names = qtyping.TFLOperationName
+    q.update_quantization_recipe(regex=".*", operation_name=names.BATCH_MATMUL, algorithm_key="no_quantize")
+    q.update_quantization_recipe(regex="^position/", operation_name=names.FULLY_CONNECTED, algorithm_key="no_quantize")
+    q.quantize().export_model(small, overwrite=True)
+
+
 def main():
     import litert_torch
     import onnxruntime as ort
-    from ai_edge_litert.interpreter import Interpreter
-    from litert_quantizer import qtyping, quantizer, recipe
     from onnxsim import simplify
     out = os.path.abspath(sys.argv[1])
-    fixed, full, small = (os.path.join(out, n) for n in ("kirtan-fixed.onnx", "kirtan-fp32.tflite", "kirtan-int8.tflite"))
+    fixed, full, unfolded, small = (os.path.join(out, n) for n in (
+        "kirtan-fixed.onnx", "kirtan-fp32.tflite", "kirtan-unfolded.tflite", "kirtan-int8.tflite"))
     graph, ok = simplify(onnx.load(MODEL), overwrite_input_shapes={"audio": [1, SAMPLES], "audio_len": [1]})
     if not ok:
         sys.exit("onnxsim's own check failed")
@@ -143,13 +245,8 @@ def main():
     t = time.time()
     example = (torch.zeros(1, SAMPLES), torch.tensor([SAMPLES], dtype=torch.int32))
     litert_torch.convert(Typed(net).eval(), example).export(full)
-    reader = Interpreter(full)
-    tensors = {d["index"]: d["name"] for d in reader.get_tensor_details()}
-    first = next(o for o in reader._get_ops_details() if o["op_name"] == "BATCH_MATMUL")
-    q = quantizer.Quantizer(full, recipe.dynamic_wi8_afp32())
-    q.update_quantization_recipe(regex=re.escape(tensors[first["outputs"][0]].split(";")[0]),
-                                 operation_name=qtyping.TFLOperationName.BATCH_MATMUL, algorithm_key="no_quantize")
-    q.quantize().export_model(small, overwrite=True)
+    unfold_positions(fixed, full, unfolded)
+    to_8_bits(unfolded, small)
     print("LiteRT: converted in %.0f s; full weights %.0f MB, 8-bit %.0f MB"
           % (time.time() - t, os.path.getsize(full) / 1e6, os.path.getsize(small) / 1e6))
 

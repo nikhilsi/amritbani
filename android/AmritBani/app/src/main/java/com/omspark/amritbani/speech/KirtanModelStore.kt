@@ -7,6 +7,9 @@ import java.io.File
 import java.io.IOException
 import java.security.MessageDigest
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /**
@@ -44,7 +47,7 @@ class KirtanModelStore(private val app: AmritBaniApp) {
 
     fun download() {
         app.downloads.forgetShown(ROW)
-        app.downloads.downloadAll(listOf(FILE), app.data.audio.baseUrl)
+        app.downloads.downloadAll(listOf(FILE), app.data.audio.baseUrl, first = true)
     }
 
     fun stop() = app.downloads.stopAll(listOf(FILE))
@@ -63,21 +66,56 @@ class KirtanModelStore(private val app: AmritBaniApp) {
         return app.strings.text("Find by listening needs %@. There's room for %@, leaving 300 MB free for the %@.", size(SPACE), size(maxOf(0, room)), device)
     }
 
+    private val turn = Mutex()
+    private var opened: KirtanModel? = null
+    private var users = 0
+
     /**
-     * Opens the model, off the main thread. It takes about 400 MB while it's open: close it when done. One that's
-     * damaged is removed, so the next try downloads it again.
+     * Lends the model for as long as [work] runs. It takes about 400 MB while it's open, so there's only ever one: a
+     * lesson and a timing at the same moment share it. It's closed when the last one is done, or canceled.
      */
-    suspend fun open(): KirtanModel {
-        val file = withContext(Dispatchers.Main) { app.downloads.localFile(FILE) } ?: throw IOException("No model")
+    suspend fun <T> use(work: suspend (KirtanModel) -> T): T {
+        val file = withContext(Dispatchers.Main.immediate) { app.downloads.localFile(FILE) } ?: throw IOException("No model")
+        var lent = false
         try {
-            if (prefs.getString(CHECKED, null) != SHA256) {
-                if (sha256(file) != SHA256) throw IOException("The model's checksum is wrong")
-                prefs.edit().putString(CHECKED, SHA256).apply()
+            val model = withContext(Dispatchers.Default) {
+                turn.withLock {
+                    val model = opened ?: open(file).also { opened = it }
+                    users += 1
+                    lent = true                 // here, not after: a canceled caller never gets this far with the model
+                    model
+                }
             }
-            return KirtanModel(file, weights, app.assets.open("kirtan-vocab.json"))
+            return work(model)
+        } finally {
+            if (lent) withContext(NonCancellable + Dispatchers.Default) {
+                turn.withLock {
+                    users -= 1
+                    if (users == 0) {
+                        opened?.close()         // waits for a look under way
+                        opened = null
+                    }
+                }
+            }
+        }
+    }
+
+    /** One whose checksum is wrong is removed, so the next try downloads it again. */
+    private suspend fun open(file: File): KirtanModel {
+        if (prefs.getString(CHECKED, null) != SHA256) {
+            weights.delete()                    // another model's: they're matched by place, not by content
+            if (sha256(file) != SHA256) {
+                withContext(Dispatchers.Main) { remove() }
+                throw IOException("The model's checksum is wrong")
+            }
+            prefs.edit().putString(CHECKED, SHA256).apply()
+        }
+        fun load() = KirtanModel(file, weights, app.assets.open("kirtan-vocab.json"))
+        return try {
+            load()
         } catch (e: Exception) {
-            withContext(Dispatchers.Main) { remove() }
-            throw e
+            weights.delete()                    // cut short by a full phone, perhaps: once more without it
+            load()
         }
     }
 
@@ -97,8 +135,8 @@ class KirtanModelStore(private val app: AmritBaniApp) {
     companion object {
         /** The model as Downloads takes it: a file on the server, with its size. */
         val FILE = AudioTrack(track = 800_001, bani = 0, voice = "", voiceId = 0, lengths = emptyList(),
-            file = "models/kirtan-android-v1/kirtan-int8.tflite", bytes = 0, source = "", passRate = 0.0)
-        const val SHA256 = ""
+            file = "models/kirtan-android-v1/kirtan-int8.tflite", bytes = 139_688_432, source = "", passRate = 0.0)
+        const val SHA256 = "261a2cadd2afa679034141e365d42028a2a624f99bb8b82c718d09f5dd4c8972"
         /** What it takes on the phone, with the copy of its weights. */
         val SPACE: Long get() = FILE.bytes * 2
         const val SPARE = 300_000_000L

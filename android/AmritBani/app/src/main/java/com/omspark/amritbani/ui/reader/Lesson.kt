@@ -43,6 +43,10 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleStartEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.withResumed
 import com.omspark.amritbani.data.AudioTrack
 import com.omspark.amritbani.data.TimingEntry
 import com.omspark.amritbani.logic.ReaderItem
@@ -67,7 +71,6 @@ import com.omspark.amritbani.ui.SantLipi
 import com.omspark.amritbani.ui.SideButton
 import com.omspark.amritbani.ui.Spinner
 import com.omspark.amritbani.ui.Type
-import com.omspark.amritbani.ui.WhenLeft
 import com.omspark.amritbani.ui.deviceName
 import com.omspark.amritbani.ui.loaded
 import com.omspark.amritbani.ui.rememberMicrophonePermission
@@ -116,6 +119,7 @@ fun rememberLesson(bani: Int, name: String, items: List<ReaderItem>, recording: 
 private fun LessonScreen(bani: Int, name: String, lines: List<LessonLine>, startIndex: Int, track: AudioTrack, onClose: () -> Unit) {
     val app = LocalApp.current
     val theme = LocalAppTheme.current
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
     val microphone = rememberMicrophonePermission()
     var lesson by remember { mutableStateOf<LearnLesson?>(null) }
     /** While the voice's recording downloads: the share done. */
@@ -147,7 +151,8 @@ private fun LessonScreen(bani: Int, name: String, lines: List<LessonLine>, start
         if (!ready || lesson != null || microphone.refused) return@LaunchedEffect
         val file = recording()
         if (file == null) failed = true
-        else microphone.ask { lesson = LearnLesson(app, bani, lines, startIndex, file).also { it.open() } }
+        // Android answers no by itself when the app isn't in front, so the question waits for it.
+        else lifecycle.withResumed { microphone.ask { lesson = LearnLesson(app, bani, lines, startIndex, file).also { it.open() } } }
     }
     DisposableEffect(Unit) {
         val holder = Any()
@@ -157,7 +162,10 @@ private fun LessonScreen(bani: Int, name: String, lines: List<LessonLine>, start
             app.playback.hold(false, holder)
         }
     }
-    WhenLeft { lesson?.interrupted() }
+    LifecycleStartEffect(lesson) {
+        lesson?.cameBack()
+        onStopOrDispose { if (lifecycle.currentState < Lifecycle.State.STARTED) lesson?.left() }
+    }
 
     FullSheet(name, onClose) {
         Box(Modifier.fillMaxSize().keepScreenOn().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {

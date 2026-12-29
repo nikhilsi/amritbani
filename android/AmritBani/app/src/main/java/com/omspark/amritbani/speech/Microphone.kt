@@ -49,9 +49,9 @@ class AudioRing(private val capacity: Int = KirtanModel.SAMPLES) {
 
 /**
  * The microphone at 16 kHz mono, into a ring, with nothing done to the sound where the phone allows that, so singing
- * and instruments come through as they are.
+ * and instruments come through as they are. [onBroken], on the main thread: Android's sound service stopped giving any.
  */
-class Microphone(private val context: Context, private val ring: AudioRing) {
+class Microphone(private val context: Context, private val ring: AudioRing, private val onBroken: () -> Unit) {
     @Volatile private var on = false
     private var worker: Thread? = null
 
@@ -80,7 +80,10 @@ class Microphone(private val context: Context, private val ring: AudioRing) {
             val chunk = ShortArray(KirtanModel.SAMPLE_RATE / 10)
             while (on) {
                 val n = recorder.read(chunk, 0, chunk.size)
-                if (n < 0) break
+                if (n < 0) {
+                    if (on) Handler(Looper.getMainLooper()).post(onBroken)
+                    break
+                }
                 ring.append(chunk, n)
             }
             runCatching { recorder.stop() }

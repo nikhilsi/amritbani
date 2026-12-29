@@ -68,12 +68,12 @@ Claude's picks, for Nikhil to change if he likes:
 
 ## 6. Speech
 
-1. The model is the LiteRT copy from scripts/trials/2026-12-28-android-model, about 130 to 170 MB, at models/kirtan-android-v1/ on R2, checked by SHA-256. It downloads only when someone taps Download, on Wi-Fi, after the free space check. Its size goes into the texts that say 128 MB.
+1. The model is the LiteRT copy from scripts/trials/2026-12-28-android-model, 139.7 MB, at models/kirtan-android-v1/ on R2, checked by SHA-256. It downloads only when someone taps Download, on Wi-Fi, after the free space check. Its size goes into the texts that say 128 MB.
 2. One `KirtanModel`: 480,000 samples in, the best piece per frame out, one run at a time, loaded for each use and let go after. Weights kept in a cache file, which counts in the space check and goes with Remove.
 3. The microphone at 16 kHz mono into a 30-second ring: the unprocessed source where the phone has one, else voice recognition. Files are decoded with MediaCodec and resampled to 16 kHz mono (GitaVani's code, RM 4).
 4. SoundKey, KirtanDecoder, KirtanSearch, PaathTiming and LearnScorer are ported line by line and must pass the same fixtures as the Swift (IB section 2). The search keeps its keys and lists in plain number arrays: about 20 MB instead of 100.
-5. Before Learn and family voices use this copy, it's checked on recited paath: the Dec 1 trial's timing check (part 5), against the iPhone's results.
-6. Family recordings: AAC in m4a, 44.1 kHz, mono, 64 kbps, in filesDir/Voices with the iPhone's index file. Any audio file Android can decode can be chosen, WhatsApp voice notes included.
+5. This copy was checked on recited paath: the Dec 1 trial's timing check (part 5) gives the same results as the iPhone's copy, 87.2% of placed lines within a second (scripts/trials/2026-12-28-android-model).
+6. Family recordings: AAC in m4a, 44.1 kHz, mono, 64 kbps, in filesDir/Voices with the iPhone's index file. While one is being made it's plain AAC in the same folder, which survives anything but Delete, and what's left over is saved at the next launch. Any audio file Android can decode can be chosen, WhatsApp voice notes included.
 
 ## 7. Downloads
 
@@ -94,7 +94,7 @@ Everything else on screen is the iPhone's approved text. These differ because th
 | Microphone refused | ...Turn it on in Settings, AmritBani, Microphone. | AmritBani needs the microphone to listen. Tap Open Settings, then Permissions, and allow the microphone. |
 | Find by listening | Hold your iPhone near the kirtan. / Try holding your iPhone closer... | The same with "phone". |
 | Language row | Opens iOS Settings... and the note under it | The three languages to choose from, no note. |
-| Model size | 128 MB | The Android file's size. |
+| Model size | 128 MB | 140 MB, the Android file's size. |
 | Downloads, footer | Downloads wait for Wi-Fi. They keep going when the iPhone is locked. | Downloads wait for Wi-Fi. They keep going when the phone is locked, faster while it's charging. |
 | Recording, under Start | (nothing) | Keep AmritBani open while you record. Leaving it or locking the phone pauses the recording. |
 | Timing a family voice | Getting the lines ready. This takes about a minute, longer for a long bani. | Getting the lines ready. This takes a few minutes, longer for a long bani. |

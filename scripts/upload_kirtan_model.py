@@ -17,7 +17,11 @@ Then checks every public address answers with the right size.
 
 Uses the aws command-line tool with the "amritbani-r2" profile, as upload_audio.py does.
 
-Usage: python3 -I scripts/upload_kirtan_model.py
+Usage: python3 -I scripts/upload_kirtan_model.py [android]
+
+With "android": the Android app's copy instead (#675), one LiteRT file made by
+scripts/trials/2026-12-28-android-model/convert.py, kept in data/raw/tools/kirtan-model-android (not committed). Its size
+and SHA-256 go into the Android app's KirtanModelStore.kt.
 """
 import hashlib
 import json
@@ -34,11 +38,18 @@ VERSION = "kirtan-v2"
 PREFIX = "models/%s/" % VERSION
 SOURCE = {"model": "karansea/indicconformer-stt-pa-ctc-shabad-preview", "revision": "5fd2e89e3a43d31f47b0fb55fdce5ed50a91283f",
           "license": "MIT", "converted_by": "scripts/trials/2026-12-01-kirtan/coreml_convert.py"}
+if sys.argv[1:] == ["android"]:
+    MODEL_DIR = os.path.join(ROOT, "data", "raw", "tools", "kirtan-model-android")
+    VERSION = "kirtan-android-v1"
+    PREFIX = "models/%s/" % VERSION
+    SOURCE = dict(SOURCE, converted_by="scripts/trials/2026-12-28-android-model/convert.py")
 TYPES = {".json": "application/json", ".bin": "application/octet-stream", ".mlmodel": "application/octet-stream"}
 
 
 def files():
     """(path in the bucket under PREFIX, local path): the package's files, then the vocabulary."""
+    if VERSION == "kirtan-android-v1":
+        return [("kirtan-int8.tflite", os.path.join(MODEL_DIR, "kirtan-int8.tflite"))]
     pkg = os.path.join(MODEL_DIR, "kirtan-int8-fp32.mlpackage")
     out = []
     for d, _, names in os.walk(pkg):

@@ -18,9 +18,11 @@ class KirtanModel(file: File, weights: File, vocabulary: InputStream) : Hears, C
     private val model = CompiledModel.create(file.path, CompiledModel.Options(Accelerator.CPU).apply {
         cpuOptions = CompiledModel.CpuOptions(minOf(4, Runtime.getRuntime().availableProcessors()), null, weights.path)
     })
-    private val inputs = model.createInputBuffers()
-    private val outputs = model.createOutputBuffers()
+    private val inputs = buffers { model.createInputBuffers() }
+    private val outputs = buffers { model.createOutputBuffers() }
     private var closed = false
+
+    private fun <T> buffers(make: () -> T): T = try { make() } catch (e: Exception) { model.close(); throw e }
 
     /** The words heard in up to 30 seconds of 16 kHz mono sound, or in the last 30 seconds of more. */
     @Synchronized
