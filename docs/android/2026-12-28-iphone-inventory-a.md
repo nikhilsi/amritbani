@@ -1,5 +1,7 @@
 # AmritBani iPhone inventory, part A
 
+> A snapshot of the iPhone app at b61a344. Most of the bugs it lists were fixed the same evening for 1.1, and a few behaviors changed (docs/release-1.1.md). Where they differ, the code wins: Android matches the app as it is on main.
+
 Everything except audio playback, downloads, Find by listening, Learn and family voices. Read from main at b61a344 on Dec 28, 2026, with the unreleased 1.1 fixes. The app was not built or run; three Swift text rules were checked in a scratch script outside the repo. Behavior comes from the code; file sizes and counts come from data/app on disk.
 
 **How citations work.** `File.swift:12` means that file under `ios/AmritBani/AmritBani/`. File names are unique there. A bare number such as (47-99) means the file named most recently in that section or its heading (LibraryView.swift in sections 6 and 7). "pt" is an iOS point (use dp for layout and sp for text). Text in quotes is the English key in `Localizable.xcstrings`; every key has Punjabi and Hindi.

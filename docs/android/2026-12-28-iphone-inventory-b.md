@@ -1,5 +1,7 @@
 # AmritBani iPhone inventory, half B: playback, downloads and the speech features
 
+> A snapshot of the iPhone app at b61a344. Most of the bugs it lists were fixed the same evening for 1.1, and a few behaviors changed (docs/release-1.1.md). Where they differ, the code wins: Android matches the app as it is on main.
+
 Taken December 28, 2026 from the repo at main, commit b61a344 (1.0 plus the unreleased 1.1 fixes). From reading the code, the docs and the data. The app was not run.
 
 **How to read the citations.** `PlaybackService:341` means line 341 of that Swift file. Services are in `ios/AmritBani/AmritBani/Services/`, views under `ios/AmritBani/AmritBani/Views/`, `AppData` is `Models/AppData.swift`, `AppSettings` is `State/AppSettings.swift`, and `AmritBaniApp` and `ContentView` are at the app's root. Where the code and a doc differ, the code is what's described, and the difference is noted.

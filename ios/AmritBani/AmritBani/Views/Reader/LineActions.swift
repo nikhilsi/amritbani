@@ -77,6 +77,8 @@ struct ShareCardView: View {
         VStack(spacing: 18) {
             Text(place)
                 .font(.system(size: 13, weight: .semibold))
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(theme.accentColor)
             // Every text takes the height it needs: left to the picture's own measuring, a line in Gurmukhi was cut
             // short with "..." in Punjabi and Hindi (found Dec 28).
@@ -113,6 +115,8 @@ struct ShareCardView: View {
                 if let translator {
                     Text(translator)
                         .font(.system(size: 11))
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                         .foregroundStyle(theme.secondaryTextColor)
                 }
             }

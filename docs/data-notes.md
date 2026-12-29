@@ -86,3 +86,13 @@ For Nikhil to confirm, since it touches how Gurbani is shown.
 ## A danda never starts a line (Nov 28)
 
 The reader and the share card keep a danda (। or ॥, often with a verse number) on the same line as the word before it, as printed Gurbani does. The space before it is followed by a word joiner (U+2060), which allows no break beside it. A no-break space would do the same, but it draws narrow in Sant Lipi. This is drawing only: the text, the pause-mark word positions and search are untouched.
+
+## Translations that stop mid sentence (Dec 28)
+
+Some of BaniDB's translations end where a length limit cut them, in the source as well as here (our scripts have no such limit). They're used as they are.
+
+- Faridkot Teeka, Punjabi (`ft`): 30 lines are exactly 1,000 characters long and stop there. For example lines 5589, 28490, 29288 and 47642.
+- English (`bdb`): about 23 lines of 254 or 255 characters end without closing punctuation. For example lines 75336, 75362, 75393, 84676, 87760 and 92893.
+- English (`ms`): lines 36172 and 41917, the same way.
+
+To report to BaniDB with the others.
