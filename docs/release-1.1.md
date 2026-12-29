@@ -20,6 +20,8 @@ What the next App Store release carries, since 1.0 (build 6) went live on Decemb
 - **Family voices.** A voice playing while its timing finishes lights up on its own. A timing cut off by closing the app is always tried again at the next launch. Closing the sheet while a chosen file is being brought in saves nothing. The paath can't start under a recording. Next or Previous on headphones can't close a recording or a lesson made inside a set; the recording used to be lost.
 - **The share card** shows Hindi letters when they're turned on, and so does the text sent with it (Nikhil, Dec 28). In Punjabi and Hindi the card also cut some Gurbani lines short with "..."; it shows the whole line now.
 - **Go to an ang or page.** Open stays gray until the number is one the book has (Nikhil, Dec 28); a wrong one used to close the box without a word.
+- **Search in English** reads the curly apostrophe iPhone keyboards type. "Lord's" used to be split in two and find far too much, and 562 lines couldn't be found by a word with an apostrophe.
+- **A set's Continue** goes on from where the slider was moved while paused; it used to start from the older saved place.
 - **Pause marks.** Help and Settings say the words are colored, which is what the app does; they spoke of small marks (words approved by Nikhil, Dec 28).
 - **Small ones.** The Continue row on Home keeps up while a bani plays. Opening a bani during a line that isn't lit lands on that line. Two search results that opened an empty spot are gone. The iPad's texts say iPad. Shared text shows Punjabi translations correctly. Find by listening doesn't say "No shabad stood out" before it has looked.
 

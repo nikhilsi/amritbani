@@ -13,11 +13,12 @@ What's active and what governs the next steps. What shipped is in [CHANGELOG.md]
 
 ## Active
 
-- **Android (#675), started December 28, 2026.** Kotlin and Compose, Google Play only, com.omspark.amritbani (working direction), matching the iPhone app on main with the 1.1 fixes. No app code yet.
-  - Done: the inventory of the iPhone app (docs/android/2026-12-28-iphone-inventory-a.md and -b.md), what GitaVani's Android code can give (docs/android/2026-12-28-gitavani-reuse-map.md), and the speech model trial (scripts/trials/2026-12-28-android-model).
-  - Decided (Nikhil, Dec 28): full parity with the iPhone app in one release. No features split off into a later one. Find by listening, Learn and family voices are in, on LiteRT, Google's on-device model library.
-  - Next: the rest of Nikhil's decisions, one at a time, then docs/android-spec.md, its review, and one go-ahead for the build.
-  - Decided (Nikhil, Dec 28): the iPhone bugs the inventory found get fixed in the iPhone app first, for 1.1, then Android matches it. Done the same day, with two reviews (docs/reviews/2026-12-28-iphone-fixes-review.md). Also done, on Nikhil's word the same day: words for failed downloads and pause colors, Play after a set ends, and two older bugs (docs/reviews/2026-12-28-start-over-review.md, -hold-and-sehaj-review.md). The share card shows Hindi letters and whole lines. Left for Nikhil: Go to with a wrong number, search stopping at 200, and the nearest-length button that was never built.
+- **Android (#675), started December 28, 2026.** Kotlin and Compose, Google Play only, com.omspark.amritbani, matching the iPhone app on main with the 1.1 fixes. The plan is docs/android-spec.md (version 2, reviewed); the code is android/AmritBani.
+  - Decided (Nikhil, Dec 28): full parity in one release; the speech features on LiteRT, Google's on-device model library; bugs found on the way get fixed in both apps; and, before bed, "continue as far along as possible", for a small app made with love.
+  - Built, tested and reviewed: steps 1 to 5, everything but the speech features. How to run the checks is in docs/testing/test-plan.md, Android.
+  - Step 6, Find by listening, Learn and family voices: written; being tried with the model.
+  - For Nikhil: the picks in the spec's section 2, the draft Android words (section 8), then the release steps in docs/android-release.md.
+  - The iPhone bugs found on the way are fixed for 1.1 (docs/release-1.1.md). Left for his words: search stopping at 200 results without saying so, and the nearest-length button that was never built.
 
 - **The next release (1.1):** docs/release-1.1.md lists the fixes made since 1.0. They ship together when Nikhil calls it; nothing goes to the store before then.
 
