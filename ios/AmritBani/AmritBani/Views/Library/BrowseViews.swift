@@ -461,17 +461,20 @@ private struct GoToPageAlert: ViewModifier {
     @State private var text = ""
 
     private var last: Int { ReaderLogic.pageCount[source] ?? 1 }
+    /// The number typed, when the book has it.
+    private var number: Int? {
+        Int(text.trimmingCharacters(in: .whitespaces)).flatMap { (1...last).contains($0) ? $0 : nil }
+    }
 
     func body(content: Content) -> some View {
         content.alert(source == "G" ? "Go to an ang" : "Go to a page", isPresented: $isPresented) {
             TextField(String(localized: "1 to \(String(last))"), text: $text)
                 .keyboardType(.numberPad)
             Button("Open") {
-                if let n = Int(text.trimmingCharacters(in: .whitespaces)), (1...last).contains(n) {
-                    navigate(.page(source, n))
-                }
+                if let number { navigate(.page(source, number)) }
                 text = ""
             }
+            .disabled(number == nil)        // gray until the book has that ang or page (Nikhil, Dec 28)
             Button("Cancel", role: .cancel) { text = "" }
         } message: {
             Text(source == "G" ? "Sri Guru Granth Sahib Ji has 1430 angs." : "The Dasam Granth has 1428 pages.")

@@ -497,6 +497,26 @@ final class WalkThroughTests: XCTestCase {
         keep("The Sehaj Paath's place")
     }
 
+    /// Go to an ang: Open stays off for a number the book doesn't have, and opens one it has (Nikhil, Dec 28).
+    func testGoToTakesOnlyRealAngs() throws {
+        #if !targetEnvironment(simulator)
+        throw XCTSkip("Typing on an iOS 27 device drops letters (FB24932647).")
+        #endif
+        launch(["-ABOpen", "raags"])
+        let goTo = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Go to an ang'")).firstMatch
+        XCTAssertTrue(goTo.waitForExistence(timeout: 20))
+        goTo.tap()
+        let box = app.alerts.firstMatch, field = box.textFields.firstMatch, open = box.buttons["Open"]
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        XCTAssertFalse(open.isEnabled, "nothing typed")
+        field.typeText("1431")
+        XCTAssertFalse(open.isEnabled, "there's no Ang 1431")
+        field.typeText(XCUIKeyboardKey.delete.rawValue)
+        XCTAssertTrue(open.isEnabled, "Ang 143 is there")
+        open.tap()
+        XCTAssertTrue(app.staticTexts["Ang 143"].firstMatch.waitForExistence(timeout: 10))
+    }
+
     /// The whole book played to its end: Play starts it again from Ang 1. Needs the internet.
     func testPlayAfterTheBookEndsStartsItOver() throws {
         launch(["-followAlong", "YES", "-ABOpen", "page:G:1430", "-ABPlay", "99999"])
