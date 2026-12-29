@@ -1,7 +1,7 @@
 package com.omspark.amritbani.data
 
 import android.content.Context
-import android.util.LruCache
+import com.omspark.amritbani.TestLaunch
 import java.io.DataInputStream
 import java.io.InputStream
 import kotlinx.serialization.ExperimentalSerializationApi
@@ -18,15 +18,15 @@ class DataService(private val open: (String) -> InputStream) {
 
     val library: Library by lazy { decode("library.json") }
     val version: DataVersion by lazy { decode("version.json") }
-    val audio: AudioCatalog by lazy { decode("audio.json") }
+    val audio: AudioCatalog by lazy { decode<AudioCatalog>("audio.json").let { a -> TestLaunch.baseUrl?.let { a.copy(baseUrl = it) } ?: a } }
     val index: LineIndex by lazy { readIndex(open("index.bin")) }
 
     private val banisById: Map<Int, BaniSummary> by lazy { library.banis.associateBy { it.id } }
     fun baniSummary(id: Int): BaniSummary? = banisById[id]
 
-    private val pages = LruCache<String, Page>(60)
-    private val timings = LruCache<Int, List<TimingEntry>>(24)
-    private val books = LruCache<String, BookAudio>(3)
+    private val pages = RecentCache<String, Page>(60)
+    private val timings = RecentCache<Int, List<TimingEntry>>(24)
+    private val books = RecentCache<String, BookAudio>(3)
     private val baniOnly: Map<String, Line> by lazy { runCatching { decode<Map<String, Line>>("bani_only.json") }.getOrDefault(emptyMap()) }
 
     /** One ang of Sri Guru Granth Sahib Ji ("G") or one page of the Dasam Granth ("D"). */
@@ -78,4 +78,14 @@ class DataService(private val open: (String) -> InputStream) {
             LineIndex(IntArray(n) { d.readInt() }, ShortArray(n) { d.readShort() }, ByteArray(n) { d.readByte() })
         }
     }
+}
+
+/** The last `size` things used, by key. The one used longest ago goes first. Safe from any thread. */
+private class RecentCache<K, V>(private val size: Int) {
+    private val map = object : LinkedHashMap<K, V>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: Map.Entry<K, V>) = this.size > this@RecentCache.size
+    }
+
+    @Synchronized operator fun get(key: K): V? = map[key]
+    @Synchronized fun put(key: K, value: V) { map[key] = value }
 }

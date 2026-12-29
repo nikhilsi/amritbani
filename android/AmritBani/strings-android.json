@@ -1,4 +1,226 @@
 {
   "_note": "Texts only the Android app has, in the shape of the iPhone's Localizable.xcstrings. All are drafts until Nikhil approves them (docs/android-spec.md 8).",
-  "strings": {}
+  "strings": {
+    "Back": {
+      "comment": "The top bar's Back button, for the screen reader.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "पीछे"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "ਪਿੱਛੇ"
+          }
+        }
+      }
+    },
+    "phone": {
+      "comment": "Fills the device's place, as in On this %@.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "फ़ोन"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "ਫ਼ੋਨ"
+          }
+        }
+      }
+    },
+    "tablet": {
+      "comment": "Fills the device's place, as in On this %@.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "टैबलेट"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "ਟੈਬਲੇਟ"
+          }
+        }
+      }
+    },
+    "Listening. Hold your %@ near the kirtan.": {
+      "comment": "Find by listening. The iPhone's text with the device's name.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "सुना जा रहा है। अपना %@ कीर्तन के पास रखें।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "ਸੁਣਿਆ ਜਾ ਰਿਹਾ ਹੈ। ਆਪਣਾ %@ ਕੀਰਤਨ ਦੇ ਨੇੜੇ ਰੱਖੋ।"
+          }
+        }
+      }
+    },
+    "No shabad stood out. Try holding your %@ closer to the sound, then listen again.": {
+      "comment": "Find by listening, when nothing was found. The iPhone's text with the device's name.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "कोई शबद साफ़ नहीं उभरा। %@ को आवाज़ के और पास रखकर फिर सुनें।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "ਕੋਈ ਸ਼ਬਦ ਸਾਫ਼ ਨਹੀਂ ਉੱਭਰਿਆ। %@ ਨੂੰ ਆਵਾਜ਼ ਦੇ ਹੋਰ ਨੇੜੇ ਰੱਖ ਕੇ ਫਿਰ ਸੁਣੋ।"
+          }
+        }
+      }
+    },
+    "Downloads wait for Wi-Fi. They keep going when the %@ is locked, faster while it's charging. Free space on this %@: %@.": {
+      "comment": "Under the Downloads list.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "डाउनलोड वाई-फ़ाई का इंतज़ार करते हैं। %1$@ लॉक होने पर भी चलते रहते हैं, चार्ज होते समय और तेज़। इस %2$@ में खाली जगह: %3$@।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "ਡਾਊਨਲੋਡ ਵਾਈ-ਫਾਈ ਦੀ ਉਡੀਕ ਕਰਦੇ ਹਨ। %1$@ ਲਾਕ ਹੋਣ ਉੱਤੇ ਵੀ ਚੱਲਦੇ ਰਹਿੰਦੇ ਹਨ, ਚਾਰਜ ਹੁੰਦੇ ਸਮੇਂ ਹੋਰ ਤੇਜ਼। ਇਸ %2$@ ਵਿੱਚ ਖ਼ਾਲੀ ਥਾਂ: %3$@।"
+          }
+        }
+      }
+    },
+    "AmritBani needs the microphone to listen. Tap Open Settings, then Permissions, and allow the microphone.": {
+      "comment": "When the microphone was refused.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "सुनने के लिए अमृत बाणी को माइक्रोफ़ोन चाहिए। “सेटिंग्स खोलें” दबाएँ, फिर Permissions में माइक्रोफ़ोन चालू करें।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "ਸੁਣਨ ਲਈ ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਨੂੰ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਚਾਹੀਦਾ ਹੈ। “ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ” ਦਬਾਓ, ਫਿਰ Permissions ਵਿੱਚ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਚਾਲੂ ਕਰੋ।"
+          }
+        }
+      }
+    },
+    "Privacy policy": {
+      "comment": "A link in About. Google requires it in the app.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "गोपनीयता नीति"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "ਪਰਦੇਦਾਰੀ ਨੀਤੀ"
+          }
+        }
+      }
+    },
+    "AmritBani can't open this recording. Try another one.": {
+      "comment": "Add a family voice, when a chosen file can't be read.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "अमृत बाणी यह रिकॉर्डिंग नहीं खोल सकती। कोई और रिकॉर्डिंग आज़माएँ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਇਹ ਰਿਕਾਰਡਿੰਗ ਨਹੀਂ ਖੋਲ੍ਹ ਸਕਦੀ। ਕੋਈ ਹੋਰ ਰਿਕਾਰਡਿੰਗ ਅਜ਼ਮਾਓ।"
+          }
+        }
+      }
+    },
+    "Record someone in your family reciting %@, or choose a recording you already have. AmritBani lights up each line as they recite it. The recording stays on this %@.": {
+      "comment": "Add a family voice, the introduction.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "अपने परिवार में किसी को %1$@ का पाठ करते हुए रिकॉर्ड करें, या पहले की कोई रिकॉर्डिंग चुनें। जैसे-जैसे वे पाठ करते हैं, हर पंक्ति उभरकर दिखती है। रिकॉर्डिंग इस %2$@ पर रहती है।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "ਆਪਣੇ ਪਰਿਵਾਰ ਵਿੱਚੋਂ ਕਿਸੇ ਨੂੰ %1$@ ਦਾ ਪਾਠ ਕਰਦਿਆਂ ਰਿਕਾਰਡ ਕਰੋ, ਜਾਂ ਪਹਿਲਾਂ ਦੀ ਕੋਈ ਰਿਕਾਰਡਿੰਗ ਚੁਣੋ। ਜਿਵੇਂ-ਜਿਵੇਂ ਉਹ ਪਾਠ ਕਰਦੇ ਹਨ, ਹਰ ਤੁਕ ਉੱਭਰ ਕੇ ਦਿਸਦੀ ਹੈ। ਰਿਕਾਰਡਿੰਗ ਇਸ %2$@ ਉੱਤੇ ਰਹਿੰਦੀ ਹੈ।"
+          }
+        }
+      }
+    },
+    "Keep AmritBani open while you record. Leaving it or locking the %@ pauses the recording.": {
+      "comment": "Over Start on the recording screen.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "रिकॉर्डिंग के दौरान अमृत बाणी खुली रखें। ऐप से बाहर जाने या %@ लॉक करने से रिकॉर्डिंग रुक जाती है।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "ਰਿਕਾਰਡਿੰਗ ਦੌਰਾਨ ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਖੁੱਲ੍ਹੀ ਰੱਖੋ। ਐਪ ਤੋਂ ਬਾਹਰ ਜਾਣ ਜਾਂ %@ ਲਾਕ ਕਰਨ ਨਾਲ ਰਿਕਾਰਡਿੰਗ ਰੁਕ ਜਾਂਦੀ ਹੈ।"
+          }
+        }
+      }
+    },
+    "Getting the lines ready. This takes a few minutes, longer for a long bani.": {
+      "comment": "While a family voice is timed.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "पंक्तियाँ तैयार हो रही हैं। इसमें कुछ मिनट लगते हैं, लंबी बाणी के लिए ज़्यादा।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "ਤੁਕਾਂ ਤਿਆਰ ਹੋ ਰਹੀਆਂ ਹਨ। ਇਸ ਵਿੱਚ ਕੁਝ ਮਿੰਟ ਲੱਗਦੇ ਹਨ, ਲੰਮੀ ਬਾਣੀ ਲਈ ਵੱਧ।"
+          }
+        }
+      }
+    },
+    "Family voices stay on this %@. Share one to keep a copy.": {
+      "comment": "Under the Family voices list.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "परिवार की आवाज़ें इस %@ पर रहती हैं। कॉपी रखने के लिए रिकॉर्डिंग साझा करें।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "draft",
+            "value": "ਪਰਿਵਾਰ ਦੀਆਂ ਆਵਾਜ਼ਾਂ ਇਸ %@ ਉੱਤੇ ਰਹਿੰਦੀਆਂ ਹਨ। ਕਾਪੀ ਰੱਖਣ ਲਈ ਰਿਕਾਰਡਿੰਗ ਸਾਂਝੀ ਕਰੋ।"
+          }
+        }
+      }
+    }
+  }
 }
