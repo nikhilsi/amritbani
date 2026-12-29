@@ -42,9 +42,9 @@ Memory is what to watch. It sits outside the app's 48 MB heap, but the phone sti
 
 The rest is the model file read in place, which Android can drop and read again.
 
-## Recommendation
+## Decided
 
-LiteRT. It's Google's own, a fifth of the size, and about twice as fast per core.
+LiteRT, with all three features in the first Android release (Nikhil, Dec 28, 2026: full parity, nothing split across releases). It's Google's own, a fifth of the size, and about twice as fast per core.
 
 ## Left for the build
 

@@ -15,7 +15,8 @@ What's active and what governs the next steps. What shipped is in [CHANGELOG.md]
 
 - **Android (#675), started December 28, 2026.** Kotlin and Compose, Google Play only, com.omspark.amritbani (working direction), matching the iPhone app on main with the 1.1 fixes. No app code yet.
   - Done: the inventory of the iPhone app (docs/android/2026-12-28-iphone-inventory-a.md and -b.md), what GitaVani's Android code can give (docs/android/2026-12-28-gitavani-reuse-map.md), and the speech model trial (scripts/trials/2026-12-28-android-model).
-  - Next: Nikhil's decisions one at a time, then docs/android-spec.md, its review, and one go-ahead for the build.
+  - Decided (Nikhil, Dec 28): full parity with the iPhone app in one release. No features split off into a later one. Find by listening, Learn and family voices are in, on LiteRT, Google's on-device model library.
+  - Next: the rest of Nikhil's decisions, one at a time, then docs/android-spec.md, its review, and one go-ahead for the build.
   - The inventory lists possible bugs in the iPhone app. Nothing is changed there until Nikhil has seen them.
 
 - **The next release (1.1):** docs/release-1.1.md lists the fixes made since 1.0. They ship together when Nikhil calls it; nothing goes to the store before then.
