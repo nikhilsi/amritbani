@@ -367,6 +367,13 @@ final class WalkThroughTests: XCTestCase {
         XCTAssertTrue(missed.waitForExistence(timeout: 120), "it says so after the last try")
         XCTAssertEqual(missed.label, "5 recordings didn't download. Tap Download to try again.")
         keep("Didn't download")
+        app.terminate()
+        launch(["-ABOpen", "downloads"])
+        XCTAssertTrue(missed.waitForExistence(timeout: 15), "and still says so when the app is opened again")
+        app.terminate()
+        launch(["-ABOpen", "downloads", "-ABRemove", "voice.9"])
+        XCTAssertTrue(app.staticTexts["Downloads"].waitForExistence(timeout: 15))
+        XCTAssertTrue(waitUntilGone(app.descendants(matching: .any).matching(identifier: "downloads.missed.voice.9"), timeout: 5), "until it's removed or asked for again")
     }
 
     /// The first figure in "Downloading: 59.2 MB of 3.2 GB", in megabytes. Nothing yet reads "Zero KB".

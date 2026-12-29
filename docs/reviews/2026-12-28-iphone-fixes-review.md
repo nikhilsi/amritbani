@@ -206,3 +206,9 @@ The nits:
 - A family voice saved past the last line shown: "Continue from" gives the time.
 - The docs say what the colors and counts are now.
 - `jump` sets `downloadsDue` first: fixed.
+
+---
+
+## The approved words and the "didn't download" row (563d552)
+
+A third, short review by another agent. Nothing must be fixed. One should-fix, now fixed: the row forgot which recordings didn't download when iOS closed the app, so the list is kept across launches. Nits, all fixed: ਦੁਬਾਰਾ and दोबारा for "try again", as the player's message has; downloads cut off by swiping the app away count as not downloaded; a sentence in the test plan. The Punjabi and Hindi are otherwise sound, ਪਦ for "word" included.

@@ -39,8 +39,11 @@ final class DownloadStore {
     @ObservationIgnored private var shown: [String: Int] = [:]
     /// Tries made so far for a recording whose download came back wrong.
     @ObservationIgnored private var tries: [Int: Int] = [:]
-    /// Recordings that didn't download after every try, until they're asked for again.
-    private(set) var failed: Set<Int> = []
+    /// Recordings that didn't download after every try, until they're asked for again. Kept across launches: a whole
+    /// book downloads for hours, often with the app closed, and the row says so the next time it's opened.
+    private(set) var failed: Set<Int> = Set(UserDefaults.standard.array(forKey: "downloads.failed") as? [Int] ?? []) {
+        didSet { if failed != oldValue { UserDefaults.standard.set(failed.sorted(), forKey: "downloads.failed") } }
+    }
     /// Recordings asked for in Settings that the play-ahead download was already fetching: left to it, and handed
     /// to the background session if it ends without the file.
     @ObservationIgnored private var handed: [Int: (track: AudioTrack, baseURL: String)] = [:]
@@ -397,11 +400,13 @@ final class DownloadStore {
         progressTick += 1
     }
 
-    /// A background task ended. One that failed, rather than being stopped, gets another try.
-    fileprivate func ended(task: Int, failed error: Bool, track: Int?, bytes: Int, file: String, url: URL?) {
+    /// A background task ended. One that failed, rather than being stopped, gets another try. One that iOS cancelled
+    /// (`cutOff`: the listener swiped the app away) counts as not downloaded.
+    fileprivate func ended(task: Int, failed error: Bool, cutOff: Bool, track: Int?, bytes: Int, file: String, url: URL?) {
         let stopped = bulkDone.contains(task)
         bulkDone.insert(task)
         bulkTasks[task] = nil
+        if cutOff, !stopped, let track { failed.insert(track) }
         if error, !stopped, let track { tryAgain(track: track, bytes: bytes, file: file, url: url) }
         publishQueued()
     }
@@ -486,7 +491,8 @@ final class BackgroundDownloads: NSObject, URLSessionDownloadDelegate {
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
         let d = Self.parse(task.taskDescription)
         let failed = error.map { ($0 as? URLError)?.code != .cancelled } ?? false
-        store?.ended(task: task.taskIdentifier, failed: failed, track: d?.track, bytes: d?.bytes ?? 0, file: d?.file ?? "",
+        let cutOff = (error as NSError?)?.userInfo[NSURLErrorBackgroundTaskCancelledReasonKey] != nil
+        store?.ended(task: task.taskIdentifier, failed: failed, cutOff: cutOff, track: d?.track, bytes: d?.bytes ?? 0, file: d?.file ?? "",
                      url: task.originalRequest?.url)
     }
 
