@@ -38,7 +38,7 @@ for line in sys.stdin.read().split("INSTRUMENTATION_STATUS_CODE: "):
     code = line.split("\n", 1)[0].strip()
     if ran_code := (code in ("0", "-2", "-3", "-4")) and test:
         ran += 1
-        print({"0": "ok     "}.get(code, "FAILED ") + test)
+        print({"0": "ok      ", "-2": "FAILED  "}.get(code, "skipped ") + test)
         if code == "-2":
             failed += 1
             print("        " + "\n        ".join(stack[:12]))

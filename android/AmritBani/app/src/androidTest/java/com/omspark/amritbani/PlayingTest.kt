@@ -6,6 +6,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
@@ -123,7 +124,7 @@ class PlayingTest : WalkThrough() {
         assertNotNull(place)
         open("page:G:81")
         compose.waitUntil(15_000) { compose.onAllNodes(hasTestTag("gurbani.line")).fetchSemanticsNodes().size > 2 }
-        compose.onAllNodes(hasTestTag("gurbani.line"))[2].performClick()
+        compose.onAllNodes(hasTestTag("gurbani.line"))[2].performScrollTo().performClick()
         waitFor("the line plays") { playback.isPlaying && !playback.isSehaj && playback.time > 1 }
         onMain { playback.pause() }
         assertEquals(place, onMain { playback.places.set("sehaj.G") })

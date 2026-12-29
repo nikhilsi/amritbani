@@ -17,6 +17,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 
 /** Reading, writing and recording sound with the phone's own encoders and decoders. */
@@ -64,6 +65,7 @@ class AudioTest : WalkThrough() {
     }
 
     @Test fun theRecorderPausesAndFinishes() {
+        assumeTrue("recording is offered only here", app.hasSpeech)
         val recorder = FamilyRecorder(app)
         onMain { recorder.start() }
         assertEquals(FamilyRecorder.Phase.RECORDING, onMain { recorder.phase })
