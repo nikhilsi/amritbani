@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From design/icon/amritbani-icon.svg: the 1024 square is the visible 72 of the 108 dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="108dp" android:height="108dp" android:viewportWidth="1536" android:viewportHeight="1536">
+  <group android:translateX="256" android:translateY="256">
+    <path android:pathData="M512,150 C512,150 342,390 342,520 C342,618 418,690 512,690 C606,690 682,618 682,520 C682,390 512,150 512,150 Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="512" android:startY="150" android:endX="512" android:endY="690"><item android:offset="0" android:color="#FFE29A"/><item android:offset="1" android:color="#F29E1F"/></gradient></aapt:attr></path>
+    <path android:pathData="M455,430 C440,470 432,505 436,540" android:strokeColor="#FFF6DD" android:strokeWidth="22" android:strokeLineCap="round" android:strokeAlpha="0.65"/>
+    <path android:pathData="M212,805 a300,46 0 1,0 600,0 a300,46 0 1,0 -600,0" android:strokeColor="#FFD27A" android:strokeWidth="14" android:strokeAlpha="0.28"/>
+    <path android:pathData="M302,790 a210,32 0 1,0 420,0 a210,32 0 1,0 -420,0" android:strokeColor="#FFD27A" android:strokeWidth="14" android:strokeAlpha="0.45"/>
+    <path android:pathData="M392,777 a120,18 0 1,0 240,0 a120,18 0 1,0 -240,0" android:strokeColor="#FFD27A" android:strokeWidth="14" android:strokeAlpha="0.7"/>
+  </group>
+</vector>

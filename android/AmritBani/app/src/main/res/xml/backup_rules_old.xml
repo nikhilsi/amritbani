@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 8 to 11: one set of rules for the cloud and for a phone-to-phone copy. -->
+<full-backup-content>
+    <exclude domain="file" path="Voices/" />
+    <exclude domain="file" path="Models/" />
+    <exclude domain="external" path="." />
+</full-backup-content>

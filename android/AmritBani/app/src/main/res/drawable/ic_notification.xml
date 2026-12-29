@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The status bar icon: the drop over one ripple. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="24dp" android:height="24dp" android:viewportWidth="1024" android:viewportHeight="1024">
+  <path android:pathData="M512,90 C512,90 342,390 342,520 C342,618 418,690 512,690 C606,690 682,618 682,520 C682,390 512,90 512,90 Z" android:fillColor="#FFFFFF"/>
+  <path android:pathData="M212,840 a300,60 0 1,0 600,0 a300,60 0 1,0 -600,0" android:strokeColor="#FFFFFF" android:strokeWidth="64"/>
+</vector>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From design/icon/amritbani-icon.svg: the 1024 square is the visible 72 of the 108 dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="108dp" android:height="108dp" android:viewportWidth="1536" android:viewportHeight="1536">
+  <path android:pathData="M0,0h1536v1536h-1536z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="768" android:startY="256" android:endX="768" android:endY="1280"><item android:offset="0" android:color="#151B3D"/><item android:offset="0.65" android:color="#2D3A78"/><item android:offset="1" android:color="#5B4A8A"/></gradient></aapt:attr></path>
+  <group android:translateX="256" android:translateY="256">
+    <path android:pathData="M204,190 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" android:fillColor="#FFF3D6" android:fillAlpha="0.7"/>
+    <path android:pathData="M815,150 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" android:fillColor="#FFF3D6" android:fillAlpha="0.6"/>
+    <path android:pathData="M756,300 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" android:fillColor="#FFF3D6" android:fillAlpha="0.5"/>
+    <path android:pathData="M266,360 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" android:fillColor="#FFF3D6" android:fillAlpha="0.5"/>
+  </group>
+</vector>

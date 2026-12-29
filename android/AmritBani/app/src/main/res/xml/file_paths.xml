@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the app may share: the picture of a line, and a family recording. -->
+<paths>
+    <cache-path name="shared" path="shared/" />
+    <files-path name="voices" path="Voices/" />
+</paths>

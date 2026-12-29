@@ -1,0 +1,81 @@
+package com.omspark.amritbani.data
+
+import android.content.Context
+import android.util.LruCache
+import java.io.DataInputStream
+import java.io.InputStream
+import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.decodeFromStream
+
+/**
+ * Reads the bundled data (docs/android-spec.md 3.2, 3.3). `open` gives a file's stream by its path under Data/, from the
+ * app's assets, or from the build folder in the unit tests. Every read here waits for the disk, so call them off the
+ * main thread; what's read is kept for a while. Safe from any thread.
+ */
+class DataService(private val open: (String) -> InputStream) {
+    constructor(context: Context) : this({ context.assets.open("Data/$it") })
+
+    val library: Library by lazy { decode("library.json") }
+    val version: DataVersion by lazy { decode("version.json") }
+    val audio: AudioCatalog by lazy { decode("audio.json") }
+    val index: LineIndex by lazy { readIndex(open("index.bin")) }
+
+    private val banisById: Map<Int, BaniSummary> by lazy { library.banis.associateBy { it.id } }
+    fun baniSummary(id: Int): BaniSummary? = banisById[id]
+
+    private val pages = LruCache<String, Page>(60)
+    private val timings = LruCache<Int, List<TimingEntry>>(24)
+    private val books = LruCache<String, BookAudio>(3)
+    private val baniOnly: Map<String, Line> by lazy { runCatching { decode<Map<String, Line>>("bani_only.json") }.getOrDefault(emptyMap()) }
+
+    /** One ang of Sri Guru Granth Sahib Ji ("G") or one page of the Dasam Granth ("D"). */
+    fun page(source: String, number: Int): Page? {
+        val key = "$source$number"
+        pages[key]?.let { return it }
+        return read<Page>("pages/$source/${"%04d".format(java.util.Locale.ROOT, number)}.json")?.also { pages.put(key, it) }
+    }
+
+    fun bani(id: Int): Bani? = read("banis/${"%03d".format(java.util.Locale.ROOT, id)}.json")
+
+    /** One line by ID, from its page or the lines only a bani has. */
+    fun line(id: Int): Line? {
+        if (id >= BANI_ONLY_BASE) return baniOnly[id.toString()]
+        val place = index.locate(id) ?: return null
+        return page(place.source, place.page)?.lines?.firstOrNull { it.id == id }
+    }
+
+    /** A recording's line timings, in time order. Empty when the file is missing. */
+    fun timing(track: Int): List<TimingEntry> {
+        timings[track]?.let { return it }
+        return (read<TrackTiming>("timings/$track.json")?.entries ?: emptyList()).also { timings.put(track, it) }
+    }
+
+    /** A book in one voice, by its key ("sggs-dgs"). */
+    fun book(key: String): BookAudio? {
+        books[key]?.let { return it }
+        return read<BookAudio>("books/$key.json")?.also { books.put(key, it) }
+    }
+
+    /** Every character in the text, for the font check. */
+    fun charset(): List<CharEntry> = read("charset.json") ?: emptyList()
+
+    fun openRaw(path: String): InputStream = open(path)
+
+    private inline fun <reified T> read(path: String): T? = runCatching { decode<T>(path) }.getOrNull()
+
+    @OptIn(ExperimentalSerializationApi::class)
+    private inline fun <reified T> decode(path: String): T = open(path).buffered().use { json.decodeFromStream<T>(it) }
+
+    companion object {
+        /** Lines only a bani has are numbered from here: 1,000,000 plus the bani verse ID. */
+        const val BANI_ONLY_BASE = 1_000_000
+
+        private val json = Json { ignoreUnknownKeys = true }
+
+        fun readIndex(stream: InputStream): LineIndex = DataInputStream(stream.buffered(1 shl 16)).use { d ->
+            val n = d.readInt()
+            LineIndex(IntArray(n) { d.readInt() }, ShortArray(n) { d.readShort() }, ByteArray(n) { d.readByte() })
+        }
+    }
+}

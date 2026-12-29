@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One window style per app theme, its background the theme's, so the first frame has the reader's colors. -->
+<resources>
+    <style name="Theme.AmritBani" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F5F0E8</item>
+    </style>
+    <style name="Theme.AmritBani.Sattva" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFFFFF</item>
+    </style>
+    <style name="Theme.AmritBani.Parchment" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F5F0E8</item>
+    </style>
+    <style name="Theme.AmritBani.Dusk" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#1C1C2E</item>
+    </style>
+    <style name="Theme.AmritBani.Lotus" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFF5E6</item>
+    </style>
+</resources>

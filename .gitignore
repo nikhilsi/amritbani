@@ -34,3 +34,12 @@ ios/AmritBaniTests/.swiftpm/
 
 # Claude Code personal settings for this Mac
 .claude/settings.local.json
+
+# Android
+android/AmritBani/.gradle/
+android/AmritBani/.kotlin/
+android/AmritBani/.idea/
+android/AmritBani/**/build/
+android/AmritBani/local.properties
+android/AmritBani/keystore/
+android/AmritBani/keystore.properties
