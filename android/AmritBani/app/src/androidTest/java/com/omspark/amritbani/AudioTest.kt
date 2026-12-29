@@ -66,12 +66,15 @@ class AudioTest : WalkThrough() {
         assertTrue(!target.exists())
     }
 
+    private fun begin(recorder: FamilyRecorder, name: String) =
+        runBlocking(Dispatchers.Main) { recorder.start(app.family.begin(name, 2, "Japji Sahib")) }
+
     @Test fun theRecorderPausesAndItsRecordingIsSaved() {
         assumeTrue("recording is offered only here", app.hasSpeech)
         val voices = app.family
         onMain { voices.recordings.forEach { voices.remove(it.track) } }
         val recorder = FamilyRecorder(app)
-        onMain { recorder.start(voices.begin("Mataji", 2, "Japji Sahib")) }
+        begin(recorder, "Mataji")
         assertEquals(FamilyRecorder.Phase.RECORDING, onMain { recorder.phase })
         Thread.sleep(2000)
         onMain { recorder.pause() }
@@ -86,7 +89,7 @@ class AudioTest : WalkThrough() {
 
         // Android closed the app in the middle: nothing said Finish, and the next launch finds it. Mataji's recording of
         // this bani stays, since nobody said to replace it.
-        onMain { recorder.start(voices.begin("Mataji", 2, "Japji Sahib")) }
+        begin(recorder, "Mataji")
         Thread.sleep(2500)
         val cutOff = File(app.filesDir, "Voices/unfinished.aac").copyTo(File(folder, "cut-off.aac"), overwrite = true)
         onMain { recorder.finish() }
@@ -99,8 +102,17 @@ class AudioTest : WalkThrough() {
         assertNull("saved once", runBlocking(Dispatchers.Main) { reopened.saveUnfinished(replace = false) })
 
         // Delete is the only thing that throws one away.
-        onMain { recorder.start(voices.begin("Papaji", 2, "Japji Sahib")); recorder.finish(); voices.discardUnfinished() }
+        begin(recorder, "Papaji")
+        onMain { recorder.finish(); voices.discardUnfinished() }
         assertNull(runBlocking(Dispatchers.Main) { voices.saveUnfinished(replace = false) })
+
+        // One that couldn't be saved is still there when the next one starts, and is saved then.
+        begin(recorder, "Papaji")
+        Thread.sleep(2000)
+        onMain { recorder.finish() }
+        begin(recorder, "Dadiji")
+        onMain { recorder.finish(); voices.discardUnfinished() }
+        assertEquals(1, onMain { voices.recordings.count { it.name == "Papaji" } })
         onMain { reopened.recordings.forEach { reopened.remove(it.track) }; voices.recordings.forEach { voices.remove(it.track) } }
     }
 
@@ -117,6 +129,9 @@ class AudioTest : WalkThrough() {
         val aside = root.listFiles { f -> f.name.startsWith("voices-unreadable-") }!!
         assertEquals("{ half a li", aside.single().readText())
         voices.remove(added.track)
+        File(root, "voices.json").delete()
+        assertEquals("also with no list at all", 900_042,
+            FamilyVoices(app).run { addPending(File(folder, "take.m4a").apply { writeText("x") }, "Papaji", 2, "Japji Sahib", 60.0).also { remove(it.track) }.track })
         old.delete()
         aside.forEach { it.delete() }
     }

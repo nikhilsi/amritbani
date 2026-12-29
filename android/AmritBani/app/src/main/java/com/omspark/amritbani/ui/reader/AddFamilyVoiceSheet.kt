@@ -112,6 +112,7 @@ fun AddFamilyVoiceSheet(bani: Int, baniName: String, items: List<ReaderItem>, on
     /** The saved recording waiting to be timed. */
     var pending by remember { mutableStateOf<Int?>(null) }
     var share by remember { mutableFloatStateOf(0f) }
+    var starting by remember { mutableStateOf(false) }
     val typed = name.trim()
     val modelReady = app.model.state == KirtanModelStore.State.Ready
     val couldntStart = tr("This couldn't start. Try again.")
@@ -147,11 +148,17 @@ fun AddFamilyVoiceSheet(bani: Int, baniName: String, items: List<ReaderItem>, on
     }
 
     fun startRecording() {
-        try {
-            recorder.start(app.family.begin(typed, bani, title))
-        } catch (e: IOException) {
-            Log.w("AmritBani", "No room to record", e)
-            step = Step.Failed(couldntStart, retry = false)
+        if (recorder.isGoing || starting) return                // a second tap before the button changed
+        starting = true
+        scope.launch {
+            try {
+                recorder.start(app.family.begin(typed, bani, title))
+            } catch (e: IOException) {
+                Log.w("AmritBani", "No room to record", e)
+                step = Step.Failed(couldntStart, retry = false)
+            } finally {
+                starting = false
+            }
         }
     }
 
@@ -239,8 +246,10 @@ fun AddFamilyVoiceSheet(bani: Int, baniName: String, items: List<ReaderItem>, on
                 }
             }
             Step.Recording -> Recording(recorder, items, microphone.refused, onStart = { microphone.ask(::startRecording) }) {
-                recorder.finish()
-                saveRecording()
+                if (recorder.isGoing) {
+                    recorder.finish()
+                    saveRecording()
+                }
             }
             Step.BringingIn, Step.Timing -> Page(Modifier.keepScreenOn()) {
                 Text(tr("Getting the lines ready. This takes a few minutes, longer for a long bani."), color = theme.primaryTextColor, style = Type.body)

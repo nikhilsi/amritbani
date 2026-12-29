@@ -58,6 +58,12 @@ class FamilyVoices(context: Context) {
     var recordings by mutableStateOf<List<Recording>>(emptyList()); private set
 
     init {
+        // With no list, or one that can't be read, new numbers start after every recording that's here.
+        val last = root.listFiles().orEmpty().mapNotNull { Regex("(\\d{6,})\\.(?:m4a|json)$").find(it.name)?.groupValues?.get(1)?.toIntOrNull() }.maxOrNull()
+        if (last != null && last >= FIRST_NUMBER) {
+            nextTrack = last + 1
+            nextVoice = last + 1
+        }
         try {
             if (indexFile.exists() || File(indexFile.path + ".bak").exists()) json.decodeFromString<Index>(read(indexFile)).let {
                 nextTrack = it.nextTrack
@@ -65,14 +71,8 @@ class FamilyVoices(context: Context) {
                 recordings = it.recordings.filter { r -> File(root, r.file).exists() }
             }
         } catch (e: Exception) {
-            // The list can't be read: it's kept aside, and new numbers start after every recording that's here.
             Log.w("AmritBani", "The list of family voices couldn't be read", e)
             indexFile.renameTo(File(root, "voices-unreadable-${System.currentTimeMillis()}.json"))
-            val last = root.listFiles().orEmpty().mapNotNull { Regex("(\\d{6,})\\.(?:m4a|json)$").find(it.name)?.groupValues?.get(1)?.toIntOrNull() }.maxOrNull()
-            if (last != null && last >= FIRST_NUMBER) {
-                nextTrack = last + 1
-                nextVoice = last + 1
-            }
         }
     }
 
@@ -84,13 +84,14 @@ class FamilyVoices(context: Context) {
     /**
      * The file a recording is made in. Who recites and which bani are written down first, so that whatever happens (a
      * call, a full phone, Android closing the app) what was recorded is saved, now or at the next launch. Only
-     * [discardUnfinished] throws it away.
+     * [discardUnfinished] throws it away. One left from before is saved first; when it can't be, this throws and
+     * nothing new starts.
      */
-    fun begin(name: String, bani: Int, title: String): File {
+    suspend fun begin(name: String, bani: Int, title: String): File = saving.withLock {
+        save(replace = false)
         root.mkdirs()
-        unfinished.delete()
         replaceFile(unfinishedNote, json.encodeToString(Note(name, bani, title)))
-        return unfinished
+        unfinished
     }
 
     fun discardUnfinished() {
@@ -104,19 +105,26 @@ class FamilyVoices(context: Context) {
      * beside it under its own name. Throws when it can't be saved, with everything still in place to try again. Main
      * thread.
      */
-    suspend fun saveUnfinished(replace: Boolean): Recording? = saving.withLock {
+    suspend fun saveUnfinished(replace: Boolean): Recording? = saving.withLock { save(replace) }
+
+    private suspend fun save(replace: Boolean): Recording? {
         if (!unfinished.exists()) return null
         val note = runCatching { json.decodeFromString<Note>(read(unfinishedNote)) }.getOrNull()
+        if (note == null) {
+            // Whose it is can't be told, so it can't be a voice. It's still not thrown away.
+            unfinished.renameTo(File(root, "recording-${System.currentTimeMillis()}.aac"))
+            return null
+        }
         val m4a = File(root, "unfinished.m4a")
         val duration = withContext(Dispatchers.Default) { runCatching { AudioFiles.toM4a(unfinished, m4a) }.getOrElse { if (unfinished.length() < 8000) 0.0 else throw it } }
-        if (note == null || duration < 1) {
+        if (duration < 1) {
             m4a.delete()
             discardUnfinished()
             return null
         }
         val name = if (replace) note.name else generateSequence(1) { it + 1 }.map { if (it == 1) note.name else "${note.name} $it" }
             .first { name -> existingVoice(name)?.let { recording(it.id, note.bani) } == null }
-        addPending(m4a, name, note.bani, note.title, duration).also { discardUnfinished() }
+        return addPending(m4a, name, note.bani, note.title, duration).also { discardUnfinished() }
     }
 
     /** The recordings as tracks. They're offered at every length: the timing skips lines that weren't said. */

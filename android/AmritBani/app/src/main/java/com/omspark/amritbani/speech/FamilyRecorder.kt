@@ -73,9 +73,21 @@ class FamilyRecorder(private val app: AmritBaniApp) {
         elapsed = 0.0
         phase = Phase.RECORDING
         ticker = app.scope.launch {
+            var size = 0L
+            var grew = SystemClock.elapsedRealtime()
             while (true) {
                 delay(250)
-                if (phase == Phase.RECORDING) elapsed = (before + SystemClock.elapsedRealtime() - since) / 1000.0
+                val now = SystemClock.elapsedRealtime()
+                if (phase != Phase.RECORDING) {
+                    grew = now
+                    continue
+                }
+                elapsed = (before + now - since) / 1000.0
+                // On a full phone Android's recorder stops writing without a word.
+                if (file.length() > size) {
+                    size = file.length()
+                    grew = now
+                } else if (now - grew > 5000) broke("the file stopped growing")
             }
         }
         // The paath started from the lock screen or headphones: paused again. The recording waits for Resume.
