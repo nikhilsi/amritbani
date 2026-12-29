@@ -78,6 +78,8 @@ struct SetView: View {
         let items = playlist
         guard !items.isEmpty else { return }
         var at = 0, startAt = 0.0
+        // The set may be loaded and moved while paused: Continue goes on from there, not from the last saved place.
+        if fromPlace, playback.setKey == set.key { playback.saveNow() }
         if fromPlace, let place, let point = continuePoint {
             at = point.index
             if point.fromPlace {
