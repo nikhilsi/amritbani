@@ -33,7 +33,7 @@ nonisolated struct SearchLogic {
         romanInitials = index.r.map(Self.initials)
         romanKeys = index.r.map(Self.romanKey)
         skeletons = index.r.map(Self.skeleton)
-        english = index.en
+        english = index.en.map(Self.englishKey)
     }
 
     /// Up to `limit` matching lines, as places in the index, in book order.
@@ -68,7 +68,7 @@ nonisolated struct SearchLogic {
                 }
             }
         case .english:
-            let words = q.lowercased().split(whereSeparator: { !$0.isLetter && $0 != "'" }).map(String.init)
+            let words = Self.englishKey(q.lowercased()).split(whereSeparator: { !$0.isLetter && $0 != "'" }).map(String.init)
             guard !words.isEmpty else { return [] }
             // Not a line with no Gurmukhi (BaniDB has two in the Dasam Granth): its page shows nothing for it.
             for i in english.indices where !gurmukhiInitials[i].isEmpty && words.allSatisfy({ english[i].contains($0) }) {
@@ -80,6 +80,11 @@ nonisolated struct SearchLogic {
     }
 
     // MARK: Keys
+
+    /// A curly apostrophe as a straight one: iPhone keyboards type "lord’s", and the translations use both.
+    static func englishKey(_ s: String) -> String {
+        s.replacingOccurrences(of: "\u{2019}", with: "'").replacingOccurrences(of: "\u{2018}", with: "'")
+    }
 
     /// First letters as first-letter search reads them: a vowel by its bearer (ਆ ਐ ਔ as ਅ, ਇ ਈ ਏ as ੲ,
     /// ਉ ਊ ਓ as ੳ) and a dotted letter by its base (ਖ਼ as ਖ), so ਅ finds ਆਦਿ.

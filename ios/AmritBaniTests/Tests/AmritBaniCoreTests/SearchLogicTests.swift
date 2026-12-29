@@ -38,6 +38,15 @@ final class SearchLogicTests: XCTestCase {
         XCTAssertEqual(SearchLogic.romanKey("prasaadh"), SearchLogic.romanKey("prasad"))
     }
 
+    func testEnglishReadsACurlyApostropheAsAStraightOne() {
+        let s = SearchLogic(SearchIndex(ids: [1, 2, 3], fl: ["ਅ", "ਅ", "ਅ"], r: ["", "", ""],
+                                        en: ["the lord's name", "another\u{2019}s wealth", "the lord is in the soul"]))
+        for apostrophe in ["'", "\u{2019}"] {
+            XCTAssertEqual(s.search("lord\(apostrophe)s", mode: .english), [0])
+            XCTAssertEqual(s.search("Another\(apostrophe)s", mode: .english), [1])
+        }
+    }
+
     func testEnglishNeedsEveryWord() {
         let s = SearchLogic(sample)
         XCTAssertEqual(s.search("true ages", mode: .english), [2])
