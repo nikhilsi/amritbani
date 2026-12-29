@@ -109,6 +109,8 @@ Every step on Nikhil's go, in the android-build card's order. What differs from 
 
 ## 10. Build order
 
+Steps 1 to 7 were done on December 28, 2026, on the emulators. The reviews are in docs/reviews/2026-12-28-android-*.md. Left: a look on a real phone, and step 8.
+
 Each step ends with its tests passing, a commit and push, and a note on #675. One independent review per step or pair of steps.
 
 1. **Shell and data.** Gradle project, data and strings tasks, models, DataService, settings, themes, Strings, emulator scripts. Done when the app opens on Android 17 and 8 and lists the sets.
