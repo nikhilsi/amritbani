@@ -17,7 +17,7 @@ What's active and what governs the next steps. What shipped is in [CHANGELOG.md]
   - Done: the inventory of the iPhone app (docs/android/2026-12-28-iphone-inventory-a.md and -b.md), what GitaVani's Android code can give (docs/android/2026-12-28-gitavani-reuse-map.md), and the speech model trial (scripts/trials/2026-12-28-android-model).
   - Decided (Nikhil, Dec 28): full parity with the iPhone app in one release. No features split off into a later one. Find by listening, Learn and family voices are in, on LiteRT, Google's on-device model library.
   - Next: the rest of Nikhil's decisions, one at a time, then docs/android-spec.md, its review, and one go-ahead for the build.
-  - Decided (Nikhil, Dec 28): the iPhone bugs the inventory found get fixed in the iPhone app first, for 1.1, then Android matches it. Done the same day, with two reviews (docs/reviews/2026-12-28-iphone-fixes-review.md). Left for Nikhil: words for a recording that didn't download and for the pause marks, and four behaviors that may be on purpose.
+  - Decided (Nikhil, Dec 28): the iPhone bugs the inventory found get fixed in the iPhone app first, for 1.1, then Android matches it. Done the same day, with two reviews (docs/reviews/2026-12-28-iphone-fixes-review.md). Left for Nikhil: four behaviors that may be on purpose, and the nearest-length button that was never built.
 
 - **The next release (1.1):** docs/release-1.1.md lists the fixes made since 1.0. They ship together when Nikhil calls it; nothing goes to the store before then.
 

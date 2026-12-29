@@ -352,6 +352,23 @@ final class WalkThroughTests: XCTestCase {
         keep("Stopped")
     }
 
+    /// Recordings the server doesn't have: each is tried three times (5 and 30 seconds apart), then the row says how
+    /// many didn't download. Needs the internet: a folder on the server that isn't there.
+    func testTheRowSaysWhatDidNotDownload() throws {
+        try simulatorOnly()
+        launch(["-ABOpen", "downloads", "-ABRemove", "voice.9"])
+        _ = app.staticTexts["Downloads"].waitForExistence(timeout: 15)
+        sleep(1)
+        app.terminate()
+        launch(["-ABBaseURL", "https://audio.amritbani.app/not-here/", "-ABOpen", "downloads", "-ABDownload", "voice.9"])
+        XCTAssertTrue(app.descendants(matching: .any)["downloads.progress.voice.9"].waitForExistence(timeout: 15), "it's trying")
+        let missed = app.descendants(matching: .any)["downloads.missed.voice.9"]
+        XCTAssertFalse(missed.exists, "not after the first try")
+        XCTAssertTrue(missed.waitForExistence(timeout: 120), "it says so after the last try")
+        XCTAssertEqual(missed.label, "5 recordings didn't download. Tap Download to try again.")
+        keep("Didn't download")
+    }
+
     /// The first figure in "Downloading: 59.2 MB of 3.2 GB", in megabytes. Nothing yet reads "Zero KB".
     private func megabytes(_ label: String) -> Double {
         let words = label.split(separator: " ").map(String.init)

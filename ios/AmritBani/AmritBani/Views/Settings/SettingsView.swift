@@ -27,7 +27,7 @@ struct SettingsView: View {
                     toggleRow(String(localized: "Roman letters"), detail: String(localized: "Gurbani in Roman letters"), isOn: $settings.showRoman)
                     toggleRow(String(localized: "Hindi letters"), detail: String(localized: "Gurbani in Hindi letters"), isOn: $settings.showHindi)
                     toggleRow(String(localized: "Word meanings"), detail: String(localized: "Punjabi meanings of each word"), isOn: $settings.showWordMeanings)
-                    toggleRow(String(localized: "Pause marks"), detail: String(localized: "Marks that show where to pause"), isOn: $settings.showVisraam)
+                    toggleRow(String(localized: "Pause marks"), detail: String(localized: "Colored words show where to pause"), isOn: $settings.showVisraam)
                 }
                 divider
 

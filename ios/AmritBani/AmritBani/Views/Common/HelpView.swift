@@ -69,7 +69,7 @@ struct HelpView: View {
         HelpItem(
             icon: "pause.circle",
             title: String(localized: "Pause marks"),
-            description: String(localized: "Small marks in the Gurmukhi show where to pause when reading aloud. You can hide them with the gear.")
+            description: String(localized: "Some words in the Gurmukhi are colored. They show where to pause when reading aloud. You can turn the colors off with the gear.")
         ),
         HelpItem(
             icon: "ruler",

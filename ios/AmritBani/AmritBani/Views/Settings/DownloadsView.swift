@@ -137,6 +137,8 @@ struct DownloadsView: View {
         _ = downloads.changes                       // refresh as files land
         let stored = downloads.bytesStored(g.tracks)
         let waiting = g.tracks.contains { downloads.queued.contains($0.track) }
+        // Given up on after every try, and not kept since by playing them.
+        let missed = waiting ? 0 : g.tracks.filter { downloads.failed.contains($0.track) && downloads.localURL(for: $0) == nil }.count
         if !waiting { downloads.forgetShown(row: g.id) }
         return rowLayout {
             VStack(alignment: .leading, spacing: 2) {
@@ -157,6 +159,12 @@ struct DownloadsView: View {
                     Text(String(localized: "\(size(Int64(stored))) of \(size(Int64(g.total))) on this \(device)"))
                         .font(.caption)
                         .foregroundStyle(theme.secondaryTextColor)
+                }
+                if missed > 0 {
+                    Text("\(missed) recordings didn't download. Tap Download to try again.")
+                        .font(.caption)
+                        .foregroundStyle(theme.primaryTextColor)
+                        .accessibilityIdentifier("downloads.missed.\(g.id)")
                 }
             }
             if !stacked { Spacer(minLength: 8) }

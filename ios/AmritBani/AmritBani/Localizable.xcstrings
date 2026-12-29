@@ -2262,22 +2262,6 @@
         }
       }
     },
-    "Marks that show where to pause" : {
-      "localizations" : {
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "निशान जो बताते हैं कि कहाँ रुकना है"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਨਿਸ਼ਾਨ ਜੋ ਦੱਸਦੇ ਹਨ ਕਿ ਕਿੱਥੇ ਰੁਕਣਾ ਹੈ"
-          }
-        }
-      }
-    },
     "Medium" : {
       "localizations" : {
         "hi" : {
@@ -3594,22 +3578,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਖੁੰਝਿਆ"
-          }
-        }
-      }
-    },
-    "Small marks in the Gurmukhi show where to pause when reading aloud. You can hide them with the gear." : {
-      "localizations" : {
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "गुरमुखी में छोटे निशान बताते हैं कि ऊँची आवाज़ में पाठ करते समय कहाँ रुकना है। गियर वाले बटन से आप इन्हें छिपा सकते हैं।"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਗੁਰਮੁਖੀ ਵਿੱਚ ਛੋਟੇ ਨਿਸ਼ਾਨ ਦੱਸਦੇ ਹਨ ਕਿ ਉੱਚੀ ਪਾਠ ਕਰਦਿਆਂ ਕਿੱਥੇ ਰੁਕਣਾ ਹੈ। ਗਰਾਰੀ ਵਾਲੇ ਬਟਨ ਨਾਲ ਤੁਸੀਂ ਇਨ੍ਹਾਂ ਨੂੰ ਲੁਕਾ ਸਕਦੇ ਹੋ।"
           }
         }
       }
@@ -6547,6 +6515,96 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "लिखित रूप का हर अक्षर, संत लिपि में"
+          }
+        }
+      }
+    },
+    "Some words in the Gurmukhi are colored. They show where to pause when reading aloud. You can turn the colors off with the gear." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "गुरमुखी के कुछ शब्द रंगीन हैं। ये बताते हैं कि ऊँची आवाज़ में पाठ करते समय कहाँ रुकना है। गियर वाले बटन से आप ये रंग बंद कर सकते हैं।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਗੁਰਮੁਖੀ ਦੇ ਕੁਝ ਪਦ ਰੰਗਦਾਰ ਹਨ। ਇਹ ਦੱਸਦੇ ਹਨ ਕਿ ਉੱਚੀ ਪਾਠ ਕਰਦਿਆਂ ਕਿੱਥੇ ਰੁਕਣਾ ਹੈ। ਗਰਾਰੀ ਵਾਲੇ ਬਟਨ ਨਾਲ ਤੁਸੀਂ ਇਹ ਰੰਗ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।"
+          }
+        }
+      }
+    },
+    "Colored words show where to pause" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रंगीन शब्द बताते हैं कि कहाँ रुकना है"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰੰਗਦਾਰ ਪਦ ਦੱਸਦੇ ਹਨ ਕਿ ਕਿੱਥੇ ਰੁਕਣਾ ਹੈ"
+          }
+        }
+      }
+    },
+    "%lld recordings didn't download. Tap Download to try again." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld recording didn't download. Tap Download to try again."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld recordings didn't download. Tap Download to try again."
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld रिकॉर्डिंग डाउनलोड नहीं हुई। फिर कोशिश करने के लिए “डाउनलोड” दबाएँ।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld रिकॉर्डिंग डाउनलोड नहीं हुईं। फिर कोशिश करने के लिए “डाउनलोड” दबाएँ।"
+                }
+              }
+            }
+          }
+        },
+        "pa" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ਰਿਕਾਰਡਿੰਗ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋਈ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ “ਡਾਊਨਲੋਡ” ਦਬਾਓ।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ਰਿਕਾਰਡਿੰਗਾਂ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋਈਆਂ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ “ਡਾਊਨਲੋਡ” ਦਬਾਓ।"
+                }
+              }
+            }
           }
         }
       }

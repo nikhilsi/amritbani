@@ -9,13 +9,14 @@ What the next App Store release carries, since 1.0 (build 6) went live on Decemb
 
 **Found by reading the code for the Android version, fixed December 28** (the lists: docs/android/2026-12-28-iphone-inventory-a.md and -b.md; the review: docs/reviews/2026-12-28-iphone-fixes-review.md):
 
-- **Downloads.** The line moves while files are still arriving; it used to stand still until whole recordings finished. A recording that comes back wrong is tried up to three times; it used to be dropped without a word. A voice no longer ends one recording short, Stop catches everything, and Remove isn't undone by the bani still playing. Choosing another voice while paused downloads nothing until you tap Play.
+- **Downloads.** The line moves while files are still arriving; it used to stand still until whole recordings finished. A recording that comes back wrong is tried up to three times, and then the row says how many didn't download (words approved by Nikhil, Dec 28); it used to be dropped without a word. A voice no longer ends one recording short, Stop catches everything, and Remove isn't undone by the bani still playing. Choosing another voice while paused downloads nothing until you tap Play.
 - **On any ang, Play starts from there,** as Help says. Paused on Ang 1 and turned to Ang 500, it used to go back to Ang 1.
 - **Follow works again after Play** on a line opened from search or Favorites. Coming back to that page no longer jumps to the line again.
 - **"Continue from" always shows** when Play starts partway in. After a change to a shorter tradition length it could be missing.
 - **Hukamnama.** Touch and hold works on its lines, for Favorites and Share. It says today's "hasn't been posted" only after asking, asks again as soon as the day changes in Amritsar, and tries again when the internet comes back. Home shows no Roman letters under it in Punjabi, and Hindi letters in Hindi.
 - **Learn.** "Waiting for Wi-Fi" shows only without Wi-Fi. Slipped words are in a color that can be read, apart from the one for Right. "Learn from here" isn't offered after the last line a lesson has; it used to open the first line.
 - **Family voices.** A voice playing while its timing finishes lights up on its own. A timing cut off by closing the app is always tried again at the next launch. Closing the sheet while a chosen file is being brought in saves nothing. The paath can't start under a recording.
+- **Pause marks.** Help and Settings say the words are colored, which is what the app does; they spoke of small marks (words approved by Nikhil, Dec 28).
 - **Small ones.** The Continue row on Home keeps up while a bani plays. Opening a bani during a line that isn't lit lands on that line. Two search results that opened an empty spot are gone. The iPad's texts say iPad. Shared text shows Punjabi translations correctly. Find by listening doesn't say "No shabad stood out" before it has looked.
 
 ## Behind the scenes
