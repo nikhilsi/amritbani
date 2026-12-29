@@ -23,6 +23,7 @@ struct LessonView: View {
     @ScaledMetric(relativeTo: .title) private var micSize: CGFloat = 72
 
     @State private var lesson: LearnLesson?
+    @State private var holdId = UUID()
     /// While a catalog voice's recording downloads: the share done, and whether it waits for Wi-Fi.
     @State private var recordingShare: Double?
     @State private var recordingWaitsForWiFi = false
@@ -76,7 +77,11 @@ struct LessonView: View {
             lesson = l
             await l.open(store: model)
         }
-        .onDisappear { lesson?.close() }
+        .onAppear { playback.hold(true, by: holdId) }
+        .onDisappear {
+            lesson?.close()
+            playback.hold(false, by: holdId)
+        }
         .alert("Not enough space", isPresented: Binding(get: { shortOfSpace != nil }, set: { if !$0 { shortOfSpace = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {

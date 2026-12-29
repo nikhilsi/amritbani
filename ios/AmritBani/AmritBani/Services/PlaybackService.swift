@@ -159,6 +159,19 @@ final class PlaybackService {
         observePlayer()
         observeSession()
         configureRemoteCommands()
+        #if DEBUG
+        // Test aid: launch with "-ABHeadphonesNext <seconds>[,<seconds>]" to press Next on the headphones that long
+        // after launch.
+        let args = ProcessInfo.processInfo.arguments
+        if let i = args.firstIndex(of: "-ABHeadphonesNext"), i + 1 < args.count {
+            for seconds in args[i + 1].split(separator: ",").compactMap({ Double($0) }) {
+                Task { @MainActor [weak self] in
+                    try? await Task.sleep(for: .seconds(seconds))
+                    self?.nextBani()
+                }
+            }
+        }
+        #endif
     }
 
     // MARK: Loading and controls
@@ -437,8 +450,20 @@ final class PlaybackService {
         }
     }
 
-    func nextBani() { if hasNextBani { jump(to: index + 1) } }
-    func previousBani() { if hasPreviousBani { jump(to: index - 1) } }
+    /// Next and Previous on headphones and in the car. Nothing while a family recording or a lesson is open.
+    func nextBani() { if hasNextBani, !isHeld { jump(to: index + 1) } }
+    func previousBani() { if hasPreviousBani, !isHeld { jump(to: index - 1) } }
+
+    /// Add a family voice or a lesson is open over a bani. A set's screen stays on that bani until it closes: moving
+    /// on would close it, and a recording that can't be made again would go with it (Nikhil, Dec 28).
+    private(set) var isHeld = false
+    @ObservationIgnored private var holders: Set<UUID> = []
+    func hold(_ on: Bool, by id: UUID) {
+        if on { holders.insert(id) } else { holders.remove(id) }
+        guard isHeld == holders.isEmpty else { return }
+        isHeld = !holders.isEmpty
+        updateRemoteCommands()
+    }
 
     func seek(to seconds: Double) {
         startsOver = false
@@ -682,8 +707,8 @@ final class PlaybackService {
     private func updateRemoteCommands() {
         let c = MPRemoteCommandCenter.shared()
         // Not in a book: a headphone double press would skip a recording, up to an hour (review, finding 4).
-        c.nextTrackCommand.isEnabled = hasNextBani && !isBook
-        c.previousTrackCommand.isEnabled = hasPreviousBani && !isBook
+        c.nextTrackCommand.isEnabled = hasNextBani && !isBook && !isHeld
+        c.previousTrackCommand.isEnabled = hasPreviousBani && !isBook && !isHeld
     }
 
     /// The lock screen's title, voice, duration, position and rate. Set on every change of state, speed

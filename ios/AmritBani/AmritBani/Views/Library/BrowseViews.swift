@@ -108,6 +108,8 @@ struct SetPlayerView: View {
     @State private var options: ReadingOptions?
     /// Opened at a bani chosen in the set's list: after the set has ended, Play plays that one.
     @State private var chosen: Bool
+    /// The set moved to another bani while a family recording or a lesson was open over this one.
+    @State private var missedMove = false
 
     init(set: BaniSet, startBani: Int?, library: LibraryData, dataService: DataService, theme: AppTheme,
          settings: AppSettings, playback: PlaybackService) {
@@ -141,22 +143,31 @@ struct SetPlayerView: View {
             }
             .sheet(item: $sharing) { ShareSheet(item: $0) }
             .sheet(item: $options) { ReadingOptionsSheet(library: library, settings: settings, options: $0, theme: theme) }
-            .onChange(of: playback.now?.baniId) { _, bani in
-                guard follow, playback.setKey == set.key, let bani, set.banis.contains(bani) else { return }
-                shown = bani
-            }
+            .onChange(of: playback.now?.baniId) { _, _ in if follow { showPlaying() } }
             // Turning Follow back on goes to the bani being recited, which may have moved on while it was off
             // (#712 review, finding 1).
-            .onChange(of: follow) { _, on in
-                guard on, playback.setKey == set.key, let bani = playback.now?.baniId, set.banis.contains(bani) else { return }
-                shown = bani
-            }
+            .onChange(of: follow) { _, on in if on { showPlaying() } }
             // Next, Previous or the lock screen moved to another bani: follow even with Follow off, or the
             // screen stays on a bani whose controls are off (step 6 review, finding 5).
-            .onChange(of: playback.jumps) { _, _ in
-                guard playback.setKey == set.key, let bani = playback.now?.baniId, set.banis.contains(bani) else { return }
-                shown = bani
+            .onChange(of: playback.jumps) { _, _ in showPlaying() }
+            // A family recording or a lesson closed: catch up with the set, only if it moved on meanwhile and is
+            // still playing. A recording pauses it, and the screen then stays on the bani recorded.
+            .onChange(of: playback.isHeld) { _, held in
+                guard !held, missedMove else { return }
+                missedMove = false
+                if playback.isPlaying { showPlaying() }
             }
+    }
+
+    /// Goes to the bani of this set that's playing. Not under an open family recording or lesson: changing the
+    /// reader would close it (PlaybackService.isHeld).
+    private func showPlaying() {
+        guard playback.setKey == set.key, let bani = playback.now?.baniId, set.banis.contains(bani) else { return }
+        guard !playback.isHeld else {
+            missedMove = true
+            return
+        }
+        shown = bani
     }
 }
 

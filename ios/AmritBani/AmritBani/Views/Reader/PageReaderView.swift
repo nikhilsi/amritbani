@@ -387,11 +387,14 @@ struct PageReaderView: View {
         guard book != nil else { return }
         // A tapped line is looking something up, so it leaves the Sehaj Paath (Nikhil, Nov 29). Only when
         // something plays: a line with no recording changes nothing (review finding 3).
-        if isLoaded, let entry = playback.entries.first(where: { $0.lineId == item.line.id }), playback.playRow(entry.row) {
-            holdFollow = false
-            playback.startedBy = awakeHolder
+        // It leaves first: leaving saves the place, which is then still where the paath was, not the tapped line.
+        if isLoaded, let entry = playback.entries.first(where: { $0.lineId == item.line.id }) {
             playback.leaveSehaj()
-            return
+            if playback.playRow(entry.row) {
+                holdFollow = false
+                playback.startedBy = awakeHolder
+                return
+            }
         }
         if start(.line(item.line.id)) { playback.leaveSehaj() }
     }

@@ -42,13 +42,27 @@ Memory is what to watch. It sits outside the app's 48 MB heap, but the phone sti
 
 The rest is the model file read in place, which Android can drop and read again.
 
+## On a phone
+
+Nikhil's Pixel 8a (Android 17, Tensor G3, 8 GB), the same evening, LiteRT with its weights in a file. The throwaway app was removed after.
+
+| Processor cores | One 30-second window |
+|---|---|
+| 4 | 2.2 to 2.6 s (one run of 3.6 s) |
+| 2 | 3.2 to 3.7 s |
+| 1 | 4.2 to 4.3 s |
+
+It wrote the same words as on the Mac and the emulators. Loading takes under a second. It peaked at 710 MB, about 410 MB of it the app's own, the same as on the emulators.
+
+So on this phone Find by listening can look every 5 seconds as the iPhone does, about 2.5 seconds behind. A 16-minute family recording is 39 windows, about a minute and a half before the lines are placed.
+
 ## Decided
 
 LiteRT, with all three features in the first Android release (Nikhil, Dec 28, 2026: full parity, nothing split across releases). It's Google's own, a fifth of the size, and about twice as fast per core.
 
 ## Left for the build
 
-- Speed on a phone, above all a cheap one. The emulators can't show it. Find by listening looks again 5 seconds after the last look ends, so a slow phone gets fewer updates, not wrong ones.
+- Speed on a cheap phone. The Pixel 8a is a middle one. Find by listening looks again 5 seconds after the last look ends, so a slow phone gets fewer updates, not wrong ones.
 - Memory. Decide the least a phone needs for these three features, and hide them below that.
 - File size. About 50 MB of the 171 is fixed numbers the flattening step wrote out in full precision. Making those 8-bit too, or working them out on the phone, should bring it near the iPhone's 129 MB.
 - Recited paath. The benchmark is sung kirtan. Repeat the timing check of the Dec 1 trial (part 5) with this copy before family voices and Learn use it.

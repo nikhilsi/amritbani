@@ -96,7 +96,9 @@ struct AddFamilyVoiceView: View {
         .onChange(of: recorder.phase) {
             if case .finished(let url) = recorder.phase { save(url) }
         }
+        .onAppear { playback.hold(true, by: awake) }
         .onDisappear {
+            playback.hold(false, by: awake)
             work?.cancel()
             ScreenAwake.set(false, for: awake)
         }

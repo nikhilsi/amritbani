@@ -94,7 +94,7 @@ Run them all: `cd ios/AmritBani && xcodebuild test -project AmritBani.xcodeproj 
 5. Accessibility: Apple's audit on Home, Japji Sahib, Settings and Find by listening, in all four themes.
 6. Leaving Home with search open: open search, tap the Hukamnama row, then the house; search stays closed with no keyboard. iOS used to turn it back on (found in ShirdiVani's copy of Home, Dec 5).
 
-7. The 1.1 fixes (Dec 28): Play starts from the ang on screen; playing ends the hold on a line opened from Favorites; coming back to a page doesn't jump to the opened line; the Hukamnama's lines have the touch and hold menu, and Home's row has no Roman letters in Punjabi; the Downloads line moves and Stop ends it (this one uses the internet); Pause then Play with Follow off keeps the place; back on a page after playing another ang, Play starts from the page. the Downloads row says how many recordings didn't download, after three tries of each, and still says so after a relaunch; Play after a set ends starts it over. Each was run on code without its fix too, and fails there, except the two on Downloads.
+7. The 1.1 fixes (Dec 28): Play starts from the ang on screen; playing ends the hold on a line opened from Favorites; coming back to a page doesn't jump to the opened line; the Hukamnama's lines have the touch and hold menu, and Home's row has no Roman letters in Punjabi; the Downloads line moves and Stop ends it (this one uses the internet); Pause then Play with Follow off keeps the place; back on a page after playing another ang, Play starts from the page. the Downloads row says how many recordings didn't download, after three tries of each, and still says so after a relaunch; Play after a set or a book ends starts it over; Next on headphones leaves an open family recording alone; a tapped line leaves the Sehaj Paath's place. Each was run on code without its fix too, and fails there, except the two on Downloads.
 
 **Sweeps (SweepTests):** fifteen screens and sheets (Onboarding, Home, Japji Sahib, Ang 618, Options, Learn, Add a family voice, Find by listening, Settings, Downloads, Family voices, Favorites, Hukamnama, Help, About). `testSweep` runs each in English, Punjabi and Hindi at three text sizes (default, XXXL, AX-XL), with a screenshot and Apple's audit for cut-off text, labels and tap areas. At AX-XL it looks again after one swipe up, since the first screenful hides the rows lower down. `testThemes` runs each in all four themes for contrast. Run both on an iPhone and an iPad Simulator, then look at the screenshots at the two largest sizes: on Dec 5 the eye found broken Downloads rows the audit didn't flag.
 
@@ -113,6 +113,7 @@ Run them all: `cd ios/AmritBani && xcodebuild test -project AmritBani.xcodeproj 
 
 ## What still needs a person
 
+- A double press on headphones while a family recording is open: it must not close the sheet. It may skip the paused paath by 15 seconds.
 - The microphone hearing kirtan or paath across a room.
 - How the recitations sound, at every speed.
 - The lock screen, Control Center, headphones and the car.

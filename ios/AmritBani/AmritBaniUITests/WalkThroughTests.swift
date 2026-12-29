@@ -352,9 +352,9 @@ final class WalkThroughTests: XCTestCase {
         keep("Stopped")
     }
 
-    /// Anand Sahib in a list of banis: not the "Continue: Anand Sahib" button a saved place puts above it.
-    private var anandRow: XCUIElement {
-        app.buttons.matching(NSPredicate(format: "label CONTAINS 'Anand Sahib' AND NOT label BEGINSWITH 'Continue'")).firstMatch
+    /// A bani in a list: not the "Continue: Anand Sahib" button a saved place puts above it.
+    private func baniRow(_ name: String) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label CONTAINS %@ AND NOT label BEGINSWITH 'Continue'", name)).firstMatch
     }
 
     /// The Morning set played to its end: Play starts it again from Japji Sahib, not Anand Sahib over (Nikhil, Dec
@@ -362,7 +362,7 @@ final class WalkThroughTests: XCTestCase {
     func testPlayAfterASetEndsStartsItOver() throws {
         launch(["-followAlong", "YES", "-ABOpen", "set:morning", "-ABPlay", "99999"] + (try localAudio()))
         func openLast() {
-            let last = anandRow
+            let last = baniRow("Anand Sahib")
             XCTAssertTrue(last.waitForExistence(timeout: 20))
             last.tap()
         }
@@ -404,7 +404,7 @@ final class WalkThroughTests: XCTestCase {
             launch(["-followAlong", "YES", "-ABOpen", "set:morning", "-ABPlay", "99999"] + (try localAudio()))
             let play = app.buttons["player.play"], slider = app.sliders["Position"]
             func openAnand() {
-                let anand = anandRow
+                let anand = baniRow("Anand Sahib")
                 XCTAssertTrue(anand.waitForExistence(timeout: 20))
                 anand.tap()
             }
@@ -431,6 +431,70 @@ final class WalkThroughTests: XCTestCase {
             keep(fromTheList ? "From the set's list" : "On its own")
             app.terminate()
         }
+    }
+
+    /// Next pressed on headphones while Add a family voice is open in a set: the sheet stays, on the same bani. It
+    /// used to move the set on, and a recording being made was lost.
+    func testHeadphonesNextLeavesAFamilyRecordingAlone() throws {
+        launch(["-followAlong", "YES", "-ABOpen", "set:morning", "-ABPlay", "5", "-ABAddVoice", "-ABHeadphonesNext", "18,45"] + (try localAudio()))
+        XCTAssertTrue(baniRow("Japji Sahib").waitForExistence(timeout: 10))
+        baniRow("Japji Sahib").tap()
+        let intro = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Record someone in your family reciting Japji Sahib'")).firstMatch
+        XCTAssertTrue(intro.waitForExistence(timeout: 8), "Add a family voice is open, for Japji Sahib")
+        sleep(18)
+        XCTAssertTrue(intro.exists, "still open for Japji Sahib after Next")
+        keep("The sheet stays")
+        app.buttons["Close"].tap()
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS '1 of 5'")).firstMatch.waitForExistence(timeout: 5), "and the set is where it was")
+        // Closed, Next works again (the second press).
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS '2 of 5'")).firstMatch.waitForExistence(timeout: 30), "Next moves the set on again")
+    }
+
+    /// Anand Sahib opened from the list while the set plays Japji Sahib: opening and closing Add a family voice
+    /// there leaves the screen on Anand Sahib (review of the change, finding 1).
+    func testClosingAFamilyVoiceStaysOnItsBani() throws {
+        launch(["-followAlong", "YES", "-ABOpen", "set:morning", "-ABAddVoice"] + (try localAudio()))
+        XCTAssertTrue(baniRow("Japji Sahib").waitForExistence(timeout: 20))
+        baniRow("Japji Sahib").tap()
+        let close = app.buttons["Close"], play = app.buttons["player.play"]
+        XCTAssertTrue(close.waitForExistence(timeout: 10))
+        close.tap()
+        XCTAssertTrue(play.waitForExistence(timeout: 5))
+        play.tap()
+        XCTAssertTrue(litLines.firstMatch.waitForExistence(timeout: 20), "Japji Sahib plays")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(baniRow("Anand Sahib").waitForExistence(timeout: 10))
+        baniRow("Anand Sahib").tap()
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Record someone in your family reciting Anand Sahib'")).firstMatch.waitForExistence(timeout: 10))
+        close.tap()
+        sleep(2)
+        XCTAssertTrue(app.staticTexts["Anand Sahib"].firstMatch.exists, "still on Anand Sahib")
+        XCTAssertFalse(app.navigationBars.staticTexts["Japji Sahib"].exists)
+        keep("Still on Anand Sahib")
+    }
+
+    /// During the Sehaj Paath, a line on Ang 3 tapped to look something up plays, and the Sehaj Paath's place stays
+    /// on Ang 1. Both angs are in one recording, where the place used to move to the tapped line.
+    func testATappedLineLeavesTheSehajPaathsPlace() throws {
+        launch(["-followAlong", "NO", "-ABOpen", "raags"] + (try localBook()))
+        let start = app.buttons.matching(NSPredicate(format: "label == 'Play all' OR label == 'Play from Ang 1'")).firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 20))
+        start.tap()
+        let confirm = app.buttons["Start from Ang 1"]
+        if confirm.waitForExistence(timeout: 2) { confirm.tap() }
+        let play = app.buttons["player.play"], slider = app.sliders["Position"]
+        XCTAssertTrue(slider.waitForExistence(timeout: 20))
+        sleep(8)            // past the first line, so its place is saved
+        app.swipeLeft()
+        app.swipeLeft()
+        XCTAssertTrue(app.staticTexts["Ang 3"].firstMatch.waitForExistence(timeout: 5))
+        app.descendants(matching: .any).matching(identifier: "gurbani.line").element(boundBy: 1).tap()
+        sleep(3)
+        XCTAssertGreaterThan(seconds(slider.value as? String), 220, "the tapped line plays")
+        play.tap()
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons["Continue Sehaj Paath: Ang 1"].waitForExistence(timeout: 10), "the Sehaj Paath is still on Ang 1")
+        keep("The Sehaj Paath's place")
     }
 
     /// The whole book played to its end: Play starts it again from Ang 1. Needs the internet.
