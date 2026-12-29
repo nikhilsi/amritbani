@@ -1,0 +1,102 @@
+package com.omspark.amritbani
+
+import android.net.Uri
+import com.omspark.amritbani.speech.AudioFiles
+import com.omspark.amritbani.speech.AudioReader
+import com.omspark.amritbani.speech.FamilyRecorder
+import com.omspark.amritbani.speech.FamilyVoices
+import java.io.File
+import java.io.IOException
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.sin
+import kotlin.math.sqrt
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** Reading, writing and recording sound with the phone's own encoders and decoders. */
+class AudioTest : WalkThrough() {
+    private val folder = File(app.cacheDir, "audio-test").apply { deleteRecursively(); mkdirs() }
+
+    /** A stereo WAV: silence for a second, then a tone on one side only. */
+    private fun wav(seconds: Int, rate: Int): File {
+        val frames = seconds * rate
+        val out = ByteBuffer.allocate(44 + frames * 4).order(ByteOrder.LITTLE_ENDIAN)
+        out.put("RIFF".toByteArray()).putInt(36 + frames * 4).put("WAVEfmt ".toByteArray()).putInt(16).putShort(1).putShort(2)
+            .putInt(rate).putInt(rate * 4).putShort(4).putShort(16).put("data".toByteArray()).putInt(frames * 4)
+        for (i in 0 until frames) out.putShort(if (i < rate) 0 else (sin(2 * PI * 440 * i / rate) * 20_000).toInt().toShort()).putShort(0)
+        return File(folder, "sound.wav").apply { writeBytes(out.array()) }
+    }
+
+    private fun rms(x: FloatArray, from: Double, to: Double, rate: Int): Double {
+        val part = x.copyOfRange((from * rate).toInt(), (to * rate).toInt())
+        return sqrt(part.sumOf { it.toDouble() * it } / part.size)
+    }
+
+    @Test fun aChosenRecordingBecomesAnM4aWithItsTimesKept() {
+        val target = File(folder, "brought-in.m4a")
+        val shares = mutableListOf<Double>()
+        AudioFiles.importAudio(app, Uri.fromFile(wav(6, 48_000)), target, shares::add)
+        assertEquals(6.0, AudioFiles.duration(target), 0.1)
+        assertTrue("about 64 kbps: ${target.length()}", target.length() < 80_000)
+        assertTrue(shares.last() > 0.99)
+        val sound = AudioReader(target).use { it.all() }
+        assertEquals(6.0, sound.size / 16_000.0, 0.15)
+        assertTrue("still silent at the start", rms(sound, 0.1, 0.9, 16_000) < 0.005)
+        assertEquals("one side of two, mixed", 20_000 / 32_768.0 / 2 / sqrt(2.0), rms(sound, 1.2, 5.5, 16_000), 0.02)
+        // A stretch of it, as a lesson takes a line.
+        val stretch = AudioReader(target, from = 0.5, to = 1.5).use { it.all() }
+        assertEquals(1.0, stretch.size / 16_000.0, 0.02)
+        assertTrue(rms(stretch, 0.0, 0.4, 16_000) < 0.01)
+        assertTrue(rms(stretch, 0.6, 0.95, 16_000) > 0.1)
+    }
+
+    @Test fun aFileThatIsntSoundIsRefusedAndLeavesNothing() {
+        val text = File(folder, "note.mp3").apply { writeText("not a recording") }
+        val target = File(folder, "out.m4a")
+        assertThrows(IOException::class.java) { AudioFiles.importAudio(app, Uri.fromFile(text), target) }
+        assertTrue(!target.exists())
+    }
+
+    @Test fun theRecorderPausesAndFinishes() {
+        val recorder = FamilyRecorder(app)
+        onMain { recorder.start() }
+        assertEquals(FamilyRecorder.Phase.RECORDING, onMain { recorder.phase })
+        Thread.sleep(2000)
+        onMain { recorder.pause() }
+        Thread.sleep(1500)
+        onMain { recorder.resume() }
+        Thread.sleep(1500)
+        val file = onMain { recorder.finish() }!!
+        assertEquals("the pause isn't in it", 3.5, AudioFiles.duration(file), 0.6)
+        assertTrue(abs(recorder.elapsed - AudioFiles.duration(file)) < 0.6)
+        onMain { recorder.start() }
+        onMain { recorder.cancel() }
+        assertEquals("thrown away", 0, app.cacheDir.listFiles { f -> f.name.startsWith("recording-") && f.path != file.path }!!.size)
+        file.delete()
+    }
+
+    @Test fun aFamilyVoiceIsKeptUnderANewNumberAndReplacesItsOwnOnly() {
+        val voices = FamilyVoices(app)
+        voices.recordings.forEach { voices.remove(it.track) }
+        fun add(name: String, bani: Int) = voices.addPending(File(folder, "take.m4a").apply { writeText("x") }, name, bani, "Japji Sahib", 60.0)
+        val first = add("Mataji", 2)
+        val again = add("mataji", 2)
+        val other = add("Papaji", 2)
+        assertEquals("the same voice, any capitals", first.voiceId, again.voiceId)
+        assertTrue("numbers are never used twice", again.track > first.track && other.voiceId != first.voiceId)
+        assertEquals(listOf(again, other), voices.recordings)
+        assertNull("the one it replaced is gone", voices.file(first.track))
+        assertTrue(voices.file(again.track)!!.name.startsWith("Mataji, Japji Sahib"))
+        voices.saveTiming(again.track, listOf(listOf(1.0, 0.0, 5.0, 0.0, 0.0, 2.5)), 60.0, 1, 1)
+        val reopened = FamilyVoices(app)
+        assertEquals("kept across launches", voices.recordings, reopened.recordings)
+        assertEquals(listOf(0.0, 2.5), reopened.timing(again.track).single().wordStarts)
+        voices.recordings.forEach { voices.remove(it.track) }
+    }
+}
