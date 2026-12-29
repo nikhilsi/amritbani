@@ -34,7 +34,8 @@ class DownloadsTest : WalkThrough() {
     @Test fun aVoiceDownloadsAndIsPutInItsPlace() {
         open("downloads")
         button("Download, ${small[0].voice}").performClick()
-        text("Downloading", substring = true).assertExists()
+        // On a fast connection it may be here before anyone can look.
+        compose.waitUntil(15_000) { onMain { small[0].track in downloads.queued || downloads.localFile(small[0]) != null } }
         waitFor("it's here", 60) { downloads.localFile(small[0]) != null && downloads.queued.isEmpty() }
         text("On this phone").assertExists()
         assertEquals("Android has no record of it left to clean up", 0, records())
