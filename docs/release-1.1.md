@@ -11,6 +11,7 @@ What the next App Store release carries, since 1.0 (build 6) went live on Decemb
 
 - **Downloads.** The line moves while files are still arriving; it used to stand still until whole recordings finished. A recording that comes back wrong is tried up to three times, and then the row says how many didn't download (words approved by Nikhil, Dec 28); it used to be dropped without a word. A voice no longer ends one recording short, Stop catches everything, and Remove isn't undone by the bani still playing. Choosing another voice while paused downloads nothing until you tap Play.
 - **On any ang, Play starts from there,** as Help says. Paused on Ang 1 and turned to Ang 500, it used to go back to Ang 1.
+- **A finished set or book starts over.** Once the Morning set has played to its end, Play starts it again from Japji Sahib; it used to repeat Anand Sahib. A whole book does the same (Nikhil, Dec 28). A line tapped after the end still plays there.
 - **Follow works again after Play** on a line opened from search or Favorites. Coming back to that page no longer jumps to the line again.
 - **"Continue from" always shows** when Play starts partway in. After a change to a shorter tradition length it could be missing.
 - **Hukamnama.** Touch and hold works on its lines, for Favorites and Share. It says today's "hasn't been posted" only after asking, asks again as soon as the day changes in Amritsar, and tries again when the internet comes back. Home shows no Roman letters under it in Punjabi, and Hindi letters in Hindi.

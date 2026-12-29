@@ -212,6 +212,7 @@ struct BaniReaderView: View {
                           fallbackNote: fallbackNote,
                           continueLine: isLoaded ? nil : continueLine,
                           onPlay: { start(resume: true) },
+                          onResume: { if set == nil { playback.keepPlace() } },    // opened on its own after its set ended: this bani
                           onStartOver: {
                               playback.places.clear(forBani: baniId)
                               start(resume: false)

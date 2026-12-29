@@ -77,9 +77,13 @@ struct PageReaderView: View {
     /// This book is the one in the player, in the voice chosen now.
     private var isLoaded: Bool { playback.setKey == bookKey && playback.now?.track.voiceId == book?.voiceId }
     private var otherPlaying: Bool { playback.isPlaying && !isLoaded }
+    /// The line the recitation is on: before a recording's first line, that one; once the book has ended, its last.
+    private var currentLine: Int? {
+        playback.startsOver ? playback.entries.last?.lineId : playback.playingLineId ?? playback.entries.first?.lineId
+    }
     /// The page the recitation is on, in this book.
     private var playingPage: Int? {
-        guard let id = playback.playingLineId ?? playback.entries.first?.lineId, let place = dataService.index?.locate(id),
+        guard let id = currentLine, let place = dataService.index?.locate(id),
               place.source == source else { return nil }
         return place.page
     }
@@ -90,8 +94,9 @@ struct PageReaderView: View {
     private var resumesHere: Bool { isLoaded && (playback.isPlaying || !leftPlace) }
     /// The reader came to this page: is the book paused on another one? Its place is saved then, so "Continue from"
     /// on the page it's on names the line Play goes to, a slider moved while paused included.
-    private func updateLeftPlace() {
-        leftPlace = isLoaded && !playback.isPlaying && playingPage != number
+    /// A page opened after the book has ended plays from there, its last page too.
+    private func updateLeftPlace(opened: Bool = false) {
+        leftPlace = isLoaded && !playback.isPlaying && (playingPage != number || (opened && playback.startsOver))
         if leftPlace { playback.saveNow() }
     }
     /// Keep the screen awake while reading along (spec 3.3).
@@ -159,7 +164,7 @@ struct PageReaderView: View {
             .onAppear {
                 // Opened, or back from another page that started the book since: the paath may be paused elsewhere.
                 // Back from Settings, nothing has changed (second review, finding 1).
-                if !hasAppeared || playback.startedBy != awakeHolder { updateLeftPlace() }
+                if !hasAppeared || playback.startedBy != awakeHolder { updateLeftPlace(opened: !hasAppeared) }
                 guard !hasAppeared else { return }
                 hasAppeared = true
                 guard let focusLine else { return }
@@ -179,7 +184,7 @@ struct PageReaderView: View {
                 // another one (#712). It also ends a hold on a line opened from search.
                 // Before the recording's first line, its first line, as the jumps handler does (#712 review,
                 // finding 2).
-                guard on, isLoaded, let id = playback.playingLineId ?? playback.entries.first?.lineId else { return }
+                guard on, isLoaded, let id = currentLine else { return }
                 holdFollow = false
                 if let place = dataService.index?.locate(id), place.source == source, place.page != number {
                     // Started a line early from this page: stay until the recitation reaches it (finding 3).
@@ -192,7 +197,8 @@ struct PageReaderView: View {
             .onChange(of: playback.playingLineId) { _, id in
                 if leftPlace, playingPage == number { leftPlace = false }        // moved here from the lock screen
                 // The line playing, lit or not: a dark line keeps the shabad in view (spec 3.3).
-                guard follow, !holdFollow, isLoaded, let id else { return }
+                // Not at the end of the book, when the clock goes back to 0:00 of its last recording.
+                guard follow, !holdFollow, isLoaded, !playback.startsOver, let id else { return }
                 let place = dataService.index?.locate(id)
                 if let earliest = earliestPage, let page = place?.page {
                     // Hold only while the recitation moves on from where it started. Moving it back (a tap,
@@ -261,6 +267,9 @@ struct PageReaderView: View {
             if !(wasPlaying && start(.resume)) { playback.stop() }
         }
         .onChange(of: playback.jumps) { _, _ in
+            // Moved somewhere new: the hold on a page that started a line early is over.
+            earliestPage = nil
+            earlyStartRow = nil
             // Next, Previous or the lock screen moved to another recording: follow it even with Follow off
             // (as a set does, step 6 review, finding 5; step 8 review, finding 10).
             // Before the recording's first line, its first line's page (downloads review, finding 2).

@@ -84,6 +84,7 @@ While it plays:
 - Inside the app, Previous and Next move by line. In a set, they also step to the previous or next bani.
 - It keeps playing with the phone locked. The lock screen, Control Center and headphones show the bani's or ang's name. They can play, pause, and skip back or forward 15 seconds.
 - A phone call or Siri pauses it. It resumes only when iOS says it should.
+- When a set or a book has played to its end, Play starts it again from its beginning. A line, the slider, Previous or Next chosen after the end plays there (Nikhil, Dec 28).
 
 **When timings are missing or weak:**
 

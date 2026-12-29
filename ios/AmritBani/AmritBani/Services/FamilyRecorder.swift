@@ -43,6 +43,7 @@ final class FamilyRecorder {
         }
         self.playback = playback
         playback.pause()
+        playback.keepPlace()        // Play from AirPods mustn't move a finished set's screen from under the recording
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".m4a")
         do {
             let session = AVAudioSession.sharedInstance()

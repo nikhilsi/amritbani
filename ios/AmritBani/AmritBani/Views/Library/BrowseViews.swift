@@ -106,6 +106,8 @@ struct SetPlayerView: View {
     @AppStorage("followAlong") private var follow = true
     @State private var sharing: ShareItem?
     @State private var options: ReadingOptions?
+    /// Opened at a bani chosen in the set's list: after the set has ended, Play plays that one.
+    @State private var chosen: Bool
 
     init(set: BaniSet, startBani: Int?, library: LibraryData, dataService: DataService, theme: AppTheme,
          settings: AppSettings, playback: PlaybackService) {
@@ -123,6 +125,7 @@ struct SetPlayerView: View {
             let playable = PlaybackLogic.playlist(banis: set.banis, length: settings.traditionLength.rawValue, voices: [:], in: dataService.tracks).map(\.bani)
             saved = PlaybackLogic.continueIndex(savedBani: bani, setBanis: set.banis, playlistBanis: playable).map { playable[$0.index] } ?? bani
         }
+        _chosen = State(initialValue: startBani != nil)
         _shown = State(initialValue: startBani ?? playingHere ?? saved ?? set.banis.first ?? 0)
     }
 
@@ -130,6 +133,12 @@ struct SetPlayerView: View {
         BaniReaderView(baniId: shown, library: library, dataService: dataService, theme: theme,
                        settings: settings, playback: playback, set: set, shareHost: $sharing, optionsHost: $options)
             .id(shown)
+            .onAppear {
+                // Only the bani that's loaded: another one, opened and not played, leaves the set ready to start over.
+                // Once: coming back from another screen isn't choosing it again.
+                if chosen, playback.setKey == set.key, playback.now?.baniId == shown { playback.keepPlace() }
+                chosen = false
+            }
             .sheet(item: $sharing) { ShareSheet(item: $0) }
             .sheet(item: $options) { ReadingOptionsSheet(library: library, settings: settings, options: $0, theme: theme) }
             .onChange(of: playback.now?.baniId) { _, bani in

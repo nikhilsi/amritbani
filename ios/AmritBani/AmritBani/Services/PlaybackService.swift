@@ -130,6 +130,9 @@ final class PlaybackService {
     private var currentEntry: Int?
     /// The recording reached its end. Its place was cleared, and nothing is saved until it plays again.
     private var finished = false
+    /// A set or a book played to its end, and nothing was chosen in it since: Play starts it again from its first
+    /// recording, not the last one over (Nikhil, Dec 28). A line tapped, the slider or Previous still plays there.
+    private(set) var startsOver = false
     private var wasPlayingBeforeInterruption = false
     private var timeObserver: Any?
     private var statusObservation: NSKeyValueObservation?
@@ -180,6 +183,7 @@ final class PlaybackService {
         setKey = key
         setName = name
         finished = false
+        startsOver = false
         restartStallTimer()
         guard !items.isEmpty, makeItems(at: startAt) else { return }
         // Loaded paused (another voice or length chosen while paused): nothing downloads until it plays.
@@ -286,6 +290,7 @@ final class PlaybackService {
                 enqueueNext()
             }
         } else {
+            startsOver = false      // a new voice chosen after the set ended: Play is to hear it
             let startAt = places.place(forBani: now.baniId).map {
                 PlaybackLogic.resumeTime(place: $0, track: items[i].track.track, entries: items[i].entries)
             } ?? 0
@@ -329,6 +334,7 @@ final class PlaybackService {
         queuedItem = nil
         items = []
         index = 0
+        startsOver = false
         setKey = nil
         setName = nil
         problem = nil
@@ -351,6 +357,7 @@ final class PlaybackService {
         let wasPlaying = isPlaying
         index = newIndex
         finished = false
+        startsOver = false
         jumps += 1
         restartStallTimer()
         downloadsDue = true
@@ -363,6 +370,15 @@ final class PlaybackService {
 
     func play() {
         guard now != nil else { return }
+        if startsOver {
+            startsOver = false
+            index = 0
+            jumps += 1              // the screen goes to the first bani or page, even with Follow off
+            restartStallTimer()
+            guard makeItems(at: 0) else { return }
+            downloadsDue = true
+            updateRemoteCommands()
+        }
         if problem != nil || player.currentItem?.status == .failed || player.currentItem == nil {
             guard !items.isEmpty, makeItems(at: time) else { return }
         }
@@ -374,6 +390,10 @@ final class PlaybackService {
         isPlaying = true
         updateNowPlaying()
     }
+
+    /// Something was chosen after a set or book ended: its last bani opened on its own or by name, a family voice
+    /// being recorded, a lesson. Play stays with what's loaded instead of starting the set again.
+    func keepPlace() { startsOver = false }
 
     func pause() {
         player.pause()
@@ -421,6 +441,7 @@ final class PlaybackService {
     func previousBani() { if hasPreviousBani { jump(to: index - 1) } }
 
     func seek(to seconds: Double) {
+        startsOver = false
         let target = max(0, duration > 0 ? min(seconds, duration) : seconds)
         player.seek(to: CMTime(seconds: target, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
         setTime(target)
@@ -587,6 +608,8 @@ final class PlaybackService {
         player.pause()      // the queue is empty, but AVQueuePlayer keeps its rate (re-review, finding 1)
         isPlaying = false
         finished = true
+        startsOver = items.count > 1
+        wasPlayingBeforeInterruption = false        // a call at the last moment doesn't start the set again after it
         currentItem = nil
         queuedItem = nil
         if let setKey {

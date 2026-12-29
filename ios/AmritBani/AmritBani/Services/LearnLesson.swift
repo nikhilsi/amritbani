@@ -92,6 +92,7 @@ final class LearnLesson {
         }
         guard !closed else { return }
         playback?.pause()
+        playback?.keepPlace()           // Play from AirPods mustn't move a finished set's screen from under the lesson
         do {
             let session = AVAudioSession.sharedInstance()
             sessionOn = true

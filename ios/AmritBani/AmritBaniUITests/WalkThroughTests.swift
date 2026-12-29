@@ -352,6 +352,101 @@ final class WalkThroughTests: XCTestCase {
         keep("Stopped")
     }
 
+    /// Anand Sahib in a list of banis: not the "Continue: Anand Sahib" button a saved place puts above it.
+    private var anandRow: XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label CONTAINS 'Anand Sahib' AND NOT label BEGINSWITH 'Continue'")).firstMatch
+    }
+
+    /// The Morning set played to its end: Play starts it again from Japji Sahib, not Anand Sahib over (Nikhil, Dec
+    /// 28). A line tapped after the end still plays there.
+    func testPlayAfterASetEndsStartsItOver() throws {
+        launch(["-followAlong", "YES", "-ABOpen", "set:morning", "-ABPlay", "99999"] + (try localAudio()))
+        func openLast() {
+            let last = anandRow
+            XCTAssertTrue(last.waitForExistence(timeout: 20))
+            last.tap()
+        }
+        let play = app.buttons["player.play"], slider = app.sliders["Position"]
+        // It plays from its last second, so the set ends at once.
+        func waitForTheEnd() {
+            XCTAssertTrue(slider.waitForExistence(timeout: 20), "Anand Sahib is loaded")
+            let ended = expectation(for: NSPredicate(block: { _, _ in play.label == "Play" && (slider.value as? String) == "0:00" }), evaluatedWith: nil)
+            XCTAssertEqual(XCTWaiter().wait(for: [ended], timeout: 20), .completed, "the set has ended")
+        }
+        openLast()
+        waitForTheEnd()
+        keep("The set has ended")
+        play.tap()
+        XCTAssertTrue(app.staticTexts["Japji Sahib"].firstMatch.waitForExistence(timeout: 10), "Play goes back to the first bani")
+        XCTAssertTrue(litLines.firstMatch.waitForExistence(timeout: 20), "and recites it")
+        XCTAssertEqual(play.label, "Pause")
+        keep("From the beginning")
+        app.terminate()
+
+        launch(["-followAlong", "YES", "-ABOpen", "set:morning", "-ABPlay", "99999"] + (try localAudio()))
+        openLast()
+        waitForTheEnd()
+        let bar = app.descendants(matching: .any)["player.bar"].frame
+        let inView = app.descendants(matching: .any).matching(identifier: "gurbani.line").allElementsBoundByIndex
+            .first { $0.isHittable && $0.frame.minY > 150 && $0.frame.maxY < bar.minY }
+        XCTAssertNotNil(inView, "a line is in view")
+        inView?.tap()
+        sleep(2)
+        XCTAssertEqual(play.label, "Pause", "a line tapped after the end plays")
+        XCTAssertFalse(app.navigationBars.staticTexts["Japji Sahib"].exists, "in Anand Sahib, where it was tapped")
+        XCTAssertTrue(litLines.firstMatch.waitForExistence(timeout: 10))
+    }
+
+    /// Anand Sahib chosen after the Morning set has ended, from the set's list and then on its own from All banis:
+    /// Play recites Anand Sahib, not the set from its start (review of the change, finding 1).
+    func testABaniChosenAfterItsSetEndedPlaysItself() throws {
+        for fromTheList in [true, false] {
+            launch(["-followAlong", "YES", "-ABOpen", "set:morning", "-ABPlay", "99999"] + (try localAudio()))
+            let play = app.buttons["player.play"], slider = app.sliders["Position"]
+            func openAnand() {
+                let anand = anandRow
+                XCTAssertTrue(anand.waitForExistence(timeout: 20))
+                anand.tap()
+            }
+            openAnand()
+            XCTAssertTrue(slider.waitForExistence(timeout: 20))
+            let ended = expectation(for: NSPredicate(block: { _, _ in play.label == "Play" && (slider.value as? String) == "0:00" }), evaluatedWith: nil)
+            XCTAssertEqual(XCTWaiter().wait(for: [ended], timeout: 20), .completed, "the set has ended")
+            if fromTheList {
+                app.navigationBars.buttons.element(boundBy: 0).tap()
+            } else {
+                app.navigationBars.buttons["Home"].tap()
+                XCTAssertTrue(app.buttons["home.allBanis"].waitForExistence(timeout: 10))
+                app.buttons["home.allBanis"].tap()
+            }
+            openAnand()
+            XCTAssertTrue(play.waitForExistence(timeout: 10))
+            XCTAssertEqual(play.label, "Play")
+            play.tap()
+            sleep(3)
+            XCTAssertEqual(play.label, "Pause", "it plays")
+            XCTAssertTrue(app.staticTexts["Anand Sahib"].firstMatch.exists)
+            XCTAssertFalse(app.staticTexts["Japji Sahib"].firstMatch.exists)
+            XCTAssertTrue((app.staticTexts.matching(NSPredicate(format: "label CONTAINS '5 of 5'")).firstMatch).exists, "the fifth of the set, not the first")
+            keep(fromTheList ? "From the set's list" : "On its own")
+            app.terminate()
+        }
+    }
+
+    /// The whole book played to its end: Play starts it again from Ang 1. Needs the internet.
+    func testPlayAfterTheBookEndsStartsItOver() throws {
+        launch(["-followAlong", "YES", "-ABOpen", "page:G:1430", "-ABPlay", "99999"])
+        let play = app.buttons["player.play"], slider = app.sliders["Position"]
+        XCTAssertTrue(slider.waitForExistence(timeout: 20))
+        let ended = expectation(for: NSPredicate(block: { _, _ in play.label == "Play" && (slider.value as? String) == "0:00" }), evaluatedWith: nil)
+        try XCTSkipIf(XCTWaiter().wait(for: [ended], timeout: 60) != .completed, "The last recording didn't stream")
+        XCTAssertTrue(app.staticTexts["Ang 1430"].firstMatch.exists, "the page stays at the end")
+        play.tap()
+        XCTAssertTrue(app.navigationBars.staticTexts["Ang 1"].waitForExistence(timeout: 15) || app.staticTexts["Ang 1"].waitForExistence(timeout: 2), "from Ang 1")
+        XCTAssertEqual(play.label, "Pause")
+        keep("The book from Ang 1")
+    }
+
     /// Recordings the server doesn't have: each is tried three times (5 and 30 seconds apart), then the row says how
     /// many didn't download. Needs the internet: a folder on the server that isn't there.
     func testTheRowSaysWhatDidNotDownload() throws {
