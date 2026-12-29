@@ -9,6 +9,7 @@ APP=com.omspark.amritbani.debug
 ./gradlew -q assembleDebug assembleDebugAndroidTest 2>&1 | grep -v "^w:" || true
 "${ADB[@]}" install -r -g app/build/outputs/apk/debug/app-debug.apk > /dev/null
 "${ADB[@]}" install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk > /dev/null
+"${ADB[@]}" shell "input keyevent WAKEUP; wm dismiss-keyguard; svc power stayon true"
 trap '"${ADB[@]}" shell settings put system font_scale 1.0' EXIT
 "${ADB[@]}" shell settings put system font_scale "$3"
 "${ADB[@]}" shell am instrument -w -e class com.omspark.amritbani.SweepTest -e sweep "$1" -e theme "$2" "$APP.test/androidx.test.runner.AndroidJUnitRunner" | grep -E "OK|FAIL|Error|at com.omspark" || true

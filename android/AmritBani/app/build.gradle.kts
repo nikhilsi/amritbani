@@ -59,6 +59,9 @@ android {
     // Phones only: the 32-bit PC library would add megabytes for nobody. x86_64 stays for Chromebooks.
     defaultConfig { ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") } }
 
+    // The app switches languages itself, so every phone gets all three.
+    bundle { language { enableSplit = false } }
+
     // The search files are read in place from the APK (docs/android-spec.md 3.4).
     androidResources { noCompress += "bin" }
 

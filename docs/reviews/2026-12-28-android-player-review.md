@@ -114,4 +114,5 @@ Paths are under android/AmritBani/app/src/main/java/com/omspark/amritbani.
 - S3: fixed. Test: `aSetsScreenCatchesUpAfterAnotherScreen`.
 - S4: fixed, 200 ms.
 - Nits 1, 2, 3, 4, 6, 7, 8, 9 and 10: fixed. Nit 5 left: Android's download service already waits and retries by itself after a server error.
-- The Android 17 test after a long pause: still to run.
+- The Android 17 test after a long pause: done, with the stricter rule turned on. After 11 minutes paused and locked, Play through the media session went on from the same second. Android muted it for 23 milliseconds, until the service was back.
+- M3 tried on Android 8: the app closed in the background, then Play on headphones. No crash.

@@ -1,6 +1,6 @@
 # AmritBani for Android: Spec
 
-**Status:** version 2, December 28, 2026, after one independent review (docs/reviews/2026-12-28-android-spec-review.md). Written while Nikhil slept, on his "continue as far along as possible". Decisions marked **(my pick)** are Claude's recommendations, not yet seen by him. Each can change.  
+**Status:** version 2, December 28, 2026, after one independent review (docs/reviews/2026-12-28-android-spec-review.md). Written while Nikhil slept, on his "continue as far along as possible". The picks in section 2 are recommendations he hasn't seen yet. Each can change.  
 **Task:** CenterEye #675  
 **Read with it:**
 - docs/android/2026-12-28-iphone-inventory-a.md ("IA") and -b.md ("IB"): what the iPhone app does, with every number. A snapshot from before the evening's fixes; where they differ, the Swift code on main wins.
@@ -22,7 +22,7 @@ From Nikhil:
 4. LiteRT (Google, Apache 2.0) runs the speech model. It's the only library beyond Jetpack, AndroidX and Kotlin's own.
 5. Bugs found on the way get fixed in both apps.
 
-Claude's picks, for Nikhil to change if he likes:
+Picks for Nikhil to change if he likes:
 
 | # | Pick | Why |
 |---|---|---|
@@ -50,7 +50,7 @@ Claude's picks, for Nikhil to change if he likes:
 
 1. One `Playback` object, held by the Application, owns the playlist, the index, the clock, the rules and ExoPlayer. The playlist and index are plain Kotlin; ExoPlayer holds only the current recording and the next one, as the iPhone does (RM 2). The Media3 `MediaSessionService` owns only the session, so Android can end it after a long pause and the next Play starts it again.
 2. The rules are PlaybackLogic.swift and PlaybackService.swift as they are on main, 1.1 fixes included: rows not line IDs, the 0.1 s clock, places saved every 5 seconds and on pause, the Sehaj Paath's own place, a finished set starting over, `keepPlace`, `hold`, `startedBy`, `downloadsDue`.
-3. The screens and the service run in one process, so the screens read `Playback` and send commands straight to it. A `MediaController` connects only to start the service and keep it alive the way Media3 wants. **(my pick)**
+3. The screens and the service run in one process, so the screens read `Playback` and send commands straight to it. A `MediaController` connects only to start the service and keep it alive the way Media3 wants.
 4. Where a recording plays from: a family file, else a whole download, else the stream.
 5. Speech-style content would make every notification pause the paath, so use music, as GitaVani does. ExoPlayer handles calls itself: it pauses, and carries on after if it was playing. The iPhone's code for that isn't ported. "Playing" on screen means playing and not held by a call. Headphones out pause it.
 6. Lock screen and notification: title (the ang or bani), the reciter, the set, the app's icon as a PNG, back and forward 15 seconds, a scrubber. A wrapper around the player sends every button through `Playback`'s rules: Next and Previous track step between a set's banis, never in a book, never while a lesson or a recording is open. The network wake lock keeps the stream alive with the screen off.

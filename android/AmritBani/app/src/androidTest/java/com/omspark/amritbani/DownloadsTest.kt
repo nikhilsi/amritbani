@@ -7,6 +7,7 @@ import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.performClick
 import com.omspark.amritbani.data.AudioTrack
 import com.omspark.amritbani.logic.PlaybackLogic
+import com.omspark.amritbani.speech.KirtanModelStore
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -107,7 +108,7 @@ class DownloadsTest : WalkThrough() {
 
     @Test fun aFileThisVersionDoesntListIsCleanedUp() {
         val stray = File(app.getExternalFilesDir(null), "Audio/daily/9999.m4a").apply { parentFile!!.mkdirs(); writeText("old") }
-        onMain { downloads.atLaunch(PlaybackLogic.listedFiles(app.data.audio, app.data::book)) }
+        onMain { downloads.atLaunch(PlaybackLogic.listedFiles(app.data.audio, app.data::book)!! + KirtanModelStore.FILE.file) }
         waitFor("it's gone") { !stray.exists() }
     }
 }

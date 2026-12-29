@@ -352,7 +352,10 @@ class Downloads(private val app: AmritBaniApp) {
                 if (!inUse) incoming.listFiles()?.forEach { it.delete() }           // halves left by a closed app
                 if (listed == null) 0 else PlaybackLogic.unlistedFiles(root, listed).count { it.delete() }
             }
-            if (removed > 0) changes += 1
+            if (removed > 0) {
+                known.clear()
+                changes += 1
+            }
         }
     }
 

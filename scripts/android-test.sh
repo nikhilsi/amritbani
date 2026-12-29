@@ -24,6 +24,7 @@ if [[ -f $KIRTAN ]]; then
   }
 fi
 
+"${ADB[@]}" shell "input keyevent WAKEUP; wm dismiss-keyguard; svc power stayon true"     # nothing shows on a locked screen
 args=()
 if (( $# )); then
   names=$(printf ",com.omspark.amritbani.%s" "$@")
