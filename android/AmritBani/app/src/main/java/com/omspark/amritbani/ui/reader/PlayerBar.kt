@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -19,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Add
@@ -67,6 +69,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.omspark.amritbani.logic.PlaybackLogic
 import com.omspark.amritbani.theme.LocalAppTheme
 import com.omspark.amritbani.ui.LocalApp
@@ -209,9 +212,11 @@ private fun FollowButton() {
         stateDescription = state
         role = Role.Switch
         onClick { settings.followAlong = !settings.followAlong; true }
-    }) {
+    }, contentPadding = PaddingValues(horizontal = 4.dp)) {
         Icon(if (on) Icons.Filled.CheckCircle else Icons.Outlined.RadioButtonUnchecked, null, Modifier.size(20.dp), tint = theme.accentColor)
-        Text(tr("Follow"), Modifier.padding(start = 4.dp), color = theme.accentColor, style = Type.caption, maxLines = 1)
+        // Smaller rather than cut off where the word is long or the text large.
+        Text(tr("Follow"), Modifier.padding(start = 4.dp), color = theme.accentColor, style = Type.caption, maxLines = 1,
+            autoSize = TextAutoSize.StepBased(minFontSize = 7.sp, maxFontSize = 12.sp, stepSize = 0.5.sp))
     }
 }
 

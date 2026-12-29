@@ -7,7 +7,8 @@ Reads ios/AmritBani/AmritBani/Theme/AppTheme.swift and prints, for each theme:
   - primary text on the highlight (the line being recited),
   - the margin bar against the highlight (a non-text mark: WCAG asks 3:1),
   - the word being recited: the background color on the bar color (#673).
-Exits 1 when any text pair falls below 4.5:1, or the bar or a pause-mark color below 3:1.
+Exits 1 when any text pair falls below 4.5:1, or the bar or a pause-mark color below 3:1. It also checks that the
+Android app (theme/AppTheme.kt, and the window backgrounds in res/values/themes.xml) has the same colors.
 
 Usage:
     python3 scripts/check_theme_contrast.py
@@ -19,6 +20,23 @@ import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SWIFT = os.path.join(ROOT, "ios", "AmritBani", "AmritBani", "Theme", "AppTheme.swift")
+
+ANDROID = os.path.join(ROOT, "android", "AmritBani", "app", "src", "main")
+
+
+def android_differs(name, col):
+    """What Android has that isn't the iPhone's color, for one theme."""
+    kotlin = open(os.path.join(ANDROID, "java", "com", "omspark", "amritbani", "theme", "AppTheme.kt"), encoding="utf-8").read()
+    body = re.search(r"val %s = AppTheme\((.*?)\n        \)" % name.capitalize(), kotlin, re.S).group(1)
+    theirs = {k: tuple(float(x) for x in v) for k, *v in re.findall(r"(\w+) = Color\(([\d.]+)f, ([\d.]+)f, ([\d.]+)f\)", body)}
+    wrong = [k for k in col if theirs.get(k) != col[k]]
+    window = "#" + "".join("%02X" % round(c * 255) for c in col["backgroundColor"])
+    for folder in ("values", "values-v31"):
+        xml = open(os.path.join(ANDROID, "res", folder, "themes.xml"), encoding="utf-8").read()
+        style = re.search(r'name="Theme.AmritBani.%s".*?</style>' % name.capitalize(), xml, re.S).group(0)
+        if set(re.findall(r"#[0-9A-F]{6}", style)) != {window}:
+            wrong.append(folder + "/themes.xml")
+    return wrong
 
 
 def lum(rgb):
@@ -45,6 +63,9 @@ def main():
     for name, body in themes:
         col = {k: tuple(float(x) for x in v) for k, *v in re.findall(
             r"(\w+): Color\(red: ([\d.]+), green: ([\d.]+), blue: ([\d.]+)\)", body)}
+        for wrong in android_differs(name, col):
+            print(f"{name}: Android has another {wrong}")
+            failed = True
         checks = [
             ("primary on background", ratio(col["primaryTextColor"], col["backgroundColor"]), 4.5),
             ("secondary on background", ratio(col["secondaryTextColor"], col["backgroundColor"]), 4.5),
