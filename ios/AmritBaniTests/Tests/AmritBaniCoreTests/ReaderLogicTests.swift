@@ -51,6 +51,17 @@ final class ReaderLogicTests: XCTestCase {
         XCTAssertNil(ReaderLogic.translation(in: l, language: "hi", preferred: nil, order: []))
     }
 
+    /// The text sent with a share card has the letters the reader has on, Hindi ones too (Nikhil, Dec 28).
+    func testShareTextHasTheLettersThatAreOn() {
+        let line = Line(id: 1, g: "ਜਪੁ", r: "jap", h: "जपु", v: nil, s: nil, w: nil, rg: nil, t: nil, pm: nil)
+        XCTAssertEqual(ReaderLogic.shareText(line, roman: true, hindi: true, translation: "Chant", translator: "A", place: "Ang 1"),
+                       "ਜਪੁ\njap\nजपु\n\"Chant\" (A)\nAng 1")
+        XCTAssertEqual(ReaderLogic.shareText(line, roman: false, hindi: true, translation: nil, translator: nil, place: "Ang 1"), "ਜਪੁ\nजपु\nAng 1")
+        XCTAssertEqual(ReaderLogic.shareText(line, roman: false, hindi: false, translation: nil, translator: nil, place: "Ang 1"), "ਜਪੁ\nAng 1")
+        let bare = Line(id: 2, g: "ਜਪੁ", r: "", h: "", v: nil, s: nil, w: nil, rg: nil, t: nil, pm: nil)
+        XCTAssertEqual(ReaderLogic.shareText(bare, roman: true, hindi: true, translation: nil, translator: nil, place: "Ang 1"), "ਜਪੁ\nAng 1", "no empty lines")
+    }
+
     func testShownTranslationFallsBackToEnglishLineByLine() throws {
         let order: (String) -> [String] = { _ in [] }
         // No Hindi on this line (as on the Dasam Granth) and an empty Punjabi one: English shows instead.

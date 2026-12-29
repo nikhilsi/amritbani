@@ -85,8 +85,8 @@ After round 8: on a phone with "Allow More Data on 5G" on, iOS treats 5G like Wi
 | Touch and hold a line, in any reader | Play from this line · Add to Favorites (or Remove from Favorites) · Share |
 | Home row (gone after round 4: Favorites is the heart) | ~~Favorites · *the count*~~ |
 | Favorites, empty | No favorites yet · Touch and hold any line, then Add to Favorites. |
-| The share card | *Sri Guru Granth Sahib Ji, Ang 81* (or *Japji Sahib, Ang 2*) · *the line* · *its Roman letters, when they're on* · *the translation, with its translator* · AmritBani |
-| The shared text, under the card | *the line* · *Roman letters* · "*translation*" (*translator*) · *place* · Shared from AmritBani |
+| The share card | *Sri Guru Granth Sahib Ji, Ang 81* (or *Japji Sahib, Ang 2*) · *the line* · *its Roman letters, when they're on* · *its Hindi letters, when they're on* · *the translation, with its translator* · AmritBani |
+| The shared text, under the card | *the line* · *Roman letters* · *Hindi letters* · "*translation*" (*translator*) · *place* · Shared from AmritBani |
 
 ## Today's Hukamnama (step 9, built)
 

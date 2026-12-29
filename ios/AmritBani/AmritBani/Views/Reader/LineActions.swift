@@ -53,18 +53,16 @@ struct ShareItem: Identifiable {
         let translator = translation.flatMap { t in library.translatorOptions(t.language).first { $0.key == t.key }?.name }
             .map(localizedName)
         let card = ShareCardView(line: line, place: place, translation: translation?.text, translator: translator,
-                                 showRoman: settings.showRoman, theme: theme)
+                                 showRoman: settings.showRoman, showHindi: settings.showHindi, theme: theme)
         let renderer = ImageRenderer(content: card)
         renderer.scale = 3
-        var text = ReaderLogic.displayGurmukhi(line.g)
-        if settings.showRoman, !line.r.isEmpty { text += "\n" + line.r }
-        if let translation { text += "\n\"\(ReaderLogic.displayGurmukhi(translation.text))\"" + (translator.map { " (\($0))" } ?? "") }
-        text += "\n\(place)\n\n" + String(localized: "Shared from AmritBani")
-        return ShareItem(image: renderer.uiImage, text: text)
+        let text = ReaderLogic.shareText(line, roman: settings.showRoman, hindi: settings.showHindi, translation: translation?.text,
+                                         translator: translator, place: place)
+        return ShareItem(image: renderer.uiImage, text: text + "\n\n" + String(localized: "Shared from AmritBani"))
     }
 }
 
-/// The card: the line in Gurmukhi, its Roman letters and translation, where it is, and the app's name,
+/// The card: the line in Gurmukhi, its Roman and Hindi letters when they're on, its translation, where it is, and the app's name,
 /// in the reader's theme (spec 3.8; GitaVani's card rebuilt for a Gurbani line).
 struct ShareCardView: View {
     let line: Line
@@ -72,6 +70,7 @@ struct ShareCardView: View {
     let translation: String?
     let translator: String?
     let showRoman: Bool
+    let showHindi: Bool
     let theme: AppTheme
 
     var body: some View {
@@ -79,15 +78,26 @@ struct ShareCardView: View {
             Text(place)
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(theme.accentColor)
+            // Every text takes the height it needs: left to the picture's own measuring, a line in Gurmukhi was cut
+            // short with "..." in Punjabi and Hindi (found Dec 28).
             Text(ReaderLogic.keepingDandasAttached(ReaderLogic.displayGurmukhi(line.g)))
                 .font(GurmukhiFont.font(size: 24))
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(theme.primaryTextColor)
                 .lineSpacing(6)
             if showRoman, !line.r.isEmpty {
                 Text(line.r)
                     .font(.system(size: 14))
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .foregroundStyle(theme.secondaryTextColor)
+            }
+            if showHindi, !line.h.isEmpty {
+                Text(line.h)
+                    .font(.system(size: 14.5))      // a little over the Roman letters, as in the readers
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(theme.secondaryTextColor)
             }
             if let translation {
@@ -97,6 +107,7 @@ struct ShareCardView: View {
                 Text(ReaderLogic.displayGurmukhi(translation))
                     .font(.system(size: 15))
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(theme.primaryTextColor)
                     .lineSpacing(4)
                 if let translator {

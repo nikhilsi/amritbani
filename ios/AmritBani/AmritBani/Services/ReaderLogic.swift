@@ -45,6 +45,18 @@ nonisolated enum ReaderLogic {
         return nil
     }
 
+    // MARK: Sharing (spec 3.8)
+
+    /// A line as text, sent with its card: the Gurmukhi, the letters the reader has on under it, the translation with
+    /// its translator, and where it is.
+    static func shareText(_ line: Line, roman: Bool, hindi: Bool, translation: String?, translator: String?, place: String) -> String {
+        var parts = [displayGurmukhi(line.g)]
+        if roman, !line.r.isEmpty { parts.append(line.r) }
+        if hindi, !line.h.isEmpty { parts.append(line.h) }
+        if let translation { parts.append("\"\(displayGurmukhi(translation))\"" + (translator.map { " (\($0))" } ?? "")) }
+        return (parts + [place]).joined(separator: "\n")
+    }
+
     // MARK: Pause marks (spec 3.2)
 
     enum Pause: Equatable { case main, light }
