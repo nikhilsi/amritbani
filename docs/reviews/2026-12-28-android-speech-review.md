@@ -144,4 +144,4 @@ Smallest fix: catch the failed write in remove(), and still delete the files. A 
 - 8: fixed. The model is handed over at once, beside a book's files.
 - 9: fixed. 10 and 11: fixed. Test: `anUnreadableListIsKeptAside`.
 - Nits 12, 13, 14, 15, 16, 17, 20, 21: fixed. 18: the bar no longer shows another recording's progress. 19: a model that won't open is tried once more without its weights file, and only a wrong checksum removes the download. 22: left, harmless.
-- The iPhone: the same loss can happen there if iOS closes the app in the middle of a recording. It's much rarer, since iOS keeps recording with the phone locked. For Nikhil to decide with 1.1.
+- The iPhone: the same loss can happen there if iOS closes the app in the middle of a recording. It's much rarer, since iOS keeps recording with the phone locked. Nikhil, Dec 30: an edge case, left as it is.

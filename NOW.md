@@ -19,7 +19,7 @@ What's active and what governs the next steps. What shipped is in [CHANGELOG.md]
   - Step 7, checks: done on the emulators (Android 8 and 17, a tablet, a 16 KB phone, three languages, double text size, the shrunk release build). The test version is on Nikhil's Pixel 8a since December 30: "good enough".
   - For Nikhil: the release steps in docs/android-release.md. The spec's picks and words are approved (Dec 30).
   - The iPhone bugs found on the way are fixed for 1.1 (docs/release-1.1.md). Left for his words: search stopping at 200 results without saying so, and the nearest-length button that was never built.
-  - For both apps, his call: a family recording in a voice the model hears poorly (Bhai Rajinderpal Singh's Sukhmani Sahib is one) lights a few lines, most at the wrong time. Lighting none when fewer than one line in ten can be followed would fix it. And on the iPhone, a recording is lost if iOS closes the app in the middle (docs/reviews/2026-12-28-android-speech-review.md, answers).
+  - Left as they are, for both apps (Nikhil, Dec 30: edge cases, not worth the complexity): a recording the app can hardly follow lights a few lines at the wrong time, and on the iPhone a recording is lost if the app is force-closed or crashes in the middle.
 
 - **The next release (1.1):** docs/release-1.1.md lists the fixes made since 1.0. They ship together when Nikhil calls it; nothing goes to the store before then.
 
