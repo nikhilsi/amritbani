@@ -8,7 +8,7 @@
 1. Done December 30, 2026: the picks in docs/android-spec.md section 2, and the words in section 8.
 2. The upload key, made with a password Nikhil keeps. Google holds the key the app is signed with; ours only uploads.
 3. The new app in the OmSpark account in Play Console, and every form below.
-4. The privacy page's changes, the store text, the banner and the screenshots.
+4. The store text, the banner and the screenshots. (The privacy page is done.)
 5. The go for the release itself.
 
 ## The forms
@@ -39,14 +39,9 @@ Read and hear Gurbani. The line being recited lights up. Free, with no ads.
 
 **Release notes:** The first release for Android.
 
-## The privacy page, what would change
+## The privacy page
 
-It's one page for both apps. Drafts for Nikhil's OK:
-1. "Your settings and favorites stay on your iPhone." becomes "...on your phone."
-2. "If you use iCloud backup, they are in it too." becomes "On an iPhone with iCloud backup, they are in it too. On Android, Google's backup keeps your settings, favorites and places, not recordings."
-3. "the app downloads one file of 128 MB" gets Android's size beside it.
-4. "Your iPhone asks you first." becomes "Your phone asks you first."
-5. "iOS asks before AmritBani saves a picture to your Photos." becomes "On an iPhone, iOS asks before...".
+Done December 30, 2026, with Nikhil's OK: amritbani.app/privacy covers both apps (OmSpark LLC, iCloud and Google backup, the model's two sizes, the microphone). The home page now links the live iPhone app and says an Android version is coming. Once Android is live, it gets the Google Play link (his OK first).
 
 ## Pictures
 
