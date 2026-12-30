@@ -2390,6 +2390,22 @@
         }
       }
     },
+    "Showing the first 200 lines. Type more to see fewer." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पहली 200 पंक्तियाँ दिख रही हैं। कम देखने के लिए और लिखें।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਹਿਲੀਆਂ 200 ਤੁਕਾਂ ਦਿਸ ਰਹੀਆਂ ਹਨ। ਘੱਟ ਦੇਖਣ ਲਈ ਹੋਰ ਲਿਖੋ।"
+          }
+        }
+      }
+    },
     "No recording at this length" : {
       "localizations" : {
         "hi" : {

@@ -365,6 +365,14 @@ struct LibraryView: View {
                 }
             }
             .listRowBackground(theme.cardBackgroundColor)
+            if hits.count >= SearchLogic.limit {
+                Text("Showing the first 200 lines. Type more to see fewer.")
+                    .font(.footnote)
+                    .foregroundStyle(theme.secondaryTextColor)
+                    .frame(maxWidth: .infinity)
+                    .multilineTextAlignment(.center)
+                    .listRowBackground(Color.clear)
+            }
         }
     }
 

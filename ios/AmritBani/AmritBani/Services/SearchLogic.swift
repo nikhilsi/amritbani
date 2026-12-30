@@ -36,8 +36,11 @@ nonisolated struct SearchLogic {
         english = index.en.map(Self.englishKey)
     }
 
+    /// The most lines a search shows. The results say so when they reach it, and those words name the number.
+    static let limit = 200
+
     /// Up to `limit` matching lines, as places in the index, in book order.
-    func search(_ query: String, mode: Mode, limit: Int = 200) -> [Int] {
+    func search(_ query: String, mode: Mode, limit: Int = SearchLogic.limit) -> [Int] {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !q.isEmpty else { return [] }
         var out: [Int] = []

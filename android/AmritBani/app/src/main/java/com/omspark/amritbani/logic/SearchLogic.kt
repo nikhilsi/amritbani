@@ -31,7 +31,7 @@ class SearchLogic(private val open: (String) -> ByteBuffer) {
     private val english by lazy { SearchFile(open("search-english.bin")) }
 
     /** Up to `limit` matching lines, as places in the line index (LineIndex.ids), in book order. */
-    fun search(query: String, mode: Mode, limit: Int = 200): List<Int> {
+    fun search(query: String, mode: Mode, limit: Int = LIMIT): List<Int> {
         // An accent typed as a mark of its own joins its letter, as Swift reads the two.
         val q = Normalizer.normalize(query, Normalizer.Form.NFC).trim()
         if (q.isEmpty()) return emptyList()
@@ -51,12 +51,15 @@ class SearchLogic(private val open: (String) -> ByteBuffer) {
         }
     }
 
-    private companion object {
+    companion object {
+        /** The most lines a search shows. The results say so when they reach it, and those words name the number. */
+        const val LIMIT = 200
+
         /** Any kind of space, with a vowel sign typed right after it: Swift reads those as one, and drops both. */
-        val SPACES = Regex("[\\s\\p{Z}][\\p{M}\\u200C\\u200D]*")
+        private val SPACES = Regex("[\\s\\p{Z}][\\p{M}\\u200C\\u200D]*")
 
         /** The words of a search in English: runs of letters and '. */
-        fun englishWords(q: String): List<String> {
+        private fun englishWords(q: String): List<String> {
             val words = mutableListOf(StringBuilder())
             SearchKeys.english(SearchKeys.lower(q)).codePoints().forEach { c ->
                 if (Character.isAlphabetic(c) || c == '\''.code) words.last().appendCodePoint(c) else words.add(StringBuilder())

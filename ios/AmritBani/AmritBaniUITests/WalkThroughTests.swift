@@ -178,6 +178,31 @@ final class WalkThroughTests: XCTestCase {
         XCTAssertTrue(slider.waitForExistence(timeout: 5), "paused on the page it's playing, the position shows")
     }
 
+    /// Continue from a line far down an ang: the page goes to it at once, not when the next line starts (found in the
+    /// Android app, Dec 30).
+    func testPlayGoesToTheSavedLineAtOnce() throws {
+        let book = try localBook()
+        launch(["-followAlong", "YES", "-ABOpen", "page:G:1", "-ABPlay", "66"] + book)
+        let play = app.buttons["player.play"]
+        XCTAssertTrue(litLines.firstMatch.waitForExistence(timeout: 30), "a line far down Ang 1 is lit")
+        play.tap()
+        XCTAssertEqual(play.label, "Play", "paused")
+        sleep(1)
+        app.terminate()
+        launch(["-followAlong", "YES", "-ABOpen", "page:G:1"] + book)
+        XCTAssertTrue(app.descendants(matching: .any)["player.continue"].waitForExistence(timeout: 20), "Play offers the saved line")
+        XCTAssertEqual(litLines.count, 0, "the ang opens at its top")
+        play.tap()
+        let slider = app.sliders["Position"]
+        XCTAssertTrue(slider.waitForExistence(timeout: 15), "it plays")
+        play.tap()
+        XCTAssertGreaterThan(seconds(slider.value as? String), 55, "from the saved line")
+        XCTAssertTrue(litLines.firstMatch.waitForExistence(timeout: 3), "the saved line is on screen")
+        let line = litLines.firstMatch.frame
+        XCTAssertTrue(line.minY > 0 && line.maxY < play.frame.minY, "and above the player: \(line)")
+        keep("At the saved line")
+    }
+
     /// With Follow off, the recitation moves on to another ang while the page stays. Pause, then Play, carries on
     /// where it stopped: the page being read elsewhere isn't a new starting point (review of the 1.1 fixes, 1).
     func testPauseWithFollowOffKeepsThePlace() throws {
@@ -609,6 +634,22 @@ final class WalkThroughTests: XCTestCase {
         XCTAssertTrue(app.navigationBars.staticTexts["Ang 1"].waitForExistence(timeout: 10)
                       || app.staticTexts["Ang 1"].waitForExistence(timeout: 1), "the result opens Ang 1")
         keep("2 Ang 1")
+    }
+
+    /// A search with very many results stops at 200 lines and says so at the end of the list.
+    func testALongResultListSaysItStops() throws {
+        try simulatorOnly()             // typing, as above
+        launch(["-searchMode", "firstLetters"])
+        let field = app.searchFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 20))
+        field.tap()
+        field.typeText("s")
+        XCTAssertTrue(app.staticTexts["Ang 1"].firstMatch.waitForExistence(timeout: 15), "results show")
+        let note = app.staticTexts["Showing the first 200 lines. Type more to see fewer."]
+        let box = app.buttons["search.listen"]
+        for _ in 0..<60 where !(note.exists && note.frame.maxY < box.frame.minY) { app.swipeUp(velocity: .fast) }
+        XCTAssertTrue(note.exists && note.frame.maxY < box.frame.minY, "the end of the list says it stopped, above the search box")
+        keep("The end of a long list")
     }
 
     // MARK: 4. Punjabi and Hindi

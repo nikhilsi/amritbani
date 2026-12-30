@@ -120,7 +120,7 @@ Nikhil (Nov 28): like GitaVani's several translators and commentaries, AmritBani
 - **Tradition length.** Four banis (Rehras, Chaupai, Kirtan Sohila, Aarti) come in different lengths by tradition. One setting picks the length, labeled by tradition. It changes both the text shown and the recording played. The default is the SGPC (Akal Takht) length (Nikhil, Nov 28), as in Sundar Gutka.
 - **When a voice lacks the chosen length** (table in 4.3):
   - If the chosen voice has no recording at that length, the app plays the first voice that has one. The bani screen says so, for example "Bhai Jarnail Singh at Taksal length".
-  - If no voice has that length, the text shows with "No recording at this length" and a button to hear the nearest length.
+  - If no voice has that length, the text shows with "No recording at this length". A button for the nearest length was planned and dropped (Dec 30): the length picker is on the same screen.
 - **Finding the choices.** Nikhil (Nov 28): tell people the options exist, without nagging.
   - The choices sit where they matter, not only in Settings. A bani's screen shows its voice and, for the four banis above, a small label such as "SGPC length · Change".
   - The first time someone opens one of those four banis, a one-time note says which length is shown and that their tradition may recite more, with a button to change it. GitaVani shows its Learn note once the same way.

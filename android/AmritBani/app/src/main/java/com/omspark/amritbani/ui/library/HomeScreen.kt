@@ -322,6 +322,10 @@ private fun SearchResults(hits: List<Int>, state: LazyListState) {
         cardItems(hits, key = { it }) { id ->
             CardRow({ index.locate(id)?.let { navigator.open(Route.Page(it.source, it.page, id)) } }) { LineRow(id, Modifier.weight(1f)) }
         }
+        if (hits.size >= SearchLogic.LIMIT) item {
+            Text(tr("Showing the first 200 lines. Type more to see fewer."), Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 16.dp),
+                color = LocalAppTheme.current.secondaryTextColor, style = Type.footnote, textAlign = TextAlign.Center)
+        }
     }
 }
 

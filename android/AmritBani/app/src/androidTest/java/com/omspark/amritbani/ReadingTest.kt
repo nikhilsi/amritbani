@@ -45,6 +45,21 @@ class ReadingTest : WalkThrough() {
         device.pressBack()
     }
 
+    /** A search with very many results stops at 200 lines and says so at the end of the list. */
+    @Test fun aLongResultListSaysItStops() {
+        val note = "Showing the first 200 lines. Type more to see fewer."
+        open()
+        text("First letters", substring = true).performClick()
+        compose.onNode(hasSetTextAction()).performTextInput("ssnh")
+        line("sochai soch na h")
+        compose.onNode(hasScrollToNodeAction()).performScrollToIndex(3)
+        compose.onNodeWithText(note).assertDoesNotExist()
+        compose.onNode(hasSetTextAction()).performTextReplacement("s")
+        compose.waitUntil(5000) { runCatching { compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(note)) }.isSuccess }
+        text(note).assertIsDisplayed()
+        device.pressBack()
+    }
+
     @Test fun goToTakesOnlyRealAngs() {
         open("raags")
         text("Go to an ang").performClick()
