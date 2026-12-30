@@ -1,18 +1,18 @@
 {
-  "_note": "Texts only the Android app has, in the shape of the iPhone's Localizable.xcstrings. All are drafts until Nikhil approves them (docs/android-spec.md 8).",
+  "_note": "Texts only the Android app has, in the shape of the iPhone's Localizable.xcstrings. Approved by Nikhil on December 30, 2026. A new or changed one needs his OK too (docs/android-spec.md 8).",
   "strings": {
     "Back": {
       "comment": "The top bar's Back button, for the screen reader.",
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "पीछे"
           }
         },
         "pa": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "ਪਿੱਛੇ"
           }
         }
@@ -23,13 +23,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "फ़ोन"
           }
         },
         "pa": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "ਫ਼ੋਨ"
           }
         }
@@ -40,13 +40,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "टैबलेट"
           }
         },
         "pa": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "ਟੈਬਲੇਟ"
           }
         }
@@ -57,13 +57,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "सुना जा रहा है। अपना %@ कीर्तन के पास रखें।"
           }
         },
         "pa": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "ਸੁਣਿਆ ਜਾ ਰਿਹਾ ਹੈ। ਆਪਣਾ %@ ਕੀਰਤਨ ਦੇ ਨੇੜੇ ਰੱਖੋ।"
           }
         }
@@ -74,13 +74,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "कोई शबद साफ़ नहीं उभरा। %@ को आवाज़ के और पास रखकर फिर सुनें।"
           }
         },
         "pa": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "ਕੋਈ ਸ਼ਬਦ ਸਾਫ਼ ਨਹੀਂ ਉੱਭਰਿਆ। %@ ਨੂੰ ਆਵਾਜ਼ ਦੇ ਹੋਰ ਨੇੜੇ ਰੱਖ ਕੇ ਫਿਰ ਸੁਣੋ।"
           }
         }
@@ -91,13 +91,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "डाउनलोड वाई-फ़ाई का इंतज़ार करते हैं। %1$@ लॉक होने पर भी चलते रहते हैं, चार्ज होते समय और तेज़। इस %2$@ में खाली जगह: %3$@।"
           }
         },
         "pa": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "ਡਾਊਨਲੋਡ ਵਾਈ-ਫਾਈ ਦੀ ਉਡੀਕ ਕਰਦੇ ਹਨ। %1$@ ਲਾਕ ਹੋਣ ਉੱਤੇ ਵੀ ਚੱਲਦੇ ਰਹਿੰਦੇ ਹਨ, ਚਾਰਜ ਹੁੰਦੇ ਸਮੇਂ ਹੋਰ ਤੇਜ਼। ਇਸ %2$@ ਵਿੱਚ ਖ਼ਾਲੀ ਥਾਂ: %3$@।"
           }
         }
@@ -108,13 +108,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "सुनने के लिए अमृत बाणी को माइक्रोफ़ोन चाहिए। “सेटिंग्स खोलें” दबाएँ, फिर Permissions में माइक्रोफ़ोन चालू करें।"
           }
         },
         "pa": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "ਸੁਣਨ ਲਈ ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਨੂੰ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਚਾਹੀਦਾ ਹੈ। “ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ” ਦਬਾਓ, ਫਿਰ Permissions ਵਿੱਚ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਚਾਲੂ ਕਰੋ।"
           }
         }
@@ -125,13 +125,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "गोपनीयता नीति"
           }
         },
         "pa": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "ਪਰਦੇਦਾਰੀ ਨੀਤੀ"
           }
         }
@@ -142,13 +142,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "अमृत बाणी यह रिकॉर्डिंग नहीं खोल सकती। कोई और रिकॉर्डिंग आज़माएँ।"
           }
         },
         "pa": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਇਹ ਰਿਕਾਰਡਿੰਗ ਨਹੀਂ ਖੋਲ੍ਹ ਸਕਦੀ। ਕੋਈ ਹੋਰ ਰਿਕਾਰਡਿੰਗ ਅਜ਼ਮਾਓ।"
           }
         }
@@ -159,13 +159,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "अपने परिवार में किसी को %1$@ का पाठ करते हुए रिकॉर्ड करें, या पहले की कोई रिकॉर्डिंग चुनें। जैसे-जैसे वे पाठ करते हैं, हर पंक्ति उभरकर दिखती है। रिकॉर्डिंग इस %2$@ पर रहती है।"
           }
         },
         "pa": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "ਆਪਣੇ ਪਰਿਵਾਰ ਵਿੱਚੋਂ ਕਿਸੇ ਨੂੰ %1$@ ਦਾ ਪਾਠ ਕਰਦਿਆਂ ਰਿਕਾਰਡ ਕਰੋ, ਜਾਂ ਪਹਿਲਾਂ ਦੀ ਕੋਈ ਰਿਕਾਰਡਿੰਗ ਚੁਣੋ। ਜਿਵੇਂ-ਜਿਵੇਂ ਉਹ ਪਾਠ ਕਰਦੇ ਹਨ, ਹਰ ਤੁਕ ਉੱਭਰ ਕੇ ਦਿਸਦੀ ਹੈ। ਰਿਕਾਰਡਿੰਗ ਇਸ %2$@ ਉੱਤੇ ਰਹਿੰਦੀ ਹੈ।"
           }
         }
@@ -176,13 +176,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "रिकॉर्डिंग के दौरान अमृत बाणी खुली रखें। ऐप से बाहर जाने या %@ लॉक करने से रिकॉर्डिंग रुक जाती है।"
           }
         },
         "pa": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "ਰਿਕਾਰਡਿੰਗ ਦੌਰਾਨ ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਖੁੱਲ੍ਹੀ ਰੱਖੋ। ਐਪ ਤੋਂ ਬਾਹਰ ਜਾਣ ਜਾਂ %@ ਲਾਕ ਕਰਨ ਨਾਲ ਰਿਕਾਰਡਿੰਗ ਰੁਕ ਜਾਂਦੀ ਹੈ।"
           }
         }
@@ -193,13 +193,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "पंक्तियाँ तैयार हो रही हैं। इसमें कुछ मिनट लगते हैं, लंबी बाणी के लिए ज़्यादा।"
           }
         },
         "pa": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "ਤੁਕਾਂ ਤਿਆਰ ਹੋ ਰਹੀਆਂ ਹਨ। ਇਸ ਵਿੱਚ ਕੁਝ ਮਿੰਟ ਲੱਗਦੇ ਹਨ, ਲੰਮੀ ਬਾਣੀ ਲਈ ਵੱਧ।"
           }
         }
@@ -210,13 +210,13 @@
       "localizations": {
         "hi": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "परिवार की आवाज़ें इस %@ पर रहती हैं। कॉपी रखने के लिए रिकॉर्डिंग साझा करें।"
           }
         },
         "pa": {
           "stringUnit": {
-            "state": "draft",
+            "state": "translated",
             "value": "ਪਰਿਵਾਰ ਦੀਆਂ ਆਵਾਜ਼ਾਂ ਇਸ %@ ਉੱਤੇ ਰਹਿੰਦੀਆਂ ਹਨ। ਕਾਪੀ ਰੱਖਣ ਲਈ ਰਿਕਾਰਡਿੰਗ ਸਾਂਝੀ ਕਰੋ।"
           }
         }

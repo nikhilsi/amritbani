@@ -42,7 +42,7 @@ Picks for Nikhil to change if he likes:
 2. **Data.** A Gradle task copies data/app into the app's assets under `Data/` and checks the count: 1,430 angs, 1,428 pages, 104 banis, 1,787 timings. Two files are rewritten for small phones (3.4). A build without data/app stops with a plain message.
 3. **Models and loading.** The Swift models, with kotlinx.serialization. Everything is read off the main thread. Pages, lines and timings are cached the way DataService.swift does it now. The line index becomes plain number arrays.
 4. **Search on small phones.** The iPhone holds five prepared lists in memory, about 35 MB. Here the build prepares the keys with the app's own Kotlin code (shared through buildSrc) and writes one plain byte file per way of searching, stored uncompressed. The app maps the one it needs from the APK and scans it, so it takes almost no app memory. Results must equal the Swift rules' on the same queries.
-5. **Words on screen.** The iPhone's String Catalog stays the one source. The Gradle task turns it into one JSON per language, and the app looks a text up by its English words: `tr("Continue from: %@", line)`. Names from the data (reciters, raags) use the same lookup. Texts only Android has live in android/AmritBani/strings-android.json in the same shape, marked as drafts until Nikhil approves them. A unit test reads every `tr("...")` in the code and fails when a text is missing in any of the three languages.
+5. **Words on screen.** The iPhone's String Catalog stays the one source. The Gradle task turns it into one JSON per language, and the app looks a text up by its English words: `tr("Continue from: %@", line)`. Names from the data (reciters, raags) use the same lookup. Texts only Android has live in android/AmritBani/strings-android.json in the same shape, each approved by Nikhil. A unit test reads every `tr("...")` in the code and fails when a text is missing in any of the three languages.
 6. **Settings and places** in SharedPreferences under the iPhone's key names (IA 19, IB I). One instance of each per process, held by the Application class. Values are Compose state, the way the iPhone's are `@Observable`, changed on the main thread and written on change.
 7. **One activity**, Navigation Compose, screens for each Route in ContentView.swift. Guard every navigation so a double tap opens once (RM 5). The keyboard goes away on every screen change.
 
@@ -82,11 +82,11 @@ Picks for Nikhil to change if he likes:
 3. **Whole voices and books, and the model:** Android's DownloadManager, on unmetered networks only, visible while running. At most 6 files are handed over at once; a receiver hands over the next as each finishes, app open or not. What's wanted is kept in a small file that isn't backed up. Each file downloads to a waiting folder. When it finishes, the app checks its size, moves it to its place, and removes Android's record of it: Android deletes finished downloads it still has a record of after 7 days. Before a download starts, the phone must have room for it with 300 MB to spare.
 4. The row counts bytes still arriving, retries, failures and Stop as on the iPhone (DownloadProgress.swift).
 
-## 8. New words, all drafts for Nikhil
+## 8. New words, approved by Nikhil (December 30, 2026)
 
-Everything else on screen is the iPhone's approved text. These differ because the iPhone's name Apple things. "phone" or "tablet" fills the device's place. Every row has Punjabi and Hindi drafts in strings-android.json.
+Everything else on screen is the iPhone's approved text. These differ because the iPhone's name Apple things. "phone" or "tablet" fills the device's place. Every row has its Punjabi and Hindi in strings-android.json.
 
-| Where | iPhone | Android draft |
+| Where | iPhone | Android |
 |---|---|---|
 | Add a family voice, intro | ...stays on this iPhone and in its iCloud backup. | ...The recording stays on this phone. |
 | Family voices, footer | Family voices stay on this iPhone and in its iCloud backup. | Family voices stay on this phone. Share one to keep a copy. |

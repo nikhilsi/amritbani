@@ -16,8 +16,8 @@ What's active and what governs the next steps. What shipped is in [CHANGELOG.md]
 - **Android (#675), started December 28, 2026.** Kotlin and Compose, Google Play only, com.omspark.amritbani, matching the iPhone app on main with the 1.1 fixes. The plan is docs/android-spec.md (version 2, reviewed); the code is android/AmritBani.
   - Decided (Nikhil, Dec 28): full parity in one release; the speech features on LiteRT, Google's on-device model library; bugs found on the way get fixed in both apps; and, before bed, "continue as far along as possible", for a small app made with love.
   - Built, tested and reviewed: steps 1 to 6, the whole app. How to run the checks is in docs/testing/test-plan.md, Android. The speech model is on R2 (models/kirtan-android-v1, 139.7 MB).
-  - Step 7, checks: done on the emulators (Android 8 and 17, a tablet, a 16 KB phone, three languages, double text size, the shrunk release build). Left: a real phone.
-  - For Nikhil: the picks in the spec's section 2, the draft Android words (section 8), then the release steps in docs/android-release.md.
+  - Step 7, checks: done on the emulators (Android 8 and 17, a tablet, a 16 KB phone, three languages, double text size, the shrunk release build). The test version is on Nikhil's Pixel 8a since December 30: "good enough".
+  - For Nikhil: the picks in the spec's section 2, then the release steps in docs/android-release.md.
   - The iPhone bugs found on the way are fixed for 1.1 (docs/release-1.1.md). Left for his words: search stopping at 200 results without saying so, and the nearest-length button that was never built.
   - For both apps, his call: a family recording in a voice the model hears poorly (Bhai Rajinderpal Singh's Sukhmani Sahib is one) lights a few lines, most at the wrong time. Lighting none when fewer than one line in ten can be followed would fix it. And on the iPhone, a recording is lost if iOS closes the app in the middle (docs/reviews/2026-12-28-android-speech-review.md, answers).
 
