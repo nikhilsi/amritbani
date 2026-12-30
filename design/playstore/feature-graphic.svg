@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" width="1024" height="500">
+  <!-- Google Play's banner: the app icon's drop of amrit over the early-morning sky, with the name beside it. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151B3D"/><stop offset="0.65" stop-color="#2D3A78"/><stop offset="1" stop-color="#5B4A8A"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE29A"/><stop offset="1" stop-color="#F29E1F"/></linearGradient>
+  </defs>
+  <rect width="1024" height="500" fill="url(#sky)"/>
+  <g fill="#FFF3D6"><circle cx="70" cy="80" r="3" opacity="0.7"/><circle cx="455" cy="60" r="2.5" opacity="0.6"/><circle cx="640" cy="95" r="2" opacity="0.5"/><circle cx="850" cy="55" r="3" opacity="0.6"/><circle cx="960" cy="150" r="2" opacity="0.5"/><circle cx="120" cy="250" r="2" opacity="0.4"/></g>
+  <g transform="translate(26,24) scale(0.46)">
+    <path d="M512 150 C512 150 342 390 342 520 C342 618 418 690 512 690 C606 690 682 618 682 520 C682 390 512 150 512 150 Z" fill="url(#gold)"/>
+    <path d="M455 430 C440 470 432 505 436 540" stroke="#FFF6DD" stroke-width="22" stroke-linecap="round" fill="none" opacity="0.65"/>
+    <g fill="none" stroke="#FFD27A" stroke-width="14"><ellipse cx="512" cy="805" rx="300" ry="46" opacity="0.28"/><ellipse cx="512" cy="790" rx="210" ry="32" opacity="0.45"/><ellipse cx="512" cy="777" rx="120" ry="18" opacity="0.7"/></g>
+  </g>
+  <text x="455" y="215" font-family="Sant Lipi" font-weight="500" font-size="76" fill="#FFE29A">ਅੰਮ੍ਰਿਤ ਬਾਣੀ</text>
+  <text x="457" y="292" font-family="Georgia" font-size="50" fill="#FFFFFF">AmritBani</text>
+  <text x="458" y="345" font-family="Helvetica Neue, Helvetica" font-size="27" fill="#E8E3F5">Read along as the paath plays</text>
+</svg>
