@@ -156,5 +156,6 @@ let reviewedClipping: Set<String> = [
     "iPhone hi default Japji Sahib: यहाँ से जारी रखें: ੴ सति नामु करता पुरखु निरभउ निरवैरु अकाल मूरति अजूनी सैभं गुर प्रसादि ॥",
     "iPhone pa XXXL Japji Sahib: ਇੱਥੋਂ ਜਾਰੀ ਰੱਖੋ: ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ ਨਿਰਭਉ ਨਿਰਵੈਰੁ ਅਕਾਲ ਮੂਰਤਿ ਅਜੂਨੀ ਸੈਭੰ ਗੁਰ ਪ੍ਰਸਾਦਿ ॥",
     "iPhone pa default Japji Sahib: ਇੱਥੋਂ ਜਾਰੀ ਰੱਖੋ: ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ ਨਿਰਭਉ ਨਿਰਵੈਰੁ ਅਕਾਲ ਮੂਰਤਿ ਅਜੂਨੀ ਸੈਭੰ ਗੁਰ ਪ੍ਰਸਾਦਿ ॥",
+    "iPad en AX-XL Downloads (scrolled): no element",
     "iPad hi AX-XL Downloads (scrolled): no element",
 ]
