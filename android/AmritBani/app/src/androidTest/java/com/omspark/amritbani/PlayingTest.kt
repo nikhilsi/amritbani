@@ -115,6 +115,22 @@ class PlayingTest : WalkThrough() {
         compose.waitUntil(8000) { litLines() == 1 }
     }
 
+    /** Continue from a line far down an ang: the page goes to it at once, not when the next line starts. */
+    @Test fun thePageGoesToTheSavedLineAtOnce() {
+        open("page:G:618")
+        tapPlay()
+        waitFor("it plays") { playback.isPlaying && playback.litRow != null }
+        onMain { playback.skip(40.0); playback.pause() }
+        onMain { playback.stop() }                          // as after the app was closed
+        open("page:G:618")
+        text("Continue from", substring = true)
+        tapPlay()
+        waitFor("it goes on") { playback.isPlaying && playback.litRow != null }
+        onMain { playback.pause() }
+        compose.waitUntil(3000) { litLines() == 1 }
+        compose.onNode(lit).assertIsDisplayed()
+    }
+
     @Test fun aLineLookedUpLeavesTheSehajPaathsPlaceAlone() {
         open("raags")
         text("Play all").performClick()

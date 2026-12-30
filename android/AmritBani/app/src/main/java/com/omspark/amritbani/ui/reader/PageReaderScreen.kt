@@ -129,14 +129,15 @@ fun PageReaderScreen(source: String, start: Int, focusLine: Int?) {
     fun currentLine(): Int? = if (playback.startsOver) playback.entries.lastOrNull()?.lineId
         else playback.playingLineId ?: playback.entries.firstOrNull()?.lineId
     fun pageOf(line: Int?): Int? = line?.let(app.data.index::locate)?.takeIf { it.source == source }?.page
-    val loadedNow by rememberUpdatedState(isLoaded)
+    /** isLoaded as of this moment, for what runs between two drawings of the screen. */
+    fun loadedNow() = playback.setKey == bookKey && latestBook != null && playback.now?.track?.voiceId == latestBook?.voiceId
 
     /**
      * The reader came to this page: is the book paused on another one? Going by what the reader did, not by which page
      * the line is on: with Follow off the recitation moves on while the page stays, and Pause then Play carries on there.
      */
     fun updateLeftPlace(opened: Boolean = false) {
-        leftPlace = loadedNow && !playback.isPlaying && (pageOf(currentLine()) != number || (opened && playback.startsOver))
+        leftPlace = loadedNow() && !playback.isPlaying && (pageOf(currentLine()) != number || (opened && playback.startsOver))
         if (leftPlace) playback.saveNow()
     }
 
@@ -223,7 +224,7 @@ fun PageReaderScreen(source: String, start: Int, focusLine: Int?) {
         when {
             opened && focusLine != null -> show(focusLine, glide = false)
             // The page turned with the recitation: its line. Else the top.
-            settings.followAlong && !holdFollow && loadedNow && playing != null && items.any { it.line.id == playing } -> show(playing, glide = false)
+            settings.followAlong && !holdFollow && loadedNow() && playing != null && items.any { it.line.id == playing } -> show(playing, glide = false)
             else -> list.scrollToItem(0)
         }
         if (opened) TestLaunch.play?.let { seconds ->
@@ -241,16 +242,16 @@ fun PageReaderScreen(source: String, start: Int, focusLine: Int?) {
     LaunchedEffect(number) { if (leftPlace && pageOf(currentLine()) == number) leftPlace = false }       // back on the paath's page
 
     /** The line playing when this page last looked: on the way back, the page moves only if the paath has. */
-    var seenLine by rememberSaveable { mutableStateOf(playback.playingLineId) }
+    var seenLine by rememberSaveable { mutableStateOf(if (loadedNow()) playback.playingLineId else null) }
     LaunchedEffect(items) {
         launch {
-            snapshotFlow { playback.playingLineId }.withIndex().collectLatest { (n, id) ->
+            snapshotFlow { if (loadedNow()) playback.playingLineId else null }.withIndex().collectLatest { (n, id) ->
                 val moved = id != seenLine
                 seenLine = id
                 if (n == 0 && !moved) return@collectLatest
                 if (leftPlace && pageOf(currentLine()) == number) leftPlace = false        // moved here from the lock screen
                 // Not at the end of the book, when the clock goes back to 0:00 of its last recording.
-                if (!settings.followAlong || holdFollow || !loadedNow || playback.startsOver || id == null) return@collectLatest
+                if (!settings.followAlong || holdFollow || playback.startsOver || id == null) return@collectLatest
                 val at = pageOf(id)
                 val earliest = earliestPage
                 if (earliest != null && at != null) {
@@ -269,7 +270,7 @@ fun PageReaderScreen(source: String, start: Int, focusLine: Int?) {
         launch {
             snapshotFlow { settings.followAlong }.drop(1).collectLatest { on ->
                 val id = currentLine()
-                if (!on || !loadedNow || id == null) return@collectLatest
+                if (!on || !loadedNow() || id == null) return@collectLatest
                 holdFollow = false
                 val at = pageOf(id)
                 if (at != null && at != number) {
@@ -284,7 +285,7 @@ fun PageReaderScreen(source: String, start: Int, focusLine: Int?) {
             snapshotFlow { playback.jumps }.drop(1).collect {
                 earliestPage = null
                 earlyStartRow = null
-                if (loadedNow && !holdFollow) pageOf(playback.playingLineId ?: playback.entries.firstOrNull()?.lineId)?.let { number = it }
+                if (loadedNow() && !holdFollow) pageOf(playback.playingLineId ?: playback.entries.firstOrNull()?.lineId)?.let { number = it }
             }
         }
         // Played, paused or failed with this page open.
