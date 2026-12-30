@@ -2,6 +2,10 @@
 
 What shipped, newest first. [NOW.md](NOW.md) holds what's active.
 
+## Android 1.1.0
+
+Live on Google Play since December 30, 2026: https://play.google.com/store/apps/details?id=com.omspark.amritbani. The first Android release, free, in 178 countries. It does what the iPhone app does, with the iPhone's 1.1 fixes already in: both books and 104 banis, every reciter, Find by listening, family voices and Learn, in English, Punjabi and Hindi, for Android 8 and later. The speech features need a phone with 3 GB of memory. Plan and decisions: [docs/android-spec.md](docs/android-spec.md). Reviews: docs/reviews/2026-12-28-android-*.md.
+
 ## 1.0
 
 Live on the App Store since December 6, 2026, 2:38 PM PT: https://apps.apple.com/app/id6840794868. Submitted with build 6 at about 10:11 AM PT the same day, released automatically on approval. Build 5 went in on December 5 and was pulled back that afternoon to ship with the fixes below. Free in 174 countries (all but China mainland), rated 4+, Data Not Collected. The listing is in [appstore/metadata](appstore/metadata) and [appstore/screenshots](appstore/screenshots) (retaken December 6).
