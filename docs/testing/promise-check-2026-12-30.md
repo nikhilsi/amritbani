@@ -14,6 +14,7 @@ Layer C in the [test plan](test-plan.md). What changed since 1.0 is in [release-
 | A shared picture shows the line in full, with Hindi letters if you use them | Looked at on Dec 28 (034e3b5, b815b0c) |
 | Touch and hold works on today's Hukamnama | testHukamnamaLines |
 | Long bani names are no longer cut off at the top | Looked at on AB iPhone SE at three text sizes |
+| On iPad, Go to an ang opens with one tap | AXe's touches on the on-screen keyboard, iPad Simulator (Dec 30); testGoToTakesOnlyRealAngs |
 
 ## App Store description, review notes, privacy page, Help and About
 
