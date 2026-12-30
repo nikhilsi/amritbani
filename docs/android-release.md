@@ -1,15 +1,15 @@
 # AmritBani on Google Play: release notes for ourselves
 
-**Status:** December 30, 2026. Nothing here has been sent to Google. Every step in Play Console waits for Nikhil.  
+**Status:** December 30, 2026. The app is set up in Play Console (app ID 4976039849322246409, OmSpark account). It has not been sent for review.  
 **Task:** CenterEye #675. The order of the steps is in the CenterEye card android-build; GitaVani's release (its docs/play_store_prep.md) went the same way.
 
 ## What only Nikhil can do or decide
 
 1. Done December 30, 2026: the picks in docs/android-spec.md section 2, and the words in section 8.
-2. The upload key, made with a password Nikhil keeps. Google holds the key the app is signed with; ours only uploads.
-3. The new app in the OmSpark account in Play Console, and every form below.
+2. Done December 30, 2026: the upload key, kept outside the repo. Google holds the key the app is signed with; ours only uploads. Its SHA-256 starts 20:8A:99:C8.
+3. The app and the forms below are done in Play Console, on his go (December 30), except the content rating and the foreground service form. Google shows that last one only after a bundle is uploaded.
 4. Done December 30, 2026: the privacy page, the store text, the banner and the pictures.
-5. The go for the release itself.
+5. His two steps: accept the rating body's terms in the content rating, and upload the bundle.
 
 ## The forms
 
@@ -25,8 +25,12 @@
 | Content rating | Reference, nothing objectionable |
 | Target audience | 18 and over, as GitaVani (it avoids the children's rules; anyone can still use it) |
 | Data safety | Nothing collected, nothing shared. The microphone's sound is used on the phone only and never sent. The app asks for files (recordings, the speech model, today's Hukamnama), and sends nothing about the person. |
-| Foreground service | Media playback: the paath plays on with the phone locked. It needs a short video: a bani plays, the app goes to the background, the player shows in the notification shade. |
-| Government, financial, health | No |
+| Foreground service | Media playback: the paath plays on with the phone locked. Video, 28 seconds, unlisted: https://www.youtube.com/watch?v=kBE75fBdCWY |
+| Government, financial, health, advertising ID | No |
+| Trader status | Yes, as the account; no terms of service page |
+| Countries | All 178 |
+| Automatic protection | On, as ClearNews |
+| AI label | The icon and the banner |
 
 Permissions in the app: internet, network state, microphone, foreground service for media playback, wake lock.
 
