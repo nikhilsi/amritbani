@@ -1,15 +1,15 @@
 # AmritBani on Google Play: release notes for ourselves
 
-**Status:** December 30, 2026. The app is set up in Play Console (app ID 4976039849322246409, OmSpark account). It has not been sent for review.  
+**Status:** December 30, 2026. Version 1.1.0 (1) was sent to Google for review at 1:07 PM PT (app ID 4976039849322246409, OmSpark account). Managed publishing is off, so it goes live when Google approves it.  
 **Task:** CenterEye #675. The order of the steps is in the CenterEye card android-build; GitaVani's release (its docs/play_store_prep.md) went the same way.
 
 ## What only Nikhil can do or decide
 
 1. Done December 30, 2026: the picks in docs/android-spec.md section 2, and the words in section 8.
 2. Done December 30, 2026: the upload key, kept outside the repo. Google holds the key the app is signed with; ours only uploads. Its SHA-256 starts 20:8A:99:C8.
-3. The app and the forms below are done in Play Console, on his go (December 30), except the content rating and the foreground service form. Google shows that last one only after a bundle is uploaded.
+3. Done December 30, 2026: the app and the forms below, on his go. Google shows the foreground service form only after the release is saved.
 4. Done December 30, 2026: the privacy page, the store text, the banner and the pictures.
-5. His two steps: accept the rating body's terms in the content rating, and upload the bundle.
+5. Done December 30, 2026: he accepted the rating body's terms and uploaded the bundle, and the release was sent on his go.
 
 ## The forms
 
@@ -22,7 +22,7 @@
 | Privacy policy | https://amritbani.app/privacy |
 | Contact | support@amritbani.app, https://amritbani.app |
 | App access | Everything works without signing in |
-| Content rating | Reference, nothing objectionable |
+| Content rating | Everyone, all ages. Scripture, nothing objectionable (Nikhil). Online content: yes, the recitations |
 | Target audience | 18 and over, as GitaVani (it avoids the children's rules; anyone can still use it) |
 | Data safety | Nothing collected, nothing shared. The microphone's sound is used on the phone only and never sent. The app asks for files (recordings, the speech model, today's Hukamnama), and sends nothing about the person. |
 | Foreground service | Media playback: the paath plays on with the phone locked. Video, 28 seconds, unlisted: https://www.youtube.com/watch?v=kBE75fBdCWY |
