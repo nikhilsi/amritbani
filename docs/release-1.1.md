@@ -34,8 +34,8 @@ What the next App Store release carries, since 1.0 (build 6) went live on Decemb
 - The player's "Continue from" line has a test name (player.continue). It stays three lines at most: at the largest text size a long line ends in "...", on purpose, since the page above shows it in full and the player stays short (Dec 6).
 - The sweep opens a bani with a long name (Ramkali ki Var), so the screenshot review covers long titles.
 
-## Before release
+## The release
 
 - Done December 30: the version, the logic tests, data checks and contrast, all 23 walk-throughs on iPhone and iPad, long titles on the smallest iPhone, the [promise check](testing/promise-check-2026-12-30.md) and the [independent review](reviews/2026-12-30-iphone-1.1-review.md).
 - Skipped on Nikhil's word: his own test on his iPhone.
-- Left: the sweeps on iPhone and iPad and a look at their pictures, then the upload and the submission (scripts/appstore).
+- Done too: the sweeps on iPhone and iPad, on used and brand-new Simulators, with a look at about 400 pictures, and all 23 walk-throughs again on the final build. Uploaded December 30 at 2:51 PM PT, submitted at 3:06 PM PT.
