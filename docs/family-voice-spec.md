@@ -1,6 +1,6 @@
 # Family voices: AmritBani's spec section
 
-**Status:** The plan was agreed by Nikhil on Dec 1, 2026 ("more evolved than i had imagined. but good yes"), and the screen's words below the same day ("yes good for now"). Built Dec 1. Task #667. It shipped to testers in build 4 (#660) on Dec 5, with word-by-word, Find by listening and Learn, in one drop, and is in build 5, submitted to the App Store the same day.
+**Status:** The plan was agreed by Nikhil on Dec 1, 2026 ("more evolved than i had imagined. but good yes"), and the screen's words below the same day ("yes good for now"). Built Dec 1. Task #667. It shipped to testers in build 4 (#660) on Dec 5, with word-by-word, Find by listening and Learn, in one drop, and is in 1.0 (build 6), on the App Store since Dec 6, and in the Android app since Dec 30.
 
 **Why:** a friend asked to record his mother's paath and have her be the voice in the app: "It would be a great way to pass generations down with prayers." With Learn (#645), a child can then learn a line in a grandparent's voice and practice it.
 

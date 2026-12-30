@@ -8,9 +8,9 @@
 
 ## 1. What it is
 
-AmritBani is a free Gurbani app for iPhone. You read along while the paath plays. The line being recited lights up.
+AmritBani is a free Gurbani app for iPhone, iPad and Android. You read along while the paath plays. The line being recited lights up.
 
-It is made first for Nikhil's friend, a Sikh who listens to Nitnem every morning while getting ready. Testers came next, through TestFlight from Nov 30. Version 1.0 was submitted to the App Store on Dec 5. It is a gift: no ads, no accounts, no tracking, no in-app purchases.
+It is made first for Nikhil's friend, a Sikh who listens to Nitnem every morning while getting ready. Testers came next, through TestFlight from Nov 30. Version 1.0 (build 6) is on the App Store since Dec 6, and Android 1.1.0 on Google Play since Dec 30. It is a gift: no ads, no accounts, no tracking, no in-app purchases.
 
 It is derived from GitaVani (nikhilsi/gitavani, live on the App Store). GitaVani's themes, settings, about, onboarding and help screens are the starting point. Three big parts are new code:
 
@@ -49,7 +49,7 @@ Also on the home screen:
 
 - **Today's Hukamnama** from Sri Harmandir Sahib. The app fetches only today's shabad IDs from BaniDB and shows the text from the bundle. It keeps the last one with its date and shows that one when a fetch fails or the phone is offline. The date follows Amritsar, so in North America it changes during the evening. The screen says which day it is for.
 - **A Continue banner** for whatever was playing last.
-- **Search.** Three ways, all offline from an index the pipeline builds: the first letter of each word (the usual way in Gurbani apps), Roman letters, and English words. Since Dec 5 the three choices sit in one rounded box next to the search field, with a microphone for Find by listening.
+- **Search.** Three ways, all offline from an index the pipeline builds: the first letter of each word (the usual way in Gurbani apps), Roman letters, and English words. Since Dec 5 the three choices sit in one rounded box next to the search field, with a sound-wave button for Find by listening.
 - **Find by listening** (5), a row of its own under the Hukamnama since Dec 5 (#711).
 - **Favorites.**
 
@@ -322,7 +322,7 @@ The reviewer's cautions on the trial check are taken as design inputs. A start o
 
 ## 5. How it's built
 
-- **Platform:** iPhone first, iOS 17 or later, SwiftUI with `@Observable` and UserDefaults, as GitaVani. iPad works as a larger iPhone. Android later, in Kotlin and Compose. Native rather than React Native was researched and decided on Nov 28 ([decision record](decisions/2026-11-28-native-vs-react-native.md)), to be looked at again at the Android step.
+- **Platform:** iPhone first, iOS 17 or later, SwiftUI with `@Observable` and UserDefaults, as GitaVani. iPad works as a larger iPhone. Android is native too, in Kotlin and Compose, since Dec 28 ([its spec](android-spec.md)). Native rather than React Native was researched and decided on Nov 28 ([decision record](decisions/2026-11-28-native-vs-react-native.md)).
 - **No external packages.** Apple's frameworks only: SwiftUI, Foundation, AVFoundation, MediaPlayer and UIKit, as GitaVani, plus Core ML for Find by listening's model, and CoreText, CryptoKit, Network and UniformTypeIdentifiers. The Sant Lipi font ships as a resource, not a package.
 - **Starting point:** a new Xcode project that copies GitaVani's theme system, settings, onboarding, help and about screens, then adapts them. The player, the following reader, the share card and the timing pipeline are new (section 1). The code is copied rather than shared. Each app stays simple on its own.
 - **Player:**

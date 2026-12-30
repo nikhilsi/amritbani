@@ -12,7 +12,7 @@ What's active and what governs the next steps. What shipped is in [CHANGELOG.md]
 
 ## Active
 
-- **iPhone 1.1 (build 7),** on Nikhil's go of December 30 ("get the app launched fully on your own"). What's in it: [docs/release-1.1.md](docs/release-1.1.md). Done: the logic tests, data checks, contrast, and all 23 walk-throughs on iPhone and iPad. Left: the sweeps and a look at their pictures, the independent review, long titles on AB iPhone SE, then scripts/appstore to upload and submit.
+- **iPhone 1.1 (build 7),** on Nikhil's go of December 30 ("get the app launched fully on your own"). What's in it: [docs/release-1.1.md](docs/release-1.1.md). Done: the logic tests, data checks, contrast, all 23 walk-throughs on iPhone and iPad, long titles on AB iPhone SE, the promise check and the independent review. Left: the sweeps and a look at their pictures, then scripts/appstore to upload and submit.
 - **The next Android version** has two small changes on main that Google Play's 1.1.0 doesn't: the line at the end of a search that stops at 200 results, and Home's Find by listening row naming the tablet. The tablet pictures in playstore/ show the old row. No date; they go out with the next Android change that needs a release.
 
 ## Settled, so it isn't asked again
@@ -42,7 +42,7 @@ The logic tests, the walk-throughs and sweeps on AB iPhone 17 and AB iPad 13 (an
 
 - Commits, pushes and testing in this repo, without stopping to ask.
 - The steps Claude can't take alone: downloads for the build, the R2 bucket and uploads, the website deploy and its DNS, and TestFlight uploads.
-- Still a check with Nikhil right before it: an App Store submission, and website text. Anything paid needs his go.
+- Still a check with Nikhil right before it: an App Store submission, and website text. He gave his go for 1.1's submission on December 30. Anything paid needs his go.
 
 ## Notes for later steps
 

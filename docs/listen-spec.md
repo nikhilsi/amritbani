@@ -1,6 +1,6 @@
 # Listen (find the shabad from kirtan): AmritBani's spec section
 
-**Status:** Approved by Nikhil on Dec 1, 2026 ("yes, always tap. go ahead"). S3 and S4 (the app's words) were approved the same day. Built and reviewed ([review answers](reviews/2026-12-01-find-by-listening-review.md)). Task #689. It shipped to testers in build 4 on Dec 5, with word-by-word (#673) and a family member's paath as the voice (#667), in one drop (Nikhil, Dec 1). Build 5, submitted to the App Store the same day, added its row on Home (#711).
+**Status:** Approved by Nikhil on Dec 1, 2026 ("yes, always tap. go ahead"). S3 and S4 (the app's words) were approved the same day. Built and reviewed ([review answers](reviews/2026-12-01-find-by-listening-review.md)). Task #689. It shipped to testers in build 4 on Dec 5, with word-by-word (#673) and a family member's paath as the voice (#667), in one drop (Nikhil, Dec 1). Build 5 added its row on Home (#711). It's in 1.0 (build 6), on the App Store since Dec 6, and in the Android app since Dec 30.
 
 **Based on** the Mac trials in scripts/trials/2026-12-01-kirtan/ (README parts 2 to 4):
 - the kirtan-trained IndicConformer model (MIT), converted to Core ML, 8-bit, 128 MB
@@ -49,4 +49,4 @@
 
 ## Since settled
 
-- The tester note for build 4: Nikhil approved it, and it went out with build 4 on Dec 5 (appstore/metadata/testflight_what_to_test.txt).
+- The tester note for build 4: Nikhil approved it, and it went out with build 4 on Dec 5.

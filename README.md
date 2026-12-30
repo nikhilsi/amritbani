@@ -1,6 +1,6 @@
 # AmritBani
 
-A free Gurbani app for iPhone and iPad. No ads, no sign-in, no tracking. The whole app works in English, Punjabi or Hindi.
+A free Gurbani app for iPhone, iPad and Android. No ads, no sign-in, no tracking. The whole app works in English, Punjabi or Hindi.
 
 Read along while the paath plays. The line being recited lights up, word by word.
 
@@ -43,7 +43,7 @@ The iPhone and iPad app is on the App Store since December 6, 2026: [AmritBani -
 1. Clone this repo.
 2. Restore the raw sources: `python3 -I scripts/archive_raw.py pull`. They live in the private repo nikhilsi/amritbani-backup, so this needs access to it, plus `gh` and Git LFS. Without access, fetch the text again with `python3 scripts/fetch_banidb.py`. BaniDB's text may have changed since.
 3. Build the app's data: `python3 scripts/build_app_data.py`, then check it with `python3 scripts/validate_app_data.py`.
-4. Open `ios/AmritBani/AmritBani.xcodeproj` in Xcode and run it. The logic tests run with `cd ios/AmritBaniTests && swift test`; the UI tests and sweeps are described in [docs/testing/test-plan.md](docs/testing/test-plan.md).
+4. Open `ios/AmritBani/AmritBani.xcodeproj` in Xcode and run it. The logic tests run with `cd ios/AmritBaniTests && swift test`; the UI tests and sweeps are described in [docs/testing/test-plan.md](docs/testing/test-plan.md). For Android, open `android/AmritBani` in Android Studio; [docs/android-release.md](docs/android-release.md) says how it's built.
 
 The recordings the app plays are on Cloudflare R2, at audio.amritbani.app. The raw audio is needed only to time or encode the books again. After changing anything in data/raw, run `python3 -I scripts/archive_raw.py push`.
 

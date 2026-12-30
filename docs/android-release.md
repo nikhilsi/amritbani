@@ -40,7 +40,7 @@ Approved by Nikhil on December 30, 2026. It's in playstore/metadata, and every c
 
 ## The privacy page
 
-Done December 30, 2026, with Nikhil's OK: amritbani.app/privacy covers both apps (OmSpark LLC, iCloud and Google backup, the model's two sizes, the microphone). The home page now links the live iPhone app and says an Android version is coming. Once Android is live, it gets the Google Play link (his OK first).
+Done December 30, 2026, with Nikhil's OK: amritbani.app/privacy covers both apps (OmSpark LLC, iCloud and Google backup, the model's two sizes, the microphone). The home page links both stores.
 
 ## Pictures
 

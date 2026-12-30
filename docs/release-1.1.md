@@ -1,6 +1,6 @@
 # 1.1: the next release
 
-What the next App Store release carries, since 1.0 (build 6) went live on December 6, 2026. Nothing here is on the App Store or TestFlight yet. Each change is committed when it's made, tested and reviewed as usual; this list grows until Nikhil calls the release. The TestFlight note and the store's "What's New" are written from it.
+What the next App Store release carries, since 1.0 (build 6) went live on December 6, 2026. Version 1.1 is build 7. Nikhil called the release on December 30, 2026, so the list is closed. The store's "What's New" is written from it.
 
 ## For people using the app
 
@@ -36,5 +36,6 @@ What the next App Store release carries, since 1.0 (build 6) went live on Decemb
 
 ## Before release
 
-- Set the version (MARKETING_VERSION) to 1.1 and the next build number.
-- The full test pass (docs/testing/test-plan.md), the promise check, and Nikhil's OK on the TestFlight note and "What's New".
+- Done December 30: the version, the logic tests, data checks and contrast, all 23 walk-throughs on iPhone and iPad, long titles on the smallest iPhone, the [promise check](testing/promise-check-2026-12-30.md) and the [independent review](reviews/2026-12-30-iphone-1.1-review.md).
+- Skipped on Nikhil's word: his own test on his iPhone.
+- Left: the sweeps on iPhone and iPad and a look at their pictures, then the upload and the submission (scripts/appstore).

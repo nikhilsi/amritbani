@@ -105,11 +105,11 @@ Every step on Nikhil's go, in the android-build card's order. What differs from 
 1. Data safety: nothing collected. The microphone's sound never leaves the phone. Downloads only ask for files.
 2. Permissions: internet, network state, microphone, media playback service, wake lock.
 3. One foreground service type, media playback, with its video.
-4. The privacy page names the Android app and OmSpark LLC, the microphone and downloads. iCloud is only about the iPhone, and today's Hukamnama comes from BaniDB. Drafted for his OK. About gets a Privacy policy link, which Google requires in the app.
+4. The privacy page names the Android app and OmSpark LLC, the microphone and downloads. iCloud is only about the iPhone, and today's Hukamnama comes from BaniDB. Published December 30, 2026, with his OK. About has a Privacy policy link, which Google requires in the app.
 
 ## 10. Build order
 
-Steps 1 to 7 were done on December 28, 2026, on the emulators. The reviews are in docs/reviews/2026-12-28-android-*.md. Left: a look on a real phone, and step 8.
+Steps 1 to 7 were done on December 28, 2026, on the emulators. The reviews are in docs/reviews/2026-12-28-android-*.md. Step 8, the release, was done on December 30, 2026. Kirtan across a room, headphones, the car and TalkBack still need a person (testing/test-plan.md).
 
 Each step ends with its tests passing, a commit and push, and a note on #675. One independent review per step or pair of steps.
 

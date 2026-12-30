@@ -21,7 +21,7 @@ The validator's character list showed U+00EE (î) 11 times and U+0167 (ŧ) once 
 | D 1237 | 132281 | ਮੈ ਇਹ ਬੋਲੀ ਪੂਤ ਕਹਿ ਯਾ ਸੰਗ ਅਤਿ ਮੁਰ ਪîਾਰ ॥ |
 | D 1355 | 138400 | ਕੈ ਕਰਿ ਪîਾਰ ਮਿਲੋ ਇਕ ਬਾਰ ਕਿ ਯਾਰ ਬਿਨਾ ਉਰ ਫਾਰਿ ਮਰੌਗੀ ॥੧੪॥ |
 
-To report: BaniDB takes corrections from partners (banidb.com). Nikhil's partner form went in on Nov 28, 2026.
+To report: BaniDB takes corrections from partners (banidb.com). Nikhil's partner form went in on Nov 28, 2026, and BaniDB approved the project's use of its API on Dec 1.
 
 ## A space before a vowel sign in three Dasam Granth lines (found Dec 1, 2026, data version 2026-11-29)
 
@@ -81,7 +81,7 @@ Measured on every book line after the fix:
 - The 7 left are BaniDB typos: a vowel sign after a space, or two vowel signs on one letter ("ਤਾਂੈ"). They're left alone; moving a mark there only draws worse.
 - The same drawing applies to Punjabi translations, word meanings, and bani and raag names.
 
-For Nikhil to confirm, since it touches how Gurbani is shown.
+It has shipped in the app since 1.0, and About tells people about it.
 
 ## A danda never starts a line (Nov 28)
 
