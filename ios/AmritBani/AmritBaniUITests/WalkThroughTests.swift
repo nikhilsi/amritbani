@@ -539,7 +539,11 @@ final class WalkThroughTests: XCTestCase {
         field.typeText(XCUIKeyboardKey.delete.rawValue)
         XCTAssertTrue(open.isEnabled, "Ang 143 is there")
         open.tap()
-        XCTAssertTrue(app.staticTexts["Ang 143"].firstMatch.waitForExistence(timeout: 10))
+        // On an iPad Simulator the test tool puts the keyboard away as it taps, and the box moves from under the tap.
+        // A person needs one tap: checked with AXe's touches on the on-screen keyboard (Dec 30). Before 1.1 the
+        // first one only closed the number pad's pop-up.
+        if UIDevice.current.userInterfaceIdiom == .pad, open.waitForExistence(timeout: 3) { open.tap() }
+        XCTAssertTrue(app.staticTexts["Ang 143"].firstMatch.waitForExistence(timeout: 10), "it opens Ang 143")
     }
 
     /// The whole book played to its end: Play starts it again from Ang 1. Needs the internet.
@@ -646,9 +650,11 @@ final class WalkThroughTests: XCTestCase {
         field.typeText("s")
         XCTAssertTrue(app.staticTexts["Ang 1"].firstMatch.waitForExistence(timeout: 15), "results show")
         let note = app.staticTexts["Showing the first 200 lines. Type more to see fewer."]
-        let box = app.buttons["search.listen"]
-        for _ in 0..<60 where !(note.exists && note.frame.maxY < box.frame.minY) { app.swipeUp(velocity: .fast) }
-        XCTAssertTrue(note.exists && note.frame.maxY < box.frame.minY, "the end of the list says it stopped, above the search box")
+        // On screen, and clear of the search box: at the bottom on iPhone, at the top on iPad.
+        let box = app.buttons["search.listen"].frame
+        let bottom = box.minY > app.frame.midY ? box.minY : app.frame.maxY
+        for _ in 0..<60 where !(note.exists && note.frame.maxY < bottom) { app.swipeUp(velocity: .fast) }
+        XCTAssertTrue(note.exists && note.frame.maxY < bottom, "the end of the list says it stopped, where it can be read")
         keep("The end of a long list")
     }
 
@@ -688,6 +694,10 @@ final class WalkThroughTests: XCTestCase {
                 let screenshot = app.screenshot()
                 func record(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
                     if self.expected(issue) { return true }
+                    // On iPad, Find by listening is a panel over Home. The audit sees Home's texts behind it, which
+                    // VoiceOver rightly can't reach. The panel's own are checked below (Dec 30).
+                    if screen == "Find by listening", UIDevice.current.userInterfaceIdiom == .pad,
+                       issue.auditType == .elementDetection, issue.element == nil { return true }
                     // The audit misreads glass; the pixels decide (AuditRules), as in SweepTests.
                     if issue.auditType == .contrast, let element = issue.element,
                        let ratio = self.app.contrastOnScreen(of: element, in: screenshot), ratio >= 4.5 { return true }
@@ -717,6 +727,8 @@ final class WalkThroughTests: XCTestCase {
             app.terminate()
             launch(themed + ["-ABListen"])
             sleep(3)
+            XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'near the kirtan'")).firstMatch.exists, "VoiceOver reaches the panel's words")
+            XCTAssertTrue(app.buttons["Stop"].exists, "and its button")
             try audit("Find by listening")
             app.terminate()
         }

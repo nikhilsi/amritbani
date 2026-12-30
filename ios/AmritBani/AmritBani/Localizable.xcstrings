@@ -1758,16 +1758,58 @@
     },
     "Hold your phone near kirtan" : {
       "localizations" : {
+        "en" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Hold your iPad near kirtan"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Hold your phone near kirtan"
+                }
+              }
+            }
+          }
+        },
         "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अपना फ़ोन कीर्तन के पास रखें"
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "अपना आईपैड कीर्तन के पास रखें"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "अपना फ़ोन कीर्तन के पास रखें"
+                }
+              }
+            }
           }
         },
         "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਆਪਣਾ ਫ਼ੋਨ ਕੀਰਤਨ ਦੇ ਨੇੜੇ ਰੱਖੋ"
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ਆਪਣਾ ਆਈਪੈਡ ਕੀਰਤਨ ਦੇ ਨੇੜੇ ਰੱਖੋ"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ਆਪਣਾ ਫ਼ੋਨ ਕੀਰਤਨ ਦੇ ਨੇੜੇ ਰੱਖੋ"
+                }
+              }
+            }
           }
         }
       }

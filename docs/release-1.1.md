@@ -20,6 +20,8 @@ What the next App Store release carries, since 1.0 (build 6) went live on Decemb
 - **Family voices.** A voice playing while its timing finishes lights up on its own. A timing cut off by closing the app is always tried again at the next launch. Closing the sheet while a chosen file is being brought in saves nothing. The paath can't start under a recording. Next or Previous on headphones can't close a recording or a lesson made inside a set; the recording used to be lost.
 - **The share card** shows Hindi letters when they're turned on, and so does the text sent with it (Nikhil, Dec 28). In Punjabi and Hindi the card also cut some Gurbani lines short with "..."; it shows the whole line now.
 - **Go to an ang or page.** Open stays gray until the number is one the book has (Nikhil, Dec 28); a wrong one used to close the box without a word.
+- **iPad: Go to an ang opens with one tap.** The number pad popped up over the box, and the first tap on Open only closed it. The full keyboard shows now (Dec 30; 1.0 has it too).
+- **iPad: Home's Find by listening row says iPad,** not phone (Dec 30).
 - **Search in English** reads the curly apostrophe iPhone keyboards type. "Lord's" used to be split in two and find far too much, and 562 lines couldn't be found by a word with an apostrophe.
 - **A set's Continue** goes on from where the slider was moved while paused; it used to start from the older saved place.
 - **Search says when it stops.** A search shows 200 lines at most. The end of a full list now says so: "Showing the first 200 lines. Type more to see fewer." (Dec 30; words drafted by Claude, on Nikhil's go to finish 1.1.) The Android app has it on main, for its next version.

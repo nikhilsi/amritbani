@@ -1,8 +1,9 @@
-Thank you for testing AmritBani. This update makes the app easier to use:
+Thank you for testing AmritBani. This update fixes many small things:
 
-- Colors are easier to read in every theme.
-- Buttons are bigger and easier to tap.
-- The app works better when your iPhone's text is set large.
-- Find by listening now also has a sound-wave button next to the search box.
+- Play starts from the ang you're on.
+- When the Morning banis or a whole book end, Play starts them again.
+- Your Sehaj Paath keeps its place when you tap a line somewhere else.
+- Downloads tells you when a recording didn't download.
+- A line you share as a picture shows in full, with Hindi letters if you use them.
 
 To tell us anything, take a screenshot and choose Share Beta Feedback, or write to support@amritbani.app.

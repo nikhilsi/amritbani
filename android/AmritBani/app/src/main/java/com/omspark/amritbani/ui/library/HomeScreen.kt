@@ -408,7 +408,7 @@ private fun ListenRow(onListen: () -> Unit) {
         Icon(Icons.Filled.GraphicEq, null, Modifier.size(28.dp), tint = theme.accentColor)
         Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(tr("Find by listening"), color = theme.primaryTextColor, style = Type.headline)
-            Text(tr("Hold your phone near kirtan"), color = theme.secondaryTextColor, style = Type.footnote)
+            Text(tr("Hold your %@ near kirtan", deviceName()), color = theme.secondaryTextColor, style = Type.footnote)
         }
     }
 }

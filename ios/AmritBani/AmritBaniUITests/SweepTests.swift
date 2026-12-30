@@ -36,7 +36,9 @@ final class SweepTests: XCTestCase {
         ("About", ["-ABOpen", "about"]),
     ]
 
-    private let languages = ["en", "pa", "hi"]
+    /// All three, or those named in SWEEP_LANGUAGES ("pa,hi"), so one Simulator can take each: run xcodebuild with
+    /// TEST_RUNNER_SWEEP_LANGUAGES set.
+    private let languages = (ProcessInfo.processInfo.environment["SWEEP_LANGUAGES"] ?? "en,pa,hi").split(separator: ",").map(String.init)
 
     private let sizes: [(name: String, category: String)] = [
         ("default", "UICTContentSizeCategoryL"),

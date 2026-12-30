@@ -69,6 +69,23 @@
         }
       }
     },
+    "Hold your %@ near kirtan": {
+      "comment": "Home's Find by listening row. The iPhone's text with the device's name.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपना %@ कीर्तन के पास रखें"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਆਪਣਾ %@ ਕੀਰਤਨ ਦੇ ਨੇੜੇ ਰੱਖੋ"
+          }
+        }
+      }
+    },
     "No shabad stood out. Try holding your %@ closer to the sound, then listen again.": {
       "comment": "Find by listening, when nothing was found. The iPhone's text with the device's name.",
       "localizations": {

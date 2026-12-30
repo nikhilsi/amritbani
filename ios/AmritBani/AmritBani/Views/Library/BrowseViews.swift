@@ -471,7 +471,8 @@ private struct GoToPageAlert: ViewModifier {
     func body(content: Content) -> some View {
         content.alert(source == "G" ? "Go to an ang" : "Go to a page", isPresented: $isPresented) {
             TextField(String(localized: "1 to \(String(last))"), text: $text)
-                .keyboardType(.numberPad)
+                // iPad shows the number pad as a pop-up over the box, and the first tap on Open only closed the pop-up.
+                .keyboardType(UIDevice.current.userInterfaceIdiom == .pad ? .numbersAndPunctuation : .numberPad)
             Button("Open") {
                 if let number { navigate(.page(source, number)) }
                 text = ""

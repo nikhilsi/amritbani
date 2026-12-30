@@ -1,0 +1,10 @@
+This update fixes many small things.
+
+- Play starts from the ang you're on.
+- When the Morning banis or a whole book end, Play starts them again.
+- Your Sehaj Paath keeps its place when you tap a line somewhere else.
+- Downloads tells you when a recording didn't download.
+- Searching in English finds words with an apostrophe, like Lord's.
+- A line you share as a picture shows in full, with Hindi letters if you use them.
+- Touch and hold a line of today's Hukamnama to save or share it.
+- Long bani names are no longer cut off at the top.
