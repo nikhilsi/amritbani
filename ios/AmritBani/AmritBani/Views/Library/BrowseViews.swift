@@ -465,7 +465,11 @@ private struct GoToPageAlert: ViewModifier {
     private var last: Int { ReaderLogic.pageCount[source] ?? 1 }
     /// The number typed, when the book has it.
     private var number: Int? {
-        Int(text.trimmingCharacters(in: .whitespaces)).flatMap { (1...last).contains($0) ? $0 : nil }
+        // Digits in any script, since a Punjabi or Hindi keyboard may type ੧੪੩ or १४३.
+        let digits = text.trimmingCharacters(in: .whitespaces).map(\.wholeNumberValue)
+        guard !digits.isEmpty, digits.count <= 4, digits.allSatisfy({ $0.map { $0 < 10 } ?? false }) else { return nil }
+        let typed = digits.reduce(0) { $0 * 10 + ($1 ?? 0) }
+        return (1...last).contains(typed) ? typed : nil
     }
 
     func body(content: Content) -> some View {
@@ -478,6 +482,7 @@ private struct GoToPageAlert: ViewModifier {
                 text = ""
             }
             .disabled(number == nil)        // gray until the book has that ang or page (Nikhil, Dec 28)
+            .tint(number == nil ? .gray : nil)      // the app's tint keeps a disabled button in full color
             Button("Cancel", role: .cancel) { text = "" }
         } message: {
             Text(source == "G" ? "Sri Guru Granth Sahib Ji has 1430 angs." : "The Dasam Granth has 1428 pages.")
