@@ -1,6 +1,6 @@
 # AmritBani on Google Play: release notes for ourselves
 
-**Status:** December 30, 2026. Version 1.1.0 (1) was sent to Google for review at 1:07 PM PT (app ID 4976039849322246409, OmSpark account). Managed publishing is off, so it goes live when Google approves it.  
+**Status:** December 30, 2026. Live on Google Play: https://play.google.com/store/apps/details?id=com.omspark.amritbani. Version 1.1.0 (1) was sent for review at 1:07 PM PT and was public by 1:37 PM (app ID 4976039849322246409, OmSpark account).  
 **Task:** CenterEye #675. The order of the steps is in the CenterEye card android-build; GitaVani's release (its docs/play_store_prep.md) went the same way.
 
 ## What only Nikhil can do or decide
