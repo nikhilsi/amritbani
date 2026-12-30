@@ -62,8 +62,8 @@ fun Onboarding(onDone: () -> Unit) {
         Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing), horizontalAlignment = Alignment.CenterHorizontally) {
             HorizontalPager(pager, Modifier.weight(1f)) { page ->
                 when (page) {
-                    0 -> Page(Icons.Filled.WaterDrop, "AmritBani", tr("Read Gurbani while the paath plays. The line being recited is highlighted. Sri Guru Granth Sahib Ji and the Dasam Granth are both on your phone. Reading works without internet. It's free. There are no ads and no sign‑in."))
-                    1 -> Page(Icons.Filled.PlayCircle, tr("Nitnem"), tr("Tap Morning and then Play all. It plays from Japji Sahib through Anand Sahib. You can lock your phone while it plays. Next time it starts where you stopped."))
+                    0 -> Page(Icons.Filled.WaterDrop, "AmritBani", tr("Read Gurbani while the paath plays. The line being recited is highlighted. Sri Guru Granth Sahib Ji and the Dasam Granth are both on your %@. Reading works without internet. It's free. There are no ads and no sign‑in.", deviceName()))
+                    1 -> Page(Icons.Filled.PlayCircle, tr("Nitnem"), tr("Tap Morning and then Play all. It plays from Japji Sahib through Anand Sahib. You can lock your %@ while it plays. Next time it starts where you stopped.", deviceName()))
                     else -> Page(Icons.Filled.Settings, tr("Settings"), tr("The gear at the top right of a bani holds your choices. Pick a reciter and a translation in English, Hindi or Punjabi. Set your tradition's length for Rehras Sahib and other banis. Text size and themes are in Settings on the home screen."))
                 }
             }

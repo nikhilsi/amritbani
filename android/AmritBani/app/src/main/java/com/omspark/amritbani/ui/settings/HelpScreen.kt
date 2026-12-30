@@ -41,6 +41,7 @@ import com.omspark.amritbani.ui.AppScreen
 import com.omspark.amritbani.ui.LocalApp
 import com.omspark.amritbani.ui.Type
 import com.omspark.amritbani.ui.modelSize
+import com.omspark.amritbani.ui.deviceName
 import com.omspark.amritbani.ui.tr
 
 /** Settings, Help: how each part of the app works. A phone too small for the speech features doesn't show theirs. */
@@ -68,10 +69,10 @@ fun HelpScreen() {
             Entry(Icons.Outlined.Search, tr("Search"), tr("Tap the search bar on the home screen. Type the first letter of each word, like ssnh. You can also search Roman words or English. Search works without the internet."))
             Entry(Icons.Outlined.FavoriteBorder, tr("Favorites and sharing"), tr("Touch and hold any line. Add it to Favorites or share it as a picture. The heart at the top right opens your Favorites."))
             Entry(Icons.Outlined.CalendarMonth, tr("Today's Hukamnama"), tr("The home screen shows today's Hukamnama from Sri Harmandir Sahib. It follows the date in Amritsar. AmritBani keeps the last one. It shows without the internet too."))
-            Entry(Icons.Outlined.ArrowCircleDown, tr("Without the internet"), tr("A recording is kept on your phone after it first plays. It then plays without the internet. Downloads in Settings keeps a reciter or a whole book."))
+            Entry(Icons.Outlined.ArrowCircleDown, tr("Without the internet"), tr("A recording is kept on your %@ after it first plays. It then plays without the internet. Downloads in Settings keeps a reciter or a whole book.", deviceName()))
             Entry(Icons.Outlined.BookmarkBorder, tr("Continue"), tr("AmritBani remembers your place in each bani, set and book. The home screen shows the last one under Continue."))
             Entry(Icons.Outlined.Home, tr("Going home"), tr("Tap the house at the top left of any screen."))
-            Entry(Icons.Outlined.Palette, tr("Themes and text size"), tr("There are four themes. They are Sattva (light), Parchment (warm), Dusk (dark) and Lotus (saffron). Set the text size in Settings or with the gear. AmritBani also follows your phone's text size."))
+            Entry(Icons.Outlined.Palette, tr("Themes and text size"), tr("There are four themes. They are Sattva (light), Parchment (warm), Dusk (dark) and Lotus (saffron). Set the text size in Settings or with the gear. AmritBani also follows your %@'s text size.", deviceName()))
             Entry(Icons.Outlined.MailOutline, tr("Questions"), tr("Write to support@amritbani.app."))
         }
     }

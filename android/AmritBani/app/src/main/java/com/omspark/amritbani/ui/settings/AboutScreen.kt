@@ -30,6 +30,7 @@ import com.omspark.amritbani.ui.AppScreen
 import com.omspark.amritbani.ui.LocalApp
 import com.omspark.amritbani.ui.SantLipi
 import com.omspark.amritbani.ui.Type
+import com.omspark.amritbani.ui.deviceName
 import com.omspark.amritbani.ui.tr
 
 /** Settings, About: the version, where the text, recitations and font come from, privacy, and how to write to us. */
@@ -50,7 +51,7 @@ fun AboutScreen() {
             PageDivider()
             TextSection(tr("Font"), tr("Gurbani is set in Sant Lipi. Shabad OS made this font for Gurbani and shares it under the SIL Open Font License."))
             PageDivider()
-            TextSection(tr("Privacy"), tr("AmritBani does not collect anything about you. Your settings, your place in each bani and your family voices stay on your phone. The app uses the internet for three things only: recordings, today's Hukamnama, and the one-time download for Find by listening."))
+            TextSection(tr("Privacy"), tr("AmritBani does not collect anything about you. Your settings, your place in each bani and your family voices stay on your %@. The app uses the internet for three things only: recordings, today's Hukamnama, and the one-time download for Find by listening.", deviceName()))
             LinkRow(tr("Privacy policy"), "https://amritbani.app/privacy")
             PageDivider()
             LinkRow(tr("Write to us: support@amritbani.app"), "mailto:support@amritbani.app")

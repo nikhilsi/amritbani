@@ -92,6 +92,7 @@ import com.omspark.amritbani.ui.Segments
 import com.omspark.amritbani.ui.Spinner
 import com.omspark.amritbani.ui.Type
 import com.omspark.amritbani.ui.cardItems
+import com.omspark.amritbani.ui.deviceName
 import com.omspark.amritbani.ui.loaded
 import com.omspark.amritbani.ui.tr
 import java.io.FileInputStream

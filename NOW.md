@@ -13,7 +13,7 @@ What's active and what governs the next steps. What shipped is in [CHANGELOG.md]
 ## Active
 
 - **iPhone 1.1 (build 7),** on Nikhil's go of December 30 ("get the app launched fully on your own"). What's in it: [docs/release-1.1.md](docs/release-1.1.md). Done: the logic tests, data checks, contrast, all 23 walk-throughs on iPhone and iPad, long titles on AB iPhone SE, the promise check and the independent review. Left: the sweeps and a look at their pictures, then scripts/appstore to upload and submit.
-- **The next Android version** has two small changes on main that Google Play's 1.1.0 doesn't: the line at the end of a search that stops at 200 results, and Home's Find by listening row naming the tablet. The tablet pictures in playstore/ show the old row. No date; they go out with the next Android change that needs a release.
+- **The next Android version** has two small changes on main that Google Play's 1.1.0 doesn't: the line at the end of a search that stops at 200 results, and every text naming the tablet instead of a phone (the welcome pages, Home, Help, About). The tablet pictures in playstore/ show the old row. No date; they go out with the next Android change that needs a release.
 
 ## Settled, so it isn't asked again
 
