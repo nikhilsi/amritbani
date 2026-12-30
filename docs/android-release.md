@@ -1,6 +1,6 @@
 # AmritBani on Google Play: release notes for ourselves
 
-**Status:** drafts, December 28, 2026. Nothing here has been sent to Google. Every step in Play Console waits for Nikhil.  
+**Status:** December 30, 2026. Nothing here has been sent to Google. Every step in Play Console waits for Nikhil.  
 **Task:** CenterEye #675. The order of the steps is in the CenterEye card android-build; GitaVani's release (its docs/play_store_prep.md) went the same way.
 
 ## What only Nikhil can do or decide
@@ -8,14 +8,14 @@
 1. Done December 30, 2026: the picks in docs/android-spec.md section 2, and the words in section 8.
 2. The upload key, made with a password Nikhil keeps. Google holds the key the app is signed with; ours only uploads.
 3. The new app in the OmSpark account in Play Console, and every form below.
-4. The store text, the banner and the screenshots. (The privacy page is done.)
+4. Done December 30, 2026: the privacy page, the store text, the banner and the pictures.
 5. The go for the release itself.
 
 ## The forms
 
 | Form | Answer |
 |---|---|
-| Name | AmritBani |
+| Name | AmritBani - Gurbani Paath |
 | Package | com.omspark.amritbani |
 | Type, price | App, free, no ads |
 | Category | Books & Reference |
@@ -30,14 +30,9 @@
 
 Permissions in the app: internet, network state, microphone, foreground service for media playback, wake lock.
 
-## Store text, drafts
+## Store text
 
-**Short description** (80 characters at most):
-Read and hear Gurbani. The line being recited lights up. Free, with no ads.
-
-**Full description:** the App Store text (appstore/metadata/description.txt) with one change: "It also follows your iPhone's text size" becomes "It also follows your phone's text size".
-
-**Release notes:** The first release for Android.
+Approved by Nikhil on December 30, 2026. It's in playstore/metadata, and every claim was checked (docs/testing/promise-check-android-2026-12-30.md).
 
 ## The privacy page
 
@@ -45,9 +40,7 @@ Done December 30, 2026, with Nikhil's OK: amritbani.app/privacy covers both apps
 
 ## Pictures
 
-- Icon, 512 by 512: from design/icon/AppIcon-1024.png.
-- Banner, 1024 by 500: new art, so it needs Nikhil's OK.
-- Screenshots: phone and tablet, in the same order as the App Store's, taken by the sweep once the words are approved.
+Approved by Nikhil on December 30, 2026. The icon, the banner (design/playstore/feature-graphic.svg) and eight pictures each for the phone, a 7-inch and a 10-inch tablet are in playstore/. scripts/android-store-screens.sh takes them again.
 
 ## Building it
 
