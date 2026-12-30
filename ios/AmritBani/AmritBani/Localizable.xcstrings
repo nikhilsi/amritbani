@@ -442,16 +442,58 @@
     },
     "A recording is kept on your phone after it first plays. It then plays without the internet. Downloads in Settings keeps a reciter or a whole book." : {
       "localizations" : {
+        "en" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "A recording is kept on your iPad after it first plays. It then plays without the internet. Downloads in Settings keeps a reciter or a whole book."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "A recording is kept on your phone after it first plays. It then plays without the internet. Downloads in Settings keeps a reciter or a whole book."
+                }
+              }
+            }
+          }
+        },
         "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "रिकॉर्डिंग पहली बार चलने के बाद आपके फ़ोन में रहती है। फिर वह इंटरनेट के बिना चलती है। सेटिंग्स में “डाउनलोड” से किसी पाठी की सभी रिकॉर्डिंग या पूरा ग्रंथ फ़ोन में रख सकते हैं।"
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "रिकॉर्डिंग पहली बार चलने के बाद आपके आईपैड में रहती है। फिर वह इंटरनेट के बिना चलती है। सेटिंग्स में “डाउनलोड” से किसी पाठी की सभी रिकॉर्डिंग या पूरा ग्रंथ आईपैड में रख सकते हैं।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "रिकॉर्डिंग पहली बार चलने के बाद आपके फ़ोन में रहती है। फिर वह इंटरनेट के बिना चलती है। सेटिंग्स में “डाउनलोड” से किसी पाठी की सभी रिकॉर्डिंग या पूरा ग्रंथ फ़ोन में रख सकते हैं।"
+                }
+              }
+            }
           }
         },
         "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਰਿਕਾਰਡਿੰਗ ਪਹਿਲੀ ਵਾਰ ਚੱਲਣ ਤੋਂ ਬਾਅਦ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ। ਫਿਰ ਉਹ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਚੱਲਦੀ ਹੈ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ “ਡਾਊਨਲੋਡ” ਨਾਲ ਕਿਸੇ ਪਾਠੀ ਦੀਆਂ ਸਾਰੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਜਾਂ ਪੂਰਾ ਗ੍ਰੰਥ ਫ਼ੋਨ ਵਿੱਚ ਰੱਖ ਸਕਦੇ ਹੋ।"
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ਰਿਕਾਰਡਿੰਗ ਪਹਿਲੀ ਵਾਰ ਚੱਲਣ ਤੋਂ ਬਾਅਦ ਤੁਹਾਡੇ ਆਈਪੈਡ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ। ਫਿਰ ਉਹ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਚੱਲਦੀ ਹੈ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ “ਡਾਊਨਲੋਡ” ਨਾਲ ਕਿਸੇ ਪਾਠੀ ਦੀਆਂ ਸਾਰੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਜਾਂ ਪੂਰਾ ਗ੍ਰੰਥ ਆਈਪੈਡ ਵਿੱਚ ਰੱਖ ਸਕਦੇ ਹੋ।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ਰਿਕਾਰਡਿੰਗ ਪਹਿਲੀ ਵਾਰ ਚੱਲਣ ਤੋਂ ਬਾਅਦ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ। ਫਿਰ ਉਹ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਚੱਲਦੀ ਹੈ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ “ਡਾਊਨਲੋਡ” ਨਾਲ ਕਿਸੇ ਪਾਠੀ ਦੀਆਂ ਸਾਰੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਜਾਂ ਪੂਰਾ ਗ੍ਰੰਥ ਫ਼ੋਨ ਵਿੱਚ ਰੱਖ ਸਕਦੇ ਹੋ।"
+                }
+              }
+            }
           }
         }
       }
@@ -640,16 +682,58 @@
     },
     "AmritBani does not collect anything about you. Your settings, your place in each bani and your family voices stay on your phone. The app uses the internet for three things only: recordings, today's Hukamnama, and the one-time download for Find by listening." : {
       "localizations" : {
+        "en" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "AmritBani does not collect anything about you. Your settings, your place in each bani and your family voices stay on your iPad. The app uses the internet for three things only: recordings, today's Hukamnama, and the one-time download for Find by listening."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "AmritBani does not collect anything about you. Your settings, your place in each bani and your family voices stay on your phone. The app uses the internet for three things only: recordings, today's Hukamnama, and the one-time download for Find by listening."
+                }
+              }
+            }
+          }
+        },
         "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अमृत बाणी ऐप आपके बारे में कुछ भी इकट्ठा नहीं करता। आपकी सेटिंग्स, हर बाणी में आपकी जगह और आपके परिवार की आवाज़ें आपके फ़ोन में ही रहती हैं। ऐप इंटरनेट सिर्फ़ तीन कामों के लिए इस्तेमाल करता है: रिकॉर्डिंग, आज का हुकमनामा, और “सुनकर खोजें” के लिए एक बार का डाउनलोड।"
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "अमृत बाणी ऐप आपके बारे में कुछ भी इकट्ठा नहीं करता। आपकी सेटिंग्स, हर बाणी में आपकी जगह और आपके परिवार की आवाज़ें आपके आईपैड में ही रहती हैं। ऐप इंटरनेट सिर्फ़ तीन कामों के लिए इस्तेमाल करता है: रिकॉर्डिंग, आज का हुकमनामा, और “सुनकर खोजें” के लिए एक बार का डाउनलोड।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "अमृत बाणी ऐप आपके बारे में कुछ भी इकट्ठा नहीं करता। आपकी सेटिंग्स, हर बाणी में आपकी जगह और आपके परिवार की आवाज़ें आपके फ़ोन में ही रहती हैं। ऐप इंटरनेट सिर्फ़ तीन कामों के लिए इस्तेमाल करता है: रिकॉर्डिंग, आज का हुकमनामा, और “सुनकर खोजें” के लिए एक बार का डाउनलोड।"
+                }
+              }
+            }
           }
         },
         "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਐਪ ਤੁਹਾਡੇ ਬਾਰੇ ਕੁਝ ਵੀ ਇਕੱਠਾ ਨਹੀਂ ਕਰਦੀ। ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ, ਹਰ ਬਾਣੀ ਵਿੱਚ ਤੁਹਾਡੀ ਥਾਂ ਅਤੇ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਦੀਆਂ ਆਵਾਜ਼ਾਂ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ। ਐਪ ਇੰਟਰਨੈੱਟ ਸਿਰਫ਼ ਤਿੰਨ ਕੰਮਾਂ ਲਈ ਵਰਤਦੀ ਹੈ: ਰਿਕਾਰਡਿੰਗਾਂ, ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ, ਅਤੇ “ਸੁਣ ਕੇ ਲੱਭੋ” ਲਈ ਇੱਕ ਵਾਰ ਦਾ ਡਾਊਨਲੋਡ।"
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਐਪ ਤੁਹਾਡੇ ਬਾਰੇ ਕੁਝ ਵੀ ਇਕੱਠਾ ਨਹੀਂ ਕਰਦੀ। ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ, ਹਰ ਬਾਣੀ ਵਿੱਚ ਤੁਹਾਡੀ ਥਾਂ ਅਤੇ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਦੀਆਂ ਆਵਾਜ਼ਾਂ ਤੁਹਾਡੇ ਆਈਪੈਡ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ। ਐਪ ਇੰਟਰਨੈੱਟ ਸਿਰਫ਼ ਤਿੰਨ ਕੰਮਾਂ ਲਈ ਵਰਤਦੀ ਹੈ: ਰਿਕਾਰਡਿੰਗਾਂ, ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ, ਅਤੇ “ਸੁਣ ਕੇ ਲੱਭੋ” ਲਈ ਇੱਕ ਵਾਰ ਦਾ ਡਾਊਨਲੋਡ।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਐਪ ਤੁਹਾਡੇ ਬਾਰੇ ਕੁਝ ਵੀ ਇਕੱਠਾ ਨਹੀਂ ਕਰਦੀ। ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ, ਹਰ ਬਾਣੀ ਵਿੱਚ ਤੁਹਾਡੀ ਥਾਂ ਅਤੇ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਦੀਆਂ ਆਵਾਜ਼ਾਂ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ। ਐਪ ਇੰਟਰਨੈੱਟ ਸਿਰਫ਼ ਤਿੰਨ ਕੰਮਾਂ ਲਈ ਵਰਤਦੀ ਹੈ: ਰਿਕਾਰਡਿੰਗਾਂ, ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ, ਅਤੇ “ਸੁਣ ਕੇ ਲੱਭੋ” ਲਈ ਇੱਕ ਵਾਰ ਦਾ ਡਾਊਨਲੋਡ।"
+                }
+              }
+            }
           }
         }
       }
@@ -3154,16 +3238,58 @@
     },
     "Read Gurbani while the paath plays. The line being recited is highlighted. Sri Guru Granth Sahib Ji and the Dasam Granth are both on your phone. Reading works without internet. It's free. There are no ads and no sign‑in." : {
       "localizations" : {
+        "en" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Read Gurbani while the paath plays. The line being recited is highlighted. Sri Guru Granth Sahib Ji and the Dasam Granth are both on your iPad. Reading works without internet. It's free. There are no ads and no sign‑in."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Read Gurbani while the paath plays. The line being recited is highlighted. Sri Guru Granth Sahib Ji and the Dasam Granth are both on your phone. Reading works without internet. It's free. There are no ads and no sign‑in."
+                }
+              }
+            }
+          }
+        },
         "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "पाठ सुनते हुए गुरबाणी पढ़ें। जिस पंक्ति का पाठ हो रहा हो, वह उभरकर दिखती है। श्री गुरु ग्रंथ साहिब जी और दसम ग्रंथ दोनों आपके फ़ोन में हैं। पढ़ने के लिए इंटरनेट की ज़रूरत नहीं। यह मुफ़्त है। कोई विज्ञापन नहीं, कोई साइन-इन नहीं।"
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "पाठ सुनते हुए गुरबाणी पढ़ें। जिस पंक्ति का पाठ हो रहा हो, वह उभरकर दिखती है। श्री गुरु ग्रंथ साहिब जी और दसम ग्रंथ दोनों आपके आईपैड में हैं। पढ़ने के लिए इंटरनेट की ज़रूरत नहीं। यह मुफ़्त है। कोई विज्ञापन नहीं, कोई साइन-इन नहीं।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "पाठ सुनते हुए गुरबाणी पढ़ें। जिस पंक्ति का पाठ हो रहा हो, वह उभरकर दिखती है। श्री गुरु ग्रंथ साहिब जी और दसम ग्रंथ दोनों आपके फ़ोन में हैं। पढ़ने के लिए इंटरनेट की ज़रूरत नहीं। यह मुफ़्त है। कोई विज्ञापन नहीं, कोई साइन-इन नहीं।"
+                }
+              }
+            }
           }
         },
         "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਪਾਠ ਸੁਣਦੇ ਹੋਏ ਗੁਰਬਾਣੀ ਪੜ੍ਹੋ। ਜਿਸ ਤੁਕ ਦਾ ਪਾਠ ਹੋ ਰਿਹਾ ਹੋਵੇ, ਉਹ ਉੱਭਰ ਕੇ ਦਿਸਦੀ ਹੈ। ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਅਤੇ ਦਸਮ ਗ੍ਰੰਥ ਦੋਵੇਂ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਹਨ। ਪੜ੍ਹਨ ਲਈ ਇੰਟਰਨੈੱਟ ਦੀ ਲੋੜ ਨਹੀਂ। ਇਹ ਮੁਫ਼ਤ ਹੈ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ, ਕੋਈ ਸਾਈਨ-ਇਨ ਨਹੀਂ।"
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ਪਾਠ ਸੁਣਦੇ ਹੋਏ ਗੁਰਬਾਣੀ ਪੜ੍ਹੋ। ਜਿਸ ਤੁਕ ਦਾ ਪਾਠ ਹੋ ਰਿਹਾ ਹੋਵੇ, ਉਹ ਉੱਭਰ ਕੇ ਦਿਸਦੀ ਹੈ। ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਅਤੇ ਦਸਮ ਗ੍ਰੰਥ ਦੋਵੇਂ ਤੁਹਾਡੇ ਆਈਪੈਡ ਵਿੱਚ ਹਨ। ਪੜ੍ਹਨ ਲਈ ਇੰਟਰਨੈੱਟ ਦੀ ਲੋੜ ਨਹੀਂ। ਇਹ ਮੁਫ਼ਤ ਹੈ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ, ਕੋਈ ਸਾਈਨ-ਇਨ ਨਹੀਂ।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ਪਾਠ ਸੁਣਦੇ ਹੋਏ ਗੁਰਬਾਣੀ ਪੜ੍ਹੋ। ਜਿਸ ਤੁਕ ਦਾ ਪਾਠ ਹੋ ਰਿਹਾ ਹੋਵੇ, ਉਹ ਉੱਭਰ ਕੇ ਦਿਸਦੀ ਹੈ। ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਅਤੇ ਦਸਮ ਗ੍ਰੰਥ ਦੋਵੇਂ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਹਨ। ਪੜ੍ਹਨ ਲਈ ਇੰਟਰਨੈੱਟ ਦੀ ਲੋੜ ਨਹੀਂ। ਇਹ ਮੁਫ਼ਤ ਹੈ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ, ਕੋਈ ਸਾਈਨ-ਇਨ ਨਹੀਂ।"
+                }
+              }
+            }
           }
         }
       }
@@ -3866,16 +3992,58 @@
     },
     "Tap Morning and then Play all. It plays from Japji Sahib through Anand Sahib. You can lock your phone while it plays. Next time it starts where you stopped." : {
       "localizations" : {
+        "en" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tap Morning and then Play all. It plays from Japji Sahib through Anand Sahib. You can lock your iPad while it plays. Next time it starts where you stopped."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tap Morning and then Play all. It plays from Japji Sahib through Anand Sahib. You can lock your phone while it plays. Next time it starts where you stopped."
+                }
+              }
+            }
+          }
+        },
         "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“सुबह” दबाएँ, फिर “सभी चलाएँ”। पाठ जपुजी साहिब से अनंदु साहिब तक चलता है। पाठ चलते समय आप फ़ोन लॉक कर सकते हैं। अगली बार पाठ वहीं से शुरू होता है जहाँ आप रुके थे।"
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "“सुबह” दबाएँ, फिर “सभी चलाएँ”। पाठ जपुजी साहिब से अनंदु साहिब तक चलता है। पाठ चलते समय आप आईपैड लॉक कर सकते हैं। अगली बार पाठ वहीं से शुरू होता है जहाँ आप रुके थे।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "“सुबह” दबाएँ, फिर “सभी चलाएँ”। पाठ जपुजी साहिब से अनंदु साहिब तक चलता है। पाठ चलते समय आप फ़ोन लॉक कर सकते हैं। अगली बार पाठ वहीं से शुरू होता है जहाँ आप रुके थे।"
+                }
+              }
+            }
           }
         },
         "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“ਸਵੇਰ” ਦਬਾਓ, ਫਿਰ “ਸਾਰੇ ਚਲਾਓ”। ਪਾਠ ਜਪੁਜੀ ਸਾਹਿਬ ਤੋਂ ਅਨੰਦੁ ਸਾਹਿਬ ਤੱਕ ਚੱਲਦਾ ਹੈ। ਪਾਠ ਚੱਲਦਿਆਂ ਤੁਸੀਂ ਫ਼ੋਨ ਲਾਕ ਕਰ ਸਕਦੇ ਹੋ। ਅਗਲੀ ਵਾਰ ਪਾਠ ਉੱਥੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ ਜਿੱਥੇ ਤੁਸੀਂ ਰੁਕੇ ਸੀ।"
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "“ਸਵੇਰ” ਦਬਾਓ, ਫਿਰ “ਸਾਰੇ ਚਲਾਓ”। ਪਾਠ ਜਪੁਜੀ ਸਾਹਿਬ ਤੋਂ ਅਨੰਦੁ ਸਾਹਿਬ ਤੱਕ ਚੱਲਦਾ ਹੈ। ਪਾਠ ਚੱਲਦਿਆਂ ਤੁਸੀਂ ਆਈਪੈਡ ਲਾਕ ਕਰ ਸਕਦੇ ਹੋ। ਅਗਲੀ ਵਾਰ ਪਾਠ ਉੱਥੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ ਜਿੱਥੇ ਤੁਸੀਂ ਰੁਕੇ ਸੀ।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "“ਸਵੇਰ” ਦਬਾਓ, ਫਿਰ “ਸਾਰੇ ਚਲਾਓ”। ਪਾਠ ਜਪੁਜੀ ਸਾਹਿਬ ਤੋਂ ਅਨੰਦੁ ਸਾਹਿਬ ਤੱਕ ਚੱਲਦਾ ਹੈ। ਪਾਠ ਚੱਲਦਿਆਂ ਤੁਸੀਂ ਫ਼ੋਨ ਲਾਕ ਕਰ ਸਕਦੇ ਹੋ। ਅਗਲੀ ਵਾਰ ਪਾਠ ਉੱਥੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ ਜਿੱਥੇ ਤੁਸੀਂ ਰੁਕੇ ਸੀ।"
+                }
+              }
+            }
           }
         }
       }
@@ -4218,16 +4386,58 @@
     },
     "There are four themes. They are Sattva (light), Parchment (warm), Dusk (dark) and Lotus (saffron). Set the text size in Settings or with the gear. AmritBani also follows your phone's text size." : {
       "localizations" : {
+        "en" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "There are four themes. They are Sattva (light), Parchment (warm), Dusk (dark) and Lotus (saffron). Set the text size in Settings or with the gear. AmritBani also follows your iPad's text size."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "There are four themes. They are Sattva (light), Parchment (warm), Dusk (dark) and Lotus (saffron). Set the text size in Settings or with the gear. AmritBani also follows your phone's text size."
+                }
+              }
+            }
+          }
+        },
         "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "चार थीम हैं: सत्त्व (हल्के रंग), कागज़ (गरम रंग), संध्या (गहरे रंग) और कमल (केसरिया)। अक्षरों का आकार सेटिंग्स में या गियर वाले बटन से बदलें। ऐप आपके फ़ोन के अक्षरों का आकार भी मानता है।"
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "चार थीम हैं: सत्त्व (हल्के रंग), कागज़ (गरम रंग), संध्या (गहरे रंग) और कमल (केसरिया)। अक्षरों का आकार सेटिंग्स में या गियर वाले बटन से बदलें। ऐप आपके आईपैड के अक्षरों का आकार भी मानता है।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "चार थीम हैं: सत्त्व (हल्के रंग), कागज़ (गरम रंग), संध्या (गहरे रंग) और कमल (केसरिया)। अक्षरों का आकार सेटिंग्स में या गियर वाले बटन से बदलें। ऐप आपके फ़ोन के अक्षरों का आकार भी मानता है।"
+                }
+              }
+            }
           }
         },
         "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਚਾਰ ਥੀਮ ਹਨ: ਸੱਤਵ (ਹਲਕੇ ਰੰਗ), ਕਾਗਜ਼ (ਨਿੱਘੇ ਰੰਗ), ਸੰਝ (ਗੂੜ੍ਹੇ ਰੰਗ) ਅਤੇ ਕੰਵਲ (ਕੇਸਰੀ)। ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਜਾਂ ਗਰਾਰੀ ਵਾਲੇ ਬਟਨ ਨਾਲ ਬਦਲੋ। ਐਪ ਤੁਹਾਡੇ ਫ਼ੋਨ ਦੇ ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ ਵੀ ਮੰਨਦੀ ਹੈ।"
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ਚਾਰ ਥੀਮ ਹਨ: ਸੱਤਵ (ਹਲਕੇ ਰੰਗ), ਕਾਗਜ਼ (ਨਿੱਘੇ ਰੰਗ), ਸੰਝ (ਗੂੜ੍ਹੇ ਰੰਗ) ਅਤੇ ਕੰਵਲ (ਕੇਸਰੀ)। ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਜਾਂ ਗਰਾਰੀ ਵਾਲੇ ਬਟਨ ਨਾਲ ਬਦਲੋ। ਐਪ ਤੁਹਾਡੇ ਆਈਪੈਡ ਦੇ ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ ਵੀ ਮੰਨਦੀ ਹੈ।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ਚਾਰ ਥੀਮ ਹਨ: ਸੱਤਵ (ਹਲਕੇ ਰੰਗ), ਕਾਗਜ਼ (ਨਿੱਘੇ ਰੰਗ), ਸੰਝ (ਗੂੜ੍ਹੇ ਰੰਗ) ਅਤੇ ਕੰਵਲ (ਕੇਸਰੀ)। ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਜਾਂ ਗਰਾਰੀ ਵਾਲੇ ਬਟਨ ਨਾਲ ਬਦਲੋ। ਐਪ ਤੁਹਾਡੇ ਫ਼ੋਨ ਦੇ ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ ਵੀ ਮੰਨਦੀ ਹੈ।"
+                }
+              }
+            }
           }
         }
       }

@@ -151,4 +151,10 @@ let reviewedClipping: Set<String> = [
     "iPhone pa default Options: no element",
     "iPhone pa default Options: ਪਰਿਵਾਰ ਦੀ ਆਵਾਜ਼ ਜੋੜੋ",
     "iPhone pa default Options: ਹੋ ਗਿਆ",
+    // Looked at on Dec 30, 2026 (1.1): the player's "Continue from" with the longest first line, and iPad's Downloads.
+    "iPhone hi XXXL Japji Sahib: यहाँ से जारी रखें: ੴ सति नामु करता पुरखु निरभउ निरवैरु अकाल मूरति अजूनी सैभं गुर प्रसादि ॥",
+    "iPhone hi default Japji Sahib: यहाँ से जारी रखें: ੴ सति नामु करता पुरखु निरभउ निरवैरु अकाल मूरति अजूनी सैभं गुर प्रसादि ॥",
+    "iPhone pa XXXL Japji Sahib: ਇੱਥੋਂ ਜਾਰੀ ਰੱਖੋ: ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ ਨਿਰਭਉ ਨਿਰਵੈਰੁ ਅਕਾਲ ਮੂਰਤਿ ਅਜੂਨੀ ਸੈਭੰ ਗੁਰ ਪ੍ਰਸਾਦਿ ॥",
+    "iPhone pa default Japji Sahib: ਇੱਥੋਂ ਜਾਰੀ ਰੱਖੋ: ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ ਨਿਰਭਉ ਨਿਰਵੈਰੁ ਅਕਾਲ ਮੂਰਤਿ ਅਜੂਨੀ ਸੈਭੰ ਗੁਰ ਪ੍ਰਸਾਦਿ ॥",
+    "iPad hi AX-XL Downloads (scrolled): no element",
 ]
