@@ -1,6 +1,6 @@
 # AmritBani for Android: Spec
 
-**Status:** version 2, December 28, 2026, after one independent review (docs/reviews/2026-12-28-android-spec-review.md). Written while Nikhil slept, on his "continue as far along as possible". The picks in section 2 are recommendations he hasn't seen yet. Each can change.  
+**Status:** version 2, December 28, 2026, after one independent review (docs/reviews/2026-12-28-android-spec-review.md). Written while Nikhil slept, on his "continue as far along as possible". He approved the picks in section 2 and the words in section 8 on December 30.  
 **Task:** CenterEye #675  
 **Read with it:**
 - docs/android/2026-12-28-iphone-inventory-a.md ("IA") and -b.md ("IB"): what the iPhone app does, with every number. A snapshot from before the evening's fixes; where they differ, the Swift code on main wins.
@@ -22,7 +22,7 @@ From Nikhil:
 4. LiteRT (Google, Apache 2.0) runs the speech model. It's the only library beyond Jetpack, AndroidX and Kotlin's own.
 5. Bugs found on the way get fixed in both apps.
 
-Picks for Nikhil to change if he likes:
+Picks, all nine approved by Nikhil on December 30, 2026:
 
 | # | Pick | Why |
 |---|---|---|

@@ -5,7 +5,7 @@
 
 ## What only Nikhil can do or decide
 
-1. The picks in docs/android-spec.md section 2. The words in section 8 are approved (December 30, 2026).
+1. Done December 30, 2026: the picks in docs/android-spec.md section 2, and the words in section 8.
 2. The upload key, made with a password Nikhil keeps. Google holds the key the app is signed with; ours only uploads.
 3. The new app in the OmSpark account in Play Console, and every form below.
 4. The privacy page's changes, the store text, the banner and the screenshots.
