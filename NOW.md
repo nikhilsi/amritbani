@@ -1,18 +1,19 @@
 # Now
 
-**Last Updated:** December 30, 2026
+**Last Updated:** December 31, 2026
 
 What's active and what governs the next steps. What shipped is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Where it stands
 
-- **iPhone and iPad:** 1.0 is on the App Store since December 6, 2026: https://apps.apple.com/app/id6840794868.
+- **iPhone and iPad:** 1.1 (build 7) is on the App Store since December 30, 2026: https://apps.apple.com/app/id6840794868.
 - **Android:** 1.1.0 is on Google Play since December 30, 2026: https://play.google.com/store/apps/details?id=com.omspark.amritbani.
 - **Website:** amritbani.app links both stores.
 
 ## Active
 
-- **iPhone 1.1 (build 7) is with App Review,** submitted December 30, 2026, at 3:06 PM PT on Nikhil's go ("get the app launched fully on your own"). It goes live by itself when Apple approves it. What's in it: [docs/release-1.1.md](docs/release-1.1.md). When it's live: CHANGELOG, this file, the README and the CenterEye cards, and task #802 closes.
+Nothing is in review or being built. One thing waits for a release:
+
 - **The next Android version** has two small changes on main that Google Play's 1.1.0 doesn't: the line at the end of a search that stops at 200 results, and every text naming the tablet instead of a phone (the welcome pages, Home, Help, About). The tablet pictures in playstore/ show the old row. No date; they go out with the next Android change that needs a release.
 
 ## Settled, so it isn't asked again

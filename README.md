@@ -29,7 +29,7 @@ Read along while the paath plays. The line being recited lights up, word by word
 
 ## Status
 
-The iPhone and iPad app is on the App Store since December 6, 2026: [AmritBani - Gurbani Paath](https://apps.apple.com/app/id6840794868). The Android app is on Google Play since December 30, 2026: [AmritBani - Gurbani Paath](https://play.google.com/store/apps/details?id=com.omspark.amritbani). Testers get builds through TestFlight. [CHANGELOG.md](CHANGELOG.md) says what shipped, [NOW.md](NOW.md) what's active, and [docs/spec.md](docs/spec.md) is the spec.
+The iPhone and iPad app is on the App Store since December 6, 2026, now at version 1.1: [AmritBani - Gurbani Paath](https://apps.apple.com/app/id6840794868). The Android app is on Google Play since December 30, 2026: [AmritBani - Gurbani Paath](https://play.google.com/store/apps/details?id=com.omspark.amritbani). Testers get builds through TestFlight. [CHANGELOG.md](CHANGELOG.md) says what shipped, [NOW.md](NOW.md) what's active, and [docs/spec.md](docs/spec.md) is the spec.
 
 ## Sources
 

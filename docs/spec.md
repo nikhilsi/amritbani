@@ -10,7 +10,7 @@
 
 AmritBani is a free Gurbani app for iPhone, iPad and Android. You read along while the paath plays. The line being recited lights up.
 
-It is made first for Nikhil's friend, a Sikh who listens to Nitnem every morning while getting ready. Testers came next, through TestFlight from Nov 30. Version 1.0 (build 6) is on the App Store since Dec 6, and Android 1.1.0 on Google Play since Dec 30. It is a gift: no ads, no accounts, no tracking, no in-app purchases.
+It is made first for Nikhil's friend, a Sikh who listens to Nitnem every morning while getting ready. Testers came next, through TestFlight from Nov 30. Version 1.0 went on the App Store on Dec 6 and 1.1 (build 7) on Dec 30. Android 1.1.0 is on Google Play since Dec 30. It is a gift: no ads, no accounts, no tracking, no in-app purchases.
 
 It is derived from GitaVani (nikhilsi/gitavani, live on the App Store). GitaVani's themes, settings, about, onboarding and help screens are the starting point. Three big parts are new code:
 

@@ -1,6 +1,6 @@
-# 1.1: the next release
+# iPhone 1.1: what's in it
 
-What the next App Store release carries, since 1.0 (build 6) went live on December 6, 2026. Version 1.1 is build 7. Nikhil called the release on December 30, 2026, so the list is closed. The store's "What's New" is written from it.
+Live on the App Store since December 30, 2026, 9:27 PM PT. This is what it carries since 1.0 (build 6) went live on December 6. Version 1.1 is build 7. The store's "What's New" is written from it.
 
 ## For people using the app
 
@@ -38,4 +38,4 @@ What the next App Store release carries, since 1.0 (build 6) went live on Decemb
 
 - Done December 30: the version, the logic tests, data checks and contrast, all 23 walk-throughs on iPhone and iPad, long titles on the smallest iPhone, the [promise check](testing/promise-check-2026-12-30.md) and the [independent review](reviews/2026-12-30-iphone-1.1-review.md).
 - Skipped on Nikhil's word: his own test on his iPhone.
-- Done too: the sweeps on iPhone and iPad, on used and brand-new Simulators, with a look at about 400 pictures, and all 23 walk-throughs again on the final build. Uploaded December 30 at 2:51 PM PT, submitted at 3:06 PM PT.
+- Done too: the sweeps on iPhone and iPad, on used and brand-new Simulators, with a look at about 400 pictures, and all 23 walk-throughs again on the final build. Uploaded December 30 at 2:51 PM PT, submitted at 3:06 PM PT, live at 9:27 PM PT.

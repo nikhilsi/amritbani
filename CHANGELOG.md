@@ -2,6 +2,20 @@
 
 What shipped, newest first. [NOW.md](NOW.md) holds what's active.
 
+## iPhone 1.1
+
+Live on the App Store since December 30, 2026, 9:27 PM PT: https://apps.apple.com/app/id6840794868. Build 7, submitted at 3:06 PM PT the same day, released automatically on approval. About 30 fixes, most of them found by reading the iPhone code while building the Android app. The full list: [docs/release-1.1.md](docs/release-1.1.md). The ones people will notice:
+
+- Play starts from the ang you're on, and a finished set or book starts over.
+- The Sehaj Paath keeps its place when you tap a line somewhere else.
+- Downloads shows progress while files arrive, and says how many recordings didn't download.
+- Searching in English finds words with an apostrophe, and a list that stops at 200 lines says so.
+- A shared line shows in full, with Hindi letters when they're on. Lines of today's Hukamnama can be saved and shared.
+- Long bani names are no longer cut off at the top.
+- On iPad, Go to an ang opens with one tap, and every text says iPad.
+
+Checked by 94 logic tests, 23 walk-throughs on iPhone and iPad, sweeps in three languages, three text sizes and four themes, a [promise check](docs/testing/promise-check-2026-12-30.md) and an [independent review](docs/reviews/2026-12-30-iphone-1.1-review.md).
+
 ## Android 1.1.0
 
 Live on Google Play since December 30, 2026: https://play.google.com/store/apps/details?id=com.omspark.amritbani. The first Android release, free, in 178 countries. It does what the iPhone app does, with the iPhone's 1.1 fixes already in: both books and 104 banis, every reciter, Find by listening, family voices and Learn, in English, Punjabi and Hindi, for Android 8 and later. The speech features need a phone with 3 GB of memory. Plan and decisions: [docs/android-spec.md](docs/android-spec.md). Reviews: docs/reviews/2026-12-28-android-*.md.
