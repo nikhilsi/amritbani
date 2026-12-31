@@ -1,13 +1,13 @@
 {
  "clean | ours (karansea, May 2026) | draw 0": {
-  "score": 97.8,
-  "lit": 99.1,
-  "right_when_lit": 98.2,
+  "score": 99.4,
+  "lit": 99.9,
+  "right_when_lit": 99.5,
   "by_kirtan": [
    99.8,
-   96.4,
-   98.2,
-   95.5
+   99.7,
+   100.0,
+   96.9
   ]
  },
  "clean | v3-kirtan (Nov 2026) | draw 0": {
@@ -22,178 +22,178 @@
   ]
  },
  "echo | ours (karansea, May 2026) | draw 0": {
-  "score": 96.2,
-  "lit": 97.7,
-  "right_when_lit": 97.6,
+  "score": 95.6,
+  "lit": 96.0,
+  "right_when_lit": 98.2,
   "by_kirtan": [
-   99.1,
-   97.0,
-   95.8,
-   91.6
+   99.8,
+   95.0,
+   99.2,
+   81.5
   ]
  },
  "echo | v3-kirtan (Nov 2026) | draw 0": {
-  "score": 97.0,
-  "lit": 99.8,
-  "right_when_lit": 96.7,
+  "score": 95.9,
+  "lit": 95.8,
+  "right_when_lit": 99.0,
   "by_kirtan": [
    99.8,
-   96.4,
-   96.6,
-   94.4
+   95.4,
+   97.1,
+   87.8
   ]
  },
  "chatter | ours (karansea, May 2026) | draw 0": {
-  "score": 96.0,
-  "lit": 97.2,
-  "right_when_lit": 97.6,
+  "score": 97.0,
+  "lit": 97.3,
+  "right_when_lit": 98.8,
   "by_kirtan": [
    99.8,
-   93.7,
-   96.6,
-   90.9
+   92.4,
+   98.9,
+   93.4
   ]
  },
  "chatter | v3-kirtan (Nov 2026) | draw 0": {
-  "score": 97.0,
-  "lit": 98.2,
-  "right_when_lit": 97.9,
+  "score": 95.6,
+  "lit": 94.2,
+  "right_when_lit": 100.0,
   "by_kirtan": [
    95.2,
-   99.7,
-   96.5,
-   98.6
+   92.7,
+   97.2,
+   95.8
   ]
  },
  "hiss | ours (karansea, May 2026) | draw 0": {
-  "score": 98.3,
-  "lit": 99.8,
-  "right_when_lit": 98.4,
+  "score": 98.5,
+  "lit": 99.0,
+  "right_when_lit": 99.1,
   "by_kirtan": [
    99.8,
    99.7,
-   99.4,
-   92.3
+   100.0,
+   92.0
   ]
  },
  "hiss | v3-kirtan (Nov 2026) | draw 0": {
-  "score": 99.6,
+  "score": 99.7,
   "lit": 99.9,
-  "right_when_lit": 99.8,
+  "right_when_lit": 99.9,
   "by_kirtan": [
    99.8,
    100.0,
-   99.7,
+   100.0,
    98.6
   ]
  },
  "all three | ours (karansea, May 2026) | draw 0": {
-  "score": 84.3,
-  "lit": 93.2,
-  "right_when_lit": 88.9,
+  "score": 83.5,
+  "lit": 85.7,
+  "right_when_lit": 92.1,
   "by_kirtan": [
-   97.6,
-   66.3,
-   91.7,
-   65.5
+   99.8,
+   62.7,
+   92.8,
+   58.5
   ]
  },
  "all three | ours (karansea, May 2026) | draw 1": {
-  "score": 84.0,
-  "lit": 87.0,
-  "right_when_lit": 92.8,
+  "score": 80.9,
+  "lit": 76.6,
+  "right_when_lit": 97.8,
   "by_kirtan": [
-   91.6,
-   80.9,
-   93.8,
-   53.0
+   95.2,
+   57.8,
+   96.6,
+   47.4
   ]
  },
  "all three | ours (karansea, May 2026) | draw 2": {
-  "score": 88.8,
-  "lit": 96.1,
-  "right_when_lit": 90.4,
+  "score": 83.9,
+  "lit": 84.9,
+  "right_when_lit": 93.6,
   "by_kirtan": [
-   97.6,
-   78.9,
-   95.8,
-   69.7
+   99.8,
+   71.3,
+   96.0,
+   44.6
   ]
  },
  "all three | v3-kirtan (Nov 2026) | draw 0": {
-  "score": 88.8,
-  "lit": 93.5,
-  "right_when_lit": 92.5,
+  "score": 85.5,
+  "lit": 87.0,
+  "right_when_lit": 93.8,
   "by_kirtan": [
    99.8,
-   68.0,
-   94.9,
-   79.4
+   67.7,
+   94.5,
+   61.7
   ]
  },
  "all three, loud | ours (karansea, May 2026) | draw 0": {
-  "score": 68.2,
-  "lit": 73.4,
-  "right_when_lit": 81.2,
+  "score": 63.0,
+  "lit": 59.3,
+  "right_when_lit": 87.0,
   "by_kirtan": [
-   89.7,
-   37.6,
-   78.3,
-   43.6
+   87.0,
+   34.7,
+   67.3,
+   44.9
   ]
  },
  "all three, loud | ours (karansea, May 2026) | draw 1": {
-  "score": 66.1,
-  "lit": 71.8,
-  "right_when_lit": 80.2,
+  "score": 64.6,
+  "lit": 59.0,
+  "right_when_lit": 90.8,
   "by_kirtan": [
-   91.0,
-   34.3,
-   73.7,
-   43.2
+   89.7,
+   34.7,
+   69.8,
+   44.6
   ]
  },
  "all three, loud | ours (karansea, May 2026) | draw 2": {
-  "score": 68.9,
-  "lit": 72.9,
-  "right_when_lit": 84.3,
+  "score": 63.9,
+  "lit": 54.6,
+  "right_when_lit": 96.0,
   "by_kirtan": [
-   95.2,
-   36.6,
-   76.9,
-   43.2
+   98.7,
+   34.7,
+   70.3,
+   25.4
   ]
  },
  "all three, loud | v3-kirtan (Nov 2026) | draw 0": {
-  "score": 68.0,
-  "lit": 73.2,
-  "right_when_lit": 83.2,
+  "score": 68.2,
+  "lit": 65.9,
+  "right_when_lit": 89.7,
   "by_kirtan": [
-   91.2,
-   40.9,
-   71.8,
-   51.2
+   92.7,
+   43.2,
+   71.2,
+   49.1
   ]
  },
  "others reciting | ours (karansea, May 2026) | draw 0": {
-  "score": 90.2,
-  "lit": 95.6,
-  "right_when_lit": 93.2,
+  "score": 88.1,
+  "lit": 90.2,
+  "right_when_lit": 94.9,
   "by_kirtan": [
-   99.1,
-   74.9,
-   99.7,
-   70.7
+   99.8,
+   70.0,
+   100.0,
+   61.7
   ]
  },
  "others reciting | v3-kirtan (Nov 2026) | draw 0": {
   "score": 98.1,
-  "lit": 98.7,
-  "right_when_lit": 98.9,
+  "lit": 97.9,
+  "right_when_lit": 99.6,
   "by_kirtan": [
    100.0,
-   92.1,
-   98.9,
+   91.1,
+   99.5,
    99.3
   ]
  }

@@ -2,14 +2,14 @@
  "8xMlYrj0qx8": {
   "title": "Tati Vao Na Lagai",
   "seconds": 544,
-  "lit": 78.8,
+  "lit": 73.5,
   "agree": {
-   "ours/sound with ours/pieces": 96.0,
+   "ours/sound with ours/pieces": 100.0,
    "ours/sound with v3-k/sound": 96.9,
-   "ours/sound with v3-k/pieces": 94.6,
-   "ours/pieces with v3-k/sound": 95.8,
-   "ours/pieces with v3-k/pieces": 98.0,
-   "v3-k/sound with v3-k/pieces": 95.5
+   "ours/sound with v3-k/pieces": 100.0,
+   "ours/pieces with v3-k/sound": 99.7,
+   "ours/pieces with v3-k/pieces": 100.0,
+   "v3-k/sound with v3-k/pieces": 99.8
   }
  },
  "hGejVZooL5c": {
@@ -28,14 +28,14 @@
  "wzNXsdqoj1A": {
   "title": "Koi Bole Ram Ram",
   "seconds": 291,
-  "lit": 82.4,
+  "lit": 50.0,
   "agree": {
-   "ours/sound with ours/pieces": 49.4,
+   "ours/sound with ours/pieces": 51.7,
    "ours/sound with v3-k/sound": 56.7,
-   "ours/sound with v3-k/pieces": 50.6,
-   "ours/pieces with v3-k/sound": 55.6,
-   "ours/pieces with v3-k/pieces": 90.4,
-   "v3-k/sound with v3-k/pieces": 59.5
+   "ours/sound with v3-k/pieces": 41.2,
+   "ours/pieces with v3-k/sound": 47.6,
+   "ours/pieces with v3-k/pieces": 97.9,
+   "v3-k/sound with v3-k/pieces": 45.8
   }
  },
  "iPmq5zZn4g8": {
@@ -54,14 +54,14 @@
  "rs4UwmifaU8": {
   "title": "Mitar Pyare Nu",
   "seconds": 448,
-  "lit": 63.8,
+  "lit": 58.3,
   "agree": {
-   "ours/sound with ours/pieces": 78.3,
+   "ours/sound with ours/pieces": 88.1,
    "ours/sound with v3-k/sound": 75.5,
-   "ours/sound with v3-k/pieces": 66.7,
-   "ours/pieces with v3-k/sound": 71.3,
-   "ours/pieces with v3-k/pieces": 76.6,
-   "v3-k/sound with v3-k/pieces": 68.4
+   "ours/sound with v3-k/pieces": 84.3,
+   "ours/pieces with v3-k/sound": 82.8,
+   "ours/pieces with v3-k/pieces": 100.0,
+   "v3-k/sound with v3-k/pieces": 86.7
   }
  }
 }

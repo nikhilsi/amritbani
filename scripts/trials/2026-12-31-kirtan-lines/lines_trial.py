@@ -15,7 +15,8 @@ every 40 to 80 ms. Two ways of turning that into lines are compared:
   for anything that isn't in the shabad.
 
 Both then hold a line through short gaps, and stay dark through long ones (DARK). "pieces" also stays dark where
-the match is poor (GATE). Every number uses these rules, and so does the page (build_page.py). Scored with the benchmark's own eval.py (frame accuracy, 1 second
+too little of the line was clearly heard (HEARD). Every number uses these rules, and so does the page
+(build_page.py). "pieces" also gives the word being sung, from the same path. Scored with the benchmark's own eval.py (frame accuracy, 1 second
 steps, 1 second of slack at each change of line) on "Live Gurbani Captioning benchmark v1": four kirtans,
 every line marked by hand. An empty answer scores 26%, since gaps between lines accept anything.
 
@@ -24,8 +25,10 @@ results.json, numbers only.
 
 Usage: data/raw/tools/venv314/bin/python -I scripts/trials/2026-12-31-kirtan-lines/lines_trial.py
 """
+import collections
 import importlib.util
 import json
+import math
 import os
 import re
 import sys
@@ -54,8 +57,11 @@ WINDOW, HOP = 30.0, 25.0
 JUMP_LINE, JUMP_WORD = 0.8, 2.0
 # "pieces": costs in log-probability. FILLER is what the filler state pays a frame against the model's best guess.
 P_NEXT, P_LINE, P_WORD, FILLER = 1.0, 3.0, 6.0, 0.7
-# When a line stays dark: after this many seconds of nothing from the shabad, or when it matches worse than this.
-DARK, GATE = 20.0, -2.0
+# When a line stays dark: after DARK seconds of nothing from the shabad, or when fewer than HEARD of its letter
+# pieces were clearly heard (within CLEAR of the model's own best guess). A short line needs 60% of its pieces.
+# This is what keeps talk before the singing, and other shabads, dark.
+DARK, HEARD, CLEAR = 20.0, 7, -0.7
+Step = collections.namedtuple("Step", "t line gap piece word size")      # one moment of the path
 
 spec = importlib.util.spec_from_file_location("bench_eval", os.path.join(BENCH, "bench", "eval.py"))
 bench_eval = importlib.util.module_from_spec(spec)
@@ -175,7 +181,7 @@ def track_sound(lp, vocab, frame, lines):
         b = back[i][j]
         if b <= -2:
             continue                                  # skipped letter, same place
-        path.append((when[i], line_of[j], 0.0, j))
+        path.append(Step(when[i], line_of[j], 0.0, j, 0, 0))
         j = max(0, b)
     path.reverse()
     return path
@@ -202,11 +208,12 @@ def to_pieces(words, vocab_index):
 
 
 def track_pieces(lp, vocab, frame, lines):
-    """The best path through the shabad's pieces, a Viterbi search over the model's scores: (seconds, line,
-    how far this piece was from the model's own best guess there, which piece)."""
+    """The best path through the shabad's pieces, a Viterbi search over the model's scores. Each step has the
+    seconds, the line and word, how far its piece was from the model's own best guess there, which piece it
+    is, and how many pieces its line has."""
     index = {p: i for i, p in enumerate(vocab)}
     blank = lp.shape[1] - 1
-    piece, line_of, start_cost, word_end = [], [], [], []
+    piece, line_of, start_cost, word_end, word_of = [], [], [], [], []
     line_first = {}
     for li, text in lines:
         for wn, ids in enumerate(to_pieces(clean(text), index)):
@@ -215,6 +222,7 @@ def track_pieces(lp, vocab, frame, lines):
                     line_first[li] = len(piece)
                 piece.append(p)
                 line_of.append(li)
+                word_of.append(wn)
                 start_cost.append(P_LINE if wn == 0 and k == 0 else P_WORD if k == 0 else np.inf)
                 word_end.append(k == len(ids) - 1)
     piece, line_of = np.array(piece), np.array(line_of)
@@ -256,7 +264,8 @@ def track_pieces(lp, vocab, frame, lines):
     path = []
     for t in range(T - 1, -1, -1):
         if s < m:
-            path.append((t * frame, int(line_of[s]), float(lp[t][piece[s]] - lp[t].max()), int(s)))
+            path.append(Step(t * frame, int(line_of[s]), float(lp[t][piece[s]] - lp[t].max()), int(s), word_of[s],
+                             int((line_of == line_of[s]).sum())))
         s = int(back[t, s])
     path.reverse()
     return path
@@ -264,29 +273,29 @@ def track_pieces(lp, vocab, frame, lines):
 
 # --- Lines on a clock ------------------------------------------------------------------------------------
 
-def fit(run):
-    """How well a run of one line matches what the model heard: the average over its letter pieces of each
-    piece's best moment, 0 for a perfect match and more negative for a worse one."""
-    best = {}
-    for _t, _li, gap, piece in run:
-        best[piece] = max(best.get(piece, -99.0), gap)
-    return sum(best.values()) / len(best)
+def heard(run, least):
+    """Whether enough of the line was clearly heard: `least` of its letter pieces, or 60% of a short line's."""
+    clear = {s.piece for s in run if s.gap >= CLEAR}
+    return len(clear) >= min(least, math.ceil(0.6 * run[0].size))
 
 
-def segments(path, total, least=1.0, dark=DARK, gate=GATE):
-    """Runs of one line, held until the next line is heard. A run shorter than `least` seconds is dropped, and
-    with `gate`, so is one that matches worse than that (fit). With `dark`, a line isn't held through more than
-    that many seconds of nothing from the shabad: it goes dark a second after it was last heard."""
+def sung(path, dark=DARK, least=HEARD):
+    """The path cut into runs of one line, without the runs that are too short or not clearly heard."""
     runs = []
-    for step in path:
-        if runs and runs[-1][-1][1] == step[1] and (dark is None or step[0] - runs[-1][-1][0] <= dark):
-            runs[-1].append(step)
+    for s in path:
+        if runs and runs[-1][-1].line == s.line and (dark is None or s.t - runs[-1][-1].t <= dark):
+            runs[-1].append(s)
         else:
-            runs.append([step])
-    runs = [r for r in runs if r[-1][0] - r[0][0] >= least and (gate is None or fit(r) >= gate)]
+            runs.append([s])
+    return [r for r in runs if r[-1].t - r[0].t >= 1.0 and (least is None or heard(r, least))]
+
+
+def segments(path, total, dark=DARK, least=HEARD):
+    """When each line is lit. A line is held until the next one is heard, but not through more than `dark`
+    seconds of nothing from the shabad: then it goes dark a second after it was last heard."""
     merged = []
-    for r in runs:
-        s, e, li = r[0][0], r[-1][0], r[0][1]
+    for r in sung(path, dark, least):
+        s, e, li = r[0].t, r[-1].t, r[0].line
         if merged and merged[-1][2] == li and (dark is None or s - merged[-1][1] <= dark):
             merged[-1][1] = e
         else:
@@ -297,6 +306,18 @@ def segments(path, total, least=1.0, dark=DARK, gate=GATE):
         if dark is not None and end - e > dark:
             end = e + 1.0
         out.append({"start": round(s, 2), "end": round(end, 2), "line_idx": int(li)})
+    return out
+
+
+def word_starts(path):
+    """When each word is sung, repeats included: (seconds, line, word number)."""
+    out, last = [], None
+    for r in sung(path):
+        for s in r:
+            if last is None or (s.line, s.word) != (last.line, last.word) or s.piece < last.piece:
+                out.append((round(s.t, 2), s.line, s.word))
+            last = s
+        last = None
     return out
 
 
@@ -315,7 +336,8 @@ def main():
                 gt = json.load(open(os.path.join(BENCH, "bench", "test", k + ".json"), encoding="utf-8"))
                 lp, frame = model_scores(mname, mpath, os.path.join(BENCH, "audio", k + "_16k.wav"))
                 t0 = time.time()
-                segs = segments(tracker(lp, vocab, frame, singable(gt)), gt["total_duration"])
+                path = tracker(lp, vocab, frame, singable(gt))
+                segs = segments(path, gt["total_duration"], least=HEARD if tname == "pieces" else None)
                 took = time.time() - t0
                 sid = gt["segments"][0]["shabad_id"]
                 got = bench_eval.score_video(gt, {"video_id": k, "shabad_id": sid, "segments": segs}, collar=1)

@@ -18,7 +18,9 @@ This is easier than live captioning. The shabad is known, and the timing runs on
 - **sound:** read out the words the model heard, then align them to the shabad by sound, as Find by listening's search does.
 - **pieces:** skip the words. Take the model's score for every letter piece at every moment, and find the best path through the shabad's own lines. The path may repeat a line, go on to the next, or jump to any line or word at a cost. A filler covers the instruments.
 
-The path's costs were set before the first run and not tuned afterward. Two rules keep a line dark: 20 seconds of nothing from the shabad, or a poor match. Every number below uses them, and so does the listening page.
+The path's costs were set before the first run and not tuned afterward. Two rules keep a line dark: 20 seconds of nothing from the shabad, or too little of the line clearly heard (7 of its letter pieces, or 60% of a short line's). The second rule was chosen on these same recordings, after Nikhil played the page and one kirtan opened with 50 seconds of talk.
+
+The same path gives the word being sung, so the word can light up inside the line, as it does for paath.
 
 ## Results
 
@@ -26,25 +28,28 @@ Score is the benchmark's. "Right when lit" counts only the seconds a line is lit
 
 | Recording | The app's model: score | Right when lit | The newer model: score | Right when lit |
 |---|---|---|---|---|
-| As recorded | 97.8% | 98.2% | 99.7% | 99.9% |
-| With echo | 96.2% | 97.6% | 97.0% | 96.7% |
-| With people chatting | 96.0% | 97.6% | 97.0% | 97.9% |
-| With hiss | 98.3% | 98.4% | 99.6% | 99.8% |
-| All three together | 84 to 89% (three tries) | 89 to 93% | 88.8% | 92.5% |
-| All three, louder | 66 to 69% (three tries) | 80 to 84% | 68.0% | 83.2% |
-| Others reciting Gurbani close by | 90.2% | 93.2% | 98.1% | 98.9% |
+| As recorded | 99.4% | 99.5% | 99.7% | 99.9% |
+| With echo | 95.6% | 98.2% | 95.9% | 99.0% |
+| With people chatting | 97.0% | 98.8% | 95.6% | 100% |
+| With hiss | 98.5% | 99.1% | 99.7% | 99.9% |
+| All three together | 81 to 84% (three tries) | 92 to 98% | 85.5% | 93.8% |
+| All three, louder | 63 to 65% (three tries) | 87 to 96% | 68.2% | 89.7% |
+| Others reciting Gurbani close by | 88.1% | 94.9% | 98.1% | 99.6% |
 
-- **pieces beats sound:** 97.8% against 93.6% with the app's model, 99.7% against 96.3% with the newer one.
-- **The iPhone's own copy of the model** (Core ML, 8-bit) scores the same 97.8%.
-- **The unmarked five** follow a sensible order: rahao, verse, back to the rahao. The two models, on their own, pick the same line 98 to 99% of the time on three of them, 90% on Koi Bole Ram Ram and 77% on Mitar Pyare Nu, the one with an orchestra. Agreeing isn't proof. The page is there to judge them by ear.
+- **pieces beats sound:** 99.4% against 93.6% with the app's model, 99.7% against 96.3% with the newer one.
+- **The iPhone's own copy of the model** (Core ML, 8-bit) scores the same 99.4%.
+- **Talk before the singing stays dark.** Tati Vao Na Lagai opens with 50 seconds of a story. The first line lights at 49 s, as the singing starts.
+- **A recording that runs on into another shabad** lights a wrong line in 8% of that part. Without the clearly-heard rule it was 89%.
+- **The unmarked five** follow a sensible order: rahao, verse, back to the rahao. The two models, on their own, pick the same line at least 98% of the time where both light one. Agreeing isn't proof.
+- **Words:** nobody has marked them, so there's no score. The two models put the same word within 0.3 seconds of each other 97 to 100% of the time on three of the unmarked five, 84% on Koi Bole Ram Ram and 53% on Mitar Pyare Nu, the one with an orchestra.
 - **Speed:** finding the path takes well under a second for a 10-minute kirtan on the Mac, after the model has run.
 
 ## What to keep in mind
 
-- **Four recordings is a small test,** and results differ by recording. All three noises together gave 92 to 98% on two of them and 53 to 81% on the other two.
+- **Four recordings is a small test,** and results differ by recording. With all three noises, two of them score 93 to 100% and the other two 45 to 71%, mostly from lines left dark.
 - **The model may have heard these four in training.** Its author also made the benchmark, and neither page says they were held out.
 - **The noise is made by computer:** an artificial echo, and the Mac's voices chatting in English. A recording from a phone in a gurdwara would settle more than any of these.
-- **A recording that runs on into another shabad** lights wrong lines in 66% of that part. A stricter rule (gate -1.0) brings it to 30% and costs 7 points on the right part. To settle in the spec.
+- **Short lines sung fast stay dark too often.** Koi Bole Ram Ram is lit half the time (82% before the clearly-heard rule). To look at again when it's built.
 - A line sung twice in a row stays lit throughout. The marks don't separate the two, so neither does the score.
 
 ## The review
@@ -55,11 +60,12 @@ An independent reviewer read the code cold (Dec 31). What it found, and what was
 - The first scores didn't use the stay-dark rules and the page did. One setup everywhere now.
 - One try at the noisy hall was called the result. There are three now, given as a range.
 - The two models' loud-hall scores were quoted as one range. Split in the table.
+- The clearly-heard rule and the words came after the review. They get their own review when this is built into the app.
 - Nothing wrong found in the path search (60 random cases against a separate version), the scorer call, or the noise levels. The line times never reach the tracker.
 
 ## Files
 
 - `lines_trial.py`: the two methods, scored. Writes `results.json`.
 - `checks.py`: the hall, the other shabad, the unmarked five and the Core ML copy. Writes `checks-*.json`.
-- `build_page.py`, `page.html`: the listening page, written to ~/Downloads (the sound is inside it, so it isn't committed).
+- `build_page.py`, `page.html`: the listening page, three recordings with line and word lit, written to ~/Downloads (the sound is inside it, so it isn't committed).
 - Not committed: the newer models and the saved scores, in data/raw/tools/kirtan-model-2026-12-31.

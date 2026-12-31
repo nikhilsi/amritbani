@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kirtan lines test</title>
+<title>Does the light follow the singing?</title>
 <style>
-:root { --bg: #F5F0E8; --text: #3E2C1C; --muted: #6B5645; --lit: #FBE3BE; --card: #FFFDF8; --line: #E0D4C0; --accent: #8F5410; }
+:root { --bg: #F5F0E8; --text: #3E2C1C; --muted: #6B5645; --lit: #FBE3BE; --word: #8F5410; --onword: #FFFDF8; --card: #FFFDF8; --line: #E0D4C0; --accent: #8F5410; }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #1C1C2E; --text: #E8E4DC; --muted: #B5A695; --lit: #4A3F66; --card: #24243A; --line: #3A3A54; --accent: #E0B458; }
+  :root { --bg: #1C1C2E; --text: #E8E4DC; --muted: #B5A695; --lit: #4A3F66; --word: #E0B458; --onword: #1C1C2E; --card: #24243A; --line: #3A3A54; --accent: #E0B458; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.45 -apple-system, "Helvetica Neue", sans-serif; }
@@ -19,20 +19,21 @@ h1 { font-size: 22px; margin: 0 0 4px; }
 .picks button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 22px; background: var(--card);
   color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }
 .picks button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
-.note { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
+.note { margin: 0 0 10px; font-size: 16px; }
 audio { width: 100%; display: block; }
 ol { list-style: none; margin: 16px 0 60vh; padding: 0; }
 li { padding: 12px 14px; border-radius: 12px; cursor: pointer; }
 li.lit { background: var(--lit); }
-.r { font-size: 20px; }
+.r { font-size: 21px; }
+span.now { background: var(--word); color: var(--onword); border-radius: 5px; box-shadow: 0 0 0 3px var(--word); }
 .e { color: var(--muted); font-size: 15px; }
 .g { font-size: 17px; font-family: "Gurmukhi MN", "Noto Sans Gurmukhi", sans-serif; }
 </style>
 </head>
 <body>
 <header><div class="top">
-  <h1>Kirtan lines test</h1>
-  <p class="how">Pick a kirtan and press play. The line being sung should light up. Tap a line to hear the first place it's sung.</p>
+  <h1>Does the light follow the singing?</h1>
+  <p class="how">Tap a kirtan. As he sings, the line and the word he is on should light up.</p>
   <div class="picks" id="picks"></div>
   <p class="note" id="note"></p>
   <audio id="sound" controls preload="auto"></audio>
@@ -41,18 +42,23 @@ li.lit { background: var(--lit); }
 <script>
 const items = /*DATA*/[];
 const $ = id => document.getElementById(id), sound = $("sound");
-let now = null, lit = null;
+let now = null, lit = null, word = null;
 function pick(n) {
-  now = items[n]; lit = null;
+  now = items[n]; lit = word = null;
   [...$("picks").children].forEach((b, i) => b.setAttribute("aria-pressed", i === n));
   $("note").textContent = now.note;
   sound.src = "data:audio/mp4;base64," + now.sound;
+  const start = now.start;
+  sound.addEventListener("loadedmetadata", () => { if (start) sound.currentTime = start; }, { once: true });
   $("lines").replaceChildren(...now.lines.map(l => {
     const li = document.createElement("li");
     li.dataset.i = l.i;
-    for (const [c, t] of [["r", l.r], ["g", l.g], ["e", l.e]]) {
-      const d = document.createElement("div"); d.className = c; d.textContent = t; li.append(d);
+    for (const c of ["r", "g"]) {
+      const d = document.createElement("div"); d.className = c;
+      l[c].forEach((w, k) => { const s = document.createElement("span"); s.textContent = w; s.dataset.w = k; d.append(s, " "); });
+      li.append(d);
     }
+    const e = document.createElement("div"); e.className = "e"; e.textContent = l.e; li.append(e);
     li.onclick = () => { const s = now.segs.find(s => s[2] === l.i); if (s) { sound.currentTime = s[0]; sound.play(); } };
     return li;
   }));
@@ -61,17 +67,22 @@ function pick(n) {
 function show() {
   if (!now) return;
   const t = sound.currentTime, s = now.segs.find(s => t >= s[0] && t < s[1]), i = s ? s[2] : null;
-  if (i === lit) return;
-  lit = i;
+  // The last word that has started, if it belongs to the lit line.
+  let w = null;
+  if (s) for (const x of now.words) { if (x[0] > t) break; if (x[0] >= s[0] - 0.05 && x[1] === i) w = x[2]; }
+  if (i === lit && w === word) return;
+  const moved = i !== lit;
+  lit = i; word = w;
   for (const li of $("lines").children) {
     const on = Number(li.dataset.i) === i;
     li.classList.toggle("lit", on);
-    if (on) scrollTo({ top: li.getBoundingClientRect().top + scrollY - document.querySelector("header").offsetHeight - 90, behavior: "smooth" });
+    for (const x of li.querySelectorAll("span")) x.classList.toggle("now", on && Number(x.dataset.w) === w);
+    if (on && moved) scrollTo({ top: li.getBoundingClientRect().top + scrollY - document.querySelector("header").offsetHeight - 90, behavior: "smooth" });
   }
 }
 items.forEach((it, n) => { const b = document.createElement("button"); b.textContent = it.title; b.onclick = () => { pick(n); sound.play(); }; $("picks").append(b); });
-setInterval(show, 100);
-const q = new URLSearchParams(location.search);          // ?k=2&t=50 opens a kirtan at a second, for checking the page
+setInterval(show, 60);
+const q = new URLSearchParams(location.search);          // ?k=1&t=50 opens a kirtan at a second, for checking the page
 pick(Number(q.get("k") || 0));
 if (q.get("t")) sound.addEventListener("loadedmetadata", () => { sound.currentTime = Number(q.get("t")); }, { once: true });
 </script>

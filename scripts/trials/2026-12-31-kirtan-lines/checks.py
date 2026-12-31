@@ -160,7 +160,8 @@ def hall_one(job):
     name, mname, k, draw = job
     gt = truth(k)
     lp, frame = lt.model_scores(mname, lt.MODELS[mname], hall_wav(name, k, draw))
-    segs = lt.segments(lt.track_pieces(lp, lt.load_vocab(), frame, lt.singable(gt)), gt["total_duration"])
+    least = int(os.environ.get("HEARD", lt.HEARD))               # to try another rule without editing the file
+    segs = lt.segments(lt.track_pieces(lp, lt.load_vocab(), frame, lt.singable(gt)), gt["total_duration"], least=least)
     s = score(gt, segs)
     return job, (s["correct"], s["total"]) + lit_and_right(gt, segs)
 
@@ -203,19 +204,19 @@ def other():
         path = lt.track_pieces(np.concatenate([a, b]), VOCAB, frame, lt.singable(gt))
         paths.append((gt, path, len(a) * frame, (len(a) + len(b)) * frame))
     out = {}
-    for dark in (None, 20.0, 12.0):
-        for gate in (None, -3.0, -2.0, -1.5, -1.0, -0.7):
+    for dark in (20.0,):
+        for least in (None, 4, 5, 6, 7, 8, 10):
             right = seen = wrong = after = 0
             for gt, path, cut, total in paths:
-                segs = lt.segments(path, total, dark=dark, gate=gate)
+                segs = lt.segments(path, total, dark=dark, least=least)
                 got = score(gt, [{**s, "end": min(s["end"], cut)} for s in segs if s["start"] < cut])
                 right, seen = right + got["correct"], seen + got["total"]
                 wrong += sum(max(0, s["end"] - max(cut, s["start"])) for s in segs)
                 after += total - cut
             row = {"right_part": round(100 * right / seen, 1), "other_shabad_lit": round(100 * wrong / after, 1)}
-            out["dark after %s, gate %s" % (dark, gate)] = row
-            print("dark after %-5s gate %-5s right part %5.1f%%, other shabad lit by mistake %5.1f%%" % (
-                dark, gate, row["right_part"], row["other_shabad_lit"]), flush=True)
+            out["dark after %s, heard %s" % (dark, least)] = row
+            print("dark after %-5s heard %-5s right part %5.1f%%, other shabad lit by mistake %5.1f%%" % (
+                dark, least, row["right_part"], row["other_shabad_lit"]), flush=True)
     report("other", out)
 
 
@@ -231,7 +232,7 @@ def youtube():
             lp, frame = lt.model_scores(mname, lt.MODELS[mname], wav)
             total = len(lp) * frame
             for tname, tracker in TRACKERS.items():
-                segs = lt.segments(tracker(lp, VOCAB, frame, lines), total, dark=lt.DARK, gate=lt.GATE)
+                segs = lt.segments(tracker(lp, VOCAB, frame, lines), total, least=lt.HEARD if tname == "pieces" else None)
                 runs[(mname[:4], tname)] = (segs, lt.bench_eval.segments_to_frames(segs, int(total)))
         names = list(runs)
         agree = {}

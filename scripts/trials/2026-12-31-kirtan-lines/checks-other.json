@@ -1,74 +1,30 @@
 {
- "dark after None, gate None": {
-  "right_part": 98.4,
-  "other_shabad_lit": 100.0
- },
- "dark after None, gate -3.0": {
-  "right_part": 98.4,
-  "other_shabad_lit": 100.0
- },
- "dark after None, gate -2.0": {
-  "right_part": 97.3,
-  "other_shabad_lit": 100.0
- },
- "dark after None, gate -1.5": {
-  "right_part": 95.9,
-  "other_shabad_lit": 100.0
- },
- "dark after None, gate -1.0": {
-  "right_part": 89.4,
-  "other_shabad_lit": 100.0
- },
- "dark after None, gate -0.7": {
-  "right_part": 75.0,
-  "other_shabad_lit": 100.0
- },
- "dark after 20.0, gate None": {
+ "dark after 20.0, heard None": {
   "right_part": 98.4,
   "other_shabad_lit": 88.5
  },
- "dark after 20.0, gate -3.0": {
-  "right_part": 98.4,
-  "other_shabad_lit": 81.9
+ "dark after 20.0, heard 4": {
+  "right_part": 99.1,
+  "other_shabad_lit": 44.6
  },
- "dark after 20.0, gate -2.0": {
-  "right_part": 97.8,
-  "other_shabad_lit": 66.2
+ "dark after 20.0, heard 5": {
+  "right_part": 99.2,
+  "other_shabad_lit": 33.6
  },
- "dark after 20.0, gate -1.5": {
-  "right_part": 96.5,
-  "other_shabad_lit": 41.1
+ "dark after 20.0, heard 6": {
+  "right_part": 99.2,
+  "other_shabad_lit": 16.6
  },
- "dark after 20.0, gate -1.0": {
-  "right_part": 90.3,
-  "other_shabad_lit": 30.0
+ "dark after 20.0, heard 7": {
+  "right_part": 98.9,
+  "other_shabad_lit": 7.6
  },
- "dark after 20.0, gate -0.7": {
-  "right_part": 78.6,
-  "other_shabad_lit": 23.4
+ "dark after 20.0, heard 8": {
+  "right_part": 98.9,
+  "other_shabad_lit": 0.5
  },
- "dark after 12.0, gate None": {
-  "right_part": 96.5,
-  "other_shabad_lit": 74.4
- },
- "dark after 12.0, gate -3.0": {
-  "right_part": 96.5,
-  "other_shabad_lit": 67.7
- },
- "dark after 12.0, gate -2.0": {
-  "right_part": 95.9,
-  "other_shabad_lit": 52.3
- },
- "dark after 12.0, gate -1.5": {
-  "right_part": 94.7,
-  "other_shabad_lit": 33.9
- },
- "dark after 12.0, gate -1.0": {
-  "right_part": 88.5,
-  "other_shabad_lit": 23.6
- },
- "dark after 12.0, gate -0.7": {
-  "right_part": 75.6,
-  "other_shabad_lit": 18.2
+ "dark after 20.0, heard 10": {
+  "right_part": 97.9,
+  "other_shabad_lit": 0.0
  }
 }
