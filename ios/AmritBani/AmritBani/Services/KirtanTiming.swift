@@ -105,6 +105,14 @@ nonisolated enum KirtanTiming {
             stride = (piece.count + 1) / 2
         }
 
+        /// Room for this many frames, so a long recording doesn't take twice its memory while it grows.
+        func expect(frames: Int) {
+            let n = min(frames, stride > 0 ? KirtanTiming.maxBytes / stride : 0)
+            codes.reserveCapacity(n * stride)
+            sources.reserveCapacity(n)
+            fillerSources.reserveCapacity(n)
+        }
+
         /// One frame of log-probabilities, a value per piece.
         func feed(_ e: UnsafeBufferPointer<Float>) {
             let m = piece.count

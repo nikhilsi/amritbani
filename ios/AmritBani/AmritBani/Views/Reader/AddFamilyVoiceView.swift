@@ -8,7 +8,9 @@ import UniformTypeIdentifiers
 ///
 /// A finished or chosen recording is saved at once, before its timing (review finding 2). Closing the sheet
 /// after that keeps it: it plays without the lit line until its timing is done, which is tried again at the next
-/// launch. Only a recording still in progress can be thrown away, and the sheet asks first.
+/// launch. Only a recording still in progress can be thrown away, and the sheet asks first. One that couldn't be
+/// saved (a full phone) is kept to try again, and one cut off by iOS closing the app is saved at the next launch
+/// (#804 review).
 struct AddFamilyVoiceView: View {
     let baniId: Int
     let baniName: String
@@ -36,12 +38,13 @@ struct AddFamilyVoiceView: View {
         case ready(voiceId: Int, lit: Int, total: Int)
         /// `retry`: the recording is saved, and its timing can be tried again.
         case failed(String, retry: Bool)
+        /// The recording is made and couldn't be saved: its file is kept, to try again.
+        case unsaved(URL)
     }
 
     @State private var step: Step = .who
     @State private var name = ""
     @State private var recorder = FamilyRecorder()
-    @State private var progress = TimingProgress()
     @State private var choosing = false
     @State private var confirmReplace: Source?
     @State private var confirmDelete = false
@@ -70,6 +73,7 @@ struct AddFamilyVoiceView: View {
                 case .needsModel: needsModel
                 case .ready(_, let lit, let total): ready(lit: lit, total: total)
                 case .failed(let message, let retry): failed(message, retry: retry)
+                case .unsaved(let audio): unsaved(audio)
                 }
             }
             .background(theme.backgroundColor)
@@ -77,7 +81,7 @@ struct AddFamilyVoiceView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
-                        if isRecording { confirmDelete = true } else { close() }
+                        if isRecording || isUnsaved { confirmDelete = true } else { close() }
                     } label: { Image(systemName: "xmark") }
                     .accessibilityLabel("Close")
                 }
@@ -94,7 +98,7 @@ struct AddFamilyVoiceView: View {
             if step == .needsModel, model.state == .ready { startTiming() }
         }
         .onChange(of: recorder.phase) {
-            if case .finished(let url) = recorder.phase { save(url) }
+            if case .finished(let url) = recorder.phase { saveRecorded(url) }
         }
         .onAppear { playback.hold(true, by: awake) }
         .onDisappear {
@@ -263,7 +267,7 @@ struct AddFamilyVoiceView: View {
                 .buttonStyle(.bordered)
                 .borderedLabel(theme)                   // readable on the button's light fill (#714)
         default:
-            Button("Start") { Task { await recorder.start(playback: playback) } }
+            Button("Start") { begin() }
                 .buttonStyle(.borderedProminent)
                 .filledLabel(theme)                     // readable on the accent, gray when disabled (#714)
         }
@@ -276,27 +280,46 @@ struct AddFamilyVoiceView: View {
 
     // MARK: Saving, then the model, then the timing
 
+    private func begin() {
+        guard let file = try? family.newFile(for: .init(bani: baniId, baniTitle: baniTitle, name: trimmedName, started: Date())) else {
+            step = .failed(String(localized: "This couldn't start. Try again."), retry: false)
+            return
+        }
+        Task { await recorder.start(playback: playback, to: file) }
+    }
+
+    private var baniTitle: String { dataService.baniSummary(id: baniId)?.englishName ?? baniName }
+    private var isUnsaved: Bool { if case .unsaved = step { true } else { false } }
+
+    /// The recording is over: its sound goes into the form it's kept in, and is saved.
+    private func saveRecorded(_ sound: URL) {
+        guard let audio = try? RecordingFile.m4a(from: sound) else {
+            step = .unsaved(sound)
+            return
+        }
+        save(audio)
+    }
+
     /// The finished recording, saved at once as this voice's recording of the bani, then timed.
     private func save(_ audio: URL) {
+        guard audio.pathExtension != "aac" else { return saveRecorded(audio) }
         do {
             // The recording it replaces stops first if it's playing or queued (review finding 4).
             if let old = family.recording(voiceId: family.voiceId(forName: trimmedName), bani: baniId),
                playback.items.contains(where: { $0.track.track == old.track }) {
                 playback.stop()
             }
-            let title = dataService.baniSummary(id: baniId)?.englishName ?? baniName
-            pendingTrack = try family.addPending(audio: audio, name: trimmedName, bani: baniId, baniTitle: title).track
+            pendingTrack = try family.addPending(audio: audio, name: trimmedName, bani: baniId, baniTitle: baniTitle).track
+            family.clear(audio)
             startTiming()
         } catch {
-            try? FileManager.default.removeItem(at: audio)
-            step = .failed(String(localized: "This couldn't start. Try again."), retry: false)
+            step = .unsaved(audio)
         }
     }
 
     /// A chosen recording: brought in as AAC off the main thread, then saved.
     private func bringIn(_ source: URL) {
         step = .bringingIn
-        progress.share = 0
         work = Task {
             let converted = await Task.detached(priority: .userInitiated) { try? FamilyVoiceStore.importAudio(from: source) }.value
             // The sheet was closed meanwhile: nothing is saved or replaced. The file it came from is untouched.
@@ -346,7 +369,7 @@ struct AddFamilyVoiceView: View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Getting the lines ready. This takes about a minute, longer for a long bani.")
                 .foregroundStyle(theme.primaryTextColor)
-            ProgressView(value: progress.share)
+            ProgressView(value: pendingTrack.flatMap { family.timingShare[$0] } ?? 0)
                 .tint(theme.accentColor)
             Spacer()
         }
@@ -362,26 +385,22 @@ struct AddFamilyVoiceView: View {
             return
         }
         step = .timing
-        progress.share = 0
         ScreenAwake.set(true, for: awake)
         // Nil, for every row, when the bani's lines aren't in yet: counted over none, the voice would play dark.
         let shownRows = items.isEmpty ? nil : Set(items.compactMap(\.baniRow))
-        let box = progress
         work = Task {
             defer { ScreenAwake.set(false, for: awake) }
             do {
                 let began = Date()
-                let r = try await family.time(track: track, data: dataService, model: model, shownRows: shownRows) { share in
-                    Task { @MainActor in box.share = share }
-                }
+                let r = try await family.time(track: track, data: dataService, model: model, shownRows: shownRows)
                 #if DEBUG
                 // Test aid for the phone round: how long the timing took on the iPhone.
                 DebugLog.append("family-timing.jsonl", ["track": r.track, "bani": r.bani, "seconds": Date().timeIntervalSince(began),
                                                          "duration": r.duration, "lit": r.lit, "total": r.total])
                 #endif
-                step = .ready(voiceId: r.voiceId, lit: r.lit, total: r.total)
-            } catch is CancellationError {
-                // The sheet closed: the recording stays, to be timed at the next launch.
+                // Counted over the lines on screen, also when the timing had been started without them.
+                let lit = shownRows.map { rows in Set(dataService.timing(track: track).filter { $0.passed && rows.contains($0.row) }.map(\.row)).count } ?? r.lit
+                step = .ready(voiceId: r.voiceId, lit: lit, total: shownRows?.count ?? r.total)
             } catch {
                 step = .failed(String(localized: "This couldn't start. Try again."), retry: true)
             }
@@ -432,21 +451,28 @@ struct AddFamilyVoiceView: View {
         .padding(20)
     }
 
+    private func unsaved(_ audio: URL) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("This couldn't be saved. Try again.")
+                .foregroundStyle(theme.primaryTextColor)
+            Button("Try again") { save(audio) }
+                .buttonStyle(.borderedProminent)
+                .filledLabel(theme)
+                .tint(theme.accentColor)
+            Spacer()
+        }
+        .padding(20)
+    }
+
     /// Closing throws away only a recording still in progress (after asking). A saved one stays, and a timing
-    /// under way stops, to be done at the next launch.
+    /// under way goes on.
     private func close() {
         recorder.cancel()
+        if case .unsaved(let audio) = step { family.clear(audio) }
         work?.cancel()
         ScreenAwake.set(false, for: awake)
         dismiss()
     }
-}
-
-/// The timing's progress, shared with the timing's background work without touching the view.
-@MainActor
-@Observable
-final class TimingProgress {
-    var share: Double = 0
 }
 
 /// The family voices already added, as tappable names.

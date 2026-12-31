@@ -685,9 +685,18 @@ final class WalkThroughTests: XCTestCase {
         keep("5 Playing")
         app.buttons["player.play"].tap()
         let ang = app.buttons["Open Ang 201"].firstMatch
-        for _ in 0..<8 where !(ang.exists && ang.isHittable) { app.swipeUp() }      // at the end of the shabad
+        // At the end of the shabad, and clear of the player, which counts as no obstacle to isHittable.
+        let player = app.descendants(matching: .any)["player.bar"].frame.minY
+        for _ in 0..<8 where !(ang.exists && ang.frame.maxY < player) { app.swipeUp() }
         ang.tap()
-        XCTAssertTrue(app.buttons["recording.card"].waitForExistence(timeout: 5), "the ang has the recording's card")
+        XCTAssertTrue(app.staticTexts["Ang 201"].waitForExistence(timeout: 8))
+        let card = app.buttons["recording.card"]
+        // The ang opens at the line, with the card just above it: a short drag, since a swipe flies past.
+        let middle = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4))
+        for _ in 0..<6 where !(card.exists && card.isHittable) {
+            middle.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55)))
+        }
+        XCTAssertTrue(card.exists, "the ang has the recording's card")
         keep("6 The card on the ang")
         app.buttons["Home"].tap()
         XCTAssertTrue(app.buttons["home.recordings"].waitForExistence(timeout: 5), "Home has My recordings now")
@@ -697,6 +706,58 @@ final class WalkThroughTests: XCTestCase {
     private func waitForTheLines() {
         let getting = app.staticTexts.matching(NSPredicate(format: "label == 'Getting the lines ready'"))
         XCTAssertTrue(waitUntilGone(getting, timeout: 60), "the lines are ready")
+    }
+
+    /// iOS closes the app in the middle of a recording (a long call can do it): at the next launch what was recorded is
+    /// there, under the name it would have had, and it plays.
+    func testARecordingSurvivesTheAppClosing() throws {
+        let kirtan = try clip("iPmq5zZn4g8", from: 0, to: 120)
+        launch(["-ABClearRecordings", "-ABListenFile", kirtan.path])
+        app.buttons["home.findByListening"].tap()
+        let download = app.buttons["Download"]
+        if download.waitForExistence(timeout: 3) { download.tap() }
+        let record = app.buttons["listen.record.likely"]
+        XCTAssertTrue(record.waitForExistence(timeout: 180))
+        record.tap()
+        XCTAssertTrue(app.staticTexts["record.clock"].waitForExistence(timeout: 5))
+        Thread.sleep(forTimeInterval: 10)
+        app.terminate()                             // killed, as iOS does it: nothing is finished or closed
+        launch()
+        let row = app.buttons["home.recordings"]
+        XCTAssertTrue(row.waitForExistence(timeout: 20), "the recording is there")
+        row.tap()
+        let first = app.buttons["recordings.row"].firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        XCTAssertTrue(first.label.contains("Kirtan, "), "under the name it would have had, not: \(first.label)")
+        waitForTheLines()
+        keep("1 Saved at the next launch")
+        first.tap()
+        XCTAssertTrue(litLines.firstMatch.waitForExistence(timeout: 30), "and it plays, with its lines")
+        keep("2 Playing")
+    }
+
+    /// No room left as a recording is saved: it says so, keeps the recording, and Try again saves it.
+    func testASaveThatFailsKeepsTheRecording() throws {
+        let kirtan = try clip("iPmq5zZn4g8", from: 0, to: 120)
+        launch(["-ABListenFile", kirtan.path, "-ABFailFirstSave"])
+        app.buttons["home.findByListening"].tap()
+        let download = app.buttons["Download"]
+        if download.waitForExistence(timeout: 3) { download.tap() }
+        let record = app.buttons["listen.record.likely"]
+        XCTAssertTrue(record.waitForExistence(timeout: 180))
+        record.tap()
+        XCTAssertTrue(app.staticTexts["record.clock"].waitForExistence(timeout: 5))
+        Thread.sleep(forTimeInterval: 3)
+        app.buttons["Finish"].tap()
+        XCTAssertTrue(app.staticTexts["This couldn't be saved. Try again."].waitForExistence(timeout: 5))
+        keep("1 Not saved")
+        app.buttons["Close"].tap()
+        XCTAssertTrue(app.buttons["Keep recording"].waitForExistence(timeout: 5) || app.staticTexts["Delete this recording?"].exists, "closing asks first")
+        if app.buttons["Keep recording"].exists { app.buttons["Keep recording"].tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7)).tap() }
+        app.buttons["Try again"].tap()
+        XCTAssertTrue(app.textFields["record.name"].waitForExistence(timeout: 5), "saved the second time")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'sec, Ang 201'")).firstMatch.exists, "all of it")
+        keep("2 Saved")
     }
 
     /// My recordings: from Home and from the heart, played from the list, renamed and removed.
@@ -788,6 +849,7 @@ final class WalkThroughTests: XCTestCase {
         field.tap()
         field.typeText("s")
         XCTAssertTrue(app.staticTexts["Ang 1"].firstMatch.waitForExistence(timeout: 15), "results show")
+        field.typeText("\n")               // the keyboard goes, where the Simulator shows one: the swipes would land on it
         let note = app.staticTexts["Showing the first 200 lines. Type more to see fewer."]
         // On screen, and clear of the search box: at the bottom on iPhone, at the top on iPad.
         let box = app.buttons["search.listen"].frame

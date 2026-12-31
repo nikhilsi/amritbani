@@ -7184,6 +7184,22 @@
           }
         }
       }
+    },
+    "This couldn't be saved. Try again." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह सेव नहीं हो सका। फिर से कोशिश करें।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇਹ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

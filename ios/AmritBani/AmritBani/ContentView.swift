@@ -133,6 +133,7 @@ struct ContentView: View {
             case "downloads": .downloads
             case "recordings": .recordings
             case "recording" where parts.count == 2: Int(parts[1]).map { .recording($0, play: false) }
+            case "my-recording": nil                    // the newest sample, once it's made: below
             case "favorites": .favorites
             case "hukamnama": .hukamnama
             case "line" where parts.count == 2: Int(parts[1]).map { .line($0) }
@@ -147,6 +148,12 @@ struct ContentView: View {
             default: nil
             }
             if let route { navigationPath.append(route) }
+            if parts.first == "my-recording" {
+                Task {
+                    for _ in 0..<40 where playback.family.recordings.filter({ $0.shabad != nil }).count < 2 { try? await Task.sleep(for: .milliseconds(200)) }
+                    if let r = playback.family.recordings.last(where: { $0.shabad != nil }) { navigationPath.append(Route.recording(r.track, play: false)) }
+                }
+            }
         }
         #endif
     }

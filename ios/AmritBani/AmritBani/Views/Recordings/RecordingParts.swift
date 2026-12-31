@@ -56,6 +56,8 @@ struct RecordingCard: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(Text(verbatim: [String(localized: "Play"), recording.name, RecordingWords.length(recording.duration),
+                                                RecordingWords.status(recording, model: model.state)].compactMap { $0 }.joined(separator: ". ")))
             .accessibilityIdentifier("recording.card")
             RecordingMenu(recording: recording, dataService: dataService, playback: playback, settings: settings, theme: theme)
         }

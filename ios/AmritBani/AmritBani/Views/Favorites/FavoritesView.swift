@@ -107,6 +107,7 @@ struct FavoritesView: View {
                         HStack(spacing: 4) {
                             Button { open(r) } label: { row(r) }
                                 .buttonStyle(.plain)
+                                .accessibilityLabel(Text(verbatim: spoken(r)))
                                 .accessibilityIdentifier("recordings.row")
                             RecordingMenu(recording: r, dataService: dataService, playback: playback, settings: settings, theme: theme)
                         }
@@ -149,6 +150,12 @@ struct FavoritesView: View {
         .contentShape(Rectangle())
     }
 
+    /// For VoiceOver, which says what the tap does first (#804 review, finding 9).
+    private func spoken(_ r: FamilyVoiceStore.Recording) -> String {
+        [String(localized: "Play"), r.name, dataService.title(of: r), dataService.place(of: r), RecordingWords.length(r.duration),
+         RecordingWords.status(r, model: model.state)].compactMap { $0 }.joined(separator: ". ")
+    }
+
     /// A shabad's opens on its own screen and plays. A bani's opens the bani, playing in that voice.
     private func open(_ r: FamilyVoiceStore.Recording) {
         guard r.shabad == nil else {
@@ -156,8 +163,15 @@ struct FavoritesView: View {
             return
         }
         settings.preferredVoices[String(r.bani)] = r.voiceId
-        playback.load(track: family.audioTrack(r), baseURL: dataService.audio?.baseUrl ?? "", timing: dataService.timing(track: r.track),
-                      baniId: r.bani, title: dataService.title(of: r), startAt: 0, autoplay: true)
+        if playback.now?.track.track == r.track, playback.setKey == nil {
+            if !playback.isPlaying { playback.play() }
+        } else {
+            // From the place saved in the bani, as Play on its own screen does (#804 review, finding 5).
+            let entries = dataService.timing(track: r.track)
+            let at = playback.places.place(forBani: r.bani).map { PlaybackLogic.resumeTime(place: $0, track: r.track, entries: entries) } ?? 0
+            playback.load(track: family.audioTrack(r), baseURL: dataService.audio?.baseUrl ?? "", timing: entries,
+                          baniId: r.bani, title: dataService.title(of: r), startAt: at, autoplay: true)
+        }
         navigateTo(.bani(r.bani))
     }
 

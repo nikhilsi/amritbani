@@ -14,7 +14,7 @@ nonisolated final class LiveMicrophone: @unchecked Sendable {
 
     /// The last 30 seconds at 16 kHz, for the model.
     let heard = AudioRing(capacity: KirtanModel.windowSamples)
-    private let engine = AVAudioEngine()
+    private var engine = AVAudioEngine()
     private let lock = NSLock()
     /// The sound as it came: mono, at the microphone's own rate.
     private var before: AudioRing?
@@ -71,7 +71,11 @@ nonisolated final class LiveMicrophone: @unchecked Sendable {
         }
         #endif
         do {
+            // A new engine, which asks for the microphone's format afresh: the old one can still have the format from
+            // before EarPods went in, and a tap in the wrong format closes the app (#804 review, finding 7).
             engine.inputNode.removeTap(onBus: 0)
+            engine.stop()
+            engine = AVAudioEngine()
             try installTap()
             engine.prepare()
             try engine.start()

@@ -309,6 +309,8 @@ struct PageReaderView: View {
                                 theme: theme)
         }
         #if DEBUG
+        // Test aid: launch with "-ABRecord" to open Record this shabad on the line the page opened at.
+        .task { if ProcessInfo.processInfo.arguments.contains("-ABRecord"), let focusLine { recordingFrom = RecordingLine(id: focusLine) } }
         .task {
             // Test aid: launch with "-ABPlay <seconds>" to play the book from this page, that far past the
             // page's start.

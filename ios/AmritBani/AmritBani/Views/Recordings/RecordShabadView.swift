@@ -39,8 +39,10 @@ struct RecordShabadView: View {
         case needsModel(Int)
         /// A chosen file that can't be opened.
         case unreadable
-        /// The recording is made and couldn't be saved: its file is kept, to try again.
+        /// The recording is made and couldn't be saved (a full phone): its file is kept, to try again.
         case unsaved(URL)
+        /// The microphone was handed over and there's no file to write to.
+        case noFile
     }
 
     @State private var step: Step = .recording
@@ -66,7 +68,8 @@ struct RecordShabadView: View {
                 case .naming(let track): naming(track)
                 case .needsModel(let track): needsModel(track)
                 case .unreadable: message("AmritBani can't open this recording. Try one from Voice Memos.") { step = .recording }
-                case .unsaved(let url): message("This couldn't start. Try again.") { save(url) }
+                case .unsaved(let url): message("This couldn't be saved. Try again.") { save(url) }
+                case .noFile: message("This couldn't start. Try again.") { step = .recording; begin() }
                 }
             }
             .background(theme.backgroundColor)
@@ -82,14 +85,20 @@ struct RecordShabadView: View {
         .onAppear {
             playback.hold(true, by: holder)
             guard case .kirtan(let microphone) = start, recorder.phase == .idle else { return }
-            if let microphone { recorder.take(microphone, playback: playback) } else { begin() }
+            guard let microphone else { return begin() }
+            if let file = newFile() {
+                recorder.take(microphone, playback: playback, to: file)
+            } else {
+                microphone.stop()
+                step = .noFile
+            }
         }
         .onDisappear {
             playback.hold(false, by: holder)
             work?.cancel()
             recorder.cancel()
         }
-        .onChange(of: recorder.phase) { if case .finished(let url) = recorder.phase { save(url) } }
+        .onChange(of: recorder.phase) { if case .finished(let url) = recorder.phase { saveRecorded(url) } }
         .fileImporter(isPresented: $choosing, allowedContentTypes: [.audio]) { if case .success(let url) = $0 { bringIn(url) } }
         .confirmationDialog("Delete this recording?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) { close() }
@@ -213,9 +222,33 @@ struct RecordShabadView: View {
         }
     }
 
-    private func begin() { Task { await recorder.start(playback: playback) } }
+    private func begin() {
+        guard let file = newFile() else {
+            step = .noFile
+            return
+        }
+        Task { await recorder.start(playback: playback, to: file) }
+    }
+
+    /// Where the recording is written, with what it's of beside it in case iOS closes the app before it's finished.
+    private func newFile() -> URL? {
+        guard let kept else { return nil }
+        return try? family.newFile(for: .init(shabad: kept, name: givenName, started: Date()))
+    }
+
+    /// The shabad, as a recording keeps it.
+    private var kept: FamilyVoiceStore.Recording.Shabad? { shabad.map { .init(source: $0.source, number: $0.number, line: lineId) } }
 
     // MARK: Saving
+
+    /// The recording is over: its sound goes into the form it's kept in, and is saved.
+    private func saveRecorded(_ sound: URL) {
+        guard let audio = try? RecordingFile.m4a(from: sound) else {
+            step = .unsaved(sound)
+            return
+        }
+        save(audio)
+    }
 
     /// "Kirtan, Dec 31, 2:14 PM", or "Shabad, ..." from a page.
     private var givenName: String {
@@ -225,10 +258,12 @@ struct RecordShabadView: View {
     }
 
     private func save(_ audio: URL) {
-        guard let shabad else { return }
+        guard audio.pathExtension != "aac" else { return saveRecorded(audio) }
+        guard let kept else { return }
         let given = givenName
         do {
-            let saved = try family.addPending(audio: audio, shabad: .init(source: shabad.source, number: shabad.number, line: lineId), name: given)
+            let saved = try family.addPending(audio: audio, shabad: kept, name: given)
+            family.clear(audio)
             name = given
             step = .naming(saved.track)
             family.startTiming(track: saved.track, data: dataService, model: model)
@@ -334,10 +369,16 @@ struct RecordShabadView: View {
     }
 
     /// Closing throws away only a recording still in progress, or one that couldn't be saved, after asking. A saved
-    /// one keeps the name it was given.
+    /// one keeps the name in the box.
     private func close() {
-        if case .unsaved(let url) = step { try? FileManager.default.removeItem(at: url) }
-        if case .needsModel(let track) = step { onSaved(track) }
+        switch step {
+        case .unsaved(let url): family.clear(url)
+        case .naming(let track):
+            family.rename(track: track, to: name)
+            onSaved(track)
+        case .needsModel(let track): onSaved(track)
+        default: break
+        }
         dismiss()
     }
 }

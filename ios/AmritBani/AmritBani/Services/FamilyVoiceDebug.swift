@@ -51,6 +51,10 @@ enum FamilyVoiceDebug {
     /// of that line's shabad and time it. "-ABClearRecordings" removes every recording first.
     static func addRecordingIfAsked(data: DataService, family: FamilyVoiceStore, model: KirtanModelStore) async {
         let args = ProcessInfo.processInfo.arguments
+        if args.contains("-ABSampleRecordings") {
+            await data.ready()
+            family.addSamples(data: data)
+        }
         if args.contains("-ABClearRecordings") { family.recordings.forEach { family.remove(track: $0.track) } }
         guard let i = args.firstIndex(of: "-ABAddRecording"), i + 3 < args.count, let line = Int(args[i + 2]) else { return }
         await data.ready()

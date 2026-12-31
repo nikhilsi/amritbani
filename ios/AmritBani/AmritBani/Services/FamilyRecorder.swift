@@ -36,7 +36,8 @@ final class FamilyRecorder {
     /// Start was tapped and the microphone isn't on yet: a second tap does nothing.
     @ObservationIgnored private var isStarting = false
 
-    func start(playback: PlaybackService) async {
+    /// Records to `file`, an .aac (RecordingFile).
+    func start(playback: PlaybackService, to file: URL) async {
         guard !isStarting, phase == .idle || phase == .denied || phase.isFailed else { return }
         isStarting = true
         defer { isStarting = false }
@@ -47,13 +48,12 @@ final class FamilyRecorder {
         self.playback = playback
         playback.pause()
         playback.keepPlace()        // Play from AirPods mustn't move a finished set's screen from under the recording
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".m4a")
         do {
             let session = AVAudioSession.sharedInstance()
             sessionOn = true
             try session.setCategory(.record, mode: .default)
             try session.setActive(true)
-            let r = try AVAudioRecorder(url: url, settings: FamilyVoiceStore.recordingSettings)
+            let r = try AVAudioRecorder(url: file, settings: FamilyVoiceStore.recordingSettings)
             guard r.goOn() else { throw CocoaError(.fileWriteUnknown) }
             run(r)
         } catch {
@@ -63,14 +63,13 @@ final class FamilyRecorder {
     }
 
     /// Goes on with Find by listening's microphone, from the 30 seconds before now.
-    func take(_ microphone: LiveMicrophone, playback: PlaybackService) {
+    func take(_ microphone: LiveMicrophone, playback: PlaybackService, to file: URL) {
         guard !isStarting, phase == .idle else { return }
         self.playback = playback
         playback.keepPlace()
         sessionOn = true                                    // the listener turned it on, and this puts it back
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".m4a")
         do {
-            try microphone.record(to: url)
+            try microphone.record(to: file)
             run(microphone)
         } catch {
             microphone.stop()
@@ -93,8 +92,9 @@ final class FamilyRecorder {
         if r is LiveMicrophone {
             observers.append(center.addObserver(forName: .AVAudioEngineConfigurationChange, object: nil, queue: .main) { [weak self] _ in
                 MainActor.assumeIsolated {
+                    // It couldn't go on just now (a call is coming in): paused, for Resume (#804 review, finding 8).
                     guard let self, self.phase == .recording, self.recorder?.goOn() == false else { return }
-                    self.finish()
+                    self.pause()
                 }
             })
         }
@@ -130,12 +130,8 @@ final class FamilyRecorder {
     func resume() {
         guard phase == .paused, let recorder else { return }
         try? AVAudioSession.sharedInstance().setActive(true)
-        if recorder.goOn() {
-            phase = .recording
-        } else {
-            // It couldn't carry on: keep what was recorded rather than lose it.
-            finish()
-        }
+        // It can't carry on just now, in the middle of a call: still paused, and Finish keeps what was recorded.
+        if recorder.goOn() { phase = .recording }
     }
 
     /// Ends the recording and hands over its file.

@@ -40,7 +40,9 @@ struct AmritBaniApp: App {
                 .environment(learnProgress)
                 .task {
                     if let files = await dataService.listedAudioFiles() { downloads.removeUnlisted(keeping: files) }
-                    // Family voices whose timing was cut off (the app closed, the model wasn't there yet).
+                    // A recording cut off by iOS closing the app is saved now, and then the ones whose timing was cut
+                    // off (the app closed, the model wasn't there yet).
+                    familyVoices.saveUnfinished()
                     await familyVoices.timePending(data: dataService, model: kirtanModel)
                     #if DEBUG
                     await FamilyVoiceDebug.runIfAsked(data: dataService, family: familyVoices, model: kirtanModel)
@@ -56,6 +58,7 @@ struct AmritBaniApp: App {
             if phase != .active { playback.saveNow() }     // going to the background loses no place (spec 3.4)
             // Back in front, maybe a day later: today's Hukamnama (step 9 review, finding 5).
             if phase == .active { Task { await hukamnama.refresh() } }
+            if phase == .active { familyVoices.load() }     // the list, if the phone was still locked at launch
         }
     }
 }

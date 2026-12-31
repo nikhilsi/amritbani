@@ -69,6 +69,7 @@ nonisolated enum FamilyVoiceTimer {
         // window gives exactly 25 seconds of them, so the times never drift (the trial's review).
         let edge = Int((window - hop) / 2 / KirtanTiming.frame), step = Int((hop / KirtanTiming.frame).rounded())
         let duration = try eachWindow(audio) { samples, start, duration in
+            if start == 0 { tracker.expect(frames: Int(duration / KirtanTiming.frame) + 50) }
             let last = start + window >= duration
             let from = start == 0 ? 0 : edge
             _ = try model.eachFrame(samples) { t, scores in
