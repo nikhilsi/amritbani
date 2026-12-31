@@ -17,7 +17,7 @@ final class SweepTests: XCTestCase {
         app?.terminate()
     }
 
-    private let screens: [(name: String, arguments: [String])] = [
+    private let allScreens: [(name: String, arguments: [String])] = [
         ("Onboarding", ["-hasSeenOnboarding", "NO"]),
         ("Home", []),
         ("Japji Sahib", ["-ABOpen", "bani:2"]),
@@ -39,6 +39,12 @@ final class SweepTests: XCTestCase {
         ("Help", ["-ABOpen", "help"]),
         ("About", ["-ABOpen", "about"]),
     ]
+
+    /// All of them, or those named in SWEEP_SCREENS ("Home,My recordings"), after a change to a few.
+    private var screens: [(name: String, arguments: [String])] {
+        guard let wanted = ProcessInfo.processInfo.environment["SWEEP_SCREENS"]?.split(separator: ",").map(String.init) else { return allScreens }
+        return allScreens.filter { wanted.contains($0.name) }
+    }
 
     /// All three, or those named in SWEEP_LANGUAGES ("pa,hi"), so one Simulator can take each: run xcodebuild with
     /// TEST_RUNNER_SWEEP_LANGUAGES set.

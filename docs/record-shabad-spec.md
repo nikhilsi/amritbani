@@ -49,7 +49,7 @@ No role word for the person anywhere. Where one is needed it's "voice", as in th
 | R4 | **Banis keep their own timing** (PaathTiming) and their Add a family voice. | It works, and recited paath runs in order. |
 | R5 | **One recorder that can start with sound already heard.** The microphone keeps the last 30 seconds at full quality next to the 16 kHz copy the model hears. Record writes them first and goes on from the same microphone, with no gap. | Starting a second recorder would lose the join. |
 | R6 | **A recording is named in lists by the line it was recorded from,** the one heard or held, not the shabad's first line, which is often a heading. | It's the line the person knows. |
-| R7 | **Same file as today:** AAC, mono, 64 kbps, in iCloud backup, saved before its timing. A timing that was cut off is tried again at the next launch. | F4 in the family voice spec. |
+| R7 | **Same file as today:** AAC, mono, 64 kbps, in iCloud backup, saved before its timing. While it's being made it's written so that it can be read if iOS closes the app, and saved at the next launch. A timing that was cut off is tried again at the next launch. | F4 in the family voice spec. |
 
 ## To work on while building
 
