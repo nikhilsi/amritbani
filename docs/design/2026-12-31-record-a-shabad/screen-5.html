@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>My recordings</title>
+<style>
+:root { --bg:#1C1C2E; --card:#28283C; --text:#E8E4DC; --muted:#A89D92; --accent:#D4A843; --on:#1C1C2E; --lit:#3E3356; --red:#E5534B; --line:#3A3A52; }
+* { box-sizing:border-box; margin:0; }
+body { background:#EFEAE1; font:17px/1.35 -apple-system,"Helvetica Neue",sans-serif; padding:36px; width:878px; }
+.row { display:flex; gap:30px; }
+.col { width:388px; }
+.label { color:#3E2C1C; font-size:23px; font-weight:650; margin:0 0 14px 6px; }
+.phone { height:800px; background:var(--bg); color:var(--text); border-radius:46px; border:7px solid #0C0C14; position:relative; overflow:hidden; }
+.bar { height:92px; padding:42px 18px 0; text-align:center; font-weight:650; border-bottom:1px solid var(--line); position:relative; }
+.x { position:absolute; right:16px; top:36px; width:36px; height:36px; border-radius:50%; background:var(--card); color:var(--accent); font-size:19px; line-height:36px; }
+.b { position:absolute; left:16px; top:36px; width:36px; height:36px; border-radius:50%; background:var(--card); font-size:21px; line-height:33px; }
+.in { padding:18px; }
+.box { background:var(--card); border-radius:12px; padding:13px; margin-top:11px; }
+.box.on { border:2px solid var(--accent); }
+.g { font-family:"Gurmukhi MN"; font-size:20px; line-height:1.5; }
+.r { color:var(--muted); font-size:14.5px; }
+.e { font-size:15px; }
+.pill { display:inline-block; background:var(--accent); color:var(--on); border-radius:20px; padding:9px 18px; font-weight:600; font-size:16px; }
+.pill.line { background:none; color:var(--accent); box-shadow:inset 0 0 0 1.5px var(--accent); }
+.tag { display:inline-block; background:var(--accent); color:var(--on); border-radius:10px; padding:1px 9px; font-size:12.5px; font-weight:650; }
+.foot { display:flex; justify-content:space-between; align-items:center; margin-top:8px; color:var(--muted); font-size:14px; }
+.rec { display:inline-flex; align-items:center; gap:8px; border-radius:20px; padding:8px 15px; font-weight:600; font-size:15.5px; color:var(--text); box-shadow:inset 0 0 0 1.5px var(--red); }
+.dot { width:12px; height:12px; border-radius:50%; background:var(--red); display:inline-block; }
+.dock { position:absolute; left:0; right:0; bottom:0; background:var(--card); padding:18px 18px 34px; }
+.ln { padding:9px 12px; }
+.ln.lit { background:var(--lit); border-left:4px solid var(--accent); border-radius:8px; }
+.now { background:var(--accent); color:var(--on); border-radius:3px; padding:0 2px; }
+.menu { position:absolute; left:46px; top:318px; width:270px; background:#3A3A50; border-radius:15px; box-shadow:0 12px 40px #000A; }
+.menu div { padding:13px 16px; border-top:1px solid #50506A; display:flex; justify-content:space-between; }
+.menu div:first-child { border:0; }
+.dim { opacity:.33; }
+.kb { position:absolute; left:0; right:0; bottom:0; background:#33334A; padding:12px 6px 40px; }
+.kb div { display:flex; justify-content:center; gap:6px; margin-bottom:10px; }
+.kb i { font-style:normal; background:#5A5A74; border-radius:6px; width:30px; height:40px; line-height:40px; text-align:center; font-size:18px; }
+.kb i.sp { width:200px; font-size:15px; }
+.sel { background:#4A6FB5; color:#fff; border-radius:2px; padding:2px 1px; }
+.cur { border-right:2px solid var(--accent); padding-right:1px; }
+.grp { background:var(--card); border-radius:20px; margin-top:13px; padding:2px 16px; }
+.it { display:flex; align-items:center; gap:13px; padding:13px 0; border-top:1px solid var(--line); }
+.it:first-child { border:0; }
+.it .ic { width:28px; text-align:center; color:var(--accent); font-size:20px; }
+.it .gr { flex:1; min-width:0; }
+.it b { font-weight:640; }
+.it .r { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ch { color:var(--muted); }
+.play { width:38px; height:38px; border-radius:50%; background:var(--accent); color:var(--on); text-align:center; line-height:38px; font-size:14px; flex:none; }
+.dots { color:var(--accent); font-size:22px; letter-spacing:1px; }
+</style></head><body><div class="row">
+<div class="col"><p class="label">Home</p><div class="phone"><div class="bar">AmritBani</div><div class="in" style="padding-top:4px">
+<div class="grp"><div class="it"><span class="ic">▶</span><span class="gr"><span style="color:var(--accent);font-size:13.5px;font-weight:600">Continue</span><br><b>Japji Sahib</b></span><span class="ch">›</span></div>
+<div class="it"><span class="gr"><span style="color:var(--accent);font-size:13.5px;font-weight:600">Hukamnama</span><p class="g" style="font-size:17px">ਇਆਨੜੀਏ ਮਾਨੜਾ ਕਾਇ ਕਰੇਹਿ</p></span><span class="ch">›</span></div></div>
+<div class="grp"><div class="it"><span class="ic"><svg width="26" height="24" viewBox="0 0 26 24" stroke="#D4A843" stroke-width="2.4" stroke-linecap="round"><path d="M2 10v4M7 6v12M12 2v20M17 6v12M22 9v6"/></svg></span><span class="gr"><b>Find by listening</b><p class="r">Hold your phone near kirtan</p></span><span class="ch">›</span></div>
+<div class="it"><span class="ic"><svg width="20" height="25" viewBox="0 0 20 25" fill="none" stroke="#D4A843" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="1.5" width="8" height="13" rx="4"/><path d="M2 11a8 8 0 0 0 16 0M10 19v4"/></svg></span><span class="gr"><b>My recordings</b></span><span class="r">4</span><span class="ch">›</span></div></div>
+<div class="grp"><div class="it"><span class="gr"><b>Morning</b></span><span class="r">5 banis</span><span class="ch">›</span></div><div class="it"><span class="gr"><b>Evening</b></span><span class="r">Rehras Sahib</span><span class="ch">›</span></div><div class="it"><span class="gr"><b>Night</b></span><span class="r">Kirtan Sohila</span><span class="ch">›</span></div><div class="it"><span class="gr"><b>For hard times</b></span><span class="r">Dukh Bhanjani Sahib</span><span class="ch">›</span></div></div></div></div></div>
+<div class="col"><p class="label">My recordings</p><div class="phone"><div class="bar"><span class="b">‹</span>My recordings</div><div class="in" style="padding-top:4px"><div class="grp"><div class="it"><span class="play">▶</span><span class="gr"><b>Bhai Sarabjit Singh</b><p class="r">thir ghar baisahu har jan piaare</p><p class="r">Ang 201, 6 min</p></span><span class="dots">•••</span></div><div class="it"><span class="play">▶</span><span class="gr"><b>Kirtan, Dec 31, 2:14 PM</b><p class="r">taatee vaau na lagiee</p><p class="r">Ang 819, 9 min</p></span><span class="dots">•••</span></div><div class="it"><span class="play">▶</span><span class="gr"><b>Mataji</b><p class="r">Japji Sahib</p><p class="r">18 min</p></span><span class="dots">•••</span></div><div class="it"><span class="play">▶</span><span class="gr"><b>Mataji</b><p class="r">gagan mai thaal rav chandh</p><p class="r">Ang 13, 4 min</p></span><span class="dots">•••</span></div></div><p class="r" style="padding:14px 16px;white-space:normal">Your recordings stay on this iPhone and in its iCloud backup.</p></div></div></div></div></body></html>
