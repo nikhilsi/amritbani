@@ -1,0 +1,64 @@
+# Record a shabad: AmritBani's spec section
+
+**Status:** Drafted December 31, 2026 (#804). Nikhil approved the flow and the screens that day, one at a time. Two things are open, marked **Open** below: where a recording plays, and the last few words. No app code yet.
+
+**Why:** a friend was listening to kirtan, used Find by listening to find the ang, and wanted to record the raagi and keep the recording there. Family voices (#667) record a bani only.
+
+**Goes out:** iPhone and Android together, in one release.
+
+Drawings: [the flow](design/2026-12-31-record-a-shabad/flow.png), [saving](design/2026-12-31-record-a-shabad/screen-3.png), [the home row](design/2026-12-31-record-a-shabad/screen-5.png), [Favorites and My recordings](design/2026-12-31-record-a-shabad/screen-5b.png).
+
+## What the listener sees
+
+1. **Find by listening** has a red **Record** button on each result. Tapping the result itself still opens the page.
+2. **Recording.** The shabad's words, a clock, Pause and Finish.
+   - From Find by listening it starts at once, and it begins with what the app already heard while finding the shabad, up to 30 seconds.
+   - From a page (touch and hold a line, **Record this shabad**) it waits for **Start**. **Choose a recording** is there too, for a file made earlier.
+   - The screen stays on. A call pauses it, and Resume goes on. Closing asks first.
+3. **Save the recording.** The name comes filled in and selected: "Kirtan, Dec 31, 2:14 PM" from Find by listening, "Shabad, Dec 31, 2:14 PM" from a page. Save works at once, and typing replaces it. Names used before are buttons. The recording is safe before anything is typed.
+4. **On its shabad.** A card at the top of the shabad: play, the name, the length. Each recording of the shabad has its own card. "..." has Rename, Share and Remove. It can be played at once; the lines light when their timing is done.
+5. **My recordings,** beside Favorites. The heart's screen gets a switch: Favorites, My recordings. A My recordings row on Home, under Find by listening, opens it there. The row shows once there's a recording. Family voices leaves Settings, and the banis recorded so far are in this list.
+
+No role word for the person anywhere. Where one is needed it's "voice", as in the rest of the app.
+
+## Open: where a recording plays
+
+1,120 of the 5,542 shabads in Sri Guru Granth Sahib Ji run over two angs or more. Kirtan goes back to the rahao after each verse, so on the page the reader would turn back and forth all through the recording.
+
+**Proposed:** play opens the shabad on a screen of its own, all its lines together, with the player at the bottom. Nothing turns. The page keeps the card and stays as it is for reading. It also keeps a recording out of the book's own player, its saved place and its Sehaj Paath.
+
+## Open: the last words
+
+| Where | Words |
+|---|---|
+| Card, while the lines are timed | Getting the lines ready |
+| Card, when under half could be followed | Some lines won't light up. The whole recording plays. |
+| My recordings, empty | No recordings yet. In Find by listening, tap Record next to the shabad. |
+| Remove | Remove this recording? It's deleted from this iPhone. |
+| Help, "My recordings" | When Find by listening finds the shabad, tap Record. Or touch and hold a line on any page and tap Record this shabad. Your recordings are behind the heart at the top. |
+| About, Privacy | "your family voices" becomes "your recordings" |
+| Microphone permission | AmritBani uses the microphone to find a shabad from kirtan, record kirtan and paath, and hear you recite in Learn. |
+
+## How it works
+
+| # | Decision | Why |
+|---|---|---|
+| R1 | **The timing is the trial's "pieces" path** (scripts/trials/2026-12-31-kirtan-lines), run on the phone with the model the app has, over the whole recording after Finish. Ported to Swift and Kotlin against one Python fixture. | 99.4% on the marked kirtans, and it gives the words too. |
+| R2 | **The rows are the ones the app plays today:** line, start, end, flag, row, word starts. A line sung again is another row, and so is a line the singer goes back to the start of, since a row holds each word once. | The player, the lit line and the lit word work by time and need no new rules. |
+| R3 | **A recording belongs to a bani or to a shabad** (book and shabad number) in the one store of family recordings. Its list on the phone reads the old entries as they are. | The recordings people already made must survive the update. |
+| R4 | **Banis keep their own timing** (PaathTiming) and their Add a family voice. | It works, and recited paath runs in order. |
+| R5 | **One recorder that can start with sound already heard.** The microphone keeps the last 30 seconds at full quality next to the 16 kHz copy the model hears. Record writes them first and goes on from the same microphone, with no gap. | Starting a second recorder would lose the join. |
+| R6 | **Same file as today:** AAC, mono, 64 kbps, in iCloud backup, saved before its timing. A timing that was cut off is tried again at the next launch. | F4 in the family voice spec. |
+
+## To work on while building
+
+- Short lines sung fast stay dark too often (Koi Bole Ram Ram, lit half the time in the trial).
+- Not in this release: showing a shabad's recording inside a bani that holds the same shabad.
+
+## Checks
+
+- Both ports against the Python fixture, row for row, and the five test kirtans end to end on the iPhone's and Android's own model.
+- An update over 1.1 with family voices on the phone: every recording is there, plays and lights.
+- The join: a recording that starts in Find by listening has no gap, no repeat and no jump in loudness.
+- A long recording (an hour), a call in the middle, the phone locked, and the app closed right after Finish.
+- The walk-throughs, sweeps, promise check and review of every release ([test plan](testing/test-plan.md)).
