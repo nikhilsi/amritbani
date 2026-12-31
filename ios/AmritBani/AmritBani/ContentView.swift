@@ -2,7 +2,11 @@ import SwiftUI
 
 /// Where a tap in the app leads.
 enum Route: Hashable {
-    case settings, help, about, characterCheck, downloads, favorites, hukamnama, familyVoices
+    case settings, help, about, characterCheck, downloads, favorites, hukamnama
+    /// My recordings, on the Favorites screen (#804).
+    case recordings
+    /// A recording of a shabad, on a screen of its own, playing or not.
+    case recording(Int, play: Bool)
     /// A book line: its page, scrolled to it (from search, favorites or the Hukamnama).
     case line(Int)
     case set(String)
@@ -127,7 +131,8 @@ struct ContentView: View {
             case "help": .help
             case "about": .about
             case "downloads": .downloads
-            case "family-voices": .familyVoices
+            case "recordings": .recordings
+            case "recording" where parts.count == 2: Int(parts[1]).map { .recording($0, play: false) }
             case "favorites": .favorites
             case "hukamnama": .hukamnama
             case "line" where parts.count == 2: Int(parts[1]).map { .line($0) }
@@ -172,11 +177,8 @@ struct ContentView: View {
         case .downloads:
             DownloadsView(dataService: dataService, downloads: playback.downloads, theme: theme)
                 .appToolbar()
-        case .familyVoices:
-            FamilyVoicesView(dataService: dataService, playback: playback, theme: theme)
-                .appToolbar()
-        case .favorites:
-            FavoritesView(dataService: dataService, settings: settings, theme: theme)
+        case .favorites, .recordings:
+            FavoritesView(dataService: dataService, playback: playback, settings: settings, theme: theme, start: route == .recordings ? .recordings : .favorites)
                 .appToolbar(heart: false)
         case .hukamnama:
             if let today = hukamnama.current, let library = dataService.library {
@@ -263,6 +265,8 @@ struct ContentView: View {
                 PageReaderView(source: place.source, start: place.page, library: library, dataService: dataService, theme: theme,
                                settings: settings, playback: playback, focusLine: id)
             }
+        case .recording(let track, let play):
+            RecordingView(track: track, autoplay: play, library: library, dataService: dataService, theme: theme, settings: settings, playback: playback)
         case .dasam:
             DasamView(library: library, dataService: dataService, settings: settings, playback: playback, theme: theme, navigate: navigate)
                 .appToolbar()

@@ -44,8 +44,13 @@ struct AmritBaniApp: App {
                     await familyVoices.timePending(data: dataService, model: kirtanModel)
                     #if DEBUG
                     await FamilyVoiceDebug.runIfAsked(data: dataService, family: familyVoices, model: kirtanModel)
+                    await FamilyVoiceDebug.addRecordingIfAsked(data: dataService, family: familyVoices, model: kirtanModel)
                     #endif
                 }
+        }
+        // The model has just arrived: the recordings that waited for it.
+        .onChange(of: kirtanModel.state) { _, state in
+            if state == .ready { Task { await familyVoices.timePending(data: dataService, model: kirtanModel) } }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { playback.saveNow() }     // going to the background loses no place (spec 3.4)

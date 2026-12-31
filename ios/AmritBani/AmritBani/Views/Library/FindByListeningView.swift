@@ -17,9 +17,22 @@ struct FindByListeningView: View {
     /// Whether this showing of the sheet has started its listen: it starts one on its own, once.
     @State private var started = false
     @State private var shortOfSpace: String?
+    /// Record was tapped on a result (#804): the sheet goes on as the recording's.
+    @State private var recording: KirtanRecording?
+
+    private struct KirtanRecording { let lineId: Int; let microphone: LiveMicrophone? }
     @ScaledMetric(relativeTo: .title3) private var gurmukhiSize: CGFloat = 20
 
     var body: some View {
+        if let recording {
+            RecordShabadView(lineId: recording.lineId, start: .kirtan(recording.microphone), dataService: dataService, playback: playback,
+                             theme: theme) { navigate(.recording($0, play: false)) }
+        } else {
+            finding
+        }
+    }
+
+    private var finding: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
@@ -179,49 +192,76 @@ struct FindByListeningView: View {
             .tint(theme.accentColor)
     }
 
+    /// A result: tapping it opens its page, and Record starts recording it (#804).
     private func row(_ result: KirtanSearch.Result, likely: Bool) -> some View {
-        Button {
-            listener.stop()
-            // The keyboard goes first, as a search result does: with it up, iOS switched the search back on
-            // after the move (navigation re-review, finding 1).
-            UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-            dismiss()
-            navigate(.line(result.lineId))
-        } label: {
-            VStack(alignment: .leading, spacing: 4) {
-                if likely {
-                    Text("Likely")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(theme.onAccentColor)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 2)
-                        .background(Capsule().fill(theme.accentColor))
-                }
-                if let line = dataService.line(id: result.lineId) {
-                    Text(ReaderLogic.displayGurmukhi(line.g))
-                        .font(GurmukhiFont.font(size: gurmukhiSize))
-                        .foregroundStyle(theme.primaryTextColor)
-                        .multilineTextAlignment(.leading)
-                    if let under = line.lettersUnder {
-                        Text(under)
-                            .font(.footnote)
-                            .foregroundStyle(theme.secondaryTextColor)
+        VStack(alignment: .leading, spacing: 6) {
+            Button { open(result) } label: {
+                VStack(alignment: .leading, spacing: 4) {
+                    if likely {
+                        Text("Likely")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(theme.onAccentColor)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 2)
+                            .background(Capsule().fill(theme.accentColor))
+                    }
+                    if let line = dataService.line(id: result.lineId) {
+                        Text(ReaderLogic.displayGurmukhi(line.g))
+                            .font(GurmukhiFont.font(size: gurmukhiSize))
+                            .foregroundStyle(theme.primaryTextColor)
                             .multilineTextAlignment(.leading)
+                        if let under = line.lettersUnder {
+                            Text(under)
+                                .font(.footnote)
+                                .foregroundStyle(theme.secondaryTextColor)
+                                .multilineTextAlignment(.leading)
+                        }
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier(likely ? "listen.result.likely" : "listen.result")
+            HStack {
                 if let place = dataService.pageTitle(line: result.lineId) {
                     Text(place)
                         .font(.caption)
                         .foregroundStyle(theme.secondaryTextColor)
                 }
+                Spacer(minLength: 8)
+                Button { record(result) } label: {
+                    HStack(spacing: 7) {
+                        Circle().fill(Color.red).frame(width: 11, height: 11).accessibilityHidden(true)
+                        Text("Record").font(.subheadline.weight(.semibold)).foregroundStyle(theme.primaryTextColor)
+                    }
+                    .padding(.horizontal, 14)
+                    .frame(minHeight: 36)
+                    .background(Capsule().strokeBorder(Color.red, lineWidth: 1.5))
+                    .padding(.vertical, 4)          // a 44-point tap area with the padding
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("listen.record")
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(12)
-            .background(RoundedRectangle(cornerRadius: 10).fill(theme.cardBackgroundColor))
-            .overlay(RoundedRectangle(cornerRadius: 10).stroke(likely ? theme.accentColor : .clear, lineWidth: 2))
         }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier(likely ? "listen.result.likely" : "listen.result")
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 10).fill(theme.cardBackgroundColor))
+        .overlay(RoundedRectangle(cornerRadius: 10).stroke(likely ? theme.accentColor : .clear, lineWidth: 2))
+    }
+
+    private func open(_ result: KirtanSearch.Result) {
+        listener.stop()
+        // The keyboard goes first, as a search result does: with it up, iOS switched the search back on
+        // after the move (navigation re-review, finding 1).
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        dismiss()
+        navigate(.line(result.lineId))
+    }
+
+    /// The microphone goes over to the recording as it is, with what it has just heard.
+    private func record(_ result: KirtanSearch.Result) {
+        recording = KirtanRecording(lineId: result.lineId, microphone: listener.handOver())
     }
 
     private func start() async {

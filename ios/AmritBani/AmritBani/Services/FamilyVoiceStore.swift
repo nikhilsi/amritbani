@@ -11,13 +11,17 @@ import Foundation
 /// it's timed it plays as a voice without the lit line, and the timing is tried again at the next launch
 /// (review finding 2). Numbers are never reused, so a saved place or voice choice can't point at someone else
 /// (review finding 5).
+///
+/// Since #804 (docs/record-shabad-spec.md) a recording can be of a shabad instead of a bani, kirtan included. It
+/// isn't a voice for anything: it plays on a screen of its own, and a shabad can have any number of them.
 @MainActor
 @Observable
 final class FamilyVoiceStore {
     struct Recording: Codable, Identifiable, Equatable {
         let track: Int
-        let voiceId: Int
-        let name: String
+        var voiceId: Int
+        var name: String
+        /// 0 for a recording of a shabad.
         let bani: Int
         let file: String
         var duration: Double
@@ -28,6 +32,20 @@ final class FamilyVoiceStore {
         let added: Date
         /// True until its timing is done.
         var pending: Bool?
+        /// The shabad it's of: its book ("G" or "D"), BaniDB's number, and the line it was recorded from, the one
+        /// heard or held, which names it in lists. Nil for a bani's.
+        var shabad: Shabad?
+        /// It still has the name it was given when it was saved, a date, so it isn't offered as someone's name.
+        var unnamed: Bool?
+        /// The part of a shabad's recording that lights, 0 to 1.
+        var litShare: Double?
+
+        struct Shabad: Codable, Equatable {
+            let source: String
+            let number: Int
+            let line: Int
+        }
+
         var id: Int { track }
         var isPending: Bool { pending == true }
         /// Plays with the lit line: timed, and at least one line lit (review finding 9).
@@ -73,17 +91,24 @@ final class FamilyVoiceStore {
 
     /// The recordings as tracks, for the one track list (DataService.tracks).
     var tracks: [AudioTrack] {
-        recordings.map { r in
-            AudioTrack(track: r.track, bani: r.bani, voice: r.name, voiceId: r.voiceId, lengths: Self.allLengths, file: r.file,
-                       duration: r.duration, bytes: r.bytes, source: "family",
-                       passRate: Double(r.lit) / Double(max(1, r.total)), timed: r.isTimed)
-        }
+        recordings.filter { $0.shabad == nil }.map(audioTrack)
+    }
+
+    func audioTrack(_ r: Recording) -> AudioTrack {
+        AudioTrack(track: r.track, bani: r.bani, voice: r.name, voiceId: r.voiceId, lengths: r.shabad == nil ? Self.allLengths : [],
+                   file: r.file, duration: r.duration, bytes: r.bytes, source: "family",
+                   passRate: Double(r.lit) / Double(max(1, r.total)), timed: r.isTimed)
+    }
+
+    /// A shabad's recordings, the newest first.
+    func recordings(source: String, shabad: Int) -> [Recording] {
+        recordings.filter { $0.shabad?.number == shabad && $0.shabad?.source == source }.sorted { $0.added > $1.added }
     }
 
     /// Each family voice once, in the order added.
     var voices: [(id: Int, name: String)] {
         var seen = Set<Int>()
-        return recordings.sorted { $0.added < $1.added }.compactMap { r in
+        return recordings.filter { $0.unnamed != true }.sorted { $0.added < $1.added }.compactMap { r in
             seen.insert(r.voiceId).inserted ? (r.voiceId, r.name) : nil
         }
     }
@@ -123,23 +148,85 @@ final class FamilyVoiceStore {
         let existing = existingVoice(named: typed)
         let name = existing?.name ?? typed
         let voiceId = existing?.id ?? nextVoice
-        let track = nextTrack
-        let file = "\(Self.safe(name)), \(Self.safe(baniTitle)) \(track).m4a"
+        let recording = try keep(audio, file: "\(Self.safe(name)), \(Self.safe(baniTitle)) \(nextTrack).m4a") { file, duration, bytes in
+            Recording(track: nextTrack, voiceId: voiceId, name: name, bani: bani, file: file, duration: duration,
+                      bytes: bytes, lit: 0, total: 0, added: Date(), pending: true)
+        }
+        let replaced = recordings.filter { $0.voiceId == voiceId && $0.bani == bani }
+        let list = recordings.filter { !($0.voiceId == voiceId && $0.bani == bani) } + [recording]
+        try add(list, newVoice: existing == nil)
+        replaced.forEach(deleteFiles)
+        return recording
+    }
+
+    /// Saves a finished or chosen recording of a shabad (#804) under the name it's given to begin with, before anyone
+    /// types one. Nothing is replaced: a shabad can have any number.
+    @discardableResult
+    func addPending(audio: URL, shabad: Recording.Shabad, name: String) throws -> Recording {
+        let recording = try keep(audio, file: "\(nextTrack).m4a") { file, duration, bytes in
+            Recording(track: nextTrack, voiceId: nextVoice, name: name, bani: 0, file: file, duration: duration,
+                      bytes: bytes, lit: 0, total: 0, added: Date(), pending: true, shabad: shabad, unnamed: true)
+        }
+        try add(recordings + [recording], newVoice: true)
+        return recording
+    }
+
+    /// Moves the audio into Voices and measures it.
+    private func keep(_ audio: URL, file: String, _ make: (String, Double, Int) -> Recording) throws -> Recording {
+        let fm = FileManager.default
+        try fm.createDirectory(at: root, withIntermediateDirectories: true)
         let target = root.appendingPathComponent(file)
         if fm.fileExists(atPath: target.path) { try fm.removeItem(at: target) }     // a stray from an interrupted save
         try fm.moveItem(at: audio, to: target)
         let duration = (try? AVAudioFile(forReading: target)).map { Double($0.length) / $0.processingFormat.sampleRate } ?? 0
         let bytes = (try? fm.attributesOfItem(atPath: target.path)[.size] as? Int) ?? 0
-        let recording = Recording(track: track, voiceId: voiceId, name: name, bani: bani, file: file, duration: duration,
-                                  bytes: bytes, lit: 0, total: 0, added: Date(), pending: true)
-        let replaced = recordings.filter { $0.voiceId == voiceId && $0.bani == bani }
-        let list = recordings.filter { !($0.voiceId == voiceId && $0.bani == bani) } + [recording]
-        try writeIndex(Index(nextTrack: track + 1, nextVoice: existing == nil ? voiceId + 1 : nextVoice, recordings: list))
+        return make(file, duration, bytes)
+    }
+
+    /// The list with a new recording in it: the index first, then what's in memory.
+    private func add(_ list: [Recording], newVoice: Bool) throws {
+        try writeIndex(Index(nextTrack: nextTrack + 1, nextVoice: nextVoice + (newVoice ? 1 : 0), recordings: list))
         recordings = list
-        nextTrack = track + 1
-        if existing == nil { nextVoice = voiceId + 1 }
-        replaced.forEach(deleteFiles)
-        return recording
+        nextTrack += 1
+        if newVoice { nextVoice += 1 }
+    }
+
+    /// A recording's new name. The same name as a voice there already makes it that voice, as when it's added, unless
+    /// that voice has this bani too: then the two stay apart under one name.
+    func rename(track: Int, to typed: String) {
+        let name = typed.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty, let i = recordings.firstIndex(where: { $0.track == track }), recordings[i].name != name else { return }
+        var list = recordings
+        let others = voices.filter { v in recordings.contains { $0.voiceId == v.id && $0.track != track } }
+        let same = others.first { $0.name.localizedCaseInsensitiveCompare(name) == .orderedSame }
+        let taken = same.map { v in list.contains { $0.track != track && $0.voiceId == v.id && $0.bani == list[i].bani && $0.shabad == nil } } ?? false
+        var newVoice = false
+        if let same, !taken {
+            list[i].voiceId = same.id
+            list[i].name = same.name
+        } else {
+            // A voice of its own when it was sharing one, so the rest keep theirs.
+            newVoice = list.contains { $0.track != track && $0.voiceId == list[i].voiceId }
+            if newVoice { list[i].voiceId = nextVoice }
+            list[i].name = name
+        }
+        list[i].unnamed = nil
+        guard (try? writeIndex(Index(nextTrack: nextTrack, nextVoice: nextVoice + (newVoice ? 1 : 0), recordings: list))) != nil else { return }
+        recordings = list
+        if newVoice { nextVoice += 1 }
+    }
+
+    /// The recording under a file name that reads well when it's shared ("Mataji, Japji Sahib.m4a"): another name for
+    /// the same file, so nothing is copied.
+    func sharedFile(track: Int, title: String) -> URL? {
+        guard let r = recording(track: track), let own = fileURL(track: track) else { return nil }
+        let fm = FileManager.default
+        let folder = fm.temporaryDirectory.appendingPathComponent("Share-\(track)", isDirectory: true)
+        try? fm.removeItem(at: folder)
+        try? fm.createDirectory(at: folder, withIntermediateDirectories: true)
+        let named = folder.appendingPathComponent("\(Self.safe(r.name)), \(Self.safe(title)).m4a")
+        do { try fm.linkItem(at: own, to: named) } catch { return own }
+        return named
     }
 
     /// Times a saved recording on the phone and keeps the result. `shownRows` are the bani's rows at the length
@@ -149,6 +236,9 @@ final class FamilyVoiceStore {
               progress: @escaping @Sendable (Double) -> Void = { _ in }) async throws -> Recording {
         guard let r = recording(track: track), let audio = fileURL(track: track), model.state == .ready,
               !timing.contains(track) else { throw CocoaError(.fileReadUnknown) }
+        if let shabad = r.shabad {
+            return try await time(r, shabad: shabad, audio: audio, data: data, model: model, progress: progress)
+        }
         guard let lines = await data.timingLines(baniId: r.bani) else { throw CocoaError(.fileReadCorruptFile) }
         timing.insert(track)
         defer { timing.remove(track) }
@@ -160,20 +250,52 @@ final class FamilyVoiceStore {
         let result = try await withTaskCancellationHandler { try await job.value } onCancel: { job.cancel() }
         let shown = shownRows ?? Set(lines.map(\.row))
         let lit = result.rows.filter { $0[3] == 0 && shown.contains(Int($0[4])) }.count
+        return try finish(r, result: result, lit: lit, total: shown.count)
+    }
+
+    /// The same for a recording of a shabad (#804): its lines in the order they're sung, repeats included.
+    private func time(_ r: Recording, shabad: Recording.Shabad, audio: URL, data: DataService, model: KirtanModelStore,
+                      progress: @escaping @Sendable (Double) -> Void) async throws -> Recording {
+        await data.ready()
+        guard let found = data.shabad(containing: shabad.line), !timing.contains(r.track) else { throw CocoaError(.fileReadCorruptFile) }
+        let lines = found.lines.map { (id: $0.id, gurmukhi: $0.g) }
+        timing.insert(r.track)
+        defer { timing.remove(r.track) }
+        let (compiled, vocab) = (model.compiledModel, model.vocabulary)
+        let job = Task.detached(priority: .userInitiated) { () throws -> FamilyVoiceTimer.Result in
+            let kirtan = try KirtanModel(compiledModel: compiled, vocabulary: vocab)
+            return try FamilyVoiceTimer.timeShabad(audio, lines: lines, model: kirtan, progress: progress)
+        }
+        let result = try await withTaskCancellationHandler { try await job.value } onCancel: { job.cancel() }
+        let light = result.rows.filter { $0[3] == 0 }
+        return try finish(r, result: result, lit: Set(light.map { $0[4] }).count, total: lines.count,
+                          share: light.reduce(0) { $0 + $1[2] - $1[1] } / max(1, result.duration))
+    }
+
+    /// Keeps a recording's timing. Its name may have changed while it was being timed.
+    private func finish(_ r: Recording, result: FamilyVoiceTimer.Result, lit: Int, total: Int, share: Double? = nil) throws -> Recording {
+        let track = r.track
+        guard recordings.contains(where: { $0.track == track }) else { throw CocoaError(.fileNoSuchFile) }  // removed meanwhile
         let timingFile: [String: Any] = ["track": track, "bani": r.bani, "lines": result.rows]
         try JSONSerialization.data(withJSONObject: timingFile).write(to: root.appendingPathComponent("\(track).json"), options: .atomic)
-        guard let i = recordings.firstIndex(where: { $0.track == track }) else { throw CocoaError(.fileNoSuchFile) }  // removed meanwhile
+        guard let i = recordings.firstIndex(where: { $0.track == track }) else { throw CocoaError(.fileNoSuchFile) }
         var list = recordings
         list[i].duration = result.duration
         list[i].lit = lit
-        list[i].total = shown.count
+        list[i].total = total
+        list[i].litShare = share
         list[i].pending = nil
         try writeIndex(Index(nextTrack: nextTrack, nextVoice: nextVoice, recordings: list))
         recordings = list
         return list[i]
     }
 
-    /// At launch: time any recording whose timing was cut off (the app was closed, the model wasn't there yet).
+    /// Times a recording just saved, whatever screen is open. One that can't be timed now is tried again later.
+    func startTiming(track: Int, data: DataService, model: KirtanModelStore) {
+        Task { _ = try? await time(track: track, data: data, model: model) }
+    }
+
+    /// At launch, and when the model arrives: time any recording whose timing was cut off (the app was closed, the model wasn't there yet).
     func timePending(data: DataService, model: KirtanModelStore) async {
         guard model.state == .ready, !pendingRecordings.isEmpty else { return }
         await data.ready()              // the lines come from the line index, which loads at the same time

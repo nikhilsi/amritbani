@@ -34,9 +34,10 @@ nonisolated enum KirtanTiming {
         return ReaderLogic.spokenWordIndices(words, script: .gurmukhi).map { words[$0] }
     }
 
-    /// A word as pieces, the longest first. Characters the model doesn't have are left out.
+    /// A word as pieces, the longest first. Characters the model doesn't have are left out. The text has ਸ਼ as one
+    /// character and the model as two, the letter and its dot, so the word is taken apart first.
     static func pieces(_ word: String, _ index: Pieces) -> [Int] {
-        var s = [0x2581] + word.unicodeScalars.map(\.value).filter { (0x0A01...0x0A75).contains($0) }
+        var s = [0x2581] + word.decomposedStringWithCanonicalMapping.unicodeScalars.map(\.value).filter { (0x0A01...0x0A75).contains($0) }
         var out: [Int] = []
         while !s.isEmpty {
             if let k = (1...s.count).reversed().first(where: { index[Array(s[..<$0])] != nil }) {

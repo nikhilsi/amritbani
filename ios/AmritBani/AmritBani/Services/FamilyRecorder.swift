@@ -7,6 +7,9 @@ import UIKit
 /// on if the phone locks anyway. A call or Siri pauses it, and Resume carries on; it doesn't resume by itself,
 /// so nothing is recorded that wasn't meant to be. The player is paused first, and the audio session is put
 /// back after, only when this turned it on (review finding 3), the way Find by listening does it.
+///
+/// A recording of a shabad (#804) can carry on from Find by listening instead: `take` goes on with its microphone
+/// and starts with what it had already heard.
 @MainActor
 @Observable
 final class FamilyRecorder {
@@ -23,9 +26,9 @@ final class FamilyRecorder {
     /// Seconds recorded so far.
     private(set) var elapsed: Double = 0
 
-    @ObservationIgnored private var recorder: AVAudioRecorder?
+    @ObservationIgnored private var recorder: (any SoundRecorder)?
     @ObservationIgnored private var ticker: Task<Void, Never>?
-    @ObservationIgnored private var observer: NSObjectProtocol?
+    @ObservationIgnored private var observers: [NSObjectProtocol] = []
     @ObservationIgnored private weak var playback: PlaybackService?
     /// Whether this recorder set the audio session, so stopping only undoes what it did.
     @ObservationIgnored private var sessionOn = false
@@ -51,26 +54,56 @@ final class FamilyRecorder {
             try session.setCategory(.record, mode: .default)
             try session.setActive(true)
             let r = try AVAudioRecorder(url: url, settings: FamilyVoiceStore.recordingSettings)
-            guard r.record() else { throw CocoaError(.fileWriteUnknown) }
-            recorder = r
-            elapsed = 0
-            phase = .recording
-            watchPlayback()
-            ScreenAwake.set(true, for: awake)          // through the app's keeper, so the reader's own hold stays
-            observer = NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil,
-                                                              queue: .main) { [weak self] _ in
-                MainActor.assumeIsolated { self?.pause() }
-            }
-            ticker = Task { [weak self] in
-                while !Task.isCancelled {
-                    try? await Task.sleep(for: .milliseconds(250))
-                    guard let self, let recorder = self.recorder else { return }
-                    self.elapsed = recorder.currentTime
-                }
-            }
+            guard r.goOn() else { throw CocoaError(.fileWriteUnknown) }
+            run(r)
         } catch {
             restoreSession()
             phase = .failed(error.localizedDescription)
+        }
+    }
+
+    /// Goes on with Find by listening's microphone, from the 30 seconds before now.
+    func take(_ microphone: LiveMicrophone, playback: PlaybackService) {
+        guard !isStarting, phase == .idle else { return }
+        self.playback = playback
+        playback.keepPlace()
+        sessionOn = true                                    // the listener turned it on, and this puts it back
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".m4a")
+        do {
+            try microphone.record(to: url)
+            run(microphone)
+        } catch {
+            microphone.stop()
+            restoreSession()
+            phase = .failed(error.localizedDescription)
+        }
+    }
+
+    private func run(_ r: any SoundRecorder) {
+        recorder = r
+        elapsed = r.seconds
+        phase = .recording
+        watchPlayback()
+        ScreenAwake.set(true, for: awake)          // through the app's keeper, so the reader's own hold stays
+        let center = NotificationCenter.default
+        observers.append(center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.pause() }
+        })
+        // EarPods plugged in or out stops the microphone's engine. AVAudioRecorder carries on by itself.
+        if r is LiveMicrophone {
+            observers.append(center.addObserver(forName: .AVAudioEngineConfigurationChange, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    guard let self, self.phase == .recording, self.recorder?.goOn() == false else { return }
+                    self.finish()
+                }
+            })
+        }
+        ticker = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .milliseconds(250))
+                guard let self, let recorder = self.recorder else { return }
+                self.elapsed = recorder.seconds
+            }
         }
     }
 
@@ -89,15 +122,15 @@ final class FamilyRecorder {
 
     func pause() {
         guard phase == .recording, let recorder else { return }
-        recorder.pause()
-        elapsed = recorder.currentTime
+        recorder.wait()
+        elapsed = recorder.seconds
         phase = .paused
     }
 
     func resume() {
         guard phase == .paused, let recorder else { return }
         try? AVAudioSession.sharedInstance().setActive(true)
-        if recorder.record() {
+        if recorder.goOn() {
             phase = .recording
         } else {
             // It couldn't carry on: keep what was recorded rather than lose it.
@@ -108,9 +141,8 @@ final class FamilyRecorder {
     /// Ends the recording and hands over its file.
     func finish() {
         guard phase == .recording || phase == .paused, let recorder else { return }
-        elapsed = recorder.currentTime
-        let url = recorder.url
-        recorder.stop()
+        elapsed = recorder.seconds
+        let url = recorder.end()
         tearDown()
         phase = .finished(url)
     }
@@ -118,8 +150,7 @@ final class FamilyRecorder {
     /// Stops and throws the recording away.
     func cancel() {
         if let recorder {
-            recorder.stop()
-            recorder.deleteRecording()
+            try? FileManager.default.removeItem(at: recorder.end())
         }
         tearDown()
         phase = .idle
@@ -129,8 +160,8 @@ final class FamilyRecorder {
     private func tearDown() {
         ticker?.cancel()
         ticker = nil
-        if let observer { NotificationCenter.default.removeObserver(observer) }
-        observer = nil
+        observers.forEach { NotificationCenter.default.removeObserver($0) }
+        observers = []
         recorder = nil
         ScreenAwake.set(false, for: awake)
         restoreSession()
@@ -150,5 +181,34 @@ final class FamilyRecorder {
 private extension FamilyRecorder.Phase {
     var isFailed: Bool {
         if case .failed = self { true } else { false }
+    }
+}
+
+/// What a recording is made with: iOS's own recorder, or the microphone Find by listening had on.
+@MainActor
+private protocol SoundRecorder: AnyObject {
+    var seconds: Double { get }
+    func goOn() -> Bool
+    func wait()
+    /// Ends it and gives back its file.
+    func end() -> URL
+}
+
+extension AVAudioRecorder: SoundRecorder {
+    fileprivate var seconds: Double { currentTime }
+    fileprivate func goOn() -> Bool { record() }
+    fileprivate func wait() { pause() }
+    fileprivate func end() -> URL {
+        stop()
+        return url
+    }
+}
+
+extension LiveMicrophone: SoundRecorder {
+    fileprivate func goOn() -> Bool { resume() }
+    fileprivate func wait() { pause() }
+    fileprivate func end() -> URL {
+        stop()
+        return url ?? FileManager.default.temporaryDirectory
     }
 }

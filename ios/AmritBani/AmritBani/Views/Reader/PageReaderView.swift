@@ -23,6 +23,11 @@ struct PageReaderView: View {
     @State private var awakeHolder = UUID()
     @State private var sharing: ShareItem?
     @State private var showOptions = false
+    /// Recording a shabad (#804), from the line held.
+    @State private var recordingFrom: RecordingLine?
+    @Environment(FamilyVoiceStore.self) private var family
+
+    private struct RecordingLine: Identifiable { let id: Int }
     /// The page has been shown: it scrolls to the line it was opened at once, not again on the way back from
     /// another screen.
     @State private var hasAppeared = false
@@ -132,6 +137,11 @@ struct PageReaderView: View {
                     .id("top")
 
                     ForEach(items) { item in
+                        // A shabad's recordings, above its first line on this page (#804).
+                        ForEach(cards(above: item)) { r in
+                            RecordingCard(recording: r, dataService: dataService, playback: playback, settings: settings, theme: theme)
+                                .padding(.top, size * 0.9)
+                        }
                         // Follow off turns off the highlight too, not only the page moving (Nikhil, Dec 5, #712).
                         let lit = follow && isLoaded && playback.litLineId == item.line.id
                         GurbaniLineView(item: item, library: library, settings: settings, theme: theme,
@@ -145,8 +155,10 @@ struct PageReaderView: View {
                             .onTapGesture { playFrom(item) }
                             .modifier(LineMenu(line: item.line, place: isGranth ? String(localized: "Sri Guru Granth Sahib Ji, Ang \(String(number))") : String(localized: "Dasam Granth, page \(String(number))"),
                                                library: library, settings: settings,
-                                               theme: theme, onPlay: book == nil ? nil : { playFrom(item) }, sharing: $sharing))
+                                               theme: theme, onPlay: book == nil ? nil : { playFrom(item) }, sharing: $sharing,
+                                               onRecord: { recordingFrom = RecordingLine(id: item.line.id) }))
                             .accessibilityActions {
+                                Button("Record this shabad") { recordingFrom = RecordingLine(id: item.line.id) }
                                 if book != nil {
                                     Button("Play from this line") { playFrom(item) }
                                 }
@@ -279,6 +291,9 @@ struct PageReaderView: View {
         }
         .onChange(of: playback.isPlaying) { _, _ in leftPlace = false }     // played, paused or failed with this page open
         .sheet(item: $sharing) { ShareSheet(item: $0) }
+        .sheet(item: $recordingFrom) { line in
+            RecordShabadView(lineId: line.id, start: .page, dataService: dataService, playback: playback, theme: theme, onSaved: { _ in })
+        }
         .onChange(of: keepAwake) { _, awake in ScreenAwake.set(awake, for: awakeHolder) }
         .onAppear { ScreenAwake.set(keepAwake, for: awakeHolder) }
         .onDisappear { ScreenAwake.set(false, for: awakeHolder) }
@@ -307,6 +322,12 @@ struct PageReaderView: View {
     }
 
     private func lineAnchor(_ id: Int) -> String { "line-\(id)" }
+
+    /// The recordings of the shabad that starts at this row, or that the page opens in the middle of.
+    private func cards(above item: ReaderItem) -> [FamilyVoiceStore.Recording] {
+        guard !family.recordings.isEmpty, let shabad = item.line.s, item.id == 0 || item.shabadBreak else { return [] }
+        return family.recordings(source: source, shabad: shabad)
+    }
 
     // MARK: Playing
 

@@ -450,7 +450,7 @@ final class TimingProgress {
 }
 
 /// The family voices already added, as tappable names.
-private struct NameChips: View {
+struct NameChips: View {
     let names: [String]
     let selected: String
     let theme: AppTheme

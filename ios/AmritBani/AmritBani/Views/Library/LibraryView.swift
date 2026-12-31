@@ -29,6 +29,7 @@ struct LibraryView: View {
     @State private var searchUnavailable = false
     /// Find by listening (#689): opened from its row on Home (#711) or the sound-wave button next to the search choices (#713).
     @State private var findingByListening = false
+    @Environment(FamilyVoiceStore.self) private var family
 
     var theme: AppTheme { themeManager.currentTheme }
 
@@ -149,6 +150,20 @@ struct LibraryView: View {
                         .contentShape(Rectangle())
                     }
                     .accessibilityIdentifier("home.findByListening")
+                    // My recordings (#804), once there's one. The list is beside Favorites, behind the heart too.
+                    if !family.recordings.isEmpty {
+                        homeRow(Route.recordings) {
+                            HStack(spacing: 12) {
+                                Image(systemName: "mic")
+                                    .font(.title2)
+                                    .foregroundStyle(theme.accentColor)
+                                    .accessibilityHidden(true)
+                                labelRow(title: String(localized: "My recordings"), detail: String(family.recordings.count))
+                            }
+                            .padding(.vertical, 2)
+                        }
+                        .accessibilityIdentifier("home.recordings")
+                    }
                 }
                 .listRowBackground(theme.cardBackgroundColor)
 

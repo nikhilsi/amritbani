@@ -94,6 +94,8 @@ final class PlaybackService {
     private(set) var playingLineId: Int?
     /// A whole book is playing: its key is "book.G" or "book.D" (PlaybackLogic.bookKey).
     var isBook: Bool { setKey?.hasPrefix("book.") == true }
+    /// A recording of a shabad is playing (#804). It isn't what Continue goes on with, and it keeps no place.
+    var isShabadRecording: Bool { now.map { $0.baniId == 0 && FamilyVoiceStore.isFamily($0.track.track) } ?? false }
     /// The book is playing as the Sehaj Paath, started from Play all or Continue on the book's screen: its
     /// place is also kept apart, and looking up a shabad elsewhere doesn't move it (Nikhil, Nov 29).
     private(set) var isSehaj = false
@@ -485,7 +487,7 @@ final class PlaybackService {
 
     /// Save the place now (the app calls this when it goes to the background).
     func saveNow() {
-        guard let now, !finished else { return }
+        guard let now, !finished, !isShabadRecording else { return }
         // Before a book recording's first line, keep its first line, so the place always says where in
         // the book it is (step 8 review, finding 1).
         let entry = currentEntry.map { entries[$0] } ?? (isBook ? entries.first : nil)
@@ -602,7 +604,7 @@ final class PlaybackService {
 
     /// A recording ended. In a set the queue player is already on the next one: catch up with it.
     private func itemEnded() {
-        if let now, !isBook { places.clear(forBani: now.baniId) }    // a finished bani starts from the top next time
+        if let now, !isBook, !isShabadRecording { places.clear(forBani: now.baniId) }    // a finished bani starts from the top next time
         guard index + 1 < items.count, let next = queuedItem else {
             reachedEnd()
             return

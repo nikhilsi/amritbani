@@ -58,9 +58,54 @@ nonisolated enum FamilyVoiceTimer {
         return Result(rows: rows, duration: duration)
     }
 
+    /// Times a recording of one shabad (#804): its lines in the order sung, repeats included. Rows as above, with
+    /// the line's place in the shabad for the row.
+    static func timeShabad(_ audio: URL, lines: [(id: Int, gurmukhi: String)], model: KirtanModel,
+                           progress: @Sendable (Double) -> Void) throws -> Result {
+        let index = model.pieceIndex
+        let tracker = KirtanTiming.Tracker(lines.map { l in KirtanTiming.spoken(l.gurmukhi).map { KirtanTiming.pieces($0, index) } },
+                                           blank: model.blank)
+        // Windows of 30 seconds that overlap by 5. Each frame comes from the window it sits deeper in, and a middle
+        // window gives exactly 25 seconds of them, so the times never drift (the trial's review).
+        let edge = Int((window - hop) / 2 / KirtanTiming.frame), step = Int((hop / KirtanTiming.frame).rounded())
+        let duration = try eachWindow(audio) { samples, start, duration in
+            let last = start + window >= duration
+            let from = start == 0 ? 0 : edge
+            _ = try model.eachFrame(samples) { t, scores in
+                if t >= from, last || t < edge + step { tracker.feed(scores) }
+            }
+            progress(min(1, (start + hop) / max(duration, 1)))
+            return !last
+        }
+        try Task.checkCancellation()
+        let rows = KirtanTiming.rows(tracker, duration: duration).map { r in
+            [Double(lines[Int(r[0])].id), r[1], r[2], r[3], r[0]] + r[4...]
+        }
+        return Result(rows: rows, duration: duration)
+    }
+
     /// The recording's words with their times: 16 kHz mono, a 30-second window every 25 seconds. A word in an
     /// overlap is kept from the window where it sits further from the edge.
     static func hear(_ audio: URL, model: KirtanModel, progress: @Sendable (Double) -> Void) throws -> ([KirtanDecoder.Word], Double) {
+        var words: [KirtanDecoder.Word] = []
+        let duration = try eachWindow(audio) { samples, start, duration in
+            let got = try model.words(samples)
+            let lo = start == 0 ? 0 : (window - hop) / 2
+            // The last window keeps to its end: it's the last when no window starts after it (review finding
+            // 10; the trial's `start + window` kept some words twice when the length ran 2.5 to 5 s past a hop).
+            let hi = start + hop < duration ? window - (window - hop) / 2 : window
+            for w in got where lo <= w.start && w.start < hi {
+                words.append(KirtanDecoder.Word(text: w.text, start: start + w.start, end: start + w.end))
+            }
+            progress(min(1, (start + hop) / max(duration, 1)))
+            return true
+        }
+        return (words, duration)
+    }
+
+    /// Reads a recording as 16 kHz mono and hands over a 30-second window every 25 seconds, with where it starts and
+    /// the recording's length, until the recording ends or `body` says it needs no more. Returns the length.
+    private static func eachWindow(_ audio: URL, _ body: (_ samples: [Float], _ start: Double, _ duration: Double) throws -> Bool) throws -> Double {
         let file = try AVAudioFile(forReading: audio)
         let inFormat = file.processingFormat
         let duration = Double(file.length) / inFormat.sampleRate
@@ -73,7 +118,7 @@ nonisolated enum FamilyVoiceTimer {
         var buffer: [Float] = []
         buffer.reserveCapacity(windowSamples + Int(chunk))
         var start = 0.0
-        var words: [KirtanDecoder.Word] = []
+        var wanted = true
 
         func look() throws {
             guard !buffer.isEmpty else {                      // the file ran a little short of its length
@@ -81,21 +126,13 @@ nonisolated enum FamilyVoiceTimer {
                 return
             }
             try Task.checkCancellation()
-            let got = try model.words(Array(buffer.prefix(windowSamples)))
-            let lo = start == 0 ? 0 : (window - hop) / 2
-            // The last window keeps to its end: it's the last when no window starts after it (review finding
-            // 10; the trial's `start + window` kept some words twice when the length ran 2.5 to 5 s past a hop).
-            let hi = start + hop < duration ? window - (window - hop) / 2 : window
-            for w in got where lo <= w.start && w.start < hi {
-                words.append(KirtanDecoder.Word(text: w.text, start: start + w.start, end: start + w.end))
-            }
+            wanted = try body(Array(buffer.prefix(windowSamples)), start, duration)
             buffer.removeFirst(min(hopSamples, buffer.count))
             start += hop
-            progress(min(1, start / max(duration, 1)))
         }
 
         var ended = false
-        while !ended {
+        while !ended, wanted {
             guard let input = AVAudioPCMBuffer(pcmFormat: inFormat, frameCapacity: chunk) else { throw CocoaError(.fileReadCorruptFile) }
             // Reading past the end throws (end of file, -39) rather than returning nothing, so stop at the length.
             let left = file.length - file.framePosition
@@ -123,9 +160,9 @@ nonisolated enum FamilyVoiceTimer {
             if let data = output.floatChannelData?[0] {
                 buffer.append(contentsOf: UnsafeBufferPointer(start: data, count: Int(output.frameLength)))
             }
-            while buffer.count >= windowSamples { try look() }
+            while wanted, buffer.count >= windowSamples { try look() }
         }
-        while start < duration { try look() }                 // the last, shorter windows
-        return (words, duration)
+        while wanted, start < duration { try look() }         // the last, shorter windows
+        return duration
     }
 }

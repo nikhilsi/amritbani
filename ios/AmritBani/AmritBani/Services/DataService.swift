@@ -182,6 +182,25 @@ class DataService {
         return line
     }
 
+    /// The shabad a book line is in, its lines in order: from its page, and from the pages beside it when it runs
+    /// over. A shabad's lines are next to each other in both books.
+    func shabad(containing id: Int) -> (source: String, number: Int, lines: [Line])? {
+        guard let place = index?.locate(id), let here = page(source: place.source, number: place.page)?.lines,
+              let number = here.first(where: { $0.id == id })?.s else { return nil }
+        var lines = here.filter { $0.s == number }
+        var p = place.page
+        while p > 1, let before = page(source: place.source, number: p - 1)?.lines, before.last?.s == number {
+            lines = before.filter { $0.s == number } + lines
+            p -= 1
+        }
+        p = place.page
+        while let after = page(source: place.source, number: p + 1)?.lines, after.first?.s == number {
+            lines += after.filter { $0.s == number }
+            p += 1
+        }
+        return (place.source, number, lines.filter { !$0.g.isEmpty })
+    }
+
     /// A set's playlist at a length, with each bani's chosen voice (spec 3.3, 3.6).
     func playlist(forSet set: BaniSet, length: TraditionLength, voices: (Int) -> Int?) -> [PlaybackService.Item] {
         let picked = PlaybackLogic.playlist(banis: set.banis, length: length.rawValue,

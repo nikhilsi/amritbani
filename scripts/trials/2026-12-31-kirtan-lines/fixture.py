@@ -50,6 +50,7 @@ def main():
     for book in "GD":
         for f in rng.sample(sorted(glob.glob(os.path.join(lt.ROOT, "data", "app", "pages", book, "*.json"))), 30):
             sample.append(rng.choice(json.load(open(f, encoding="utf-8"))["lines"])["g"])
+    sample += [w for w in ("ਸ਼ਾਹ ਜ਼ੋਰ ਖ਼ੁਦਾਇ ਫ਼ਕੀਰ ਗ਼ਰੀਬ",)]                # the dotted letters
     data = {"note": "scripts/trials/2026-12-31-kirtan-lines/fixture.py", "vocab": vocab, "lines": lines, "duration": duration,
             "frames": len(q), "used": used, "top": top.tolist(), "topScore": q.max(axis=1).tolist(),
             "scores": base64.b64encode(q[:, used].tobytes()).decode(), "rows": want,

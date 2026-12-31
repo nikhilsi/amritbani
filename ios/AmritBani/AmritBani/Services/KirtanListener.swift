@@ -38,8 +38,8 @@ final class KirtanListener {
     /// The first result when it leads the second clearly: the "likely" one (spec, README part 4).
     var likely: KirtanSearch.Result? { KirtanSearch.lead(results) > KirtanSearch.likelyLead ? results.first : nil }
 
-    @ObservationIgnored private let engine = AVAudioEngine()
-    @ObservationIgnored private let ring = AudioRing(capacity: KirtanModel.windowSamples)
+    @ObservationIgnored private var microphone = LiveMicrophone()
+    private var ring: AudioRing { microphone.heard }
     @ObservationIgnored private var loop: Task<Void, Never>?
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
     /// The current start, so a start that's waiting when the listener stops (or starts again) gives up
@@ -51,6 +51,7 @@ final class KirtanListener {
     @ObservationIgnored private weak var playback: PlaybackService?
     #if DEBUG
     @ObservationIgnored private var feeder: Task<Void, Never>?
+    @ObservationIgnored private var fileIsOn = false
     /// Test aid: launch with "-ABListenFile <path to a 16 kHz mono WAV>" to hear that file at its own pace
     /// instead of the microphone, so the Simulator can be checked without sound on the Mac.
     private var testFile: String? {
@@ -126,6 +127,31 @@ final class KirtanListener {
         if phase == .listening || phase == .preparing { phase = .finished }
     }
 
+    /// Record was tapped (#804): the listening ends and the microphone goes to the recorder, still on, with the last
+    /// 30 seconds it heard. Nil when the listening had already ended, and the microphone with it.
+    func handOver() -> LiveMicrophone? {
+        #if DEBUG
+        if fileIsOn, phase == .listening {       // the test file goes on into the recording
+            fileIsOn = false
+            feeder = nil
+            let live = microphone
+            stop()
+            return live
+        }
+        #endif
+        guard microphoneOn, phase == .listening else {
+            stop()
+            return nil
+        }
+        let live = microphone
+        microphone = LiveMicrophone()
+        microphoneOn = false                     // the recorder's now, with the audio session
+        observers.forEach { NotificationCenter.default.removeObserver($0) }
+        observers = []
+        stop()
+        return live
+    }
+
     /// Paath started from the lock screen, Control Center or AirPods while listening: listening gives way, so
     /// the paath isn't left "playing" silently under the microphone (review finding 4).
     private func watchPlayback() {
@@ -184,21 +210,8 @@ final class KirtanListener {
         // Measurement mode: no voice processing, so the singing and the instruments come through as they are.
         try session.setCategory(.record, mode: .measurement)
         try session.setActive(true)
-        let input = engine.inputNode
-        let inFormat = input.outputFormat(forBus: 0)
-        guard inFormat.sampleRate > 0,
-              let outFormat = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: Double(KirtanModel.sampleRate),
-                                            channels: 1, interleaved: false),
-              let converter = AVAudioConverter(from: inFormat, to: outFormat) else {
-            throw CocoaError(.featureUnsupported)
-        }
-        ring.clear()
-        input.removeTap(onBus: 0)                // never two taps on one bus: AVAudioEngine stops the app for it
-        input.installTap(onBus: 0, bufferSize: 4096, format: inFormat,
-                         block: Self.tap(converter: converter, outFormat: outFormat, ring: ring,
-                                         ratio: outFormat.sampleRate / inFormat.sampleRate))
-        engine.prepare()
-        try engine.start()
+        microphone = LiveMicrophone()
+        try microphone.start()
         let center = NotificationCenter.default
         // Listening ends on a call or Siri; on the audio route changing under the engine (plugging in EarPods),
         // rather than searching the same frozen 30 seconds; and when the app is left, so the microphone
@@ -212,29 +225,6 @@ final class KirtanListener {
         watchPlayback()
     }
 
-    /// The microphone's callback, made outside the main actor: iOS calls it on its audio thread. It converts
-    /// each buffer to 16 kHz mono and adds it to the ring.
-    nonisolated private static func tap(converter: AVAudioConverter, outFormat: AVAudioFormat, ring: AudioRing,
-                                        ratio: Double) -> AVAudioNodeTapBlock {
-        { buffer, _ in
-            let capacity = AVAudioFrameCount(Double(buffer.frameLength) * ratio) + 16
-            guard let out = AVAudioPCMBuffer(pcmFormat: outFormat, frameCapacity: capacity) else { return }
-            var given = false
-            var error: NSError?
-            converter.convert(to: out, error: &error) { _, status in
-                if given {
-                    status.pointee = .noDataNow
-                    return nil
-                }
-                given = true
-                status.pointee = .haveData
-                return buffer
-            }
-            guard error == nil, let channel = out.floatChannelData?[0] else { return }
-            ring.append(UnsafeBufferPointer(start: channel, count: Int(out.frameLength)))
-        }
-    }
-
     #if DEBUG
     private func startFile(_ path: String) throws {
         let file = try AVAudioFile(forReading: URL(fileURLWithPath: path))
@@ -243,14 +233,16 @@ final class KirtanListener {
         }
         try file.read(into: buffer)
         let samples = Array(UnsafeBufferPointer(start: buffer.floatChannelData![0], count: Int(buffer.frameLength)))
-        ring.clear()
-        let ring = self.ring
+        microphone = LiveMicrophone()
+        let live = microphone
+        fileIsOn = true
         feeder = Task.detached {
             let chunk = KirtanModel.sampleRate / 10
             var i = 0
             while i < samples.count, !Task.isCancelled {
                 let end = min(samples.count, i + chunk)
-                samples[i..<end].withUnsafeBufferPointer { ring.append($0) }
+                samples[i..<end].withUnsafeBufferPointer { live.heard.append($0) }
+                live.feed(Array(samples[i..<end]), rate: Double(KirtanModel.sampleRate))
                 i = end
                 try? await Task.sleep(for: .milliseconds(100))
             }
@@ -269,8 +261,7 @@ final class KirtanListener {
         observers = []
         guard microphoneOn else { return }
         microphoneOn = false
-        engine.inputNode.removeTap(onBus: 0)
-        engine.stop()
+        microphone.stop()
         let session = AVAudioSession.sharedInstance()
         try? session.setCategory(.playback, mode: .spokenAudio)     // PlaybackService's setting, set once at launch
         if playback?.isPlaying != true {
@@ -282,6 +273,9 @@ final class KirtanListener {
 /// The last `capacity` samples heard, shared between the audio thread and the loop. A circular buffer, so the
 /// audio thread only writes the new samples. Not tied to the main actor: the audio thread calls it.
 nonisolated final class AudioRing: @unchecked Sendable {
+    /// Samples a second.
+    let rate: Double
+
     private struct State {
         var buffer: [Float]
         var next = 0          // where the next sample goes
@@ -291,8 +285,9 @@ nonisolated final class AudioRing: @unchecked Sendable {
     private let capacity: Int
     private let lock: OSAllocatedUnfairLock<State>
 
-    init(capacity: Int) {
+    init(capacity: Int, rate: Double = Double(KirtanModel.sampleRate)) {
         self.capacity = capacity
+        self.rate = rate
         lock = OSAllocatedUnfairLock(initialState: State(buffer: [Float](repeating: 0, count: capacity)))
     }
 

@@ -47,6 +47,32 @@ enum FamilyVoiceDebug {
         }
     }
 
+    /// Test aid (#804): launch with "-ABAddRecording <audio file> <line ID> <name>" to bring the file in as a recording
+    /// of that line's shabad and time it. "-ABClearRecordings" removes every recording first.
+    static func addRecordingIfAsked(data: DataService, family: FamilyVoiceStore, model: KirtanModelStore) async {
+        let args = ProcessInfo.processInfo.arguments
+        if args.contains("-ABClearRecordings") { family.recordings.forEach { family.remove(track: $0.track) } }
+        guard let i = args.firstIndex(of: "-ABAddRecording"), i + 3 < args.count, let line = Int(args[i + 2]) else { return }
+        await data.ready()
+        let source = URL(fileURLWithPath: args[i + 1])
+        guard let shabad = data.shabad(containing: line),
+              let audio = await Task.detached(priority: .userInitiated, operation: { try? FamilyVoiceStore.importAudio(from: source) }).value,
+              let r = try? family.addPending(audio: audio, shabad: .init(source: shabad.source, number: shabad.number, line: line), name: args[i + 3]) else {
+            write(["error": "couldn't bring it in"])
+            return
+        }
+        family.rename(track: r.track, to: args[i + 3])
+        let began = Date()
+        do {
+            let saved = try await family.time(track: r.track, data: data, model: model)
+            let rows = data.timing(track: r.track).map { [Double($0.row), $0.start, $0.end, $0.passed ? 0 : 1] }
+            write(["track": saved.track, "seconds": Date().timeIntervalSince(began), "duration": saved.duration,
+                   "lit": saved.lit, "total": saved.total, "share": saved.litShare ?? 0, "rows": rows])
+        } catch {
+            write(["error": error.localizedDescription])
+        }
+    }
+
     private static func write(_ report: [String: Any]) {
         let url = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("family-voice-check.json")
         try? JSONSerialization.data(withJSONObject: report, options: .prettyPrinted).write(to: url)

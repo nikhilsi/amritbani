@@ -14,6 +14,8 @@ struct LineMenu: ViewModifier {
     @Binding var sharing: ShareItem?
     /// Learn (#645): Learn from here, on a bani with a lesson.
     var onLearn: (() -> Void)? = nil
+    /// Record this shabad (#804), on a book's page.
+    var onRecord: (() -> Void)? = nil
 
     func body(content: Content) -> some View {
         content.contextMenu {
@@ -22,6 +24,9 @@ struct LineMenu: ViewModifier {
             }
             if let onLearn {
                 Button { onLearn() } label: { Label("Learn from here", systemImage: "graduationcap") }
+            }
+            if let onRecord {
+                Button { onRecord() } label: { Label("Record this shabad", systemImage: "record.circle") }
             }
             Button {
                 settings.toggleFavorite(line.id)

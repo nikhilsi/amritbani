@@ -30,6 +30,38 @@ nonisolated final class KirtanModel: @unchecked Sendable {
 
     /// The Gurmukhi words heard in up to 30 seconds of 16 kHz mono audio (the last 30 seconds if longer).
     func words(_ samples: [Float]) throws -> [KirtanDecoder.Word] {
+        guard let (scores, frames, count) = try predict(samples) else { return [] }
+        let pieces = scores.shape[2].intValue
+        let best = Self.bestPerFrame(scores, frames: frames, pieces: pieces)
+        return KirtanDecoder.words(best: best, blank: pieces - 1, vocab: vocab,
+                                   seconds: Double(count) / Double(Self.sampleRate))
+    }
+
+    /// The blank's place among the pieces: the last one.
+    var blank: Int { vocab.count }
+    var pieceIndex: KirtanTiming.Pieces { KirtanTiming.index(vocab) }
+
+    /// Every piece's score in every frame of up to 30 seconds of audio, handed over a frame at a time (#804).
+    func eachFrame(_ samples: [Float], _ body: (Int, UnsafeBufferPointer<Float>) -> Void) throws -> Int {
+        guard let (a, frames, _) = try predict(samples) else { return 0 }
+        let pieces = a.shape[2].intValue, s1 = a.strides[1].intValue, s2 = a.strides[2].intValue
+        var row = [Float](repeating: 0, count: pieces)
+        func go<T: BinaryFloatingPoint>(_ p: UnsafeBufferPointer<T>) {
+            for t in 0..<frames {
+                for v in 0..<pieces { row[v] = Float(p[t * s1 + v * s2]) }
+                row.withUnsafeBufferPointer { body(t, $0) }
+            }
+        }
+        switch a.dataType {
+        case .float16: a.withUnsafeBufferPointer(ofType: Float16.self) { go($0) }
+        case .double: a.withUnsafeBufferPointer(ofType: Double.self) { go($0) }
+        default: a.withUnsafeBufferPointer(ofType: Float.self) { go($0) }
+        }
+        return frames
+    }
+
+    /// The model's output for a clip: its scores, how many frames are the clip's, and the samples it heard.
+    private func predict(_ samples: [Float]) throws -> (MLMultiArray, frames: Int, samples: Int)? {
         let total = Self.windowSamples
         let clip = samples.count > total ? Array(samples.suffix(total)) : samples
         let audio = try MLMultiArray(shape: [1, NSNumber(value: total)], dataType: .float32)
@@ -45,13 +77,9 @@ nonisolated final class KirtanModel: @unchecked Sendable {
         let output = try model.prediction(from: input)
         guard let scores = output.featureValue(for: "log_probs")?.multiArrayValue,
               let frameCount = output.featureValue(for: "out_len")?.multiArrayValue, scores.shape.count == 3 else {
-            return []
+            return nil
         }
-        let frames = min(frameCount[0].intValue, scores.shape[1].intValue)
-        let pieces = scores.shape[2].intValue
-        let best = Self.bestPerFrame(scores, frames: frames, pieces: pieces)
-        return KirtanDecoder.words(best: best, blank: pieces - 1, vocab: vocab,
-                                   seconds: Double(clip.count) / Double(Self.sampleRate))
+        return (scores, min(frameCount[0].intValue, scores.shape[1].intValue), clip.count)
     }
 
     /// The best piece in each frame, reading the scores in whatever precision Core ML returned them.

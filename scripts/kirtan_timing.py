@@ -14,6 +14,7 @@ is dark: more than DARK seconds without the shabad, or a line too little of whic
 """
 import math
 import re
+import unicodedata
 
 FRAME = 0.04                            # seconds a frame of the model's scores lasts
 NEXT, LINE, WORD, FILLER = 1.0, 3.0, 6.0, 0.7     # what moving costs, in log-probability; the filler's is per frame
@@ -32,8 +33,9 @@ def spoken(gurmukhi):
 
 
 def pieces(word, index):
-    """A word as the model's letter pieces, the longest first. Characters it doesn't have are left out."""
-    s, out = "▁" + re.sub(r"[^ਁ-ੵ]", "", word), []
+    """A word as the model's letter pieces, the longest first. Characters it doesn't have are left out. The text
+    has ਸ਼ as one character and the model as two, the letter and its dot, so the word is taken apart first."""
+    s, out = "▁" + re.sub(r"[^ਁ-ੵ]", "", unicodedata.normalize("NFD", word)), []
     while s:
         for k in range(len(s), 0, -1):
             if s[:k] in index:
