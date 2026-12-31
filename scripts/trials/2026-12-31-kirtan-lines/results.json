@@ -1,0 +1,54 @@
+{
+ "kirtans": [
+  "IZOsmkdmmcg",
+  "kZhIA8P6xWI",
+  "kchMJPK9Axs",
+  "zOtIpxMT9hU"
+ ],
+ "results": [
+  {
+   "model": "ours (karansea, May 2026)",
+   "tracker": "sound",
+   "by_kirtan": {
+    "IZOsmkdmmcg": 99.78,
+    "kZhIA8P6xWI": 98.02,
+    "kchMJPK9Axs": 92.3,
+    "zOtIpxMT9hU": 81.88
+   },
+   "total": 93.6
+  },
+  {
+   "model": "ours (karansea, May 2026)",
+   "tracker": "pieces",
+   "by_kirtan": {
+    "IZOsmkdmmcg": 99.78,
+    "kZhIA8P6xWI": 96.37,
+    "kchMJPK9Axs": 98.15,
+    "zOtIpxMT9hU": 95.47
+   },
+   "total": 97.8
+  },
+  {
+   "model": "v3-kirtan (Nov 2026)",
+   "tracker": "sound",
+   "by_kirtan": {
+    "IZOsmkdmmcg": 98.9,
+    "kZhIA8P6xWI": 100.0,
+    "kchMJPK9Axs": 97.53,
+    "zOtIpxMT9hU": 85.37
+   },
+   "total": 96.3
+  },
+  {
+   "model": "v3-kirtan (Nov 2026)",
+   "tracker": "pieces",
+   "by_kirtan": {
+    "IZOsmkdmmcg": 99.78,
+    "kZhIA8P6xWI": 100.0,
+    "kchMJPK9Axs": 100.0,
+    "zOtIpxMT9hU": 98.61
+   },
+   "total": 99.7
+  }
+ ]
+}

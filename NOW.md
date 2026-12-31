@@ -12,7 +12,12 @@ What's active and what governs the next steps. What shipped is in [CHANGELOG.md]
 
 ## Active
 
-Nothing is in review or being built. One thing waits for a release:
+Two features a friend asked for on December 31, 2026. Both go in one release, on iPhone and Android:
+
+- **Record on any shabad, live kirtan included (#804), first.** The one open question was lighting the lines, since kirtan repeats them. The trial says yes: about 98% of the time on the right line in clean recordings, 84 to 89% in a computer-made noisy hall ([results](scripts/trials/2026-12-31-kirtan-lines/README.md)). Next: Nikhil listens to the page, then the screens and their words.
+- **A family member's voice for the whole Sri Guru Granth Sahib Ji (#803), after that.** Starts with a short listening test.
+
+Waiting for a release:
 
 - **The next Android version** has two small changes on main that Google Play's 1.1.0 doesn't: the line at the end of a search that stops at 200 results, and every text naming the tablet instead of a phone (the welcome pages, Home, Help, About). The tablet pictures in playstore/ show the old row. No date; they go out with the next Android change that needs a release.
 
