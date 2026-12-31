@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Screen 3</title>
+<style>
+:root { --bg:#1C1C2E; --card:#28283C; --text:#E8E4DC; --muted:#A89D92; --accent:#D4A843; --on:#1C1C2E; --lit:#3E3356; --red:#E5534B; --line:#3A3A52; }
+* { box-sizing:border-box; margin:0; }
+body { background:#EFEAE1; font:17px/1.35 -apple-system,"Helvetica Neue",sans-serif; padding:36px; width:878px; }
+.row { display:flex; gap:30px; }
+.col { width:388px; }
+.label { color:#3E2C1C; font-size:23px; font-weight:650; margin:0 0 14px 6px; }
+.phone { height:800px; background:var(--bg); color:var(--text); border-radius:46px; border:7px solid #0C0C14; position:relative; overflow:hidden; }
+.bar { height:92px; padding:42px 18px 0; text-align:center; font-weight:650; border-bottom:1px solid var(--line); position:relative; }
+.x { position:absolute; right:16px; top:36px; width:36px; height:36px; border-radius:50%; background:var(--card); color:var(--accent); font-size:19px; line-height:36px; }
+.b { position:absolute; left:16px; top:36px; width:36px; height:36px; border-radius:50%; background:var(--card); font-size:21px; line-height:33px; }
+.in { padding:18px; }
+.box { background:var(--card); border-radius:12px; padding:13px; margin-top:11px; }
+.box.on { border:2px solid var(--accent); }
+.g { font-family:"Gurmukhi MN"; font-size:20px; line-height:1.5; }
+.r { color:var(--muted); font-size:14.5px; }
+.e { font-size:15px; }
+.pill { display:inline-block; background:var(--accent); color:var(--on); border-radius:20px; padding:9px 18px; font-weight:600; font-size:16px; }
+.pill.line { background:none; color:var(--accent); box-shadow:inset 0 0 0 1.5px var(--accent); }
+.tag { display:inline-block; background:var(--accent); color:var(--on); border-radius:10px; padding:1px 9px; font-size:12.5px; font-weight:650; }
+.foot { display:flex; justify-content:space-between; align-items:center; margin-top:8px; color:var(--muted); font-size:14px; }
+.rec { display:inline-flex; align-items:center; gap:8px; border-radius:20px; padding:8px 15px; font-weight:600; font-size:15.5px; color:var(--text); box-shadow:inset 0 0 0 1.5px var(--red); }
+.dot { width:12px; height:12px; border-radius:50%; background:var(--red); display:inline-block; }
+.dock { position:absolute; left:0; right:0; bottom:0; background:var(--card); padding:18px 18px 34px; }
+.ln { padding:9px 12px; }
+.ln.lit { background:var(--lit); border-left:4px solid var(--accent); border-radius:8px; }
+.now { background:var(--accent); color:var(--on); border-radius:3px; padding:0 2px; }
+.menu { position:absolute; left:46px; top:318px; width:270px; background:#3A3A50; border-radius:15px; box-shadow:0 12px 40px #000A; }
+.menu div { padding:13px 16px; border-top:1px solid #50506A; display:flex; justify-content:space-between; }
+.menu div:first-child { border:0; }
+.dim { opacity:.33; }
+.kb { position:absolute; left:0; right:0; bottom:0; background:#33334A; padding:12px 6px 40px; }
+.kb div { display:flex; justify-content:center; gap:6px; margin-bottom:10px; }
+.kb i { font-style:normal; background:#5A5A74; border-radius:6px; width:30px; height:40px; line-height:40px; text-align:center; font-size:18px; }
+.kb i.sp { width:200px; font-size:15px; }
+.sel { background:#4A6FB5; color:#fff; border-radius:2px; padding:2px 1px; }
+.cur { border-right:2px solid var(--accent); padding-right:1px; }
+</style></head><body><div class="row">
+<div class="col"><p class="label">As it opens</p><div class="phone">
+ <div class="bar">Save the recording<span class="x">✕</span></div>
+ <div class="in"><p style="font-weight:650;font-size:19px">Name</p>
+ <div class="box" style="padding:15px;margin-top:10px"><span class="sel">Kirtan, Dec 31, 2:14 PM</span></div>
+ <p style="margin:14px 0 20px"><span class="pill line" style="font-size:15px;padding:8px 15px">Mataji</span> <span class="pill line" style="font-size:15px;padding:8px 15px">Bhai Harjinder Singh</span></p>
+ <p class="r" style="font-size:16px">6 minutes, Ang 201</p>
+ <p style="margin-top:18px"><span class="pill">Save</span></p></div><div class="kb"><div><i>Q</i><i>W</i><i>E</i><i>R</i><i>T</i><i>Y</i><i>U</i><i>I</i><i>O</i><i>P</i></div><div><i>A</i><i>S</i><i>D</i><i>F</i><i>G</i><i>H</i><i>J</i><i>K</i><i>L</i></div><div><i>Z</i><i>X</i><i>C</i><i>V</i><i>B</i><i>N</i><i>M</i></div><div><i class="sp">space</i></div></div></div></div>
+<div class="col"><p class="label">If he types a name</p><div class="phone">
+ <div class="bar">Save the recording<span class="x">✕</span></div>
+ <div class="in"><p style="font-weight:650;font-size:19px">Name</p>
+ <div class="box" style="padding:15px;margin-top:10px"><span class="cur">Bhai Sarabjit Singh</span></div>
+ <p style="margin:14px 0 20px"><span class="pill line" style="font-size:15px;padding:8px 15px">Mataji</span> <span class="pill line" style="font-size:15px;padding:8px 15px">Bhai Harjinder Singh</span></p>
+ <p class="r" style="font-size:16px">6 minutes, Ang 201</p>
+ <p style="margin-top:18px"><span class="pill">Save</span></p></div><div class="kb"><div><i>Q</i><i>W</i><i>E</i><i>R</i><i>T</i><i>Y</i><i>U</i><i>I</i><i>O</i><i>P</i></div><div><i>A</i><i>S</i><i>D</i><i>F</i><i>G</i><i>H</i><i>J</i><i>K</i><i>L</i></div><div><i>Z</i><i>X</i><i>C</i><i>V</i><i>B</i><i>N</i><i>M</i></div><div><i class="sp">space</i></div></div></div></div>
+</div></body></html>

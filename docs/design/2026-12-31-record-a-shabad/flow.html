@@ -31,6 +31,12 @@ body { background:#EFEAE1; font:17px/1.35 -apple-system,"Helvetica Neue",sans-se
 .menu div { padding:13px 16px; border-top:1px solid #50506A; display:flex; justify-content:space-between; }
 .menu div:first-child { border:0; }
 .dim { opacity:.33; }
+.kb { position:absolute; left:0; right:0; bottom:0; background:#33334A; padding:12px 6px 40px; }
+.kb div { display:flex; justify-content:center; gap:6px; margin-bottom:10px; }
+.kb i { font-style:normal; background:#5A5A74; border-radius:6px; width:30px; height:40px; line-height:40px; text-align:center; font-size:18px; }
+.kb i.sp { width:200px; font-size:15px; }
+.sel { background:#4A6FB5; color:#fff; border-radius:2px; padding:2px 1px; }
+.cur { border-right:2px solid var(--accent); padding-right:1px; }
 </style></head><body><div class="row">
 
 <div class="col"><p class="label">1. The app finds the hymn</p><div class="phone">
@@ -41,7 +47,7 @@ body { background:#EFEAE1; font:17px/1.35 -apple-system,"Helvetica Neue",sans-se
  <p style="margin-top:18px"><span class="pill">Stop</span></p></div></div></div>
 
 <div class="col"><p class="label">2. It records</p><div class="phone">
- <div class="bar">Ang 201<span class="x">✕</span></div>
+ <div class="bar">Recording<span class="x">✕</span></div>
  <div class="in" style="padding-top:10px">
  <div class="ln"><p class="g">ਥਿਰੁ ਘਰਿ ਬੈਸਹੁ ਹਰਿ ਜਨ ਪਿਆਰੇ</p><p class="r">thir ghar baisahu har jan piaare</p></div>
  <div class="ln"><p class="g">ਸਤਿਗੁਰਿ ਤੁਮਰੇ ਕਾਜ ਸਵਾਰੇ</p><p class="r">satigur tumare kaaj savaare</p></div>
@@ -51,13 +57,13 @@ body { background:#EFEAE1; font:17px/1.35 -apple-system,"Helvetica Neue",sans-se
  <div class="dock"><p style="text-align:center;margin-bottom:14px">Hold your iPhone near the kirtan.</p>
  <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:24px"><i class="dot" style="margin-right:9px"></i>2:14</span><span><span class="pill line">Pause</span> <span class="pill">Finish</span></span></div></div></div></div>
 
-<div class="col"><p class="label">3. You name the singer</p><div class="phone">
+<div class="col"><p class="label">3. You name it, or just save</p><div class="phone">
  <div class="bar">Save the recording<span class="x">✕</span></div>
- <div class="in"><p style="font-weight:650;font-size:19px">Who is singing?</p>
- <div class="box" style="padding:15px;margin-top:12px">Bhai Sarabjit Singh</div>
- <p style="margin:14px 0 26px"><span class="pill line" style="font-size:15px;padding:8px 15px">Mataji</span> <span class="pill line" style="font-size:15px;padding:8px 15px">Bhai Harjinder Singh</span></p>
+ <div class="in"><p style="font-weight:650;font-size:19px">Name</p>
+ <div class="box" style="padding:15px;margin-top:10px"><span class="sel">Kirtan, Dec 31, 2:14 PM</span></div>
+ <p style="margin:14px 0 20px"><span class="pill line" style="font-size:15px;padding:8px 15px">Mataji</span> <span class="pill line" style="font-size:15px;padding:8px 15px">Bhai Harjinder Singh</span></p>
  <p class="r" style="font-size:16px">6 minutes, Ang 201</p>
- <p style="margin-top:22px"><span class="pill">Save</span></p></div></div></div>
+ <p style="margin-top:18px"><span class="pill">Save</span></p></div><div class="kb"><div><i>Q</i><i>W</i><i>E</i><i>R</i><i>T</i><i>Y</i><i>U</i><i>I</i><i>O</i><i>P</i></div><div><i>A</i><i>S</i><i>D</i><i>F</i><i>G</i><i>H</i><i>J</i><i>K</i><i>L</i></div><div><i>Z</i><i>X</i><i>C</i><i>V</i><i>B</i><i>N</i><i>M</i></div><div><i class="sp">space</i></div></div></div></div>
 
 <div class="col"><p class="label">4. It stays on that hymn</p><div class="phone">
  <div class="bar"><span class="b">‹</span>Ang 201</div>
