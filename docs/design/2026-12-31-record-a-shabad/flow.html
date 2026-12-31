@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Record a shabad: the flow</title>
+<style>
+:root { --bg:#1C1C2E; --card:#28283C; --text:#E8E4DC; --muted:#A89D92; --accent:#D4A843; --on:#1C1C2E; --lit:#3E3356; --red:#E5534B; --line:#3A3A52; }
+* { box-sizing:border-box; margin:0; }
+body { background:#EFEAE1; font:17px/1.35 -apple-system,"Helvetica Neue",sans-serif; padding:36px; width:2130px; }
+.row { display:flex; gap:30px; }
+.col { width:388px; }
+.label { color:#3E2C1C; font-size:23px; font-weight:650; margin:0 0 14px 6px; }
+.phone { height:800px; background:var(--bg); color:var(--text); border-radius:46px; border:7px solid #0C0C14; position:relative; overflow:hidden; }
+.bar { height:92px; padding:42px 18px 0; text-align:center; font-weight:650; border-bottom:1px solid var(--line); position:relative; }
+.x { position:absolute; right:16px; top:36px; width:36px; height:36px; border-radius:50%; background:var(--card); color:var(--accent); font-size:19px; line-height:36px; }
+.b { position:absolute; left:16px; top:36px; width:36px; height:36px; border-radius:50%; background:var(--card); font-size:21px; line-height:33px; }
+.in { padding:18px; }
+.box { background:var(--card); border-radius:12px; padding:13px; margin-top:11px; }
+.box.on { border:2px solid var(--accent); }
+.g { font-family:"Gurmukhi MN"; font-size:20px; line-height:1.5; }
+.r { color:var(--muted); font-size:14.5px; }
+.e { font-size:15px; }
+.pill { display:inline-block; background:var(--accent); color:var(--on); border-radius:20px; padding:9px 18px; font-weight:600; font-size:16px; }
+.pill.line { background:none; color:var(--accent); box-shadow:inset 0 0 0 1.5px var(--accent); }
+.tag { display:inline-block; background:var(--accent); color:var(--on); border-radius:10px; padding:1px 9px; font-size:12.5px; font-weight:650; }
+.foot { display:flex; justify-content:space-between; align-items:center; margin-top:8px; color:var(--muted); font-size:14px; }
+.rec { display:inline-flex; align-items:center; gap:8px; border-radius:20px; padding:8px 15px; font-weight:600; font-size:15.5px; color:var(--text); box-shadow:inset 0 0 0 1.5px var(--red); }
+.dot { width:12px; height:12px; border-radius:50%; background:var(--red); display:inline-block; }
+.dock { position:absolute; left:0; right:0; bottom:0; background:var(--card); padding:18px 18px 34px; }
+.ln { padding:9px 12px; }
+.ln.lit { background:var(--lit); border-left:4px solid var(--accent); border-radius:8px; }
+.now { background:var(--accent); color:var(--on); border-radius:3px; padding:0 2px; }
+.menu { position:absolute; left:46px; top:318px; width:270px; background:#3A3A50; border-radius:15px; box-shadow:0 12px 40px #000A; }
+.menu div { padding:13px 16px; border-top:1px solid #50506A; display:flex; justify-content:space-between; }
+.menu div:first-child { border:0; }
+.dim { opacity:.33; }
+</style></head><body><div class="row">
+
+<div class="col"><p class="label">1. The app finds the hymn</p><div class="phone">
+ <div class="bar">Find by listening<span class="x">✕</span></div>
+ <div class="in"><p>Listening. Hold your iPhone near the kirtan.</p><p style="font-weight:650;margin-top:18px">Tap the shabad being sung</p>
+ <div class="box on"><span class="tag">Likely</span><p class="g">ਸਤਿਗੁਰਿ ਤੁਮਰੇ ਕਾਜ ਸਵਾਰੇ</p><p class="r">satigur tumare kaaj savaare</p><div class="foot"><span>Ang 201</span><span class="rec"><i class="dot"></i>Record</span></div></div>
+ <div class="box"><p class="g">ਤੁਮਰੇ ਗੁਣ ਕਿਆ ਕਹਾ ਮੇਰੇ ਸਤਿਗੁਰਾ</p><p class="r">tumare gun kiaa kahaa mere satiguraa</p><div class="foot"><span>Ang 167</span><span class="rec"><i class="dot"></i>Record</span></div></div>
+ <p style="margin-top:18px"><span class="pill">Stop</span></p></div></div></div>
+
+<div class="col"><p class="label">2. It records</p><div class="phone">
+ <div class="bar">Ang 201<span class="x">✕</span></div>
+ <div class="in" style="padding-top:10px">
+ <div class="ln"><p class="g">ਥਿਰੁ ਘਰਿ ਬੈਸਹੁ ਹਰਿ ਜਨ ਪਿਆਰੇ</p><p class="r">thir ghar baisahu har jan piaare</p></div>
+ <div class="ln"><p class="g">ਸਤਿਗੁਰਿ ਤੁਮਰੇ ਕਾਜ ਸਵਾਰੇ</p><p class="r">satigur tumare kaaj savaare</p></div>
+ <div class="ln"><p class="g">ਦੁਸਟ ਦੂਤ ਪਰਮੇਸਰਿ ਮਾਰੇ</p><p class="r">dhusaT dhoot paramesar maare</p></div>
+ <div class="ln"><p class="g">ਜਨ ਕੀ ਪੈਜ ਰਖੀ ਕਰਤਾਰੇ</p><p class="r">jan kee paij rakhee karataare</p></div>
+ <div class="ln"><p class="g">ਬਾਦਿਸਾਹ ਸਾਹ ਸਭ ਵਸਿ ਕਰਿ ਦੀਨੇ</p><p class="r">baadhisaeh saeh sabh vas kar dheene</p></div></div>
+ <div class="dock"><p style="text-align:center;margin-bottom:14px">Hold your iPhone near the kirtan.</p>
+ <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:24px"><i class="dot" style="margin-right:9px"></i>2:14</span><span><span class="pill line">Pause</span> <span class="pill">Finish</span></span></div></div></div></div>
+
+<div class="col"><p class="label">3. You name the singer</p><div class="phone">
+ <div class="bar">Save the recording<span class="x">✕</span></div>
+ <div class="in"><p style="font-weight:650;font-size:19px">Who is singing?</p>
+ <div class="box" style="padding:15px;margin-top:12px">Bhai Sarabjit Singh</div>
+ <p style="margin:14px 0 26px"><span class="pill line" style="font-size:15px;padding:8px 15px">Mataji</span> <span class="pill line" style="font-size:15px;padding:8px 15px">Bhai Harjinder Singh</span></p>
+ <p class="r" style="font-size:16px">6 minutes, Ang 201</p>
+ <p style="margin-top:22px"><span class="pill">Save</span></p></div></div></div>
+
+<div class="col"><p class="label">4. It stays on that hymn</p><div class="phone">
+ <div class="bar"><span class="b">‹</span>Ang 201</div>
+ <div class="in" style="padding-top:12px">
+ <div class="box" style="display:flex;align-items:center;gap:12px;margin:0 0 8px"><span class="pill" style="border-radius:50%;width:42px;height:42px;padding:0;text-align:center;line-height:42px">❚❚</span><span><b>Bhai Sarabjit Singh</b><br><span class="r">6 min, your recording</span></span></div>
+ <div class="ln"><p class="g">ਥਿਰੁ ਘਰਿ ਬੈਸਹੁ ਹਰਿ ਜਨ ਪਿਆਰੇ</p><p class="r">thir ghar baisahu har jan piaare</p><p class="e">Remain steady in the home of your own self, O beloved servant of the Lord.</p></div>
+ <div class="ln lit"><p class="g">ਸਤਿਗੁਰਿ <span class="now">ਤੁਮਰੇ</span> ਕਾਜ ਸਵਾਰੇ</p><p class="r">satigur <span class="now">tumare</span> kaaj savaare</p><p class="e">The True Guru shall resolve all your affairs.</p></div>
+ <div class="ln"><p class="g">ਦੁਸਟ ਦੂਤ ਪਰਮੇਸਰਿ ਮਾਰੇ</p><p class="r">dhusaT dhoot paramesar maare</p></div></div>
+ <div class="dock"><div style="height:5px;border-radius:3px;background:linear-gradient(90deg,var(--accent) 30%,var(--line) 30%)"></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:var(--accent)"><span>1x</span><span style="font-size:20px">❙◀</span><span class="pill" style="border-radius:50%;width:54px;height:54px;padding:0;text-align:center;line-height:54px">❚❚</span><span style="font-size:20px">▶❙</span><span style="font-size:15px">✓ Follow</span></div>
+ <p style="text-align:center;margin-top:12px"><span class="pill line" style="font-size:14px;padding:7px 15px">Voice: Bhai Sarabjit Singh</span></p></div></div></div>
+
+<div class="col"><p class="label">Or: start from any page</p><div class="phone">
+ <div class="bar dim"><span class="b">‹</span>Ang 201</div>
+ <div class="in" style="padding-top:12px"><div class="dim">
+ <div class="ln"><p class="g">ਥਿਰੁ ਘਰਿ ਬੈਸਹੁ ਹਰਿ ਜਨ ਪਿਆਰੇ</p><p class="r">thir ghar baisahu har jan piaare</p></div></div>
+ <div class="ln" style="background:var(--card);border-radius:12px"><p class="g">ਸਤਿਗੁਰਿ ਤੁਮਰੇ ਕਾਜ ਸਵਾਰੇ</p><p class="r">satigur tumare kaaj savaare</p><p class="e">The True Guru shall resolve all your affairs.</p></div></div>
+ <div class="menu"><div>Play from this line<span>▷</span></div><div style="font-weight:650">Record this shabad<i class="dot" style="margin-top:5px"></i></div><div>Add to Favorites<span>♡</span></div><div>Share<span>↑</span></div></div></div></div>
+</div></body></html>
