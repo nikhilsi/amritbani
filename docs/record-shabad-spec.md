@@ -1,6 +1,6 @@
 # Record a shabad: AmritBani's spec section
 
-**Status:** Drafted December 31, 2026 (#804). Nikhil approved the flow and the screens that day, one at a time. One thing is open, marked **Open** below: the last few words. No app code yet.
+**Status:** Drafted December 31, 2026 (#804). Nikhil approved the flow and the screens that day, one at a time. He approved the last words the same day. The iPhone build started December 31.
 
 **Why:** a friend was listening to kirtan, used Find by listening to find the ang, and wanted to record the raagi and keep the recording there. Family voices (#667) record a bani only.
 
@@ -27,7 +27,7 @@ No role word for the person anywhere. Where one is needed it's "voice", as in th
 
 **Agreed by Nikhil, December 31:** play opens the shabad on a screen of its own, all its lines together, with the player at the bottom. Nothing turns. The page keeps the card and stays as it is for reading. It also keeps a recording out of the book's own player, its saved place and its Sehaj Paath.
 
-## Open: the last words
+## The last words (approved December 31)
 
 | Where | Words |
 |---|---|
