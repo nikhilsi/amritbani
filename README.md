@@ -24,6 +24,7 @@ Read along while the paath plays. The line being recited lights up, word by word
 - Find by listening: hold the phone near kirtan and tap the shabad being sung. A kirtan-trained speech model runs on the phone.
 - Search by first letters, Roman letters or English.
 - Family voices: record anyone reciting a bani, and it plays as a voice with its lines lit, timed on the phone.
+- Record a shabad (on main, not in the stores yet): record live kirtan or a recitation of any shabad, and play it back with each line and word lit as it's sung.
 - Learn: hear a line, recite it, and see each word marked, then once from memory.
 - Favorites, sharing a line as a picture, and today's Hukamnama from Sri Harmandir Sahib.
 

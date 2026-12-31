@@ -48,11 +48,12 @@ No role word for the person anywhere. Where one is needed it's "voice", as in th
 | R3 | **A recording belongs to a bani or to a shabad** (book and shabad number) in the one store of family recordings. Its list on the phone reads the old entries as they are. | The recordings people already made must survive the update. |
 | R4 | **Banis keep their own timing** (PaathTiming) and their Add a family voice. | It works, and recited paath runs in order. |
 | R5 | **One recorder that can start with sound already heard.** The microphone keeps the last 30 seconds at full quality next to the 16 kHz copy the model hears. Record writes them first and goes on from the same microphone, with no gap. | Starting a second recorder would lose the join. |
-| R6 | **Same file as today:** AAC, mono, 64 kbps, in iCloud backup, saved before its timing. A timing that was cut off is tried again at the next launch. | F4 in the family voice spec. |
+| R6 | **A recording is named in lists by the line it was recorded from,** the one heard or held, not the shabad's first line, which is often a heading. | It's the line the person knows. |
+| R7 | **Same file as today:** AAC, mono, 64 kbps, in iCloud backup, saved before its timing. A timing that was cut off is tried again at the next launch. | F4 in the family voice spec. |
 
 ## To work on while building
 
-- Short lines sung fast stay dark too often (Koi Bole Ram Ram, lit half the time in the trial).
+- Done December 31: short lines sung fast stayed dark too often. A short line now needs 40% of its pieces heard, not 60%: Koi Bole Ram Ram is lit 68% of the time, up from 50%. Lines of other shabads light 2 to 3% of the time.
 - Not in this release: showing a shabad's recording inside a bani that holds the same shabad.
 
 ## Checks

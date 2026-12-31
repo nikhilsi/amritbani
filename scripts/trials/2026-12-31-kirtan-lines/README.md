@@ -49,7 +49,7 @@ Score is the benchmark's. "Right when lit" counts only the seconds a line is lit
 - **Four recordings is a small test,** and results differ by recording. With all three noises, two of them score 93 to 100% and the other two 45 to 71%, mostly from lines left dark.
 - **The model may have heard these four in training.** Its author also made the benchmark, and neither page says they were held out.
 - **The noise is made by computer:** an artificial echo, and the Mac's voices chatting in English. A recording from a phone in a gurdwara would settle more than any of these.
-- **Short lines sung fast stay dark too often.** Koi Bole Ram Ram is lit half the time (82% before the clearly-heard rule). To look at again when it's built.
+- **Short lines sung fast stay dark too often** in these numbers. Koi Bole Ram Ram is lit half the time. The app's own version (scripts/kirtan_timing.py) asks for 40% of a short line, not 60%, which lights it 68% of the time and leaves the other scores as they are.
 - A line sung twice in a row stays lit throughout. The marks don't separate the two, so neither does the score.
 
 ## The review
