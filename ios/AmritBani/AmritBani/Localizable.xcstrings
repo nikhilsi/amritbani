@@ -680,64 +680,6 @@
         }
       }
     },
-    "AmritBani does not collect anything about you. Your settings, your place in each bani and your family voices stay on your phone. The app uses the internet for three things only: recordings, today's Hukamnama, and the one-time download for Find by listening." : {
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "AmritBani does not collect anything about you. Your settings, your place in each bani and your family voices stay on your iPad. The app uses the internet for three things only: recordings, today's Hukamnama, and the one-time download for Find by listening."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "AmritBani does not collect anything about you. Your settings, your place in each bani and your family voices stay on your phone. The app uses the internet for three things only: recordings, today's Hukamnama, and the one-time download for Find by listening."
-                }
-              }
-            }
-          }
-        },
-        "hi" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "अमृत बाणी ऐप आपके बारे में कुछ भी इकट्ठा नहीं करता। आपकी सेटिंग्स, हर बाणी में आपकी जगह और आपके परिवार की आवाज़ें आपके आईपैड में ही रहती हैं। ऐप इंटरनेट सिर्फ़ तीन कामों के लिए इस्तेमाल करता है: रिकॉर्डिंग, आज का हुकमनामा, और “सुनकर खोजें” के लिए एक बार का डाउनलोड।"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "अमृत बाणी ऐप आपके बारे में कुछ भी इकट्ठा नहीं करता। आपकी सेटिंग्स, हर बाणी में आपकी जगह और आपके परिवार की आवाज़ें आपके फ़ोन में ही रहती हैं। ऐप इंटरनेट सिर्फ़ तीन कामों के लिए इस्तेमाल करता है: रिकॉर्डिंग, आज का हुकमनामा, और “सुनकर खोजें” के लिए एक बार का डाउनलोड।"
-                }
-              }
-            }
-          }
-        },
-        "pa" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਐਪ ਤੁਹਾਡੇ ਬਾਰੇ ਕੁਝ ਵੀ ਇਕੱਠਾ ਨਹੀਂ ਕਰਦੀ। ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ, ਹਰ ਬਾਣੀ ਵਿੱਚ ਤੁਹਾਡੀ ਥਾਂ ਅਤੇ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਦੀਆਂ ਆਵਾਜ਼ਾਂ ਤੁਹਾਡੇ ਆਈਪੈਡ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ। ਐਪ ਇੰਟਰਨੈੱਟ ਸਿਰਫ਼ ਤਿੰਨ ਕੰਮਾਂ ਲਈ ਵਰਤਦੀ ਹੈ: ਰਿਕਾਰਡਿੰਗਾਂ, ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ, ਅਤੇ “ਸੁਣ ਕੇ ਲੱਭੋ” ਲਈ ਇੱਕ ਵਾਰ ਦਾ ਡਾਊਨਲੋਡ।"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਐਪ ਤੁਹਾਡੇ ਬਾਰੇ ਕੁਝ ਵੀ ਇਕੱਠਾ ਨਹੀਂ ਕਰਦੀ। ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ, ਹਰ ਬਾਣੀ ਵਿੱਚ ਤੁਹਾਡੀ ਥਾਂ ਅਤੇ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਦੀਆਂ ਆਵਾਜ਼ਾਂ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ। ਐਪ ਇੰਟਰਨੈੱਟ ਸਿਰਫ਼ ਤਿੰਨ ਕੰਮਾਂ ਲਈ ਵਰਤਦੀ ਹੈ: ਰਿਕਾਰਡਿੰਗਾਂ, ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ, ਅਤੇ “ਸੁਣ ਕੇ ਲੱਭੋ” ਲਈ ਇੱਕ ਵਾਰ ਦਾ ਡਾਊਨਲੋਡ।"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "AmritBani is a free app for reading Gurbani while the paath plays. It has Sri Guru Granth Sahib Ji, the Dasam Granth and the daily banis. The line being recited is highlighted. There are no ads and no sign‑in. The app doesn't track you." : {
       "localizations" : {
         "hi" : {
@@ -1350,22 +1292,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਪਰਿਵਾਰ ਦੀਆਂ ਆਵਾਜ਼ਾਂ"
-          }
-        }
-      }
-    },
-    "Family voices stay on this %@ and in its iCloud backup." : {
-      "localizations" : {
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "परिवार की आवाज़ें इस %@ पर और इसके iCloud बैकअप में रहती हैं।"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਪਰਿਵਾਰ ਦੀਆਂ ਆਵਾਜ਼ਾਂ ਇਸ %@ ਉੱਤੇ ਅਤੇ ਇਸ ਦੇ iCloud ਬੈਕਅੱਪ ਵਿੱਚ ਰਹਿੰਦੀਆਂ ਹਨ।"
           }
         }
       }
@@ -3386,22 +3312,6 @@
         }
       }
     },
-    "Recordings your family made" : {
-      "localizations" : {
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपके परिवार की रिकॉर्डिंग"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਦੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ"
-          }
-        }
-      }
-    },
     "Rehras Sahib, Chaupai Sahib, Kirtan Sohila and Aarti are read at different lengths in different traditions. This sets both the text and the recording." : {
       "localizations" : {
         "hi" : {
@@ -3452,28 +3362,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ਕੀ %1$@ (%2$@) ਇਸ %3$@ ਵਿੱਚੋਂ ਹਟਾਉਣਾ ਹੈ?"
-          }
-        }
-      }
-    },
-    "Remove %@'s recording of %@? It's deleted from this %@." : {
-      "localizations" : {
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "क्या %1$@ की %2$@ की रिकॉर्डिंग हटानी है? यह इस %3$@ से मिट जाती है।"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਕੀ %1$@ ਦੀ %2$@ ਦੀ ਰਿਕਾਰਡਿੰਗ ਹਟਾਉਣੀ ਹੈ? ਇਹ ਇਸ %3$@ ਤੋਂ ਮਿਟ ਜਾਂਦੀ ਹੈ।"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Remove %1$@'s recording of %2$@? It's deleted from this %3$@."
           }
         }
       }
@@ -6870,6 +6758,426 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld ਰਿਕਾਰਡਿੰਗਾਂ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋਈਆਂ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ “ਡਾਊਨਲੋਡ” ਦਬਾਓ।"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Record" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिकॉर्ड करें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਿਕਾਰਡ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "Recording" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिकॉर्डिंग"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਿਕਾਰਡਿੰਗ"
+          }
+        }
+      }
+    },
+    "Record this shabad" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह शबद रिकॉर्ड करें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇਹ ਸ਼ਬਦ ਰਿਕਾਰਡ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "Tap Start when they begin." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जब वे शुरू करें, “शुरू” दबाएँ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜਦੋਂ ਉਹ ਸ਼ੁਰੂ ਕਰਨ, “ਸ਼ੁਰੂ” ਦਬਾਓ।"
+          }
+        }
+      }
+    },
+    "Hold your iPhone near the kirtan." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Hold your iPad near the kirtan."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Hold your iPhone near the kirtan."
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "अपना आईपैड कीर्तन के पास रखें।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "अपना आईफ़ोन कीर्तन के पास रखें।"
+                }
+              }
+            }
+          }
+        },
+        "pa" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ਆਪਣਾ ਆਈਪੈਡ ਕੀਰਤਨ ਦੇ ਨੇੜੇ ਰੱਖੋ।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ਆਪਣਾ ਆਈਫ਼ੋਨ ਕੀਰਤਨ ਦੇ ਨੇੜੇ ਰੱਖੋ।"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Save the recording" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिकॉर्डिंग सेव करें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਰਿਕਾਰਡਿੰਗ ਸੇਵ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नाम"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਨਾਮ"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेव करें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸੇਵ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "Kirtan, %@" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कीर्तन, %@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕੀਰਤਨ, %@"
+          }
+        }
+      }
+    },
+    "Shabad, %@" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शबद, %@"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸ਼ਬਦ, %@"
+          }
+        }
+      }
+    },
+    "Shabad" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शबद"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸ਼ਬਦ"
+          }
+        }
+      }
+    },
+    "My recordings" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेरी रिकॉर्डिंग"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮੇਰੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ"
+          }
+        }
+      }
+    },
+    "Rename" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नाम बदलें"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਨਾਮ ਬਦਲੋ"
+          }
+        }
+      }
+    },
+    "No recordings yet" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अभी कोई रिकॉर्डिंग नहीं"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਅਜੇ ਕੋਈ ਰਿਕਾਰਡਿੰਗ ਨਹੀਂ"
+          }
+        }
+      }
+    },
+    "In Find by listening, tap Record next to the shabad." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“सुनकर खोजें” में शबद के साथ “रिकॉर्ड करें” दबाएँ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“ਸੁਣ ਕੇ ਲੱਭੋ” ਵਿੱਚ ਸ਼ਬਦ ਦੇ ਨਾਲ “ਰਿਕਾਰਡ ਕਰੋ” ਦਬਾਓ।"
+          }
+        }
+      }
+    },
+    "Your recordings stay on this %@ and in its iCloud backup." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी रिकॉर्डिंग इस %@ पर और इसके iCloud बैकअप में रहती हैं।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਤੁਹਾਡੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਇਸ %@ ਉੱਤੇ ਅਤੇ ਇਸ ਦੇ iCloud ਬੈਕਅੱਪ ਵਿੱਚ ਰਹਿੰਦੀਆਂ ਹਨ।"
+          }
+        }
+      }
+    },
+    "Remove this recording? It's deleted from this %@." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्या यह रिकॉर्डिंग हटानी है? यह इस %@ से मिट जाती है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕੀ ਇਹ ਰਿਕਾਰਡਿੰਗ ਹਟਾਉਣੀ ਹੈ? ਇਹ ਇਸ %@ ਤੋਂ ਮਿਟ ਜਾਂਦੀ ਹੈ।"
+          }
+        }
+      }
+    },
+    "Some lines won't light up. The whole recording plays." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कुछ पंक्तियाँ उभरकर नहीं दिखेंगी। पूरी रिकॉर्डिंग चलती है।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕੁਝ ਤੁਕਾਂ ਉੱਭਰ ਕੇ ਨਹੀਂ ਦਿਸਣਗੀਆਂ। ਪੂਰੀ ਰਿਕਾਰਡਿੰਗ ਚੱਲਦੀ ਹੈ।"
+          }
+        }
+      }
+    },
+    "Getting the lines ready" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पंक्तियाँ तैयार हो रही हैं"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਤੁਕਾਂ ਤਿਆਰ ਹੋ ਰਹੀਆਂ ਹਨ"
+          }
+        }
+      }
+    },
+    "When Find by listening finds the shabad, tap Record. Or touch and hold a line on any page and tap Record this shabad. Your recordings are behind the heart at the top." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जब “सुनकर खोजें” शबद खोज ले, “रिकॉर्ड करें” दबाएँ। या किसी भी पन्ने पर एक पंक्ति को दबाकर रखें और “यह शबद रिकॉर्ड करें” दबाएँ। आपकी रिकॉर्डिंग ऊपर दिल वाले बटन में हैं।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜਦੋਂ “ਸੁਣ ਕੇ ਲੱਭੋ” ਸ਼ਬਦ ਲੱਭ ਲਵੇ, “ਰਿਕਾਰਡ ਕਰੋ” ਦਬਾਓ। ਜਾਂ ਕਿਸੇ ਵੀ ਪੰਨੇ ਉੱਤੇ ਇੱਕ ਤੁਕ ਨੂੰ ਦਬਾ ਕੇ ਰੱਖੋ ਅਤੇ “ਇਹ ਸ਼ਬਦ ਰਿਕਾਰਡ ਕਰੋ” ਦਬਾਓ। ਤੁਹਾਡੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਉੱਪਰ ਦਿਲ ਵਾਲੇ ਬਟਨ ਵਿੱਚ ਹਨ।"
+          }
+        }
+      }
+    },
+    "AmritBani does not collect anything about you. Your settings, your place in each bani and your recordings stay on your phone. The app uses the internet for three things only: recordings, today's Hukamnama, and the one-time download for Find by listening." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "AmritBani does not collect anything about you. Your settings, your place in each bani and your recordings stay on your iPad. The app uses the internet for three things only: recordings, today's Hukamnama, and the one-time download for Find by listening."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "AmritBani does not collect anything about you. Your settings, your place in each bani and your recordings stay on your phone. The app uses the internet for three things only: recordings, today's Hukamnama, and the one-time download for Find by listening."
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "अमृत बाणी ऐप आपके बारे में कुछ भी इकट्ठा नहीं करता। आपकी सेटिंग्स, हर बाणी में आपकी जगह और आपकी रिकॉर्डिंग आपके आईपैड में ही रहती हैं। ऐप इंटरनेट सिर्फ़ तीन कामों के लिए इस्तेमाल करता है: रिकॉर्डिंग, आज का हुकमनामा, और “सुनकर खोजें” के लिए एक बार का डाउनलोड।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "अमृत बाणी ऐप आपके बारे में कुछ भी इकट्ठा नहीं करता। आपकी सेटिंग्स, हर बाणी में आपकी जगह और आपकी रिकॉर्डिंग आपके फ़ोन में ही रहती हैं। ऐप इंटरनेट सिर्फ़ तीन कामों के लिए इस्तेमाल करता है: रिकॉर्डिंग, आज का हुकमनामा, और “सुनकर खोजें” के लिए एक बार का डाउनलोड।"
+                }
+              }
+            }
+          }
+        },
+        "pa" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਐਪ ਤੁਹਾਡੇ ਬਾਰੇ ਕੁਝ ਵੀ ਇਕੱਠਾ ਨਹੀਂ ਕਰਦੀ। ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ, ਹਰ ਬਾਣੀ ਵਿੱਚ ਤੁਹਾਡੀ ਥਾਂ ਅਤੇ ਤੁਹਾਡੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਤੁਹਾਡੇ ਆਈਪੈਡ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ। ਐਪ ਇੰਟਰਨੈੱਟ ਸਿਰਫ਼ ਤਿੰਨ ਕੰਮਾਂ ਲਈ ਵਰਤਦੀ ਹੈ: ਰਿਕਾਰਡਿੰਗਾਂ, ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ, ਅਤੇ “ਸੁਣ ਕੇ ਲੱਭੋ” ਲਈ ਇੱਕ ਵਾਰ ਦਾ ਡਾਊਨਲੋਡ।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਐਪ ਤੁਹਾਡੇ ਬਾਰੇ ਕੁਝ ਵੀ ਇਕੱਠਾ ਨਹੀਂ ਕਰਦੀ। ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ, ਹਰ ਬਾਣੀ ਵਿੱਚ ਤੁਹਾਡੀ ਥਾਂ ਅਤੇ ਤੁਹਾਡੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ। ਐਪ ਇੰਟਰਨੈੱਟ ਸਿਰਫ਼ ਤਿੰਨ ਕੰਮਾਂ ਲਈ ਵਰਤਦੀ ਹੈ: ਰਿਕਾਰਡਿੰਗਾਂ, ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ, ਅਤੇ “ਸੁਣ ਕੇ ਲੱਭੋ” ਲਈ ਇੱਕ ਵਾਰ ਦਾ ਡਾਊਨਲੋਡ।"
                 }
               }
             }

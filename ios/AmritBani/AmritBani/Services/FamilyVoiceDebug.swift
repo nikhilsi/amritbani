@@ -62,6 +62,10 @@ enum FamilyVoiceDebug {
             return
         }
         family.rename(track: r.track, to: args[i + 3])
+        if args.contains("-ABDownloadModel"), model.state == .absent {
+            model.download(baseURL: data.audio?.baseUrl ?? "https://audio.amritbani.app/")       // timed when it arrives
+            return
+        }
         let began = Date()
         do {
             let saved = try await family.time(track: r.track, data: data, model: model)

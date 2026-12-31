@@ -64,6 +64,12 @@ nonisolated final class LiveMicrophone: @unchecked Sendable {
     /// Goes on with the recording after a pause, a call, or the microphone changing under it (EarPods plugged in,
     /// which can change its rate). False when it can't be turned on.
     func resume() -> Bool {
+        #if DEBUG
+        if isFile {
+            lock.withLock { isPaused = false }
+            return true
+        }
+        #endif
         do {
             engine.inputNode.removeTap(onBus: 0)
             try installTap()
@@ -110,7 +116,9 @@ nonisolated final class LiveMicrophone: @unchecked Sendable {
 
     #if DEBUG
     /// Test aid: sound from a file in place of the microphone's, 48 kHz mono, as if it had just come in.
+    private var isFile = false
     func feed(_ samples: [Float], rate: Double) {
+        isFile = true
         lock.withLock { if before == nil, writer == nil { before = AudioRing(capacity: Int(Self.kept * rate), rate: rate) } }
         samples.withUnsafeBufferPointer { p in
             lock.withLock {

@@ -35,6 +35,12 @@ struct HelpView: View {
             title: String(localized: "Family voices"),
             description: String(localized: "In a bani, tap the voice name and choose Add a family voice. Record someone in your family, or choose a recording you have. AmritBani lights up each line as they recite.")
         ),
+        // #804: Nikhil approved this text on Dec 31, 2026.
+        HelpItem(
+            icon: "mic",
+            title: String(localized: "My recordings"),
+            description: String(localized: "When Find by listening finds the shabad, tap Record. Or touch and hold a line on any page and tap Record this shabad. Your recordings are behind the heart at the top.")
+        ),
         // #673: Nikhil approved this text on Dec 1, 2026.
         HelpItem(
             icon: "text.word.spacing",

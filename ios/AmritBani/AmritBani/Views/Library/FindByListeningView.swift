@@ -222,12 +222,15 @@ struct FindByListeningView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            // VoiceOver reads the Roman letters and the place, as in the readers (spec 3.2).
+            .accessibilityLabel(Text(verbatim: [likely ? String(localized: "Likely") : nil, dataService.line(id: result.lineId)?.r, dataService.pageTitle(line: result.lineId)].compactMap { $0 }.joined(separator: ". ")))
             .accessibilityIdentifier(likely ? "listen.result.likely" : "listen.result")
             HStack {
                 if let place = dataService.pageTitle(line: result.lineId) {
                     Text(place)
                         .font(.caption)
                         .foregroundStyle(theme.secondaryTextColor)
+                        .accessibilityHidden(true)          // in the result's own label
                 }
                 Spacer(minLength: 8)
                 Button { record(result) } label: {
@@ -242,7 +245,8 @@ struct FindByListeningView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityIdentifier("listen.record")
+                .accessibilityLabel(Text(verbatim: "\(String(localized: "Record")). \(dataService.line(id: result.lineId)?.r ?? "")"))
+                .accessibilityIdentifier(likely ? "listen.record.likely" : "listen.record")
             }
         }
         .padding(12)

@@ -14,19 +14,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "AmritBani uses the microphone to find a shabad from kirtan, record paath, and hear you recite in Learn."
+            "value" : "AmritBani uses the microphone to find a shabad from kirtan, record kirtan and paath, and hear you recite in Learn."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "अमृत बाणी कीर्तन से शबद ढूँढने, पाठ रिकॉर्ड करने, और “सीखें” में आपका पाठ सुनने के लिए माइक्रोफ़ोन का उपयोग करती है।"
+            "value" : "अमृत बाणी कीर्तन से शबद ढूँढने, कीर्तन और पाठ रिकॉर्ड करने, और “सीखें” में आपका पाठ सुनने के लिए माइक्रोफ़ोन का उपयोग करती है।"
           }
         },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਕੀਰਤਨ ਤੋਂ ਸ਼ਬਦ ਲੱਭਣ, ਪਾਠ ਰਿਕਾਰਡ ਕਰਨ, ਅਤੇ “ਸਿੱਖੋ” ਵਿੱਚ ਤੁਹਾਡਾ ਪਾਠ ਸੁਣਨ ਲਈ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਵਰਤਦੀ ਹੈ।"
+            "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਕੀਰਤਨ ਤੋਂ ਸ਼ਬਦ ਲੱਭਣ, ਕੀਰਤਨ ਅਤੇ ਪਾਠ ਰਿਕਾਰਡ ਕਰਨ, ਅਤੇ “ਸਿੱਖੋ” ਵਿੱਚ ਤੁਹਾਡਾ ਪਾਠ ਸੁਣਨ ਲਈ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਵਰਤਦੀ ਹੈ।"
           }
         }
       }

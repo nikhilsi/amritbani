@@ -29,7 +29,7 @@ final class SweepTests: XCTestCase {
         ("Find by listening", ["-ABListen"]),
         ("Settings", ["-ABOpen", "settings"]),
         ("Downloads", ["-ABOpen", "downloads"]),
-        ("Family voices", ["-ABOpen", "family-voices"]),
+        ("My recordings, empty", ["-ABOpen", "recordings"]),
         ("Favorites", ["-ABFavorites", "3241,3240", "-ABOpen", "favorites"]),
         ("Hukamnama", ["-ABOpen", "hukamnama"]),
         ("Help", ["-ABOpen", "help"]),

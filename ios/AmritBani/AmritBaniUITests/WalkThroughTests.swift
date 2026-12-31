@@ -617,6 +617,145 @@ final class WalkThroughTests: XCTestCase {
         keep("2 Ang 201")
     }
 
+    // MARK: Recording a shabad (#804)
+
+    /// A stretch of one of the Mac's test kirtans (16 kHz mono WAV), as a file of its own.
+    private func clip(_ name: String, from: Int, to: Int) throws -> URL {
+        #if !targetEnvironment(simulator)
+        throw XCTSkip("The test recording is on the Mac; this one runs on the Simulator.")
+        #endif
+        let whole = repoRoot.appendingPathComponent("data/raw/kirtan-youtube/\(name).wav")
+        try XCTSkipUnless(FileManager.default.fileExists(atPath: whole.path),
+                          "Needs data/raw/kirtan-youtube (scripts/trials/2026-12-01-kirtan/youtube.py)")
+        let bytes = try Data(contentsOf: whole, options: .mappedIfSafe)
+        let sound = bytes.subdata(in: (44 + from * 32_000)..<min(bytes.count, 44 + to * 32_000))
+        func number<T: FixedWidthInteger>(_ x: T) -> Data { withUnsafeBytes(of: x.littleEndian) { Data($0) } }
+        var file = Data("RIFF".utf8) + number(UInt32(36 + sound.count)) + Data("WAVEfmt ".utf8) + number(UInt32(16))
+        file += number(UInt16(1)) + number(UInt16(1)) + number(UInt32(16_000)) + number(UInt32(32_000)) + number(UInt16(2)) + number(UInt16(16))
+        file += Data("data".utf8) + number(UInt32(sound.count)) + sound
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("clip-\(name)-\(from).wav")
+        try file.write(to: url)
+        addTeardownBlock { try? FileManager.default.removeItem(at: url) }
+        return url
+    }
+
+    /// The seconds on the recording's clock.
+    private func seconds(on clock: XCUIElement) -> Int {
+        clock.label.split(separator: ":").compactMap { Int($0) }.reduce(0) { $0 * 60 + $1 }
+    }
+
+    /// At a kirtan: the shabad is found, Record goes on from what was already heard, the name is there and selected, and
+    /// the recording is on the shabad's screen, on its ang and in My recordings.
+    func testRecordingAKirtanThatWasFound() throws {
+        let kirtan = try clip("iPmq5zZn4g8", from: 0, to: 120)
+        launch(["-ABClearRecordings", "-ABListenFile", kirtan.path])
+        XCTAssertFalse(app.buttons["home.recordings"].exists, "Home has no My recordings row before the first one")
+        app.buttons["home.findByListening"].tap()
+        let download = app.buttons["Download"]
+        if download.waitForExistence(timeout: 3) { download.tap() }
+        let record = app.buttons["listen.record.likely"]
+        XCTAssertTrue(record.waitForExistence(timeout: 180), "the likely shabad has Record")
+        keep("1 Record on each result")
+        record.tap()
+        let clock = app.staticTexts["record.clock"]
+        XCTAssertTrue(clock.waitForExistence(timeout: 5), "it's recording")
+        XCTAssertGreaterThanOrEqual(seconds(on: clock), 10, "it starts with what was heard while finding the shabad")
+        XCTAssertTrue(app.staticTexts["Hold your iPhone near the kirtan."].exists || app.staticTexts["Hold your iPad near the kirtan."].exists)
+        keep("2 Recording")
+        app.buttons["Pause"].tap()
+        let paused = seconds(on: clock)
+        Thread.sleep(forTimeInterval: 2)
+        XCTAssertLessThanOrEqual(seconds(on: clock) - paused, 1, "nothing is recorded while it's paused")
+        app.buttons["Resume"].tap()
+        Thread.sleep(forTimeInterval: 8)
+        app.buttons["Finish"].tap()
+        let name = app.textFields["record.name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5), "it asks for a name")
+        XCTAssertTrue((name.value as? String ?? "").hasPrefix("Kirtan, "), "the name is filled in, not: \(name.value ?? "")")
+        keep("3 The name, selected")
+        name.typeText("Bhai Sarabjit Singh")
+        XCTAssertEqual(name.value as? String, "Bhai Sarabjit Singh", "typing replaces the name that was there")
+        app.buttons["record.save"].tap()
+        XCTAssertTrue(app.staticTexts["Bhai Sarabjit Singh"].waitForExistence(timeout: 5), "its own screen")
+        XCTAssertTrue(app.buttons["Play"].exists, "it doesn't play by itself while the kirtan is going on")
+        keep("4 The recording")
+        waitForTheLines()
+        app.buttons["player.play"].tap()
+        XCTAssertTrue(litLines.firstMatch.waitForExistence(timeout: 30), "a line lights as it plays")
+        keep("5 Playing")
+        app.buttons["player.play"].tap()
+        let ang = app.buttons["Open Ang 201"].firstMatch
+        for _ in 0..<8 where !(ang.exists && ang.isHittable) { app.swipeUp() }      // at the end of the shabad
+        ang.tap()
+        XCTAssertTrue(app.buttons["recording.card"].waitForExistence(timeout: 5), "the ang has the recording's card")
+        keep("6 The card on the ang")
+        app.buttons["Home"].tap()
+        XCTAssertTrue(app.buttons["home.recordings"].waitForExistence(timeout: 5), "Home has My recordings now")
+        keep("7 Home")
+    }
+
+    private func waitForTheLines() {
+        let getting = app.staticTexts.matching(NSPredicate(format: "label == 'Getting the lines ready'"))
+        XCTAssertTrue(waitUntilGone(getting, timeout: 60), "the lines are ready")
+    }
+
+    /// My recordings: from Home and from the heart, played from the list, renamed and removed.
+    func testMyRecordings() throws {
+        let kirtan = try clip("8xMlYrj0qx8", from: 40, to: 110)
+        launch(["-ABClearRecordings", "-ABDownloadModel", "-ABAddRecording", kirtan.path, "34821", "Mataji"])
+        let row = app.buttons["home.recordings"]
+        XCTAssertTrue(row.waitForExistence(timeout: 20), "Home has My recordings")
+        row.tap()
+        let first = app.buttons["recordings.row"].firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["kept.recordings"].isSelected)
+        waitForTheLines()
+        keep("1 My recordings")
+        app.buttons["kept.favorites"].tap()
+        XCTAssertTrue(app.buttons["kept.favorites"].isSelected)
+        keep("2 Favorites beside it")
+        app.buttons["kept.recordings"].tap()
+        app.buttons["recording.menu"].firstMatch.tap()
+        app.buttons["Rename"].tap()
+        let field = app.alerts.textFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.typeText(" and Kaka")
+        keep("3 Rename")
+        app.alerts.buttons["Save"].tap()
+        XCTAssertTrue(app.staticTexts["Mataji and Kaka"].waitForExistence(timeout: 5) || first.label.contains("Mataji and Kaka"), "the new name shows")
+        first.tap()
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 8), "it opens on its own screen and plays")
+        XCTAssertTrue(litLines.firstMatch.waitForExistence(timeout: 30), "a line lights")
+        keep("4 Playing")
+        app.buttons["recording.menu"].firstMatch.tap()
+        app.buttons["Remove"].tap()
+        let remove = app.buttons.matching(NSPredicate(format: "label == 'Remove'")).firstMatch
+        XCTAssertTrue(remove.waitForExistence(timeout: 5))
+        keep("5 Remove asks")
+        remove.tap()
+        XCTAssertTrue(app.staticTexts["No recordings yet"].waitForExistence(timeout: 8), "back at the list, and it's gone")
+        keep("6 Empty")
+    }
+
+    /// From a page: touch and hold a line, Record this shabad, and it waits for Start. Closing makes nothing.
+    func testRecordingFromAPageWaitsForStart() throws {
+        launch(["-ABClearRecordings", "-ABOpen", "line:34821"])
+        let line = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == 'gurbani.line' AND label CONTAINS 'taatee vaau'")).firstMatch
+        XCTAssertTrue(line.waitForExistence(timeout: 20))
+        line.press(forDuration: 1.2)
+        let record = app.buttons["Record this shabad"]
+        XCTAssertTrue(record.waitForExistence(timeout: 5), "the line's menu has Record this shabad")
+        keep("1 The menu")
+        record.tap()
+        XCTAssertTrue(app.staticTexts["Tap Start when they begin."].waitForExistence(timeout: 5), "it waits")
+        XCTAssertFalse(app.staticTexts["record.clock"].exists, "nothing is recorded yet")
+        XCTAssertTrue(app.buttons["Start"].exists && app.buttons["Choose a recording"].exists)
+        keep("2 Waiting for Start")
+        app.buttons["Close"].tap()
+        XCTAssertTrue(line.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["recording.card"].exists)
+    }
+
     // MARK: 3. Search
 
     /// First letters "ssnh" finds Sochai soch na hoviee on Ang 1, and the result opens the ang.
