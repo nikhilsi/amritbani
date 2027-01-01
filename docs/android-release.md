@@ -1,23 +1,38 @@
-# AmritBani on Google Play: release notes for ourselves
+# Releasing the Android app
 
-**Status:** December 30, 2026. Live on Google Play: https://play.google.com/store/apps/details?id=com.omspark.amritbani. Version 1.1.0 (1) was sent for review at 1:07 PM PT and was public by 1:37 PM (app ID 4976039849322246409, OmSpark account).  
-**Task:** CenterEye #675. The order of the steps is in the CenterEye card android-build; GitaVani's release (its docs/play_store_prep.md) went the same way.
+Google Play only, from the OmSpark account: app 4976039849322246409, com.omspark.amritbani, https://play.google.com/store/apps/details?id=com.omspark.amritbani. Free, in all 178 countries. Managed publishing is off, so what Google approves goes live by itself. The Play Console's own ways are in the CenterEye card android-build.
 
-## 1.2.0 (2), December 31, 2026
+## Releases
 
-Recording a shabad (#804), and the microphone let go at once when the app is left. Checked: [the review](reviews/2026-12-31-android-record-shabad-review.md), [the promise check](testing/promise-check-android-2026-12-31.md), 155 logic tests, every walk-through on Android 17 and 8, three tests on a Pixel 8a, a look at the sweeps (Hindi at text size 2.0, English, a tablet in Punjabi), and the shrunk release build used by hand on the emulator. No new permission and no new form: recording still pauses when the app is left.
+| Version | Sent | Live | What's in it |
+|---|---|---|---|
+| 1.2.0 (2) | December 31, 2026, 10:15 PM PT | in review | Recording a shabad (#804), My recordings beside Favorites, and the microphone let go at once when the app is left. Two small changes that waited on main: a long search says it stops at 200 lines, and every text names a tablet on a tablet |
+| 1.1.0 (1) | December 30, 2026, 1:07 PM PT | December 30, 2026, 1:37 PM PT | The first release, with everything iPhone 1.1 has |
 
-Sent to Google for review on December 31, 2026, at 10:15 PM PT: the release, the new line in the description and all the pictures, together. It goes live by itself when approved. Nikhil uploaded the bundle, since Claude's browser can't send more than 10 MB. The store listing counts only after Save on its review step: check that Publishing overview lists every change before sending.
+How 1.2.0 was checked: [the review](reviews/2026-12-31-android-record-shabad-review.md), [the promise check](testing/promise-check-android-2026-12-31.md), 155 logic tests, every walk-through on Android 17 and 8, three tests on a Pixel 8a, sweeps in Hindi at text size 2.0, in English and in Punjabi on a tablet, and the shrunk release build used by hand. No new permission and no new form.
 
-## What only Nikhil can do or decide
+## Before
 
-1. Done December 30, 2026: the picks in docs/android-spec.md section 2, and the words in section 8.
-2. Done December 30, 2026: the upload key, kept outside the repo. Google holds the key the app is signed with; ours only uploads. Its SHA-256 starts 20:8A:99:C8.
-3. Done December 30, 2026: the app and the forms below, on his go. Google shows the foreground service form only after the release is saved.
-4. Done December 30, 2026: the privacy page, the store text, the banner and the pictures.
-5. Done December 30, 2026: he accepted the rating body's terms and uploaded the bundle, and the release was sent on his go.
+1. **The version.** versionCode and versionName in android/AmritBani/app/build.gradle.kts. Each upload needs a new versionCode.
+2. **The words**, in playstore/metadata: description.txt (4,000 characters), release_notes.txt (500).
+3. **The pictures**, all three sets, when a screen in them changed: `scripts/android-store-screens.sh <phone|tablet-10inch|tablet-7inch>`, the tablets on the ab-api37-tablet emulator. Google takes eight of each. Look at every one.
+4. **Every check** in docs/testing/test-plan.md under Android, a promise check, and an independent review.
+5. **The bundle.** data/app has to be there. `cd android/AmritBani && JAVA_HOME=/opt/homebrew/opt/openjdk@17 ./gradlew bundleRelease lintRelease`, with keystore.properties in place (the upload key: CenterEye's pat-registry). It gives app/build/outputs/bundle/release/app-release.aab, about 67 MB. `keytool -printcert -jarfile` has to show 20:8A:99:C8 first.
+6. **The release build, used by hand.** `./gradlew assembleRelease`, sign the APK with the Mac's debug key, install it on an emulator and go through what's new. It ignores the test switches, and shrinking can break what debug builds hide.
+
+## Sending it
+
+1. **Store listing:** Grow users, Store listings, the default one. Put in the text. For each picture set: take the old ones out, open the asset library, and upload one file at a time in order, waiting about ten seconds after each. Several at once get scrambled, and one sent too soon is skipped. Next, and then **Save on the review step**: until then it's only a draft.
+2. **The release:** Test and release, Production, Create new release. The name, and the notes between the <en-US> tags.
+3. **Nikhil uploads the bundle.** Claude's browser stops at 10 MB. Put it in ~/Downloads under a clear name and leave the page open, so all he does is drag it in.
+4. Next. The warning about debug symbols can stay. "No longer supported" devices should be 0. Save.
+5. **Publishing overview** has to list the release and every change to the listing. If one is missing, it wasn't saved. Then, with Nikhil's go, send them together.
+
+What to change once it's live: the list in NOW.md.
 
 ## The forms
+
+Filled in for 1.1.0. They hold until what the app does with sound, files or the internet changes.
 
 | Form | Answer |
 |---|---|
@@ -38,23 +53,4 @@ Sent to Google for review on December 31, 2026, at 10:15 PM PT: the release, the
 | Automatic protection | On, as ClearNews |
 | AI label | The icon and the banner |
 
-Permissions in the app: internet, network state, microphone, foreground service for media playback, wake lock.
-
-## Store text
-
-Approved by Nikhil on December 30, 2026. It's in playstore/metadata, and every claim was checked (docs/testing/promise-check-android-2026-12-30.md).
-
-## The privacy page
-
-Done December 30, 2026, with Nikhil's OK: amritbani.app/privacy covers both apps (OmSpark LLC, iCloud and Google backup, the model's two sizes, the microphone). The home page links both stores.
-
-## Pictures
-
-Approved by Nikhil on December 30, 2026. The icon, the banner (design/playstore/feature-graphic.svg) and eight pictures each for the phone, a 7-inch and a 10-inch tablet are in playstore/. scripts/android-store-screens.sh takes them again.
-
-## Building it
-
-1. versionCode and versionName in android/AmritBani/app/build.gradle.kts.
-2. data/app must be there (scripts/fetch_banidb.py, scripts/build_app_data.py).
-3. All checks: docs/testing/test-plan.md, Android.
-4. `cd android/AmritBani && ./gradlew bundleRelease` with keystore.properties in place gives app/build/outputs/bundle/release/app-release.aab, about 67 MB.
+Permissions in the app: internet, network state, microphone, foreground service for media playback, wake lock. Google shows the foreground service form only after a release is saved.
