@@ -68,6 +68,40 @@ final class KirtanTimingTests: XCTestCase {
         XCTAssertTrue(f.rows.contains { $0[3] == 1 && $0[2] - $0[1] > 20 })
     }
 
+    /// A line lights when enough of its pieces were clearly heard: two of a short line's five, seven of a long one's
+    /// twenty. The rest were sung too, but the model liked another letter a little better.
+    func testALineNotClearlyHeardStaysDark() {
+        func litLines(pieces: Int, clear: Int) -> Int {
+            let other = pieces                              // a letter that isn't in the line
+            let tracker = KirtanTiming.Tracker([[Array(0..<pieces)]], blank: pieces + 1)
+            for p in 0..<pieces {
+                var frame = [Float](repeating: -9, count: pieces + 2)
+                frame[other] = p < clear ? -9 : -0.1
+                frame[p] = p < clear ? -0.1 : -0.85
+                for _ in 0..<10 { frame.withUnsafeBufferPointer { tracker.feed($0) } }
+            }
+            return KirtanTiming.rows(tracker, duration: Double(pieces) * 0.4).count
+        }
+        XCTAssertEqual([1, 2].map { litLines(pieces: 5, clear: $0) }, [0, 1])
+        XCTAssertEqual([6, 7].map { litLines(pieces: 20, clear: $0) }, [0, 1])
+    }
+
+    /// One letter held long isn't the same letter twice: the second needs a gap before it.
+    func testAHeldLetterIsNotTwo() {
+        let quiet = 2
+        func wordStarts(_ sung: [(Int, Int)]) -> [Double] {
+            let tracker = KirtanTiming.Tracker([[[0], [0], [1]]], blank: quiet)
+            for (p, frames) in sung {
+                let frame: [Float] = (0..<3).map { $0 == p ? -0.01 : -9 }
+                for _ in 0..<frames { frame.withUnsafeBufferPointer { tracker.feed($0) } }
+            }
+            return Array(KirtanTiming.rows(tracker, duration: 3)[0].dropFirst(4))
+        }
+        XCTAssertEqual(wordStarts([(0, 15), (quiet, 5), (0, 15), (1, 15)]), [0.8, 1.4])
+        // Only one of the first two words was sung. The path takes it for the second, and both get its time.
+        XCTAssertEqual(wordStarts([(0, 30), (1, 30)]), [0, 1.2])
+    }
+
     /// A made-up shabad of two one-word lines: sung, repeated, gone back to, and nothing in a silence.
     func testRepeatsAndSilence() {
         let blank = 3
