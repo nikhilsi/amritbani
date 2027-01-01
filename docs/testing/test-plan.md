@@ -8,7 +8,7 @@ Each layer catches a different kind of problem.
 
 | Code | Layer | What it catches | Runs |
 |---|---|---|---|
-| L | Logic tests (`cd ios/AmritBaniTests && swift test`, 106 today) | Wrong rules: timing, search, scoring, playlists, places | Every change |
+| L | Logic tests (`cd ios/AmritBaniTests && swift test`, 108 today) | Wrong rules: timing, search, scoring, playlists, places | Every change |
 | D | Data checks (`scripts/validate_app_data.py`, pipeline tests, contrast check) | Missing or broken text, timings, word times, colors | Every data build |
 | U | UI tests (`AmritBaniUITests/WalkThroughTests`, 28 walk-throughs) | A feature that doesn't work when a person uses it | Every change to a screen; all of them, on an iPhone and an iPad Simulator, before a build goes out. On Nikhil's iPhone when he asks for it |
 | S | Sweeps (`AmritBaniUITests/SweepTests`) | Cut-off text, missing labels, small tap areas and poor contrast, in any theme, language or text size, on iPhone and iPad | Before a build goes out |
