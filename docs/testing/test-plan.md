@@ -133,11 +133,12 @@ The Android app follows the same list. What's different is how it's run:
 | Code | On Android | Run it |
 |---|---|---|
 | L, D | Unit tests: the Swift tests' cases and fixtures, checks over all the built data, every text in three languages | `cd android/AmritBani && ./gradlew testDebugUnitTest` |
-| U | Walk-throughs on the emulator, with real recordings: PlayingTest, ReadingTest, DownloadsTest, AudioTest, SpeechTest | `scripts/android-emulator.sh start ab-api37-pixel8a`, then `scripts/android-test.sh` (or name the classes) |
+| U | Walk-throughs on the emulator, with real recordings: PlayingTest, ReadingTest, DownloadsTest, AudioTest, SpeechTest, RecordingTest | `scripts/android-emulator.sh start ab-api37-pixel8a`, then `scripts/android-test.sh` (or name the classes) |
 | S | Google's accessibility checks on 13 screens in Sattva and Dusk (AccessibilityTest), and pictures of every main screen to look at | `scripts/android-sweep.sh <en, pa or hi> <theme> <text size> <folder>` |
 | Colors | The same contrast check, which also fails when Android's colors differ from the iPhone's | `python3 scripts/check_theme_contrast.py` |
 
 - Before a release: all of it on Android 17, the walk-throughs again on Android 8 (ab-api26-pixel2), a look at the tablet and at the 16 KB image, and the shrunk release build opened and played, since shrinking can break what debug builds hide.
+- When anything that records or listens changes: `scripts/android-phone-recording-tests.sh <serial> <folder>`, three tests on a real phone with kirtan from the Mac's speakers. Ask Nikhil first. On December 31 it found the microphone left on after leaving the app, which the emulator's walk-through had missed.
 - The emulator needs the internet and stays silent. It uses port 5576 only.
 - Android 8's emulator has 2 GB of memory, so the speech features don't show there, as planned for small phones.
 - Debug builds take launch options for tests (TestLaunch.kt), as the iPhone's `-AB` ones.
