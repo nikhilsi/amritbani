@@ -238,7 +238,7 @@ class RecordingTest : WalkThrough() {
         text("Keep AmritBani open while you record. Leaving it or locking the phone pauses the recording.").assertIsDisplayed()
         Thread.sleep(2500)
         device.pressHome()
-        Thread.sleep(2000)
+        Thread.sleep(6000)                  // it pauses on the way out, not when it comes back: the clock says so below
         app.startActivity(app.packageManager.getLaunchIntentForPackage(app.packageName)!!)
         text("Resume").assertIsDisplayed()
         val paused = clock()

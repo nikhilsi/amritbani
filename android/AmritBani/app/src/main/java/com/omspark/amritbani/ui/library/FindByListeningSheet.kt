@@ -106,7 +106,7 @@ fun FindByListeningSheet(onClose: () -> Unit) {
                 } else if (microphone.refused) {
                     MicrophoneRefused()
                 } else {
-                    Listening(listener, onAgain = { microphone.ask(listener::start) }, onRecord = { recording = it to Kirtan(listener.handOver()) }) { line ->
+                    Listening(listener, onAgain = { microphone.ask(listener::start) }, onRecord = { if (recording == null) recording = it to Kirtan(listener.handOver()) }) { line ->
                         listener.stop()
                         onClose()
                         app.data.index.locate(line)?.let { navigator.open(Route.Page(it.source, it.page, line)) }

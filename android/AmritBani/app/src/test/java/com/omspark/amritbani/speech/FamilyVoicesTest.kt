@@ -63,6 +63,19 @@ class FamilyVoicesTest {
         assertEquals("mata", again.file(900_001)!!.readText())
     }
 
+    /** A recording whose file can't be made into an m4a, on a full phone: its sound stays, and the next try saves it. */
+    @Test fun aRecordingThatCannotBeConvertedStays() {
+        var full = true
+        val store = FamilyVoices(root) { aac, m4a -> if (full) throw IOException("No space left"); aac.copyTo(m4a, overwrite = true); 10.0 }
+        store.record("x".repeat(9000)) { begin("Kirtan", shabad) }
+        assertThrows(IOException::class.java) { runBlocking { store.saveUnfinished(replace = true) } }
+        assertEquals(9000, File(root, "unfinished.aac").length())
+        assertEquals(emptyList<Any>(), store.recordings)
+        full = false
+        assertEquals("Kirtan", runBlocking { store.saveUnfinished(replace = true) }!!.name)
+        assertFalse(File(root, "unfinished.aac").exists())
+    }
+
     /** Android 8 to 10 kept the list before this way while 1.1.0 wrote a new one. */
     @Test fun aListCutOffWhileItWasWrittenComesBack() {
         leave110()

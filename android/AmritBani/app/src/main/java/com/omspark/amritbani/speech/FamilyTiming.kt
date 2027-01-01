@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import com.omspark.amritbani.AmritBaniApp
 import com.omspark.amritbani.BuildConfig
 import com.omspark.amritbani.logic.ReaderLogic
+import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -52,7 +53,11 @@ class FamilyTiming(private val app: AmritBaniApp) {
         if (!recording.pending) return recording
         check(app.model.state == KirtanModelStore.State.Ready) { "The model isn't here" }
         val began = System.currentTimeMillis()
-        val saved = if (recording.shabad != null) timeShabad(recording, recording.shabad.line) else timeBani(recording, shownRows)
+        val saved = try {
+            if (recording.shabad != null) timeShabad(recording, recording.shabad.line) else timeBani(recording, shownRows)
+        } catch (e: OutOfMemoryError) {
+            throw IOException("Too long for this phone's memory", e)        // not the app's end, again at every launch
+        }
         if (BuildConfig.DEBUG && saved != null) Log.i("AmritBani",
             "timed ${saved.duration} s in ${(System.currentTimeMillis() - began) / 1000.0} s: ${saved.lit} of ${saved.total} lines, share ${saved.litShare}")
         return saved ?: error("The recording was removed")

@@ -230,8 +230,10 @@ fun RecordShabadSheet(line: Int, kirtan: Kirtan? = null, onSaved: (Int) -> Unit 
                     hint = if (kirtan != null) tr("Hold your %@ near the kirtan.", deviceName()) else tr("Tap Start when they begin."),
                     onStart = { permission.ask(::begin) },
                     onFinish = {
-                        recorder.finish()
-                        save(null)
+                        if (recorder.isGoing) {             // a second tap before the screen changed
+                            recorder.finish()
+                            save(null)
+                        }
                     },
                     onChoose = if (kirtan == null) ({ chooser.launch("audio/*") }) else null)
             }

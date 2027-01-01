@@ -218,7 +218,8 @@ object AudioFiles {
 
     /**
      * The recorder's plain AAC as an m4a, the same sound in a file that says how long it is and where each second is.
-     * Gives its length in seconds.
+     * Gives its length in seconds. Throws IOException when it can't be written, on a full phone: Android's writer says so
+     * with other errors, and before Android 11 not at all, so the file's size is checked too.
      */
     fun toM4a(aac: File, target: File): Double = withSound(aac) { format, extractor ->
         val muxer = MediaMuxer(target.path, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
@@ -230,6 +231,7 @@ object AudioFiles {
             val info = MediaCodec.BufferInfo()
             val rate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE)
             var packets = 0L
+            var bytes = 0L
             while (true) {
                 val n = extractor.readSampleData(buffer, 0)
                 if (n < 0) break
@@ -237,12 +239,16 @@ object AudioFiles {
                 info.set(0, n, packets * 1024 * 1_000_000 / rate, MediaCodec.BUFFER_FLAG_KEY_FRAME)
                 muxer.writeSampleData(track, buffer, info)
                 packets += 1
+                bytes += n
                 extractor.advance()
             }
             if (packets == 0L) throw IOException("No sound in the file")
             muxer.stop()
+            if (target.length() < bytes) throw IOException("The file is cut short")
             finished = true
             packets * 1024.0 / rate
+        } catch (e: IllegalStateException) {
+            throw IOException("The file couldn't be written", e)
         } finally {
             runCatching { muxer.release() }
             if (!finished) target.delete()

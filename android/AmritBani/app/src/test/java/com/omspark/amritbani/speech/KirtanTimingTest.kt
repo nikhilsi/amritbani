@@ -136,24 +136,38 @@ class KirtanTimingTest {
         assertEquals(emptyList<Any>(), KirtanTiming.rows(fits, duration))
     }
 
+    private fun standIn(all: Int, starts: MutableList<Double>) = object : Scores {
+        override val vocab = this@KirtanTimingTest.vocab
+        override fun eachFrame(samples: FloatArray, body: (Int, FloatArray) -> Unit) {
+            val first = samples[0].toInt() / 640                // 640 samples a frame
+            val here = samples.size / 640
+            starts += samples[0] / 16_000.0
+            for (t in 0 until here) {
+                val deaf = (t < 50 && first > 0) || (t >= here - 50 && first + here < all)
+                body(t, if (deaf) FloatArray(blank + 1) { if (it == blank) 0f else -125f } else scores[first + t])
+            }
+        }
+    }
+
+    /** A last window that's nearly full is heard to its end. */
+    @Test fun theLastSecondsAreHeard() {
+        val n = 1995                                            // 79.8 seconds: the last window starts at 50
+        val whole = KirtanTiming.Tracker(linePieces(), blank)
+        scores.take(n).forEach(whole::feed)
+        val starts = mutableListOf<Double>()
+        val shabad = lines.mapIndexed { k, line -> FamilyVoiceTimer.ShabadLine(id = k, gurmukhi = line) }
+        val result = FamilyVoiceTimer.timeShabad(CountingSource(n * KirtanTiming.FRAME), shabad, standIn(n, starts))
+        assertEquals(listOf(0.0, 25.0, 50.0), starts)
+        assertEquals(KirtanTiming.rows(whole, n * KirtanTiming.FRAME).map { r -> listOf(r[0], r[1], r[2], r[3], r[0]) + r.drop(4) }, result.rows)
+    }
+
     /**
      * From sound to rows, in overlapping windows: the same rows, so no frame is lost or heard twice. The stand-in for
      * the model hears nothing in the first and last two seconds of a window, where another window hears better.
      */
     @Test fun theTimerGivesTheSameRowsFromItsWindows() {
         val starts = mutableListOf<Double>()
-        val model = object : Scores {
-            override val vocab = this@KirtanTimingTest.vocab
-            override fun eachFrame(samples: FloatArray, body: (Int, FloatArray) -> Unit) {
-                val first = samples[0].toInt() / 640            // 640 samples a frame
-                val here = samples.size / 640
-                starts += samples[0] / 16_000.0
-                for (t in 0 until here) {
-                    val deaf = (t < 50 && first > 0) || (t >= here - 50 && first + here < frames)
-                    body(t, if (deaf) FloatArray(blank + 1) { if (it == blank) 0f else -125f } else scores[first + t])
-                }
-            }
-        }
+        val model = standIn(frames, starts)
         val shares = mutableListOf<Double>()
         val shabad = lines.mapIndexed { k, line -> FamilyVoiceTimer.ShabadLine(id = 5000 + k, gurmukhi = line) }
         val result = FamilyVoiceTimer.timeShabad(CountingSource(duration), shabad, model, shares::add)
