@@ -11,10 +11,10 @@ import kotlinx.serialization.json.Json
  * The kirtan-trained IndicConformer (karansea/indicconformer-stt-pa-ctc-shabad-preview, MIT) on LiteRT, converted by
  * scripts/trials/2026-12-28-android-model/convert.py. It takes 30 seconds of 16 kHz sound; shorter sound is padded with
  * silence and its true length passed in. It gives a score per letter piece per frame, which KirtanDecoder turns into
- * Gurmukhi words. One look at a time, whichever thread asks.
+ * Gurmukhi words and KirtanTiming follows a known shabad by. One look at a time, whichever thread asks.
  */
-class KirtanModel(file: File, weights: File, vocabulary: InputStream) : Hears, Closeable {
-    private val vocab: List<String> = vocabulary.bufferedReader().use { Json.decodeFromString(it.readText()) }
+class KirtanModel(file: File, weights: File, vocabulary: InputStream) : Hears, Scores, Closeable {
+    override val vocab: List<String> = vocabulary.bufferedReader().use { Json.decodeFromString(it.readText()) }
     private val model = CompiledModel.create(file.path, CompiledModel.Options(Accelerator.CPU).apply {
         cpuOptions = CompiledModel.CpuOptions(minOf(4, Runtime.getRuntime().availableProcessors()), null, weights.path)
     })
@@ -24,23 +24,40 @@ class KirtanModel(file: File, weights: File, vocabulary: InputStream) : Hears, C
 
     private fun <T> buffers(make: () -> T): T = try { make() } catch (e: Exception) { model.close(); throw e }
 
+    /** The model's output for a clip: each frame's scores one after another, its frames, and the samples it heard. */
+    private class Output(val scores: FloatArray, val frames: Int, val samples: Int)
+
+    private val pieces = vocab.size + 1             // the last one is "nothing here"
+
     /** The words heard in up to 30 seconds of 16 kHz mono sound, or in the last 30 seconds of more. */
-    @Synchronized
     override fun words(samples: FloatArray): List<HeardWord> {
+        val out = predict(samples)
+        val best = IntArray(out.frames) { t ->
+            var at = 0
+            for (v in 1 until pieces) if (out.scores[t * pieces + v] > out.scores[t * pieces + at]) at = v
+            at
+        }
+        return KirtanDecoder.words(best, pieces - 1, vocab, out.samples.toDouble() / SAMPLE_RATE)
+    }
+
+    override fun eachFrame(samples: FloatArray, body: (Int, FloatArray) -> Unit) {
+        val out = predict(samples)
+        val row = FloatArray(pieces)
+        for (t in 0 until out.frames) {
+            out.scores.copyInto(row, 0, t * pieces, (t + 1) * pieces)
+            body(t, row)
+        }
+    }
+
+    @Synchronized
+    private fun predict(samples: FloatArray): Output {
         check(!closed)
         val length = minOf(samples.size, SAMPLES)
         inputs[0].writeFloat(FloatArray(SAMPLES).also { samples.copyInto(it, 0, samples.size - length, samples.size) })
         inputs[1].writeInt(intArrayOf(length))
         model.run(inputs, outputs)
         val scores = outputs[0].readFloat()
-        val pieces = vocab.size + 1                 // the last one is "nothing here"
-        val frames = minOf(outputs[1].readInt()[0], scores.size / pieces)
-        val best = IntArray(frames) { t ->
-            var at = 0
-            for (v in 1 until pieces) if (scores[t * pieces + v] > scores[t * pieces + at]) at = v
-            at
-        }
-        return KirtanDecoder.words(best, pieces - 1, vocab, length.toDouble() / SAMPLE_RATE)
+        return Output(scores, minOf(outputs[1].readInt()[0], scores.size / pieces), length)
     }
 
     @Synchronized

@@ -2,10 +2,23 @@ package com.omspark.amritbani.speech
 
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
 
 /** Hears words in up to 30 seconds of 16 kHz mono samples: the kirtan model, or a stand-in in the tests. */
 fun interface Hears {
     fun words(samples: FloatArray): List<HeardWord>
+}
+
+/**
+ * Scores every letter piece in up to 30 seconds of 16 kHz mono samples, 25 times a second: the kirtan model, or a
+ * stand-in in the tests.
+ */
+interface Scores {
+    /** The letter pieces. "Nothing here", the blank, is scored after the last of them. */
+    val vocab: List<String>
+
+    /** Hands over each frame in turn: its number, and its scores in an array that the next frame writes over. */
+    fun eachFrame(samples: FloatArray, body: (Int, FloatArray) -> Unit)
 }
 
 /** A recording as 16 kHz mono samples (both channels mixed), read a piece at a time. */
@@ -30,6 +43,9 @@ object FamilyVoiceTimer {
      */
     class Line(val id: Int, val row: Int, val roman: String, val spokenGurmukhi: Int)
 
+    /** A line of a shabad. */
+    class ShabadLine(val id: Int, val gurmukhi: String)
+
     /** Timing rows in the bundled files' form: [line ID, start, end, flag, row, word 2 start, ...]. */
     class Result(val rows: List<List<Double>>, val duration: Double)
 
@@ -52,6 +68,37 @@ object FamilyVoiceTimer {
     }
 
     /**
+     * Times a recording of one shabad (#804): its lines in the order sung, repeats included. Rows as above, with the
+     * line's place in the shabad for the row.
+     */
+    fun timeShabad(
+        audio: SampleSource, lines: List<ShabadLine>, model: Scores, progress: (Double) -> Unit = {}, checkCancelled: () -> Unit = {},
+    ): Result {
+        val duration = audio.duration
+        val index = KirtanTiming.index(model.vocab)
+        val tracker = KirtanTiming.Tracker(
+            lines.map { line -> KirtanTiming.spoken(line.gurmukhi).map { KirtanTiming.pieces(it, index) } }, blank = model.vocab.size)
+        tracker.expect((duration / KirtanTiming.FRAME).toInt() + 50)
+        // Each frame comes from the window it sits deeper in, and a middle window gives exactly 25 seconds of them, so
+        // the times never drift.
+        val edge = ((WINDOW - HOP) / 2 / KirtanTiming.FRAME).toInt()
+        val step = (HOP / KirtanTiming.FRAME).roundToInt()
+        eachWindow(audio, checkCancelled) { samples, start ->
+            val last = start + WINDOW >= duration
+            val from = if (start == 0.0) 0 else edge
+            model.eachFrame(samples) { t, scores -> if (t >= from && (last || t < edge + step)) tracker.feed(scores) }
+            progress(min(1.0, (start + HOP) / max(duration, 1.0)))
+            !last
+        }
+        checkCancelled()
+        val rows = KirtanTiming.rows(tracker, duration).map { r ->
+            listOf(lines[r[0].toInt()].id.toDouble(), r[1], r[2], r[3], r[0]) + r.drop(4)
+        }
+        progress(1.0)
+        return Result(rows, duration)
+    }
+
+    /**
      * The recording's words with their times: a 30-second window every 25 seconds. A word in an overlap is kept from
      * the window where it sits further from the edge.
      */
@@ -59,13 +106,34 @@ object FamilyVoiceTimer {
         audio: SampleSource, model: Hears, progress: (Double) -> Unit = {}, checkCancelled: () -> Unit = {},
     ): List<HeardWord> {
         val duration = audio.duration
+        val edge = (WINDOW - HOP) / 2
+        val words = mutableListOf<HeardWord>()
+        eachWindow(audio, checkCancelled) { samples, start ->
+            val got = model.words(samples)
+            val from = if (start == 0.0) 0.0 else edge
+            // The last window keeps to its end: it's the last when no window starts after it.
+            val to = if (start + HOP < duration) WINDOW - edge else WINDOW
+            for (w in got) {
+                if (from <= w.start && w.start < to) words += HeardWord(w.text, start + w.start, start + w.end)
+            }
+            progress(min(1.0, (start + HOP) / max(duration, 1.0)))
+            true
+        }
+        return words
+    }
+
+    /**
+     * Hands over a 30-second window every 25 seconds, with where it starts, until the recording ends or `body` says it
+     * needs no more.
+     */
+    private fun eachWindow(audio: SampleSource, checkCancelled: () -> Unit, body: (samples: FloatArray, start: Double) -> Boolean) {
+        val duration = audio.duration
         val windowSamples = (WINDOW * SAMPLE_RATE).toInt()
         val hopSamples = (HOP * SAMPLE_RATE).toInt()
-        val edge = (WINDOW - HOP) / 2
         var buffer = FloatArray(windowSamples)
         var count = 0                                       // the samples waiting in the buffer
         var start = 0.0
-        val words = mutableListOf<HeardWord>()
+        var wanted = true
 
         fun look() {
             if (count == 0) {                               // the file ran a little short of its length
@@ -73,29 +141,21 @@ object FamilyVoiceTimer {
                 return
             }
             checkCancelled()
-            val got = model.words(buffer.copyOf(min(windowSamples, count)))
-            val from = if (start == 0.0) 0.0 else edge
-            // The last window keeps to its end: it's the last when no window starts after it.
-            val to = if (start + HOP < duration) WINDOW - edge else WINDOW
-            for (w in got) {
-                if (from <= w.start && w.start < to) words += HeardWord(w.text, start + w.start, start + w.end)
-            }
+            wanted = body(buffer.copyOf(min(windowSamples, count)), start)
             val heard = min(hopSamples, count)
             buffer.copyInto(buffer, 0, heard, count)
             count -= heard
             start += HOP
-            progress(min(1.0, start / max(duration, 1.0)))
         }
 
-        while (true) {
+        while (wanted) {
             val samples = audio.read() ?: break
             if (count + samples.size > buffer.size) buffer = buffer.copyOf(count + samples.size)
             samples.copyInto(buffer, count)
             count += samples.size
-            while (count >= windowSamples) look()
+            while (wanted && count >= windowSamples) look()
         }
-        while (start < duration) look()                     // the last, shorter windows
-        return words
+        while (wanted && start < duration) look()           // the last, shorter windows
     }
 
     /** The timing rows for the words heard. */
