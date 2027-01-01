@@ -61,7 +61,7 @@ final class LearnLesson {
     @ObservationIgnored private var player: AVAudioPlayer?
     @ObservationIgnored private var stopPlaying: Task<Void, Never>?
     @ObservationIgnored private var stopTake: Task<Void, Never>?
-    @ObservationIgnored private let engine = AVAudioEngine()
+    @ObservationIgnored private var engine = AVAudioEngine()
     @ObservationIgnored private let ring = AudioRing(capacity: KirtanModel.windowSamples)
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
     @ObservationIgnored private var sessionOn = false
@@ -333,6 +333,9 @@ final class LearnLesson {
     // MARK: The microphone
 
     private func beginTap() throws {
+        // A new engine for each take: the old one can still have the microphone's format from before EarPods went in, and
+        // a tap in the wrong format closes the app (LiveMicrophone does the same).
+        engine = AVAudioEngine()
         let input = engine.inputNode
         let inFormat = input.outputFormat(forBus: 0)
         guard inFormat.sampleRate > 0,
