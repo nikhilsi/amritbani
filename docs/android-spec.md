@@ -1,15 +1,14 @@
 # AmritBani for Android: Spec
 
-**Status:** version 2, December 28, 2026, after one independent review (docs/reviews/2026-12-28-android-spec-review.md). Written while Nikhil slept, on his "continue as far along as possible". He approved the picks in section 2 and the words in section 8 on December 30.  
-**Task:** CenterEye #675  
+**Status:** built December 28, 2026 (#675), on Google Play since December 30. Kept up since: recording a shabad (#804) came in 1.2.0. Where this file is silent, Android does what the iPhone's specs say. Releasing: [android-release.md](android-release.md).  
 **Read with it:**
-- docs/android/2026-12-28-iphone-inventory-a.md ("IA") and -b.md ("IB"): what the iPhone app does, with every number. A snapshot from before the evening's fixes; where they differ, the Swift code on main wins.
+- docs/android/2026-12-28-iphone-inventory-a.md ("IA") and -b.md ("IB"): what the iPhone app does, with every number. Snapshots of December 28. Where they differ, the Swift code wins.
 - docs/android/2026-12-28-gitavani-reuse-map.md ("RM"): what GitaVani's Android code gives.
 - docs/spec.md, listen-spec.md, learn-spec.md, family-voice-spec.md, release-1.1.md.
 
 ## 1. Goal
 
-One release on Google Play that does everything iPhone 1.1 does. Recording a shabad (#804, [its spec](record-shabad-spec.md)) is in 1.2.0. Free, no ads, no accounts, no tracking. A few users, made with love: keep the code simple and the process light.
+Everything the iPhone app does, with the same words. Free, no ads, no accounts, no tracking. A few users, made with love: keep the code simple and the process light.
 
 Done when com.omspark.amritbani is live on Google Play from the OmSpark account.
 
@@ -70,7 +69,7 @@ Picks, all nine approved by Nikhil on December 30, 2026:
 
 1. The model is the LiteRT copy from scripts/trials/2026-12-28-android-model, 139.7 MB, at models/kirtan-android-v1/ on R2, checked by SHA-256. It downloads only when someone taps Download, on Wi-Fi, after the free space check. Its size goes into the texts that say 128 MB.
 2. One `KirtanModel`: 480,000 samples in, the best piece per frame out, one run at a time, loaded for each use and let go after. Weights kept in a cache file, which counts in the space check and goes with Remove.
-3. The microphone at 16 kHz mono into a 30-second ring: the unprocessed source where the phone has one, else voice recognition. Files are decoded with MediaCodec and resampled to 16 kHz mono (GitaVani's code, RM 4).
+3. The microphone at 44.1 kHz mono, the unprocessed source where the phone has one, else voice recognition. It keeps the last 30 seconds twice: at 16 kHz for the model, and as it came for a recording that carries on from Find by listening (#804). Files are decoded with MediaCodec and resampled to 16 kHz mono (GitaVani's code, RM 4).
 4. SoundKey, KirtanDecoder, KirtanSearch, PaathTiming and LearnScorer are ported line by line and must pass the same fixtures as the Swift (IB section 2). The search keeps its keys and lists in plain number arrays: about 20 MB instead of 100.
 5. This copy was checked on recited paath: the Dec 1 trial's timing check (part 5) gives the same results as the iPhone's copy, 87.2% of placed lines within a second (scripts/trials/2026-12-28-android-model).
 6. Family recordings: AAC in m4a, 44.1 kHz, mono, 64 kbps, in filesDir/Voices with the iPhone's index file. While one is being made it's plain AAC in the same folder, which survives anything but Delete, and what's left over is saved at the next launch. Any audio file Android can decode can be chosen, WhatsApp voice notes included.
@@ -109,25 +108,4 @@ The iPhone's screens and words. What differs:
 - Phones with less than 2.5 GB of memory don't offer it. They show My recordings when there are some.
 - No Send to Nikhil (P8).
 
-## 9. Google Play
-
-Every step on Nikhil's go, in the android-build card's order. What differs from GitaVani:
-1. Data safety: nothing collected. The microphone's sound never leaves the phone. Downloads only ask for files.
-2. Permissions: internet, network state, microphone, media playback service, wake lock.
-3. One foreground service type, media playback, with its video.
-4. The privacy page names the Android app and OmSpark LLC, the microphone and downloads. iCloud is only about the iPhone, and today's Hukamnama comes from BaniDB. Published December 30, 2026, with his OK. About has a Privacy policy link, which Google requires in the app.
-
-## 10. Build order
-
-Steps 1 to 7 were done on December 28, 2026, on the emulators. The reviews are in docs/reviews/2026-12-28-android-*.md. Step 8, the release, was done on December 30, 2026. Kirtan across a room, headphones, the car and TalkBack still need a person (testing/test-plan.md).
-
-Each step ends with its tests passing, a commit and push, and a note on #675. One independent review per step or pair of steps.
-
-1. **Shell and data.** Gradle project, data and strings tasks, models, DataService, settings, themes, Strings, emulator scripts. Done when the app opens on Android 17 and 8 and lists the sets.
-2. **The rules.** PlaybackLogic, ReaderLogic, SearchLogic, HukamnamaLogic, DownloadProgress; SoundKey, KirtanDecoder, KirtanSearch, PaathTiming, LearnScorer. Beside them, on the Mac: the model checked on recited paath and made smaller. Done when the Swift tests' cases and fixtures pass in Kotlin.
-3. **Reading.** First the character check on Android 8 and 17. Then Home, browsing, both readers, options, search, favorites, share, Hukamnama, settings, help, about, onboarding.
-4. **Player.** The service, lock screen, sets, books, Sehaj Paath, the player bar, Follow, places, speed, voices, lengths.
-5. **Downloads.** Playing ahead, Settings' Downloads, the launch clean-up.
-6. **Speech.** The model on R2, Find by listening, Learn, family voices.
-7. **Checks.** UI tests for each core promise, a screenshot sweep (three languages, four themes, text at 1.0 and 2.0, Android 17 and 8, a tablet), Google's accessibility checks, memory on Android 8, the 16 KB image, a final review.
-8. **Release.** Words approved, signing key, store page, video, privacy page, Play Console. All with Nikhil.
+Google Play's forms, permissions and release steps are in [android-release.md](android-release.md). How the app was built, step by step: the reviews of December 28 in docs/reviews/, and git.

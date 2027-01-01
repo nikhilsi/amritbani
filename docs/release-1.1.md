@@ -24,7 +24,7 @@ Live on the App Store since December 30, 2026, 9:27 PM PT. This is what it carri
 - **iPad: every text says iPad,** not phone: the welcome pages, Home's Find by listening row, Help and About (Dec 30).
 - **Search in English** reads the curly apostrophe iPhone keyboards type. "Lord's" used to be split in two and find far too much, and 562 lines couldn't be found by a word with an apostrophe.
 - **A set's Continue** goes on from where the slider was moved while paused; it used to start from the older saved place.
-- **Search says when it stops.** A search shows 200 lines at most. The end of a full list now says so: "Showing the first 200 lines. Type more to see fewer." (Dec 30; words drafted by Claude, on Nikhil's go to finish 1.1.) The Android app has it on main, for its next version.
+- **Search says when it stops.** A search shows 200 lines at most. The end of a full list now says so: "Showing the first 200 lines. Type more to see fewer." (Dec 30; words drafted by Claude, on Nikhil's go to finish 1.1.) Android has it from 1.2.0.
 - **Pause marks.** Help and Settings say the words are colored, which is what the app does; they spoke of small marks (words approved by Nikhil, Dec 28).
 - **Small ones.** The Continue row on Home keeps up while a bani plays. Opening a bani during a line that isn't lit lands on that line. Two search results that opened an empty spot are gone. The iPad's texts say iPad. Shared text shows Punjabi translations correctly. Find by listening doesn't say "No shabad stood out" before it has looked.
 

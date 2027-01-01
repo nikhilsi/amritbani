@@ -10,7 +10,7 @@
 
 AmritBani is a free Gurbani app for iPhone, iPad and Android. You read along while the paath plays. The line being recited lights up.
 
-It is made first for Nikhil's friend, a Sikh who listens to Nitnem every morning while getting ready. Testers came next, through TestFlight from Nov 30. Version 1.0 went on the App Store on Dec 6 and 1.1 (build 7) on Dec 30. Android 1.1.0 is on Google Play since Dec 30. It is a gift: no ads, no accounts, no tracking, no in-app purchases.
+It is made first for Nikhil's friend, a Sikh who listens to Nitnem every morning while getting ready. Testers came next, through TestFlight from Nov 30, 2026. [CHANGELOG.md](../CHANGELOG.md) says what went out when. It is a gift: no ads, no accounts, no tracking, no in-app purchases.
 
 It is derived from GitaVani (nikhilsi/gitavani, live on the App Store). GitaVani's themes, settings, about, onboarding and help screens are the starting point. Three big parts are new code:
 
@@ -28,7 +28,9 @@ The app follows three sources.
 
 **One ID per line.** Every book line keeps its BaniDB book verse ID: 1 to 60,403 for Sri Guru Granth Sahib Ji, and 74,212 onward for the Dasam Granth. BaniDB numbers a bani's lines differently. Japji Sahib's first line is ID 12 in the bani and ID 1 on ang 1, with the same text. So the pipeline maps every bani line to its book line (4.2). Lines that exist only in a bani get IDs from a separate range. Favorites, saved places and timings all use these IDs.
 
-## 3. What's in the first version
+## 3. What the app does
+
+Written as the first version's plan in November 2026, and kept up since.
 
 Nikhil's call (Nov 28): the first cut is the full app. There is no cut-down version first.
 
@@ -40,7 +42,7 @@ App language (Nikhil, Nov 28): English, Punjabi and Hindi, through the iPhone's 
 
 Four ways in, on the home screen:
 
-- **Sets.** Morning (Japji Sahib, Jaap Sahib, Tav-Prasad Savaiye, Chaupai Sahib, Anand Sahib), Evening (Rehras Sahib), Night (Kirtan Sohila), For hard times (Dukh Bhanjani Sahib), For peace (Sukhmani Sahib). The friend checks the list and names before launch.
+- **Sets.** Morning (Japji Sahib, Jaap Sahib, Tav-Prasad Savaiye, Chaupai Sahib, Anand Sahib), Evening (Rehras Sahib), Night (Kirtan Sohila), For hard times (Dukh Bhanjani Sahib), For peace (Sukhmani Sahib). Checked against BaniDB's text on Dec 6 ([library check](testing/library-check-2026-12-06.md)).
 - **Banis.** Every bani BaniDB lists (104 today), grouped the way gutkas group them. BaniDB has no grouping field, so the groups come from a hand-made library file (4.2).
 - **Sri Guru Granth Sahib Ji.** Browse by raag, then by ang. Jump to an ang by number.
 - **Dasam Granth.** Browse by composition, then by page. BaniDB labels every Dasam Granth line with the raag "Dasam Granth" and has no composition field, so composition start pages come from the library file. Page 1428 holds about 400 lines appended at the end. It shows as its own section, "Further compositions", listing its three compositions, which BaniDB also has as banis: Ugardanti and the two Sri Bhagauti Astotars (changed Nov 28 after the reader review: most of the page's 15 shabads are three-line ਦੋਹਰਾ, so a list by shabad didn't help).
@@ -51,8 +53,8 @@ Also on the home screen:
 - **A Continue banner** for whatever was playing last.
 - **Search.** Three ways, all offline from an index the pipeline builds: the first letter of each word (the usual way in Gurbani apps), Roman letters, and English words. Since Dec 5 the three choices sit in one rounded box next to the search field, with a sound-wave button for Find by listening.
 - **Find by listening** (5), a row of its own under the Hukamnama since Dec 5 (#711).
-- **My recordings** (on main, [#804](record-shabad-spec.md)), under Find by listening once there is one.
-- **Favorites,** with My recordings beside them (#804).
+- **My recordings** ([#804](record-shabad-spec.md), from 1.2), under Find by listening once there is one.
+- **Favorites,** with My recordings beside them.
 
 ### 3.2 The reading screen
 
@@ -116,7 +118,7 @@ Nikhil (Nov 28): like GitaVani's several translators and commentaries, AmritBani
 
 - **Voices.** Where more than one reciter is available, you pick the voice. The choice is remembered per bani and per book. Defaults: Bhai Rajinderpal Singh for the daily banis, Master Darshan Singh Ji for the whole books (open questions 5 and 7). At SGPC length, Japji, Jaap, Tav-Prasad Savaiye, Anand, Chaupai and Kirtan Sohila have more than one voice. Rehras and Sukhmani have only Bhai Rajinderpal Singh (4.3).
 - **Family voices** (#667, its own spec: [family-voice-spec.md](family-voice-spec.md)). Every bani's voice choice ends with Add a family voice: a family member's recitation, recorded in the app or chosen from Files, timed on the phone with Find by listening's model, and offered with the other voices at every length.
-- **Recording a shabad** (#804, its own spec: [record-shabad-spec.md](record-shabad-spec.md); on main, not released yet). Record on a Find by listening result, or Record this shabad on a line held on any page. Live kirtan or recitation, timed on the phone with its repeats, played on a screen with only that shabad, the line and word lit. My recordings, beside Favorites, lists these and the family voices.
+- **Recording a shabad** (#804, its own spec: [record-shabad-spec.md](record-shabad-spec.md), from 1.2). Record on a Find by listening result, or Record this shabad on a line held on any page. Live kirtan or recitation, timed on the phone with its repeats, played on a screen with only that shabad, the line and word lit. My recordings, beside Favorites, lists these and the family voices.
 - **Explanations.** Under each line, a translation and optional explanations, each with a picker: English (3 translators on Sri Guru Granth Sahib Ji), Hindi (2), Punjabi (4), and Punjabi word meanings, the way GitaVani shows word-by-word meanings. The preferred one in each language is remembered. Where two translator keys carry identical text, the build keeps one, so a picker never shows the same words under two names.
 - **Downloads setting.** Every voice can play on demand. Settings lists each daily-bani voice (all its banis together) and each book's voices, with their size, so you can keep any of them on the phone for offline listening. Each downloads in one go from there, after a free-space check, over Wi-Fi only. (Nikhil, Nov 29: per voice rather than per bani for now, and Wi-Fi only, since a book is 0.8 to 3.2 GB. iOS counts 5G as Wi-Fi when the phone allows more data on 5G, so downloads run over 5G there; Nikhil kept that as an edge case after phone round 8.)
 - **Tradition length.** Four banis (Rehras, Chaupai, Kirtan Sohila, Aarti) come in different lengths by tradition. One setting picks the length, labeled by tradition. It changes both the text shown and the recording played. The default is the SGPC (Akal Takht) length (Nikhil, Nov 28), as in Sundar Gutka.
@@ -369,7 +371,7 @@ Each step becomes a CenterEye task with what done means.
   - the calibration report (our starts against Khalis's),
   - the bani-to-book line mapping,
   - the duplicate-translation drop.
-- **A phone walk script** in `docs/` for each release: the morning set with the screen locked, a call in the middle, speed changes including 0.25x and 0.75x, Continue after closing the app, and a whole-book download with the phone locked.
+- **Tests on real phones** for anything that listens, records or plays in the background, and a list of what still needs a person: [the test plan](testing/test-plan.md).
 
 ## 8. Open questions
 
@@ -386,10 +388,9 @@ All nine were answered by Nikhil on Nov 28, one at a time. The answers are kept 
    - Dasam Granth: Master Darshan Singh Ji on archive.org. SikhNet has selections only.
    - Decided (Nikhil, Nov 28): Master Darshan Singh Ji is the main whole-book voice for both books. He is the only reciter found with both, at 128 to 256 kbps (4.3). Listeners can switch to another voice. Prof Sethi is the first alternate for Sri Guru Granth Sahib Ji. The other complete recordings can join as voices later.
 8. **The Dukh Bhanjani Sahib recording.** Tried Nov 28: Bhai Manjit Singh Bedi on SikhNet (44:19, 40 kbps), the only complete recording found (none on archive.org, none from Khalis). It opens with a spoken Punjabi introduction and is most likely sung. The recognizer heard 1,166 words against 2,136 in the text, 19% of words matched, and 10 of 301 lines passed the check, so it can't drive the highlight. Decided (Nikhil, Nov 28): the first version ships Bedi's recording with the text shown and no highlight (3.3). Nikhil asks the friend which recording he plays once a beta build is in his hands. A recited recording replaces Bedi's as the default when one is found, and Bedi's stays as a voice.
-9. **Android.** Decided (Nikhil, Nov 28): after the iPhone beta. The data, audio hosting and timing files carry over unchanged.
+9. **Android.** Decided (Nikhil, Nov 28): after the iPhone beta. Out since Dec 30 ([its spec](android-spec.md)). The data, audio hosting and timing files carried over unchanged.
 
-## 9. Not in the first version
+## 9. Left out on purpose
 
-- Android.
-- Kirtan with instruments. Katha.
+- Kirtan as a voice in the app, and katha. Kirtan can be found by listening, and recorded (#804).
 - Accounts, sync between devices, or anything that needs a server of our own beyond hosting files.

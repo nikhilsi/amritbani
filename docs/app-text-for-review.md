@@ -1,4 +1,4 @@
-# App text waiting for Nikhil's OK
+# App text: the first drafts, kept as a record
 
 **Superseded Nov 29, 2026.** Nikhil found the sentences below broke his writing rules (comma joins, payoff clauses). Every sentence and phrase in the app was rewritten under the rules and approved card by card: docs/app-text-review-2.json is the approved text, and it is built into the app. The TestFlight texts are in appstore/metadata. This file stays as the record of where each string lives; its wording is the old wording. It covers the screens built by Nov 29. The words for later screens are in their specs: the word highlight (spec.md 3.2), Find by listening (listen-spec.md), family voices (family-voice-spec.md), Learn (learn-spec.md) and recording a shabad (record-shabad-spec.md).
 
