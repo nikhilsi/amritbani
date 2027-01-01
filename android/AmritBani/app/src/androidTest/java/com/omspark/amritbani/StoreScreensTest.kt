@@ -7,6 +7,7 @@ import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.platform.app.InstrumentationRegistry
+import com.omspark.amritbani.speech.FamilyVoices
 import com.omspark.amritbani.speech.AudioReader
 import com.omspark.amritbani.speech.KirtanModelStore
 import java.io.File
@@ -54,8 +55,24 @@ class StoreScreensTest : WalkThrough() {
         look(null, "dusk", "listenFile" to File(files, "test/kirtan.pcm").path)
         tag("home.findByListening").performClick()
         compose.waitUntil(110_000) { compose.onAllNodes(hasTestTag("listen.result.likely")).fetchSemanticsNodes().isNotEmpty() }
+        Thread.sleep(15_000)                // the first look often has the shabad's heading; a later one, a line being sung
         picture("03-find-by-listening-dusk")
         TestLaunch.listenFile = null
+
+        // That kirtan as a recording (#804), playing with its line and word lit.
+        val kirtan = recordingOf(kirtan().readBytes())
+        val shabad = app.data.shabad(8655)!!
+        val recorded = onMain {
+            app.family.addPending(kirtan, FamilyVoices.OfShabad(shabad.source, shabad.number, 8655), "Kirtan, Dec 31, 7:10 PM", 125.0).track.also(app.familyTiming::start)
+        }
+        waitFor("its lines are ready", 180) { app.family.recordings.none { it.pending } }
+        look("recording:$recorded", "parchment")
+        tapPlay()
+        waitFor("it plays") { playback.litRow != null }
+        onMain { playback.seek(10.5) }      // early, so the recording's name is still on the screen
+        waitFor("a word is lit") { playback.time > 12.6 && (playback.litWord?.index ?: 0) > 0 }
+        picture("03b-recording-parchment")
+        onMain { playback.pause(); app.family.remove(recorded) }
 
         look("bani:2", "lotus")
         text("Voice:", substring = true).performClick()
@@ -96,15 +113,8 @@ class StoreScreensTest : WalkThrough() {
         picture("06-ang-dusk")
         onMain { playback.pause() }
 
-        look(null, "sattva")
-        text("First letters", substring = true).performClick()
-        compose.waitUntil(5000) { compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNode(hasSetTextAction()).performTextInput("ssnh")
-        line("sochai soch na h")
-        picture("07-search-sattva")
-
         look(null, "parchment", "language" to "pa")
         tag("home.set.morning")
-        picture("08-home-punjabi-parchment")
+        picture("07-home-punjabi-parchment")
     }
 }
