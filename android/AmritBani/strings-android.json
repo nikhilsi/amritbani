@@ -323,6 +323,40 @@
           }
         }
       }
+    },
+    "Recordings your family made": {
+      "comment": "Settings, the Family voices row. The iPhone's until #804; Android still has the row.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके परिवार की रिकॉर्डिंग"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਦੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ"
+          }
+        }
+      }
+    },
+    "Remove %@'s recording of %@? It's deleted from this %@.": {
+      "comment": "Family voices, before a recording is removed. The iPhone's until #804; Android still has the screen.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्या %1$@ की %2$@ की रिकॉर्डिंग हटानी है? यह इस %3$@ से मिट जाती है।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਕੀ %1$@ ਦੀ %2$@ ਦੀ ਰਿਕਾਰਡਿੰਗ ਹਟਾਉਣੀ ਹੈ? ਇਹ ਇਸ %3$@ ਤੋਂ ਮਿਟ ਜਾਂਦੀ ਹੈ।"
+          }
+        }
+      }
     }
   }
 }
