@@ -171,7 +171,7 @@ extension DataService {
     /// What a recording is of: the bani's name, or the shabad's line it was recorded from.
     func title(of r: FamilyVoiceStore.Recording) -> String {
         guard let shabad = r.shabad else { return baniSummary(id: r.bani)?.name ?? String(localized: "Bani") }
-        return line(id: shabad.line)?.shortText ?? String(localized: "Shabad")
+        return line(id: shabad.line).map { ReaderLogic.keepingDandasAttached($0.shortText) } ?? String(localized: "Shabad")
     }
 
     /// Where a recording is, for a list: "Ang 201". Nil for a bani's.

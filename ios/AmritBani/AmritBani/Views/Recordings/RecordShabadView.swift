@@ -124,11 +124,11 @@ struct RecordShabadView: View {
                 LazyVStack(alignment: .leading, spacing: 16) {
                     ForEach(shabad?.lines ?? []) { line in
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(ReaderLogic.displayGurmukhi(line.g))
+                            Text(ReaderLogic.keepingDandasAttached(ReaderLogic.displayGurmukhi(line.g)))
                                 .font(GurmukhiFont.font(size: gurmukhiSize))
                                 .foregroundStyle(theme.primaryTextColor)
                             if let under = line.lettersUnder {
-                                Text(under)
+                                Text(ReaderLogic.keepingDandasAttached(under))
                                     .font(.subheadline)
                                     .foregroundStyle(theme.secondaryTextColor)
                             }

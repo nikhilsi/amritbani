@@ -14,6 +14,7 @@ struct FavoritesView: View {
     @Environment(FamilyVoiceStore.self) private var family
     @Environment(KirtanModelStore.self) private var model
     @Environment(\.navigateTo) private var navigateTo
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     init(dataService: DataService, playback: PlaybackService, settings: AppSettings, theme: AppTheme, start: Side) {
         self.dataService = dataService
@@ -28,7 +29,9 @@ struct FavoritesView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 0) {
+            // One above the other at the largest text sizes, where side by side broke "recordings" in two.
+            let sides = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(HStackLayout(spacing: 0))
+            sides {
                 half(.favorites, String(localized: "Favorites"))
                 half(.recordings, String(localized: "My recordings"))
             }

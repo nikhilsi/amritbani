@@ -25,6 +25,7 @@ struct LibraryView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @ScaledMetric(relativeTo: .largeTitle) private var headingSize: CGFloat = 34
+    @ScaledMetric(relativeTo: .title2) private var iconWidth: CGFloat = 30
     private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
     @State private var searchUnavailable = false
     /// Find by listening (#689): opened from its row on Home (#711) or the sound-wave button next to the search choices (#713).
@@ -135,6 +136,7 @@ struct LibraryView: View {
                             Image(systemName: "waveform")
                                 .font(.title2)
                                 .foregroundStyle(theme.accentColor)
+                                .frame(minWidth: iconWidth)
                                 .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Find by listening")
@@ -157,6 +159,7 @@ struct LibraryView: View {
                                 Image(systemName: "mic")
                                     .font(.title2)
                                     .foregroundStyle(theme.accentColor)
+                                    .frame(minWidth: iconWidth)          // the two names line up
                                     .accessibilityHidden(true)
                                 labelRow(title: String(localized: "My recordings"), detail: String(family.recordings.count))
                             }
