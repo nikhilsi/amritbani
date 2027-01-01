@@ -442,6 +442,7 @@ final class WalkThroughTests: XCTestCase {
             } else {
                 app.navigationBars.buttons["Home"].tap()
                 XCTAssertTrue(app.buttons["home.allBanis"].waitForExistence(timeout: 10))
+                app.swipeUp()                   // with Continue or My recordings on Home, the row is under the search bar
                 app.buttons["home.allBanis"].tap()
             }
             openAnand()

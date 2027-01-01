@@ -14,7 +14,7 @@ What's active and what governs the next steps. What shipped is in [CHANGELOG.md]
 
 Two features a friend asked for on December 31, 2026. Both go in one release, on iPhone and Android:
 
-- **Record on any shabad, live kirtan included (#804), first.** The one open question was lighting the lines, since kirtan repeats them. The trial says yes: 99% of the time on the right line in clean recordings and 81 to 84% in a computer-made noisy hall, with the word lit too ([results](scripts/trials/2026-12-31-kirtan-lines/README.md)). Nikhil approved the lighting and every screen the same day. Spec: [docs/record-shabad-spec.md](docs/record-shabad-spec.md). Next: the last few words, then the build.
+- **Record on any shabad, live kirtan included (#804), first.** The one open question was lighting the lines, since kirtan repeats them. The trial says yes: 99% of the time on the right line in clean recordings and 81 to 84% in a computer-made noisy hall, with the word lit too ([results](scripts/trials/2026-12-31-kirtan-lines/README.md)). Nikhil approved the lighting, every screen and the words the same day. Spec: [docs/record-shabad-spec.md](docs/record-shabad-spec.md). The iPhone version is built on main: 98 logic tests, 28 walk-throughs on iPhone and iPad, the sweeps, and an independent review with its findings fixed ([answers](docs/reviews/2026-12-31-record-shabad-review.md)). Next: one new line for his OK ("This couldn't be saved. Try again."), a try on his iPhone for what a Simulator can't show (a real kirtan, a call, headphones), then Android.
 - **A family member's voice for the whole Sri Guru Granth Sahib Ji (#803), after that.** Starts with a short listening test.
 
 Waiting for a release:

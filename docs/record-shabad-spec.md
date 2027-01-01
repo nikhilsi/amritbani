@@ -1,6 +1,6 @@
 # Record a shabad: AmritBani's spec section
 
-**Status:** Drafted December 31, 2026 (#804). Nikhil approved the flow and the screens that day, one at a time. He approved the last words the same day. The iPhone build started December 31.
+**Status:** Drafted December 31, 2026 (#804). Nikhil approved the flow and the screens that day, one at a time. He approved the last words the same day. The iPhone version was built December 31 ([screens](design/2026-12-31-record-a-shabad/built-iphone.png)); Android is next.
 
 **Why:** a friend was listening to kirtan, used Find by listening to find the ang, and wanted to record the raagi and keep the recording there. Family voices (#667) record a bani only.
 
