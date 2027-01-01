@@ -4,7 +4,7 @@
 # (xcrun simctl privacy <udid> grant microphone com.nikhilsi.AmritBani.debug), onboarding marked seen and the
 # status bar set to 9:41. For iPad, build with INFOPLIST_KEY_CFBundleDisplayName=AmritBani so the top bar
 # does not say "(test)". Find by listening hears data/raw/kirtan-youtube/iPmq5zZn4g8.wav (kirtan trial part 6).
-# usage: store-shots.sh <udid> <outdir>
+# usage: tools/store-screenshots/take.sh <udid> <outdir>
 U=$1; O=$2; B=com.nikhilsi.AmritBani.debug; mkdir -p $O
 W=$(cd "$(dirname "$0")/../.." && pwd)/data/raw/kirtan-youtube/iPmq5zZn4g8.wav
 shot() { # name theme wait args...

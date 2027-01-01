@@ -113,8 +113,9 @@ struct ContentView: View {
         #if DEBUG
         .onChange(of: dataService.isLoaded) { _, loaded in
             // Test aid for debug builds: launch with "-ABOpen <screen>" to open a screen, for screenshots.
-            // Screens: character-check, settings, help, about, all-banis, raags, dasam, set:<key>, bani:<id>,
-            // raag:<id>, page:<G|D>:<number>.
+            // Screens: character-check, settings, help, about, downloads, recordings, recording:<track>, my-recording (the
+            // newest sample), favorites, hukamnama, line:<id>, all-banis, raags, dasam, set:<key>, set-player:<key>,
+            // bani:<id>, raag:<id>, page:<G|D>:<number>.
             let args = ProcessInfo.processInfo.arguments
             // "-ABFavorites 3241,3240" sets the favorites; "-ABCard 3240" shows that line's share card.
             if loaded, let f = args.firstIndex(of: "-ABFavorites"), f + 1 < args.count {

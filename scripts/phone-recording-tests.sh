@@ -12,7 +12,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 KIRTAN="$ROOT/data/raw/kirtan-youtube/iPmq5zZn4g8.wav"          # Thir Ghar Baiso, Ang 201
 VOLUME=${VOLUME:-45}
 mkdir -p "$OUT"
-[ -f "$KIRTAN" ] || { echo "No $KIRTAN (scripts/trials/2026-12-01-kirtan/youtube.py)"; exit 1; }
+[ -f "$KIRTAN" ] || { echo "No $KIRTAN (how to get it: CLAUDE.md, The test kirtans)"; exit 1; }
 
 ONLY=()
 for t in "${@:-}"; do [ -n "$t" ] && ONLY+=("-only-testing:AmritBaniUITests/PhoneTests/$t"); done

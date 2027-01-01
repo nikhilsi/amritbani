@@ -42,7 +42,7 @@ object TestLaunch {
         failNextSave = extra("failNextSave") != null
     }
 
-    /** "settings", "bani:2", "set:morning", "set-player:morning", "raag:3", "page:G:81", "line:3240" and so on. */
+    /** "settings", "bani:2", "set:morning", "set-player:morning", "raag:3", "page:G:81", "page:G:819:34821" (at a line) and so on. */
     fun route(intent: Intent): Route? {
         val parts = intent.getStringExtra("open")?.split(":") ?: return null
         val n = parts.getOrNull(1)?.toIntOrNull() ?: 0

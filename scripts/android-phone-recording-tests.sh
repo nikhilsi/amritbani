@@ -15,7 +15,7 @@ ADB=("${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb" -s "$SERIAL
 APP=com.omspark.amritbani.debug
 CLASS=com.omspark.amritbani.PhoneRecordingTest
 mkdir -p "$OUT"
-[[ -f $KIRTAN ]] || { echo "No $KIRTAN (scripts/trials/2026-12-01-kirtan/youtube.py)"; exit 1; }
+[[ -f $KIRTAN ]] || { echo "No $KIRTAN (how to get it: CLAUDE.md, The test kirtans)"; exit 1; }
 
 cd "$ROOT/android/AmritBani"
 ./gradlew -q assembleDebug assembleDebugAndroidTest > "$OUT/build.log" 2>&1 || { grep "^e:" "$OUT/build.log"; exit 1; }     # never the old app

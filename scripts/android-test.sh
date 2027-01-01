@@ -13,7 +13,7 @@ APP=com.omspark.amritbani.debug
 "${ADB[@]}" install -r -g app/build/outputs/apk/debug/app-debug.apk > /dev/null
 "${ADB[@]}" install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk > /dev/null
 
-# The kirtan SpeechTest listens for, when it's on this Mac (scripts/trials/2026-12-01-kirtan/youtube.py): 16 kHz mono sound.
+# The kirtan SpeechTest listens for, when it's on this Mac (CLAUDE.md, The test kirtans): 16 kHz mono sound.
 KIRTAN=../../data/raw/kirtan-youtube/iPmq5zZn4g8.wav
 if [[ -f $KIRTAN ]]; then
   FILES=/sdcard/Android/data/$APP/files/test
