@@ -1,146 +1,226 @@
 # AmritBani test plan
 
-**Started:** December 5, 2026 (#714). This is the list of everything the app does, from the spec ([docs/spec.md](../spec.md)) and the feature specs, with how each part is tested. It's also the current feature list: when a feature changes, this file changes in the same commit.
+What covers each feature today, what nobody has tested, and what to run. When a feature or a test changes, this file changes in the same commit. The commands themselves are in [CLAUDE.md](../../CLAUDE.md), under Commands and Test switches.
 
-## How we test
+## When you change something
 
-Each layer catches a different kind of problem.
+| What changed | Run |
+|---|---|
+| A rule in Swift or Kotlin | Both logic suites. The apps share their rules: a change to one goes into the other, with the same test |
+| A rule that came from Python (line timing, the kirtan search, Learn's marks) | Both logic suites. They read the same answers, in ios/AmritBaniTests/Fixtures. New answers come from the scripts in scripts/trials |
+| A screen | iPhone: the walk-throughs that use it (tables below), then `testSweep` and `testThemes` for that screen only. Android: its walk-throughs, `AccessibilityTest`, and `android-sweep.sh` at text size 2.0. Look at the pictures |
+| A text | All three languages. Android: `StringsTest` fails when one is missing. iPhone: the export in [scripts/appstore/README.md](../../scripts/appstore/README.md) shows it. The sweep of its screen in Punjabi and Hindi. A promise check if it's in Help, About or a store page |
+| Colors | `check_theme_contrast.py`, `testThemes`, `AccessibilityTest` |
+| Data or timings | `validate_app_data.py`, the pipeline tests, both logic suites (they read every file of data/app). `check_library.py` for library.json |
+| What records or listens | iPhone: `testFindByListeningFindsAKnownKirtan` and the five walk-throughs about recordings. Android: `SpeechTest`, `RecordingTest`, `AudioTest`. Then both phone scripts |
+| Playing in the background | Android: `PlayingTest`. iPhone: no test reaches it. Both, by hand on a phone: locked, headphones, a call. The phone scripts cover a recording in the background, not the paath |
+| Downloads | The `DownloadProgress` logic tests. iPhone: `testTheDownloadLineMoves`, `testTheRowSaysWhatDidNotDownload`. Android: `DownloadsTest` |
+| What's kept on the phone (places, settings, recordings) | Both logic suites. The new version installed over the store's, with a family voice in it |
+| A release | [The two lists below](#before-a-release) |
 
-| Code | Layer | What it catches | Runs |
+## What there is
+
+Counted on December 31, 2026.
+
+| | iPhone and iPad | Android | What it finds |
 |---|---|---|---|
-| L | Logic tests (`cd ios/AmritBaniTests && swift test`, 108 today) | Wrong rules: timing, search, scoring, playlists, places | Every change |
-| D | Data checks (`scripts/validate_app_data.py`, pipeline tests, contrast check) | Missing or broken text, timings, word times, colors | Every data build |
-| U | UI tests (`AmritBaniUITests/WalkThroughTests`, 28 walk-throughs) | A feature that doesn't work when a person uses it | Every change to a screen; all of them, on an iPhone and an iPad Simulator, before a build goes out. On Nikhil's iPhone when he asks for it |
-| S | Sweeps (`AmritBaniUITests/SweepTests`) | Cut-off text, missing labels, small tap areas and poor contrast, in any theme, language or text size, on iPhone and iPad | Before a build goes out |
-| E | Claude exploring with AXe, and looking at the sweeps' screenshots | Things that don't fit together: an icon here but not there, wording, layout | Before each phone round |
-| P | Phone round with Nikhil | What needs a person: the real microphone in a room, sound, feel | Before a build goes out, smaller than before |
-| R | Independent code review (an Opus agent) | Bugs in the code itself | Every change |
-| C | Promise check | A build that doesn't match the spec, the store listing or what Nikhil told testers | Before every build goes out |
+| Logic tests | 108, in ios/AmritBaniTests | 155, in app/src/test | Wrong rules |
+| Data checks | One set for both: `validate_app_data.py`, `check_library.py`, `check_theme_contrast.py`, the pipeline tests in scripts/tests | | Missing text, broken timings, faint colors |
+| Walk-throughs | 28, `WalkThroughTests` | 51: `PlayingTest`, `ReadingTest`, `DownloadsTest`, `AudioTest`, `SpeechTest`, `RecordingTest` | A feature that doesn't work when a person uses it |
+| Sweeps | `SweepTests`: 20 screens in three languages, three text sizes and four themes, with Apple's audit | `SweepTest`: up to 35 pictures. It checks nothing by itself | Cut-off text, broken layout |
+| Accessibility checks | In the sweeps, and `testAccessibilityAudit` on four screens | `AccessibilityTest`: 19 screens in Sattva and Dusk. Android 14 or later | Missing labels, small tap areas, poor contrast |
+| On a real phone | `PhoneTests`, 5 | `PhoneRecordingTest`, 3 | What no Simulator or emulator shows |
+| Claude's own look | The sweep's pictures, and the app explored with AXe | The sweep's pictures | What doesn't fit together: wording, layout, an icon here but not there |
+| Independent review | docs/reviews | The same | Bugs in the code itself |
+| Promise check (layer C in older docs) | docs/testing/promise-check-*.md | The same | A claim that isn't true: store page, Help, About, website, what Nikhil told testers |
 
-"Today" below says what covers a feature now. "Plan" is what the setup adds. Where no automatic test can reach (sound through the air, how something feels), the plan says P.
+## Before a release
 
-## Home and finding things
+**Both platforms:** both logic suites, every data check, a promise check, an independent review.
 
-| Feature | Today | Plan |
-|---|---|---|
-| Home: the header, Continue, Hukamnama, the Find by listening row, My recordings once there is one, the sets, All banis, the two books | P (rounds 4 to 7) | U: each row opens its screen. S |
-| Sets: Morning, Evening, Night, For hard times, For peace; Play all moves bani to bani | L (playlists), P (round 2) | U: a set's screen opens and plays |
-| All banis, in the library file's groups | P (round 4) | U: opens, a bani opens from it |
-| Sri Guru Granth Sahib Ji by raag then ang; Go to an ang | P (rounds 3, 4) | U: raag to ang to the page |
-| Dasam Granth by composition then page; Further compositions | P (round 7) | U |
-| Today's Hukamnama: fetched, kept, shown offline with its date | P (round 9) | U: opens; offline shows the last one |
-| Search by first letters, Roman letters or English; results open at the line; Back keeps the search, the house clears it | L (SearchLogic), P (rounds 4 to 6) | U: "ssnh" finds Ang 1 and opens it (Simulator; no typing on the iPhone yet) |
-| The search choices box above the bottom search field | R, screenshots | U: the box shows when search opens. S: themes, large text, sideways, iPad |
-| Favorites: touch and hold a line to save; the heart opens Favorites, with My recordings beside them (#804) | P (round 4) | U |
-| Share a line as a picture card | P (round 4) | U: the share sheet opens |
+**iPhone and iPad**
+1. Every walk-through, on an iPhone and an iPad Simulator.
+2. `testSweep` and `testThemes` on both, on used Simulators and brand-new ones. Look at the pictures at the two largest text sizes: the eye has found broken rows that the audit passed.
+3. [Titles on the small iPhone](#titles-on-the-small-iphone).
+4. `PhoneTests`, if anything that records, listens or plays in the background changed.
+5. The new version installed over the store's, with a family voice in it.
+6. The Release build, opened on a Simulator. Every iPhone test uses the Debug build. ([How](../../scripts/appstore/README.md).)
 
-## Reading
+**Android**
+1. `android-test.sh` with nothing named, on ab-api37-pixel8a (Android 17) and then ab-api26-pixel2 (Android 8).
+2. `android-sweep.sh` at text size 2.0, and in another language on ab-api37-tablet. Look at every picture.
+3. The app opened on ab-api37-16k, the image with 16 KB memory pages.
+4. The shrunk release build, opened and played by hand. Shrinking can break what debug builds hide.
+5. `PhoneRecordingTest`, if anything that records, listens or plays in the background changed.
 
-| Feature | Today | Plan |
-|---|---|---|
-| Gurmukhi in Sant Lipi, every character drawn | D (character list), a character-check screen | S: the character-check screen in each theme |
-| Roman or Hindi letters, a translation and translator picker, Punjabi word meanings, English when a translation is missing | L (ReaderLogic) | U: switching each in Options changes the page |
-| Pause marks (visraam), shown lightly, with a switch | L, D (contrast) | U |
-| Text size; it follows the iPhone's text size | Simulator check (Dec 5) | S: largest sizes; U: the size buttons |
-| Four themes with a highlight color each | D (contrast) | S: every main screen in each theme |
-| Pauri and shabad breaks | P (round 3) | S (screenshots) |
-| Accessibility: the margin bar on the lit line, Reduce Motion, VoiceOver labels | R | S: Apple's accessibility audit on every main screen |
+## What nobody has tested
 
-## Listening
+The worst first. Smaller gaps are in the last column of the feature tables. Nikhil said on December 31 not to wait for the three marked (no wait).
 
-| Feature | Today | Plan |
-|---|---|---|
-| Play a line, shabad, bani, set or whole book | L (playlists), P | U: Play on a bani and a book page |
-| The lit line and the lit word; Settings' Highlight each word | L (word times), P (round 10) | U: a line is lit while playing; off in Settings leaves the line lit |
-| Follow on scrolls and lights; off does neither; on jumps back | R, Simulator screenshots | U: off, nothing lit; on, the line is lit and in view |
-| Tap a line to play from it; Previous and Next by line | L, P (round 2) | U |
-| Lock screen, Control Center, headphones; calls and Siri pause | P (round 1) | P (no automatic way to lock a device in a test) |
-| Speed from 0.25x to 2x, natural pitch, kept after a pause | P (rounds 1, 3) | U: the speed changes and stays. P for the sound |
-| Continue where you stopped, by line, after a voice or length change | L (places), P (rounds 3, 9) | U: play, close, reopen, Continue |
-| Several reciters per bani and per book; the fallback when a voice lacks a length | L (voice rule), P (rounds 1, 2, 9) | U: choosing another voice keeps playing |
-| Tradition length: SGPC, Medium, Taksal, Buddha Dal; the one-time note | L (length filter), P (round 9) | U |
-| Downloads: per voice and whole books, Wi-Fi only, free-space check, remove | P (round 8) | U: the Downloads screen lists and removes. P for real downloads |
-| Recordings with no timing (Dukh Bhanjani Sahib): text shown, nothing lit | P (round 4) | U |
-| The Sehaj Paath place, apart from browsing | L, P (round 3) | U |
+1. **A recording coming back from a backup.** iCloud on the iPhone, the phone-to-phone copy on Android. It's the only copy of someone's voice.
+2. **The microphone going off when the app is left** with Find by listening or Learn open. Both apps have had it stay on in Find by listening, Android's in the released 1.1.0. Only recording has a test for it.
+3. **A real phone call** during a recording. Another sound taking over stood in for it, on both.
+4. **The phone locked while it records** (no wait). The iPhone should go on. Android should pause.
+5. **Real headphones in and out while recording** (no wait). The iPhone's code for it was changed on December 31 and never tried with EarPods.
+6. **iOS 17 and 18.** The app says it runs there. This Mac has no Simulator for them. Everything ran on iOS 26 and 27.
+7. **The paath on a real Android phone:** locked, a call, headphones pulled out, a car.
+8. **A phone that's really full.** The tests only pretend that a save fails.
+9. **Android 1.2.0 installed over 1.1.0.** A unit test reads 1.1.0's list of recordings.
+10. **Speed on Android,** and how any recitation sounds there.
+11. **A live kirtan in a hall** (no wait). The phone tests use the Mac's speakers.
+12. **VoiceOver and TalkBack in use.** Only the audits have run.
+13. **A cheap Android phone:** the speech model's speed and memory there. Only a Pixel 8a was timed.
+14. **A double press on headphones with Add a family voice open** (iPhone). It must not close the sheet. It may move the paused paath by 15 seconds.
+15. **Android 9 to 16,** and recording or the speech features on anything but Android 17.
 
-## Find by listening, family voices, Learn
+## What covers each feature
 
-| Feature | Today | Plan |
-|---|---|---|
-| Find by listening: the one-time model download, listening, the top three, Likely, tap opens at the line | L (search and model match Python), Mac trials, P (round 11) | U: fed a known kirtan file (`-ABListenFile`), Ang 201 shows as Likely. P for the real microphone |
-| The paath pauses while listening; the person taps Play after | R, P (round 11) | U |
-| Family voices: add by recording or choosing a file, the timing, playing as a voice | L (PaathTiming matches Python), Simulator timing, P (round 11) | U: add from a file (`-ABTimeVoice`), it plays with lines lit, Remove asks first. P for recording |
-| Record a shabad (#804): from Find by listening with what was already heard, from a page with Start or a file, the name filled in and selected, the lines and words of kirtan with its repeats | L (KirtanTiming matches Python), the trial, U: a known kirtan is found, recorded, paused, named, played with a line lit, and its card is on the ang; from a page it waits for Start; one cut off by the app closing is there at the next launch; a save that fails keeps it | PhoneTests: kirtan through the microphone, an interruption, the microphone changing. P for headphones, the phone locked, and a live kirtan |
-| My recordings, beside Favorites and from Home: play, Rename, Share, Send to Nikhil (test builds), Remove | U: opened from Home, renamed, played, removed; empty after | S |
-| Learn: the button's states, a lesson, marks, tips, from memory, progress, a family voice | L (LearnScorer), Mac trial, P (round 11) | U: a lesson opens on line 1 and Next line moves on. P for a learner's voice |
+- A test is named only where it asserts the thing. iPhone names that start with `test` are in `WalkThroughTests` unless another class is given.
+- "By hand" means a person or Claude checked it once, on that day in 2026. Nothing has watched it since. The iPhone's rounds are in [phone-tests/results.md](../phone-tests/results.md).
+- An empty cell means nothing covers it there.
+- The last column holds what has no test and no check by hand on record.
 
-## Settings and the rest
+### Home and finding things
 
-| Feature | Today | Plan |
-|---|---|---|
-| The whole app in English, Punjabi or Hindi; the Language row and its hint | R (language review), P | S: every main screen in Punjabi and Hindi, flagging cut-off text |
-| Onboarding, Help, About | P | U: each opens. C: Help matches what the app does |
-| Settings rows | P | U |
-| The launch clean-up of old downloads | L (its list), P (round 6) | L |
+| Feature | iPhone | Android | Nobody has tested |
+|---|---|---|---|
+| Home's rows open their screens | Hukamnama: `testSearchClosesWhenLeavingHome`. Find by listening: `testFindByListeningFindsAKnownKirtan`. My recordings: `testMyRecordings`. All banis: `testABaniChosenAfterItsSetEndedPlaysItself`. The rest by hand, November 29 | `ReadingTest.everyScreenOpensFromHome` (All banis, both books, Help, Settings). Continue: `PlayingTest.playGoesOnFromTheSavedPlace`. Find by listening: `SpeechTest`. My recordings: `RecordingTest.myRecordings` | Android: a set's row, the Hukamnama's row |
+| Sets, one bani after another | `StepAndSetTests`. At the end: `testPlayAfterASetEndsStartsItOver`, `testABaniChosenAfterItsSetEndedPlaysItself`. Moving on by itself, also locked: by hand, November 29 | `StepAndSetTest`. `PlayingTest`: `aSetGoesOnToItsNextBaniAndTheScreenFollows`, `aSetsScreenCatchesUpAfterAnotherScreen`, `afterASetEndsPlayStartsItAgain` | Both: Continue on a set's screen. Android: a bani chosen after its set ended |
+| All banis, in their groups | `DataDecodeTests` (each one resolves at every length), `check_library.py`. `testABaniChosenAfterItsSetEndedPlaysItself` opens one | `DataDecodeTest`. `ReadingTest.everyScreenOpensFromHome` opens the list | |
+| Sri Guru Granth Sahib Ji by raag, Go to an ang, a swipe to the next | `ReaderLogicTests`. `testGoToTakesOnlyRealAngs`. Swipes: `testPlayStartsFromTheAngOnScreen`. Raags by hand, November 29 | `ReaderLogicTest`. `ReadingTest.goToTakesOnlyRealAngs`, `aSwipeTurnsTheAng` | Android: from a raag to its ang |
+| Dasam Granth by composition | `ReaderLogicTests`, `check_library.py`. By hand, November 29 | `ReaderLogicTest`. `ReadingTest.everyScreenOpensFromHome` opens the list | Android: from a composition to its page |
+| Today's Hukamnama | `HukamnamaLogicTests` (when to ask, the note on an old one). Its lines: `testHukamnamaLines`. Offline by hand, November 29 | `HukamnamaLogicTest` (also BaniDB's answer and Home's line). Seen from BaniDB, December 30 | Android: offline, the menu on its lines |
+| Search by first letters, Roman letters, English | `SearchLogicTests`. `testSearchByFirstLettersFindsAng1`, `testALongResultListSaysItStops`, `testSearchClosesWhenLeavingHome`. Roman, English, and Back keeping the search: by hand, November 29 | `SearchLogicTest` (all three ways against the Swift's rules, over all the data). `ReadingTest.searchFindsALineAndOpensItsAng`, `searchInEnglishAndNoResults`, `aLongResultListSaysItStops` | Android: Back keeping the search |
+| The search choices box | `testSearchByFirstLettersFindsAng1` sees it open. Themes, large text and iPad by hand, December 5 | `ReadingTest` uses its choices | iPhone: sideways, since a fix on December 5 |
+| Favorites | `testPlayingEndsTheHoldOnAnOpenedLine` opens one at its line. Adding by hand, November 29 | `ReadingTest.aLineIsKeptInFavoritesAndTakenOut` adds one | Both: Remove from Favorites. Android: opening one at its line |
+| Share a line as a picture | `ReaderLogicTests` (the text with it). By hand, November 29. The picture again, December 28 | `ReaderLogicTest` (the text). The picture seen in three languages, December 30 | Android: sending it |
 
-## The UI tests
+### Reading
 
-Run them all: `cd ios/AmritBani && xcodebuild test -project AmritBani.xcodeproj -scheme AmritBani -destination 'id=<Simulator or iPhone>'`. On a phone add `-only-testing:AmritBaniUITests/WalkThroughTests`: the sweeps are for Simulators, and PhoneTests has its own script. Read results with `xcrun xcresulttool get test-results summary --path <bundle>`, and the screenshots with `export attachments`.
+| Feature | iPhone | Android | Nobody has tested |
+|---|---|---|---|
+| Gurmukhi drawn right | `GurmukhiDisplayTests`, `DandaSpacingTests`. `validate_app_data.py` lists every character. The character-check screen looked at on the phone, November 28 | `GurmukhiDisplayTest`, `DandaSpacingTest` | Android: its character-check screen |
+| Roman or Hindi letters, translations and translators | `ReaderLogicTests`. By hand, November 29 | `ReaderLogicTest`. Seen in Options, December 30 | |
+| Pause marks | `ReaderLogicTests`, `DataDecodeTests`, `check_theme_contrast.py` | `ReaderLogicTest`, `DataDecodeTest`. Seen, December 30 | Both: the switch that hides them |
+| Text size | `testSweep`. Larger in Options by hand, November 29 | Seen at 2.0 in English and Hindi, December 30 | |
+| Four themes | `check_theme_contrast.py`, `testThemes`, `testAccessibilityAudit` | `check_theme_contrast.py` (the same colors as the iPhone's), `AccessibilityTest` | Android: Google's checks in Parchment and Lotus |
+| Pauri and shabad breaks | `ReaderLogicTests`, `DataDecodeTests` | `ReaderLogicTest`, `DataDecodeTest` | |
+| A page stays where it was behind another screen | `testComingBackDoesNotJumpToTheOpenedLine` | `ReadingTest.aPageStaysWhereItWasBehindAnotherScreen` | Android: a page opened at a line |
+| Accessibility | `testSweep`, `testThemes`, `testAccessibilityAudit` | `AccessibilityTest` | Both: Reduce Motion, reading sideways |
 
-**Walk-throughs (WalkThroughTests):**
+### Listening
 
-1. Follow: Japji Sahib playing; Follow off leaves no line lit; Follow on lights the line and brings it into view. On the Simulator it plays the repo's own copy of the recording (identical to the one online, by checksum), so the network can't fail it.
-2. Find by listening: open it from the Home row, feed the Thir Ghar Baiso recording, and check Ang 201 shows as Likely. Simulator only.
-3. Search: "ssnh" with First letters finds Ang 1, and the result opens the page. Simulator only (Apple's typing bug on devices, FB24932647).
-4. Languages: Home, a bani and Settings in Punjabi and Hindi, with screenshots kept.
-5. Accessibility: Apple's audit on Home, Japji Sahib, Settings and Find by listening, in all four themes.
-6. Leaving Home with search open: open search, tap the Hukamnama row, then the house; search stays closed with no keyboard. iOS used to turn it back on (found in ShirdiVani's copy of Home, Dec 5).
+| Feature | iPhone | Android | Nobody has tested |
+|---|---|---|---|
+| Play a line, a bani, a whole book | `BookLogicTests`. `testFollowOffStopsTheHighlight` (a bani), `testPauseWithFollowOffKeepsThePlace` (a line), `testATappedLineLeavesTheSehajPaathsPlace` (Play all). The page turning with the voice: by hand, November 29 | `BookLogicTest`. `PlayingTest.aTappedLinePlaysAndLightsAndFollowOffPutsTheLightOut`, `aBookPlaysFromItsPageAndThePageTurns` | |
+| A book that has ended starts over | `testPlayAfterTheBookEndsStartsItOver` | | Android: all of it |
+| Play starts from the ang on screen, unless paused there | `testPlayStartsFromTheAngOnScreen`, `testBackOnAPagePlayStartsFromIt`, `testPauseWithFollowOffKeepsThePlace` | | Android: all of it. The code has the rule |
+| The lit line and the lit word | `PlaybackLogicTests`, `DataDecodeTests` (each recording's line and word times). `testFollowOffStopsTheHighlight` (the line). The word by ear, December 1 | `PlaybackLogicTest`, `DataDecodeTest`. `PlayingTest` (the line), `RecordingTest.aKirtanThatWasFoundIsRecorded` (the word) | Both: Highlight each word switched off |
+| Follow off and on | `testFollowOffStopsTheHighlight`. After a line was opened: `testPlayingEndsTheHoldOnAnOpenedLine` | `PlayingTest.aTappedLinePlaysAndLightsAndFollowOffPutsTheLightOut` | Android: after a line was opened |
+| Previous and Next by line | `StepAndSetTests` | `StepAndSetTest` | Both: the buttons |
+| Lock screen, headphones, calls | By hand, November 29: locked, the lock screen, Siri or a call | `PlayingTest.theLockScreenPlaysPausesSkipsAndStepsThroughASetOnly`, `playWorksAfterAndroidEndedTheService`. By hand on emulators, December 28: Play after 11 minutes locked, and Play from headphones after Android 8 closed the app | Numbers 7 and 14 in the list above |
+| Speed, with the voice's own pitch | By hand, November 29 and December 1: 0.25x, 0.75x, 1.5x | | Android: all of it |
+| Continue from the saved line | `PlaybackLogicTests`. `testPlayGoesToTheSavedLineAtOnce`. After closing the app by hand, November 29 | `PlaybackLogicTest`. `PlayingTest.playGoesOnFromTheSavedPlace`, `thePageGoesToTheSavedLineAtOnce` | |
+| Another reciter, from the same line | `PlaybackLogicTests`, `BookLogicTests`. By hand, November 29 | `PlaybackLogicTest`, `BookLogicTest`. `PlayingTest.anotherVoiceCarriesOnFromTheSameLine` (a bani) | Android: in a book |
+| Tradition length | `ReaderLogicTests`, `DataDecodeTests`. By hand while playing, November 29 | `ReaderLogicTest`, `DataDecodeTest`. `ReadingTest.theLengthChangesTheText`, from the one-time note | Android: a change while playing |
+| Downloads | `DownloadProgressTests`. `testTheDownloadLineMoves` (and Stop), `testTheRowSaysWhatDidNotDownload`. A voice, a whole book, Remove: by hand, November 29 | `DownloadProgressTest`. `DownloadsTest`: a voice and Remove, Stop, a book a few files at a time, Cancel in the notification, three tries, what plays is kept | Both: too little room for a download. Android: waiting for Wi-Fi, a whole book with the phone locked |
+| No internet | By hand, November 29 | `PlayingTest.withoutTheInternetItSaysSoAndPlayTriesAgain` (the messages) | |
+| A recording with no timing (Dukh Bhanjani Sahib) | By hand, November 29 | | Android: all of it |
+| The Sehaj Paath keeps its own place | `BookLogicTests`. `testATappedLineLeavesTheSehajPaathsPlace` | `BookLogicTest`. `PlayingTest.aLineLookedUpLeavesTheSehajPaathsPlaceAlone` | |
+| Old downloads cleaned up at launch | `ListedFilesTests`, `UnlistedFilesTests`. By hand, November 29 | `ListedFilesTest`, `UnlistedFilesTest`. `DownloadsTest.aFileThisVersionDoesntListIsCleanedUp` | |
 
-7. The 1.1 fixes (Dec 28): Play starts from the ang on screen; playing ends the hold on a line opened from Favorites; coming back to a page doesn't jump to the opened line; the Hukamnama's lines have the touch and hold menu, and Home's row has no Roman letters in Punjabi; the Downloads line moves and Stop ends it (this one uses the internet); Pause then Play with Follow off keeps the place; back on a page after playing another ang, Play starts from the page. the Downloads row says how many recordings didn't download, after three tries of each, and still says so after a relaunch; Play after a set or a book ends starts it over; Next on headphones leaves an open family recording alone; a tapped line leaves the Sehaj Paath's place. Each was run on code without its fix too, and fails there, except the two on Downloads.
-8. Also for 1.1: a bani chosen after its set ended plays itself; closing Add a family voice stays on its bani; Go to an ang takes only real angs; Play goes to the saved line at once; a search with very many results says it stops at 200 lines (the last two Dec 30).
-9. Recording a shabad (#804, Dec 31): a kirtan that was found is recorded, paused, named and played with a line lit, and its card is on the ang; from a page it waits for Start; one cut off by the app closing is there at the next launch; a save that fails keeps the recording; My recordings opens from Home, renames, plays and removes.
+### Listening to kirtan, recordings, family voices, Learn
 
-**Sweeps (SweepTests):** twenty screens and sheets (Onboarding, Home, Japji Sahib, Ang 618, a long-named bani, Options, Learn, Add a family voice, Find by listening, Settings, Downloads, My recordings (with and without any), a recording, an ang with one, Record this shabad, Favorites, Hukamnama, Help, About). `testSweep` runs each in English, Punjabi and Hindi at three text sizes (default, XXXL, AX-XL), with a screenshot and Apple's audit for cut-off text, labels and tap areas. At AX-XL it looks again after one swipe up, since the first screenful hides the rows lower down. `testThemes` runs each in all four themes for contrast. To share the work, give each Simulator its own languages with TEST_RUNNER_SWEEP_LANGUAGES (for example `pa,hi`). Run both on an iPhone and an iPad Simulator, then look at the screenshots at the two largest sizes: on Dec 5 the eye found broken Downloads rows the audit didn't flag.
+| Feature | iPhone | Android | Nobody has tested |
+|---|---|---|---|
+| Find by listening | `KirtanSearchTests`, `KirtanModelTests`. `testFindByListeningFindsAKnownKirtan`. Through the microphone: `PhoneTests.testKirtanInTheRoom` | `KirtanSearchTest`, `ResamplerTest`. `SpeechTest.aKnownKirtanIsFound`. Through the microphone: `PhoneRecordingTest.kirtanInTheRoom` | Both: the stop after two minutes |
+| The paath pauses while it listens | By hand, December 5 | | Android: all of it |
+| Record a shabad | `KirtanTimingTests`, `RecordingLevelTests`. `testRecordingAKirtanThatWasFound`, `testRecordingFromAPageWaitsForStart`. All five `PhoneTests` | `KirtanTimingTest`, `RecordingLevelTest`. `RecordingTest.aKirtanThatWasFoundIsRecorded`, `aRecordingFromAPageWaitsForStart`, `leavingTheAppPausesARecording`. `AudioTest.aRecordingThatCarriesOnHasNoJoin`. All three in `PhoneRecordingTest` | Both: Choose a recording, through the file picker |
+| Nothing loses a recording | `testARecordingSurvivesTheAppClosing`, `testASaveThatFailsKeepsTheRecording`. `PhoneTests`: another app takes the sound, the microphone changes, the app is closed. By hand, December 31: an update from 1.1, a damaged list | `FamilyVoicesTest` (1.1.0's list, a failed save, a damaged list, one cut off). `RecordingTest.aSaveThatFailsKeepsTheRecording`, `aRecordingSurvivesTheAppClosing`. `AudioTest.theRecorderPausesAndItsRecordingIsSaved`. `PhoneRecordingTest.anInterruption`. The app really killed: by hand, December 31 | Numbers 1, 3, 4, 5, 8 and 9 in the list above |
+| My recordings: play, rename, remove | `testMyRecordings` | `RecordingTest.myRecordings`, `aBanisRecordingGoesOnFromItsPlace` | Both: Share from the "..." menu |
+| Family voices | `PaathTimingTests`. Closing the sheet: `testClosingAFamilyVoiceStaysOnItsBani`. Recorded, timed, played, shared: by hand, December 5 | `PaathTimingTest`, `FamilyVoiceTimerTest`. `SpeechTest.aFamilyVoiceIsTimedAndLights`, `aRecordingInProgressIsntLostToATap`. `AudioTest.aFamilyVoiceIsKeptUnderANewNumberAndReplacesItsOwnOnly` | Both: the file picker, the Replace question |
+| Learn | `LearnScorerTests` (one runs the model on real takes). A lesson, its marks, its place, a family voice: by hand, December 5 | `LearnScorerTest`, `LearnProgressTest`, `LessonLinesTest`. `SpeechTest.aLineRecitedRightIsLearned` | Both: a wrong word said aloud, Learn from here. iPhone: from memory. Android: a voice through the microphone |
 
-**Titles on a small iPhone:** the drawn screen title is hidden from VoiceOver, so the audits can't measure it. Before a build, open the longest-named banis (67, 101 and 26) on "AB iPhone SE" (375 points wide) at the default size, XXXL and AX-XL, and look at the top bar. On Dec 6 long names were still cut off there after they fit on a 402-point iPhone.
+### Settings and the rest
 
-**State that changes the screens:**
-- A fresh Simulator differs from a used one. Japji Sahib opens at its title with no saved place, Learn shows its download note until Find by listening's model is downloaded, and `-ABFavorites` (the Favorites screen) saves two favorites for later launches.
-- The sweep pins the Hukamnama to Dec 6's (`-ABHukamnama`), so it doesn't change with the day.
-- New flags from a different state fail until someone looks at their pictures.
+| Feature | iPhone | Android | Nobody has tested |
+|---|---|---|---|
+| English, Punjabi, Hindi | `testSweep`. `testPunjabiAndHindi` (Home's Find by listening row, and pictures). Every text has all three: by hand, December 31 | `StringsTest`. `ReadingTest.anotherLanguageChangesTheWordsAndTheLetters` (Hindi) | |
+| Welcome pages, Help, About | `testSweep` opens each | `ReadingTest.theWelcomeShowsOnce` (to the end), `everyScreenOpensFromHome` (Help). `AccessibilityTest` opens Help and About | |
+| Tablets | Every walk-through and sweep also runs on an iPad | Pictures in Punjabi, December 31 | Android: the walk-throughs on a tablet |
+| No speech features under 2.5 GB of memory | | Seen on ab-api26-pixel2, which has 2 GB | |
 
-**Expected issues** are written in the tests with their reasons (WalkThroughTests' `expected`, and AuditRules.swift, which both share). Two need a word:
-- Apple's contrast audit misreads text on iOS 26's see-through glass. When it flags contrast, the test measures the text's own pixels in the screenshot (the two largest color groups in each text's frame, and the faintest text in a row), and the pixels decide. What they overrule is listed in the "Contrast the screenshot overruled" attachment.
-- Text flagged as cut off fails, unless a person has already looked at that exact flag and found the text whole: those are in AmritBaniUITests/SweepReviewed.swift and listed again in "Sweep, looked at before". Most are Punjabi and Hindi words whose vowel marks reach past the line the audit measures. Looking at each one on Dec 5 found the Family voices title really cut off in Punjabi and Hindi; screen titles now shrink to fit. A new flag needs a look at its screenshot before it goes on the list.
+## Reading the iPhone's results
 
-**Recording on a phone (PhoneTests):** `scripts/phone-recording-tests.sh <phone> <folder>` plays a kirtan from the Mac's speakers, runs these on the iPhone lying beside it, and copies the recordings back to compare. Five tests: kirtan in the room, with another app in front for a while; another app taking the sound, as a call does, for both ways of recording; the microphone changing, as with EarPods; and the app closed in the middle. Ask Nikhil first. On December 31 they found two things no Simulator shows: recordings from Find by listening far too soft, and a recording started over after a call. Run them when anything that records changes.
+`xcrun xcresulttool get test-results summary --path <bundle>` gives the totals. Exported attachments come with a manifest.json that says which test and picture each file is.
 
-**Device run:** the same tests on Nikhil's iPhone (an iPhone 18 Pro Max since December 31; the results below are from an iPhone 15 Pro). Dec 6: 4 passed, 2 skipped as planned (Find by listening reads a file on the Mac; typing is blocked by Apple's device bug). The phone must be unlocked with its screen on, or the run times out "enabling automation mode". On the phone the full audit lost the element on contrast flags, so the audit now runs contrast in its own pass, with the same pixel check as the sweeps. The search test on Home skips when today's Hukamnama hasn't loaded, since it comes from the internet.
+**A skip isn't a pass.** Look at why:
+- Walk-throughs that listen need data/raw/kirtan-youtube. CLAUDE.md says how to get it.
+- Four need the internet: the Hukamnama row, both Downloads ones, the end of the book. So does the speech model's first download on a new Simulator. The rest play the repo's own copies of the recordings when data/raw has them.
+- `KirtanModelTests` and `testTheWholeChainOnARealTake` need the model in data/raw/tools. `DataDecodeTests` and a few others need data/app built.
+- On a real iPhone 13 of the 28 skip: those that type (an Apple bug drops letters, FB24932647), read a file on the Mac, or would change favorites and downloads.
 
-## What still needs a person
+**The sweep**
+- Share the work between Simulators by language. `TEST_RUNNER_SWEEP_SCREENS` takes names from `allScreens` in SweepTests.swift. It works for `testThemes` too.
+- At the largest text size (AX-XL) it looks twice, the second time after a swipe up.
+- `testThemes` checks contrast in English at the default size only.
+- It doesn't open a set, All banis, the raags, the Dasam Granth, search results or the share card.
+- Read "Sweep issues" first, then "Sweep, looked at before". Each flagged text has its own picture, "Flagged: ...".
 
-- A double press on headphones while a family recording is open: it must not close the sheet. It may skip the paused paath by 15 seconds.
-- A live kirtan in a hall, and headphones in and out while recording. PhoneTests covers a kirtan from speakers.
-- A recording going on with the phone locked.
-- How the recitations sound, at every speed.
-- The lock screen, Control Center, headphones and the car.
-- Whether it feels right.
+**Flags looked at before.** Cut-off text fails unless someone has looked at that exact flag and found the text whole. Those are in AmritBaniUITests/SweepReviewed.swift, by device, language, size, screen and text. Most are Punjabi and Hindi words whose vowel marks reach past the line the audit measures. Look at the picture before adding one: some have been really cut off.
 
-## Android (#675)
+**Issues expected on purpose** are in the code with their reasons: `expected` in WalkThroughTests, `audit` in SweepTests, AuditRules.swift. In short:
+- Previews of a line on Home and in lists, and the player's "Continue from" line, are cut short by design.
+- The theme samples and the letters beside the size slider are pictures, drawn at one size.
+- Gurbani lines grow by the app's own scale, which the audit can't see. The player stops growing at the first accessibility size, to leave room to read.
+- The system's own title is kept for VoiceOver but not drawn.
+- Text passing under a bar is measured against the bar.
+- A button that's switched off may look dim.
+- Rows cut by the edge of the Options panel or a scrolled page are flagged with no element.
 
-The Android app follows the same list. What's different is how it's run:
+**Contrast on glass.** Apple's audit misreads text on iOS 26's see-through glass. A flag counts only when the text's own pixels in the screenshot are under 4.5:1 too. What the pixels overrule is listed in "Contrast the screenshot overruled". Contrast runs in its own pass: on a real iPhone the full audit didn't say which text it meant.
 
-| Code | On Android | Run it |
-|---|---|---|
-| L, D | Unit tests: the Swift tests' cases and fixtures, checks over all the built data, every text in three languages | `cd android/AmritBani && ./gradlew testDebugUnitTest` |
-| U | Walk-throughs on the emulator, with real recordings: PlayingTest, ReadingTest, DownloadsTest, AudioTest, SpeechTest, RecordingTest | `scripts/android-emulator.sh start ab-api37-pixel8a`, then `scripts/android-test.sh` (or name the classes) |
-| S | Google's accessibility checks on 13 screens in Sattva and Dusk (AccessibilityTest), and pictures of every main screen to look at | `scripts/android-sweep.sh <en, pa or hi> <theme> <text size> <folder>` |
-| Colors | The same contrast check, which also fails when Android's colors differ from the iPhone's | `python3 scripts/check_theme_contrast.py` |
+**Used and brand-new Simulators show different screens:**
+- On a new one Japji Sahib opens at its title, with no saved place. Learn shows its download note until the model is there.
+- `-ABFavorites` leaves its favorites for later launches. `-ABClearRecordings` removes every recording of the test copy.
+- The sweep pins the Hukamnama to December 6's. Its flags don't change with the day.
+- A flag from a new state fails until someone looks at its picture.
 
-- Before a release: all of it on Android 17, the walk-throughs again on Android 8 (ab-api26-pixel2), a look at the tablet and at the 16 KB image, and the shrunk release build opened and played, since shrinking can break what debug builds hide.
-- When anything that records or listens changes: `scripts/android-phone-recording-tests.sh <serial> <folder>`, three tests on a real phone with kirtan from the Mac's speakers. Ask Nikhil first. On December 31 it found the microphone left on after leaving the app, which the emulator's walk-through had missed.
-- The emulator needs the internet and stays silent. It uses port 5576 only.
-- Android 8's emulator has 2 GB of memory, so the speech features don't show there, as planned for small phones.
-- Debug builds take launch options for tests (TestLaunch.kt), as the iPhone's `-AB` ones.
+**On a real iPhone**
+- It has to be unlocked with its screen on. If not, the run times out at "enabling automation mode".
+- Run only WalkThroughTests there. The sweeps are for Simulators. PhoneTests has its own script. The walk-throughs last ran on a phone on December 6, when there were six.
+- PhoneTests' recordings land in the output folder. A good one is about -28 dB and on the right line at least 93% of the time ([record-shabad-spec.md](../record-shabad-spec.md)).
+- `testTheMicrophoneChanging` proves something only when the script prints "its engine stopped".
 
-**Still needs a person on Android:** kirtan and paath heard by a real microphone across a room, headphones and the car, how it sounds, how fast the speech model is on a cheap phone, and TalkBack.
+### Titles on the small iPhone
+
+The title on screen is hidden from VoiceOver. No audit can measure it. Names that fit on a 402-point iPhone were cut off on a 375-point one. Open the longest-named banis (67, 101 and 26) on "AB iPhone SE" at the default text size, XXXL and AX-XL. Look at the top bar.
+
+## Reading Android's results
+
+- A failed build stops every script, with "The build failed. Nothing was run." The phone scripts print the errors and stop too. Until December 31 three of them went on with the old app.
+- `android-test.sh` prints every test and a total. Skipped ones count in the total.
+- Five always skip there: `SweepTest`, `StoreScreensTest` and the three in `PhoneRecordingTest`, which have their own scripts.
+- On Android 8 another 17 skip: `SpeechTest`, `RecordingTest`, four in `AudioTest` and `AccessibilityTest`. Its emulator has 2 GB of memory, too little for the speech features.
+- The emulator needs the internet: the walk-throughs stream real recordings. It makes no sound.
+- `android-sweep.sh` prints OK or what failed, then the number of pictures: 35, or 29 without the model and the kirtan. Running `SpeechTest` through `android-test.sh` first puts both there.
+- It doesn't open Learn, Add a family voice or search results. `AccessibilityTest` leaves out those, Options, Find by listening and the welcome pages.
+- The phone script prints how long the timing took, on a line with "PHONE".
+
+## Tests that check less than their names say
+
+| Test | What it really checks |
+|---|---|
+| `testHeadphonesNextLeavesAFamilyRecordingAlone` | The app's own Next. No headphones, no lock screen button |
+| `testGoToTakesOnlyRealAngs`, on an iPad | It may tap Open twice, since the test tool moves the keyboard. One tap is enough for a person: checked with AXe, December 30 |
+| `testPunjabiAndHindi` | The words of one Home row. The other screens are pictures |
+| `ReadingTest.theLengthChangesTheText` | The label, the setting and the line counts in the data. Not the lines on the page |
+| `ReadingTest.aLineIsKeptInFavoritesAndTakenOut` | The line is taken out in code, not by a tap |
+| `ReadingTest.everyScreenOpensFromHome` | Five screens |
+| `ReadingTest.theWelcomeShowsOnce` | The welcome has a way through to Home. It doesn't open the app again |
+| `PlayingTest.withoutTheInternetItSaysSoAndPlayTriesAgain` | The two messages. It never taps Play again |
+| `PlayingTest.theLockScreenPlaysPausesSkipsAndStepsThroughASetOnly` | The same commands through Android's media controller. The phone isn't locked |
+| `RecordingTest.aRecordingSurvivesTheAppClosing` | The unfinished files are put back and the save is called by the test. The app isn't closed |
+| `AudioTest.anotherAppTakingTheSoundPausesIt`, `PhoneRecordingTest.anInterruption` | The test asks for the sound from inside AmritBani. No other app, no call |
+
+The walk-throughs for iPhone 1.1's fixes were each seen to fail on the code without the fix, all but the two about Downloads.
