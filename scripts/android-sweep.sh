@@ -6,7 +6,8 @@ export JAVA_HOME="${JAVA_HOME:-/opt/homebrew/opt/openjdk@17}"
 cd "$(dirname "$0")/../android/AmritBani"
 ADB=("${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb" -s emulator-5576)
 APP=com.omspark.amritbani.debug
-./gradlew -q assembleDebug assembleDebugAndroidTest 2>&1 | grep -v "^w:" || true
+BUILD=$(mktemp)
+./gradlew -q assembleDebug assembleDebugAndroidTest > "$BUILD" 2>&1 || { grep -v "^w:" "$BUILD"; echo "The build failed. Nothing was run."; exit 1; }     # never the old app
 "${ADB[@]}" install -r -g app/build/outputs/apk/debug/app-debug.apk > /dev/null
 "${ADB[@]}" install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk > /dev/null
 "${ADB[@]}" shell "input keyevent WAKEUP; wm dismiss-keyguard; svc power stayon true"
