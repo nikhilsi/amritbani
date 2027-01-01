@@ -14,8 +14,8 @@ import asc
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 APP = "6840794868"
-VERSION = "1.1"     # the version to create or update
-BUILD = "7"         # the uploaded build to attach
+VERSION = "1.2"     # the version to create or update
+BUILD = "8"         # the uploaded build to attach
 
 
 def ok(answer, what):

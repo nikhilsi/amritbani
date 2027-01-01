@@ -1,0 +1,10 @@
+You can now record kirtan.
+
+- Find by listening has a Record button. Tap it next to the shabad being sung. The recording starts with what your phone has already heard.
+- On any ang, touch and hold a line and tap Record this shabad. You can also choose a recording you already have.
+- The line being sung lights up when you play it back.
+- Your recordings are behind the heart at the top. You can rename them and share them.
+
+Also in this update:
+- A phone call in the middle of a recording no longer loses the part before it.
+- A recording is kept if the app closes in the middle.

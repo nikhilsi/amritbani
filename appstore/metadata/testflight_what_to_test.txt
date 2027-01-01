@@ -1,9 +1,12 @@
-Thank you for testing AmritBani. This update fixes many small things:
+Thank you for testing AmritBani. You can now record kirtan.
 
-- Play starts from the ang you're on.
-- When the Morning banis or a whole book end, Play starts them again.
-- Your Sehaj Paath keeps its place when you tap a line somewhere else.
-- Downloads tells you when a recording didn't download.
-- A line you share as a picture shows in full, with Hindi letters if you use them.
+- Find by listening has a Record button. Tap it next to the shabad being sung. The recording starts with what your phone has already heard.
+- On any ang, touch and hold a line and tap Record this shabad. You can also choose a recording you already have.
+- The line being sung lights up when you play it back.
+- Your recordings are behind the heart at the top. You can rename them and share them.
+
+Also in this update:
+- A phone call in the middle of a recording no longer loses the part before it.
+- A recording is kept if the app closes in the middle.
 
 To tell us anything, take a screenshot and choose Share Beta Feedback, or write to support@amritbani.app.

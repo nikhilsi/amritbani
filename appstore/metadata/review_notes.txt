@@ -1,10 +1,11 @@
 AmritBani is a free Gurbani reader and player. There is no account or sign-in, and the app collects no data. All Gurbani text is bundled in the app. Recitations play and download from our own server, audio.amritbani.app.
 
-Background audio: recitations keep playing with the phone locked. To try it, tap Morning on the home screen, open Japji Sahib, tap Play, then lock the phone.
+Background audio: recitations keep playing with the phone locked. To try it, tap Morning on the home screen, open Japji Sahib, tap Play, then lock the phone. A recording the user has started (below) also goes on with another app open or the phone locked, until they tap Finish.
 
-The microphone is used only when the user taps, for three things:
+The microphone is used only when the user taps, for four things:
 1. Find by listening: tap Find by listening on the home screen while kirtan plays nearby, and tap the shabad it shows. The first time, the app downloads one 128 MB Core ML speech model file from audio.amritbani.app. The model is data, not code. Sound is processed on the device and nothing is sent.
-2. Family voices: open a bani, tap the voice name under Play and choose Add a family voice. The recording stays on the device and in its iCloud backup.
-3. Learn: tap Learn near Play, listen to a line, tap the microphone and recite it. Nothing is saved or sent.
+2. Recording a shabad (new in 1.2): when Find by listening shows a shabad, tap Record next to it. Or open any ang, touch and hold a line, choose Record this shabad and tap Start. Tap Finish and then Save. The recording stays on the device and in its iCloud backup. It's under My recordings, behind the heart on the home screen.
+3. Family voices: open a bani, tap the voice name under Play and choose Add a family voice. The recording stays on the device and in its iCloud backup.
+4. Learn: tap Learn near Play, listen to a line, tap the microphone and recite it. Nothing is saved or sent.
 
 Photos: saving a line as a picture card asks iOS for permission to add to Photos. The app never reads the photo library.
