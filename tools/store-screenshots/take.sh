@@ -19,6 +19,10 @@ shot() { # name theme wait args...
 shot 01-reading-parchment parchment 9 -ABOpen bani:2 -ABPlay 125
 shot 02-home-sattva sattva 7
 shot 03-find-by-listening-dusk dusk 40 -ABListen -ABListenFile $W
+# A recorded kirtan playing (#804): brought in and timed first, then opened. 900001 is the first recording's number, so
+# start with none: delete Voices from the app's Application Support.
+xcrun simctl launch $U $B -ABAddRecording $W 8655 "Kirtan, Dec 31, 7:10 PM" >/dev/null; sleep 60
+shot 03b-recording-parchment parchment 9 -followAlong YES -ABOpen recording:900001 -ABPlay 20
 shot 04-family-voice-lotus lotus 6 -ABOpen bani:2 -ABAddVoice
 shot 05-learn-parchment parchment 25 -ABOpen bani:2 -ABLearn
 shot 06-ang-dusk dusk 10 -ABOpen page:G:618 -ABPlay 40
