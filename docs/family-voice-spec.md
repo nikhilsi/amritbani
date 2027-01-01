@@ -2,7 +2,7 @@
 
 **Status:** The plan was agreed by Nikhil on Dec 1, 2026 ("more evolved than i had imagined. but good yes"), and the screen's words below the same day ("yes good for now"). Built Dec 1. Task #667. It shipped to testers in build 4 (#660) on Dec 5, with word-by-word, Find by listening and Learn, in one drop, and is in both apps since their first release.
 
-**Why:** a friend asked to record his mother's paath and have her be the voice in the app: "It would be a great way to pass generations down with prayers." With Learn (#645), a child can then learn a line in a grandparent's voice and practice it.
+**Why:** a friend wanted a parent's paath in the app, in that parent's own voice, for the generations after. With Learn (#645), a child can then learn a line in a grandparent's voice and practice it.
 
 ## What the listener sees
 

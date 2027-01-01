@@ -88,4 +88,4 @@ On real phones, December 31, with a kirtan from the Mac's speakers:
 | The app closed in the middle | saved at the next launch | not tried on a phone |
 | How long the timing takes | not measured | 66 seconds of kirtan in 23 seconds |
 
-Nobody has tried headphones in and out, a live kirtan in a hall, or an iPhone locked while it records.
+What nobody has tried yet is in [the test plan](testing/test-plan.md).

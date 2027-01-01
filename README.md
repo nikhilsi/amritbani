@@ -42,7 +42,7 @@ On the [App Store](https://apps.apple.com/app/id6840794868) for iPhone and iPad 
 ## Setting up on a new Mac
 
 1. Clone this repo.
-2. Restore the raw sources: `python3 -I scripts/archive_raw.py pull`. They live in the private repo nikhilsi/amritbani-backup, so this needs access to it, plus `gh` and Git LFS. It leaves out what can be downloaded again: the speech models and the kirtans the tests listen to ([how to get those](CLAUDE.md)). Without access, fetch the text again with `python3 scripts/fetch_banidb.py`. BaniDB's text may have changed since.
+2. Restore the raw sources: `python3 -I scripts/archive_raw.py pull`. They live in the private repo nikhilsi/amritbani-backup, so this needs access to it, plus `gh` and Git LFS. It leaves out what can be downloaded again: the speech models and the kirtans the tests listen to ([CLAUDE.md](CLAUDE.md) says how to get both). Without access, fetch the text again with `python3 scripts/fetch_banidb.py`. BaniDB's text may have changed since.
 3. Build the app's data: `python3 scripts/build_app_data.py`, then check it with `python3 scripts/validate_app_data.py`.
 4. Open `ios/AmritBani/AmritBani.xcodeproj` in Xcode and run it. The commands for every kind of test are in [CLAUDE.md](CLAUDE.md), and what they cover is in [docs/testing/test-plan.md](docs/testing/test-plan.md). For Android, open `android/AmritBani` in Android Studio; [docs/android-release.md](docs/android-release.md) says how it's built.
 

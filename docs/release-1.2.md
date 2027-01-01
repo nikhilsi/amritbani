@@ -1,6 +1,6 @@
 # iPhone 1.2: what's in it
 
-Build 8, submitted to Apple on December 31, 2026, at 6:45 PM PT. It goes live by itself when approved. iPhone and iPad first, Android after: Nikhil's go on December 31, 2026, for both platforms and everything the release needs. The store's "What's New" is written from this (appstore/metadata/whats_new_1.2.txt).
+Build 8, from commit da63519, submitted to Apple on December 31, 2026, at 6:45 PM PT. It goes live by itself when approved. iPhone and iPad first, Android after: Nikhil's go on December 31, 2026, for both platforms and everything the release needs. The store's "What's New" is written from this (appstore/metadata/whats_new_1.2.txt).
 
 ## For people using the app
 
@@ -14,6 +14,7 @@ Build 8, submitted to Apple on December 31, 2026, at 6:45 PM PT. It goes live by
 ## Checks
 
 - 108 logic tests, the data checks, contrast, 28 walk-throughs on iPhone and iPad, the sweeps, and five tests on a real iPhone 18 Pro Max with kirtan from the Mac's speakers ([test plan](testing/test-plan.md)). The sweeps ran on used and brand-new Simulators. The phone tests ran before the last small change to Resume; that one was tried with Pause and Resume on a Simulator and the Mac's microphone.
+- The Release build was opened on a Simulator that evening, after it was sent: the welcome and Home are there, and the test switches do nothing.
 - An update from 1.1 with a family voice: it's there, and its files are the same.
 - Four reviews: [answers](reviews/2026-12-31-record-shabad-review.md). The [promise check](testing/promise-check-2026-12-31.md).
 - Not checked by hand: real headphones in and out, a live kirtan in a hall, and recording with the phone locked. Nikhil's word: don't wait for those.

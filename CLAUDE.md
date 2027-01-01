@@ -30,6 +30,8 @@ The code: `ios/AmritBani` (the app and its UI tests), `ios/AmritBaniTests` (a Sw
 
 ## Commands
 
+Run each from the repo's root: a `cd` in one line isn't meant for the next. A `<folder>` or `<file>` is a full path, outside the repo: the scripts change folders. `adb` is at ~/Library/Android/sdk/platform-tools/adb, not on the PATH.
+
 Logic and data, after every change:
 
 ```bash
@@ -49,8 +51,7 @@ Screens:
 
 ```bash
 # iPhone: build once, then run on several Simulators at the same time. Give each its own tests or languages.
-cd ios/AmritBani
-xcodebuild build-for-testing -project AmritBani.xcodeproj -scheme AmritBani -destination 'generic/platform=iOS Simulator' -derivedDataPath <folder>
+xcodebuild build-for-testing -project ios/AmritBani/AmritBani.xcodeproj -scheme AmritBani -destination 'generic/platform=iOS Simulator' -derivedDataPath <folder>
 TEST_RUNNER_SWEEP_LANGUAGES=pa,hi xcodebuild test-without-building -xctestrun <folder>/Build/Products/*.xctestrun \
   -destination 'id=<Simulator>' -resultBundlePath <file>.xcresult -only-testing:AmritBaniUITests/SweepTests/testSweep
 # the walk-throughs: -only-testing:AmritBaniUITests/WalkThroughTests, or one of them with /<test>
@@ -80,11 +81,13 @@ yt-dlp -x --audio-format wav --postprocessor-args "-ac 1 -ar 16000" -o 'data/raw
 
 It has to come out as 16 kHz mono, 535 seconds. The other four are listed in scripts/trials/2026-12-01-kirtan/youtube.py.
 
+**The speech model** that finds kirtan, times recordings and listens in Learn is in data/raw/tools, not in git or the backup. The apps download it from audio.amritbani.app: on a Simulator or an emulator, tap Download in Find by listening. The Mac's tests that need it are skipped without data/raw/tools/kirtan-model. The headers of scripts/upload_kirtan_model.py and scripts/trials/2026-12-01-kirtan/coreml_convert.py say where it came from and how it was made.
+
 ## Test switches
 
-Debug builds only. A release build ignores them.
+Debug builds only. A release build ignores every -AB argument and every extra.
 
-iPhone, as launch arguments: `-ABOpen <screen>` (the list is in ContentView.swift: settings, help, about, downloads, recordings, recording:<track>, favorites, hukamnama, line:<id>, bani:<id>, set:<key>, page:<G|D>:<n>, raag:<id> and more), `-ABPlay <seconds>`, `-ABQuery <text>`, `-ABOptions`, `-ABListen`, `-ABListenFile <16 kHz mono wav>` (heard in place of the microphone), `-ABAddVoice`, `-ABLearn`, `-ABRecord`, `-ABAddRecording <file> <line ID> <name>`, `-ABSampleRecordings`, `-ABClearRecordings`, `-ABFailFirstSave`, `-ABHukamnama <date:first-last>` (pins the day), `-ABFavorites <ids>` ("" clears them), `-ABBaseURL <url>`. Any saved setting works too: `-hasSeenOnboarding YES`, `-selectedTheme dusk`, `-AppleLanguages "(pa)"`. The rest: `grep -rn '"-AB' ios/AmritBani/AmritBani`.
+iPhone, as launch arguments: `-ABOpen <screen>` (the list is in ContentView.swift: settings, help, about, downloads, recordings, recording:<track>, favorites, hukamnama, line:<id>, bani:<id>, set:<key>, page:<G|D>:<n>, raag:<id> and more), `-ABPlay <seconds>`, `-ABQuery <text>`, `-ABOptions`, `-ABListen`, `-ABListenFile <16 kHz mono wav>` (heard in place of the microphone), `-ABAddVoice`, `-ABLearn`, `-ABRecord`, `-ABAddRecording <file> <line ID> <name>`, `-ABSampleRecordings`, `-ABClearRecordings`, `-ABFailFirstSave`, `-ABHukamnama <date:first-last>` (pins the day), `-ABFavorites <ids>` ("" clears them), `-ABBaseURL <url>`. Any saved setting works too, in a release build as well: `-hasSeenOnboarding YES`, `-selectedTheme dusk`, `-AppleLanguages "(pa)"`. The rest: `grep -rn '"-AB' ios/AmritBani/AmritBani`.
 
 Android, as intent extras (TestLaunch.kt): `adb -s emulator-5576 shell am start -n com.omspark.amritbani.debug/com.omspark.amritbani.MainActivity --es open bani:2 --es theme dusk`. Also language, size, onboarding, favorites, hukamnama, query, play, baseUrl, listenFile, failNextSave.
 
@@ -94,10 +97,10 @@ The debug copies are their own apps, "AmritBani (test)", beside the store's: com
 
 - **It's public.** The friend who asked for the app and the testers are never named, in files or commit messages: "a friend". No device IDs, keys or account details.
 - **Gurbani text** comes from BaniDB and is never edited by hand. Licensing is Nikhil's call and never a blocker.
-- **New words** on a screen are short and plain, and get Nikhil's OK before they ship, unless he has waved it for that work. Punjabi and Hindi go in with the English.
+- **New words** on a screen are short and plain, and get Nikhil's OK before they ship, unless he has waived that for the work at hand. Punjabi and Hindi go in with the English.
 - **Text that describes the app** (store pages, README, website, tester notes) is checked line by line against the spec's whole feature list, not written from the day's work. Words on the website get Nikhil's OK before they're published.
 - **Before a build goes out,** what Nikhil has told testers about it is checked too. Ask him for it.
-- **Commits and pushes** need no asking: one change each, saying why. No AI attribution.
+- **Commits and pushes** need no asking: one change each, saying why. No AI attribution. Neither do tests on Simulators and emulators, downloads for the build, uploads to R2, a TestFlight upload, and publishing the website once its words are approved (Nikhil, November 28).
 - **A store submission** gets his go right before it. So does anything paid, and a test on his phones. Only he can upload the Android bundle: it's too big for Claude's browser.
 - **Every change** gets one independent review (an Opus agent that reads it cold). Every finding is fixed or answered in docs/reviews/.
 - **A bug found is fixed now,** and looked for on the other platform the same day.
@@ -115,6 +118,6 @@ The debug copies are their own apps, "AmritBani (test)", beside the store's: com
 - iOS: never let go of an AVAudioEngine inside its own configuration-change message. Make a new engine for each take: an old one keeps the microphone's old format, and a tap in the wrong format closes the app.
 - Android: a coroutine of a Compose screen doesn't run while the screen is hidden. Act on leaving the app with a LifecycleEventObserver on ON_STOP (`WhenLeft` in Sheet.kt).
 
-**Tests that prove nothing.** One passed because the phone had ignored what it was asked to do, one because it stayed away too briefly to be wrong, and one script went on with the old app after a failed build. Break the code and see the test fail. Have a test on a phone write down that the thing it tests really happened.
+**Tests that prove nothing.** One passed because the phone had ignored what it was asked to do. One left the app for too short a time to show the fault. Three scripts went on with the old app after a failed build, until December 31. The test plan lists the tests that check less than their names say. Break the code and see the test fail. Have a test on a phone write down that the thing it tests really happened.
 
 **Play Console.** A store listing counts only after Save on its review step. Publishing overview must list every change before anything is sent.

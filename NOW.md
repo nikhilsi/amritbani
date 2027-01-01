@@ -1,6 +1,6 @@
 # Now
 
-**Last updated:** December 31, 2026, 10:45 PM PT
+**Last updated:** December 31, 2026, 10:26 PM PT. Both versions were still in review then.
 
 What's active, and what governs the next step. How to work in this repo is in [CLAUDE.md](CLAUDE.md). What shipped is in [CHANGELOG.md](CHANGELOG.md).
 
