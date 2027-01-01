@@ -67,6 +67,7 @@ final class FamilyVoiceStore {
     private(set) var recordings: [Recording] = []
     @ObservationIgnored private var nextTrack = firstNumber
     @ObservationIgnored private var nextVoice = firstNumber
+    @ObservationIgnored private var savedUnfinished = false
     /// Recordings being timed now. Asking for one again waits for the same timing, so the sheet, the launch and the
     /// model's arrival never time one twice (#804 review, finding 4).
     @ObservationIgnored private var timings: [Int: Task<Recording, Error>] = [:]
@@ -437,6 +438,9 @@ final class FamilyVoiceStore {
 
     /// At launch: saves the recordings that were cut off, under the names they'd have had.
     func saveUnfinished() {
+        // Once, at launch: a second iPad window opened later must not take the recording being made in the first.
+        guard !savedUnfinished else { return }
+        savedUnfinished = true
         load()
         let files = (try? FileManager.default.contentsOfDirectory(at: unfinishedFolder, includingPropertiesForKeys: nil)) ?? []
         for note in files where note.pathExtension == "json" {
