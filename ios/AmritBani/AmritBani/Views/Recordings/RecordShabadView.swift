@@ -181,10 +181,15 @@ struct RecordShabadView: View {
     private var clock: some View {
         if isRecording {
             HStack(spacing: 8) {
-                Circle()
-                    .fill(recorder.phase == .recording ? Color.red : theme.secondaryTextColor)
-                    .frame(width: 11, height: 11)
-                    .accessibilityHidden(true)
+                if recorder.isResuming {
+                    ProgressView()
+                        .controlSize(.small)
+                } else {
+                    Circle()
+                        .fill(recorder.phase == .recording ? Color.red : theme.secondaryTextColor)
+                        .frame(width: 11, height: 11)
+                        .accessibilityHidden(true)
+                }
                 Text(Duration.seconds(recorder.elapsed).formatted(.time(pattern: recorder.elapsed >= 3600 ? .hourMinuteSecond : .minuteSecond)))
                     .font(.title3.monospacedDigit())
                     .foregroundStyle(recorder.phase == .paused ? theme.secondaryTextColor : theme.primaryTextColor)
@@ -207,6 +212,7 @@ struct RecordShabadView: View {
             Button("Resume") { recorder.resume() }
                 .buttonStyle(.borderedProminent)
                 .filledLabel(theme)
+                .disabled(recorder.isResuming)
             Button("Finish") { recorder.finish() }
                 .buttonStyle(.bordered)
                 .borderedLabel(theme)

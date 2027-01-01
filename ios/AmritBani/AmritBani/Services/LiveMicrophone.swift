@@ -6,6 +6,7 @@ import os
 /// docs/record-shabad-spec.md R5). It keeps the last 30 seconds twice: at 16 kHz for the kirtan model, and as it came
 /// for a recording. `record(to:)` writes those 30 seconds first and goes on with what comes next from the same
 /// microphone, so the singing heard before Record was tapped is in the recording, with no gap where the two meet.
+/// A recording started from a page uses it too, from nothing kept.
 ///
 /// iOS hands over the sound on its own thread; everything it touches is behind one lock.
 nonisolated final class LiveMicrophone: @unchecked Sendable {
@@ -41,17 +42,24 @@ nonisolated final class LiveMicrophone: @unchecked Sendable {
 
     // MARK: Recording
 
-    /// Starts a recording with the seconds kept so far.
-    func record(to url: URL) throws {
+    /// Starts a recording with the seconds kept so far. `raised` brings it up to the level of a recording started from a
+    /// page, for a microphone that was on in measurement mode.
+    func record(to url: URL, raised: Bool) throws {
         try lock.withLock {
             guard let before else { throw CocoaError(.featureUnsupported) }
-            let w = try Writer(url: url, rate: before.rate)
-            w.write(before.snapshot())
+            let kept = before.snapshot()
+            let w = try Writer(url: url, rate: before.rate, level: RecordingLevel(heard: raised ? kept : [], rate: before.rate))
+            w.write(kept)
             before.clear()
             writer = w
         }
         self.url = url
     }
+
+    /// The sound can't be written any more: the phone is full.
+    var hasFailed: Bool { lock.withLock { writer?.hasFailed ?? false } }
+
+    var isRunning: Bool { engine.isRunning }
 
     /// Seconds in the recording, those kept from before included.
     var seconds: Double { lock.withLock { writer?.seconds ?? 0 } }
@@ -141,6 +149,7 @@ nonisolated final class LiveMicrophone: @unchecked Sendable {
         init?(from: AVAudioFormat, rate: Double) {
             guard let out = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: rate, channels: 1, interleaved: false),
                   let converter = AVAudioConverter(from: from, to: out) else { return nil }
+            converter.downmix = true                // a stereo microphone: both sides
             self.out = out
             self.converter = converter
             ratio = rate / from.sampleRate
@@ -168,8 +177,11 @@ nonisolated final class LiveMicrophone: @unchecked Sendable {
         private let file: AVAudioFile
         private var converter: Converter?
         private var from: AVAudioFormat?
+        private var level: RecordingLevel
+        private(set) var hasFailed = false
 
-        init(url: URL, rate: Double) throws {
+        init(url: URL, rate: Double, level: RecordingLevel) throws {
+            self.level = level
             file = try AVAudioFile(forWriting: url, settings: FamilyVoiceStore.recordingSettings, commonFormat: .pcmFormatFloat32, interleaved: false)
             takes(rate: rate)
         }
@@ -186,14 +198,14 @@ nonisolated final class LiveMicrophone: @unchecked Sendable {
             guard !samples.isEmpty, let from, let converter,
                   let input = AVAudioPCMBuffer(pcmFormat: from, frameCapacity: AVAudioFrameCount(samples.count)),
                   let channel = input.floatChannelData?[0] else { return }
-            samples.withUnsafeBufferPointer { channel.update(from: $0.baseAddress!, count: samples.count) }
+            level.apply(samples).withUnsafeBufferPointer { channel.update(from: $0.baseAddress!, count: samples.count) }
             input.frameLength = AVAudioFrameCount(samples.count)
             converter.convert(input) { out in
                 guard let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(out.count)),
                       let to = buffer.floatChannelData?[0] else { return }
                 to.update(from: out.baseAddress!, count: out.count)
                 buffer.frameLength = AVAudioFrameCount(out.count)
-                try? file.write(from: buffer)
+                do { try file.write(from: buffer) } catch { hasFailed = true }
             }
         }
     }

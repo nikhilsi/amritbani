@@ -244,9 +244,15 @@ struct AddFamilyVoiceView: View {
 
     private var clockText: some View {
         // Paused, the clock goes quiet, so it's plain the recording is waiting for Resume (review finding 8).
-        Text(clock(recorder.elapsed))
-            .font(.title3.monospacedDigit())
-            .foregroundStyle(recorder.phase == .paused ? theme.secondaryTextColor : theme.primaryTextColor)
+        HStack(spacing: 8) {
+            if recorder.isResuming {
+                ProgressView()
+                    .controlSize(.small)
+            }
+            Text(clock(recorder.elapsed))
+                .font(.title3.monospacedDigit())
+                .foregroundStyle(recorder.phase == .paused ? theme.secondaryTextColor : theme.primaryTextColor)
+        }
     }
 
     @ViewBuilder
@@ -263,6 +269,7 @@ struct AddFamilyVoiceView: View {
             Button("Resume") { recorder.resume() }
                 .buttonStyle(.borderedProminent)
                 .filledLabel(theme)                     // readable on the accent, gray when disabled (#714)
+                .disabled(recorder.isResuming)
             Button("Finish") { recorder.finish() }
                 .buttonStyle(.bordered)
                 .borderedLabel(theme)                   // readable on the button's light fill (#714)

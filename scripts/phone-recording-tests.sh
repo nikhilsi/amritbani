@@ -18,23 +18,35 @@ ONLY=()
 for t in "${@:-}"; do [ -n "$t" ] && ONLY+=("-only-testing:AmritBaniUITests/PhoneTests/$t"); done
 [ ${#ONLY[@]} -eq 0 ] && ONLY=("-only-testing:AmritBaniUITests/PhoneTests")
 
+# A phone that's new to the developer account is registered with the upload key (scripts/appstore/upload.sh).
+KEY=$(python3 -I -c 'import json, os; f = os.path.expanduser("~/.secrets/apple/"); a = json.load(open(f + "appstore-connect.json"))
+print("-authenticationKeyPath", f + "AuthKey_" + a["key_id"] + ".p8", "-authenticationKeyID", a["key_id"], "-authenticationKeyIssuerID", a["issuer_id"])')
+
 cd "$ROOT/ios/AmritBani"
 xcodebuild build-for-testing -project AmritBani.xcodeproj -scheme AmritBani -destination "id=$PHONE" -derivedDataPath "$OUT/dd" \
-  -allowProvisioningUpdates -allowProvisioningDeviceRegistration SWIFT_OPTIMIZATION_LEVEL=-O > "$OUT/build.log" 2>&1 \
+  -allowProvisioningUpdates -allowProvisioningDeviceRegistration $KEY SWIFT_OPTIMIZATION_LEVEL=-O > "$OUT/build.log" 2>&1 \
   || { grep -E "error:" "$OUT/build.log" | sort -u | head; exit 1; }
+rm "$OUT/build.log"                     # it has the key's name in it
 
 WAS=$(osascript -e 'output volume of (get volume settings)')
 osascript -e "set volume output volume $VOLUME"
-( while :; do afplay "$KIRTAN"; done ) &
+( trap 'kill $A 2>/dev/null; exit' TERM; while :; do afplay "$KIRTAN" & A=$!; wait $A; done ) &
 PLAYER=$!
-stop() { kill $PLAYER 2>/dev/null; pkill -P $PLAYER 2>/dev/null; pkill -f "afplay $KIRTAN" 2>/dev/null; osascript -e "set volume output volume $WAS"; }
-trap stop EXIT INT TERM
+TEST=
+stop() { kill $PLAYER $TEST 2>/dev/null; osascript -e "set volume output volume $WAS"; }
+trap stop EXIT
+trap 'exit 1' INT TERM
 
 rm -rf "$OUT/phone.xcresult"
 xcodebuild test-without-building -project AmritBani.xcodeproj -scheme AmritBani -destination "id=$PHONE" -derivedDataPath "$OUT/dd" \
-  -resultBundlePath "$OUT/phone.xcresult" -parallel-testing-enabled NO SWIFT_OPTIMIZATION_LEVEL=-O "${ONLY[@]}" > "$OUT/test.log" 2>&1
+  -resultBundlePath "$OUT/phone.xcresult" -parallel-testing-enabled NO SWIFT_OPTIMIZATION_LEVEL=-O "${ONLY[@]}" > "$OUT/test.log" 2>&1 &
+TEST=$!
+wait $TEST
+TEST=
 grep -E "error:|Test Case.*(passed|failed|skipped)" "$OUT/test.log" | sort -u | cut -c1-300
 stop; trap - EXIT INT TERM
+rm -rf "$OUT/Voices"
 
 xcrun devicectl device copy from --device "$PHONE" --domain-type appDataContainer --domain-identifier com.nikhilsi.AmritBani.debug \
   --source "Library/Application Support/Voices" --destination "$OUT/Voices" > "$OUT/copy.log" 2>&1 && ls -la "$OUT/Voices"
+cat "$OUT/Voices/microphone.txt" 2>/dev/null       # testTheMicrophoneChanging means something only if its engine stopped

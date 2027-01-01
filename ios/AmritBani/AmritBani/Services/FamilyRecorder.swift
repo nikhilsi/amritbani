@@ -4,12 +4,16 @@ import UIKit
 
 /// Family voices (#667): records a family member reciting a bani, as AAC, mono, 64 kbps (F4), with Start,
 /// Pause and Finish. The screen stays on while recording, since the reciter reads from it, and recording goes
-/// on if the phone locks anyway. A call or Siri pauses it, and Resume carries on; it doesn't resume by itself,
+/// on if the phone locks anyway. A call pauses it, and Resume carries on; it doesn't resume by itself,
 /// so nothing is recorded that wasn't meant to be. The player is paused first, and the audio session is put
 /// back after, only when this turned it on (review finding 3), the way Find by listening does it.
 ///
 /// A recording of a shabad (#804) can carry on from Find by listening instead: `take` goes on with its microphone
 /// and starts with what it had already heard.
+///
+/// Every recording is made with LiveMicrophone, whose file stays open through a call. iOS's own AVAudioRecorder, used
+/// before, starts its file over when it's resumed after one, and what was recorded before the call is gone (found on an
+/// iPhone 18 Pro Max, iOS 27.3, Dec 31).
 @MainActor
 @Observable
 final class FamilyRecorder {
@@ -25,8 +29,11 @@ final class FamilyRecorder {
     private(set) var phase: Phase = .idle
     /// Seconds recorded so far.
     private(set) var elapsed: Double = 0
+    /// Resume was tapped, and iOS hasn't given the microphone back yet.
+    private(set) var isResuming = false
 
-    @ObservationIgnored private var recorder: (any SoundRecorder)?
+    @ObservationIgnored private var recorder: LiveMicrophone?
+    @ObservationIgnored private var resuming: Task<Void, Never>?
     @ObservationIgnored private var ticker: Task<Void, Never>?
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
     @ObservationIgnored private weak var playback: PlaybackService?
@@ -48,15 +55,17 @@ final class FamilyRecorder {
         self.playback = playback
         playback.pause()
         playback.keepPlace()        // Play from AirPods mustn't move a finished set's screen from under the recording
+        let microphone = LiveMicrophone()
         do {
             let session = AVAudioSession.sharedInstance()
             sessionOn = true
             try session.setCategory(.record, mode: .default)
             try session.setActive(true)
-            let r = try AVAudioRecorder(url: file, settings: FamilyVoiceStore.recordingSettings)
-            guard r.goOn() else { throw CocoaError(.fileWriteUnknown) }
-            run(r)
+            try microphone.start()
+            try microphone.record(to: file, raised: false)
+            run(microphone)
         } catch {
+            microphone.stop()
             restoreSession()
             phase = .failed(error.localizedDescription)
         }
@@ -69,7 +78,7 @@ final class FamilyRecorder {
         playback.keepPlace()
         sessionOn = true                                    // the listener turned it on, and this puts it back
         do {
-            try microphone.record(to: file)
+            try microphone.record(to: file, raised: true)
             run(microphone)
         } catch {
             microphone.stop()
@@ -78,34 +87,85 @@ final class FamilyRecorder {
         }
     }
 
-    private func run(_ r: any SoundRecorder) {
-        recorder = r
-        elapsed = r.seconds
+    private func run(_ microphone: LiveMicrophone) {
+        recorder = microphone
+        elapsed = microphone.seconds
         phase = .recording
         watchPlayback()
         ScreenAwake.set(true, for: awake)          // through the app's keeper, so the reader's own hold stays
         let center = NotificationCenter.default
-        observers.append(center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] _ in
+        observers.append(center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] note in
+            // iOS says when it ends too, which can come after Resume was tapped.
+            guard note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt == AVAudioSession.InterruptionType.began.rawValue else { return }
             MainActor.assumeIsolated { self?.pause() }
         })
-        // EarPods plugged in or out stops the microphone's engine. AVAudioRecorder carries on by itself.
-        if r is LiveMicrophone {
-            observers.append(center.addObserver(forName: .AVAudioEngineConfigurationChange, object: nil, queue: .main) { [weak self] _ in
-                MainActor.assumeIsolated {
-                    // It couldn't go on just now (a call is coming in): paused, for Resume (#804 review, finding 8).
-                    guard let self, self.phase == .recording, self.recorder?.goOn() == false else { return }
-                    self.pause()
-                }
-            })
-        }
+        // EarPods plugged in or out stops the microphone's engine. It's replaced once iOS's message has been answered: an
+        // engine let go while answering can hang the app (AVAudioEngine.h).
+        observers.append(center.addObserver(forName: .AVAudioEngineConfigurationChange, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor [weak self] in self?.microphoneChanged() }
+        })
         ticker = Task { [weak self] in
             while !Task.isCancelled {
                 try? await Task.sleep(for: .milliseconds(250))
                 guard let self, let recorder = self.recorder else { return }
                 self.elapsed = recorder.seconds
+                if recorder.hasFailed {             // the phone is full: what's there is saved, or said to be unsaved
+                    self.finish()
+                    return
+                }
+            }
+        }
+        #if DEBUG
+        changeMicrophoneIfAsked()
+        #endif
+    }
+
+    /// The recording goes on with the microphone as it is now. If iOS doesn't give it just then, it's asked for again, as
+    /// Resume does; a call coming in ends that.
+    private func microphoneChanged() {
+        guard phase == .recording, let recorder, !recorder.isRunning else { return }
+        let goesOn = recorder.resume()
+        #if DEBUG
+        noteMicrophone("its engine stopped at \(recorder.seconds) s, \(goesOn ? "on again at once" : "asking again")")
+        #endif
+        if !goesOn {
+            pause()
+            resume()
+        }
+    }
+
+    #if DEBUG
+    /// Test aid: "-ABChangeMicrophone" turns the iPhone's microphone to stereo 8 seconds into a recording, which stops its
+    /// engine as EarPods do. What happened goes into Voices/microphone.txt, which scripts/phone-recording-tests.sh prints.
+    private func changeMicrophoneIfAsked() {
+        guard ProcessInfo.processInfo.arguments.contains("-ABChangeMicrophone") else { return }
+        Task {
+            try? await Task.sleep(for: .seconds(8))
+            let session = AVAudioSession.sharedInstance()
+            do {
+                guard let input = session.availableInputs?.first(where: { $0.portType == .builtInMic }),
+                      let source = input.dataSources?.first(where: { $0.supportedPolarPatterns?.contains(.stereo) == true }) else {
+                    return noteMicrophone("no stereo here")
+                }
+                try session.setPreferredInput(input)
+                try source.setPreferredPolarPattern(.stereo)
+                try input.setPreferredDataSource(source)
+                try session.setPreferredInputOrientation(.portrait)
+                try? await Task.sleep(for: .seconds(2))
+                noteMicrophone("changed, now \(session.inputNumberOfChannels) channels")
+            } catch {
+                noteMicrophone("couldn't be changed: \(error)")
             }
         }
     }
+
+    private func noteMicrophone(_ what: String) {
+        guard let recorder, let folder = recorder.url?.deletingLastPathComponent().deletingLastPathComponent() else { return }
+        let file = folder.appendingPathComponent("microphone.txt")
+        let before = (try? String(contentsOf: file, encoding: .utf8)) ?? ""
+        try? (before + "microphone: " + what + "\n").write(to: file, atomically: true, encoding: .utf8)
+    }
+    #endif
 
     /// The paath started from the lock screen, Control Center or AirPods while recording: it's paused again, so it
     /// isn't left "playing" silently under the microphone. The recording goes on.
@@ -121,32 +181,53 @@ final class FamilyRecorder {
     }
 
     func pause() {
+        stopResuming()                      // another call came in while Resume was waiting
         guard phase == .recording, let recorder else { return }
-        recorder.wait()
+        recorder.pause()
         elapsed = recorder.seconds
         phase = .paused
     }
 
+    /// Goes on with the same recording. Right after another app had the sound, iOS refuses the microphone for a while
+    /// (5 seconds on an iPhone 18 Pro Max), so it's asked again for up to 10. Still paused if it never comes, in the
+    /// middle of a call: Finish keeps what was recorded.
     func resume() {
-        guard phase == .paused, let recorder else { return }
-        try? AVAudioSession.sharedInstance().setActive(true)
-        // It can't carry on just now, in the middle of a call: still paused, and Finish keeps what was recorded.
-        if recorder.goOn() { phase = .recording }
+        guard phase == .paused, resuming == nil else { return }
+        isResuming = true
+        resuming = Task { [weak self] in
+            let end = ContinuousClock.now + .seconds(10)            // by the clock: it can't start minutes later by itself
+            while ContinuousClock.now < end {
+                guard let self, !Task.isCancelled, let recorder = self.recorder else { return }
+                if (try? AVAudioSession.sharedInstance().setActive(true)) != nil, recorder.resume() {
+                    self.phase = .recording
+                    break
+                }
+                try? await Task.sleep(for: .milliseconds(500))
+            }
+            if !Task.isCancelled { self?.stopResuming() }
+        }
+    }
+
+    private func stopResuming() {
+        resuming?.cancel()
+        resuming = nil
+        isResuming = false
     }
 
     /// Ends the recording and hands over its file.
     func finish() {
         guard phase == .recording || phase == .paused, let recorder else { return }
         elapsed = recorder.seconds
-        let url = recorder.end()
+        recorder.stop()
         tearDown()
-        phase = .finished(url)
+        phase = recorder.url.map { .finished($0) } ?? .idle
     }
 
     /// Stops and throws the recording away.
     func cancel() {
         if let recorder {
-            try? FileManager.default.removeItem(at: recorder.end())
+            recorder.stop()
+            recorder.url.map { try? FileManager.default.removeItem(at: $0) }
         }
         tearDown()
         phase = .idle
@@ -154,6 +235,7 @@ final class FamilyRecorder {
     }
 
     private func tearDown() {
+        stopResuming()
         ticker?.cancel()
         ticker = nil
         observers.forEach { NotificationCenter.default.removeObserver($0) }
@@ -177,34 +259,5 @@ final class FamilyRecorder {
 private extension FamilyRecorder.Phase {
     var isFailed: Bool {
         if case .failed = self { true } else { false }
-    }
-}
-
-/// What a recording is made with: iOS's own recorder, or the microphone Find by listening had on.
-@MainActor
-private protocol SoundRecorder: AnyObject {
-    var seconds: Double { get }
-    func goOn() -> Bool
-    func wait()
-    /// Ends it and gives back its file.
-    func end() -> URL
-}
-
-extension AVAudioRecorder: SoundRecorder {
-    fileprivate var seconds: Double { currentTime }
-    fileprivate func goOn() -> Bool { record() }
-    fileprivate func wait() { pause() }
-    fileprivate func end() -> URL {
-        stop()
-        return url
-    }
-}
-
-extension LiveMicrophone: SoundRecorder {
-    fileprivate func goOn() -> Bool { resume() }
-    fileprivate func wait() { pause() }
-    fileprivate func end() -> URL {
-        stop()
-        return url ?? FileManager.default.temporaryDirectory
     }
 }

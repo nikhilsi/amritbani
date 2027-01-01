@@ -1,3 +1,4 @@
+import AVFoundation
 import XCTest
 
 /// Recording a shabad on a real iPhone (#804), through its microphone, with kirtan playing from the Mac beside it:
@@ -37,7 +38,7 @@ final class PhoneTests: XCTestCase {
 
     /// iOS's own question about the microphone, the first time.
     private func allowMicrophone() {
-        let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons["Allow"]
+        let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons["Allow"].firstMatch
         if allow.waitForExistence(timeout: 4) { allow.tap() }
     }
 
@@ -92,29 +93,69 @@ final class PhoneTests: XCTestCase {
         keep("Playing")
     }
 
-    /// Siri takes the microphone in the middle, as a call does: the recording waits, paused, and Resume goes on.
-    func testAnInterruption() {
+    /// Another app takes over the sound in the middle, as a call does: the recording waits, paused, and Resume goes on.
+    /// The other app is this test's own runner, brought to the front to play. Siri given its question by the
+    /// test doesn't do it: the recording goes on under the answer (iOS 27.3, Dec 31).
+    func testAnInterruption() throws {
         launch()
         findTheKirtan()
         app.buttons["listen.record.likely"].tap()
         XCTAssertTrue(clock.waitForExistence(timeout: 5))
         sleep(8)
-        XCUIDevice.shared.siriService.activate(voiceRecognitionText: "What time is it")
-        sleep(6)
-        XCUIDevice.shared.press(.home)
-        sleep(2)
-        app.activate()
-        let resume = app.buttons["Resume"]
-        XCTAssertTrue(resume.waitForExistence(timeout: 10), "paused by the interruption, nothing lost")
-        let paused = seconds
-        XCTAssertGreaterThan(paused, 10)
-        keep("Paused")
-        resume.tap()
-        sleep(8)
-        XCTAssertGreaterThanOrEqual(seconds - paused, 6, "and it goes on")
+        try interruptAndResume()
         finishAndSave()
         waitForTheLines()
         keep("Saved")
+    }
+
+    /// The same for a recording started from a page.
+    func testAnInterruptionFromAPage() throws {
+        launch(["-ABOpen", "line:8655", "-ABRecord"])
+        let start = app.buttons["Start"]
+        XCTAssertTrue(start.waitForExistence(timeout: 20))
+        start.tap()
+        allowMicrophone()
+        XCTAssertTrue(clock.waitForExistence(timeout: 8))
+        sleep(8)
+        try interruptAndResume()
+        finishAndSave()
+    }
+
+    /// The microphone changes in the middle, as when EarPods go in: the recording goes on by itself.
+    func testTheMicrophoneChanging() {
+        launch(["-ABOpen", "line:8655", "-ABRecord", "-ABChangeMicrophone"])
+        let start = app.buttons["Start"]
+        XCTAssertTrue(start.waitForExistence(timeout: 20))
+        start.tap()
+        allowMicrophone()
+        XCTAssertTrue(clock.waitForExistence(timeout: 8))
+        sleep(20)
+        XCTAssertTrue(app.buttons["Pause"].exists, "still recording")
+        XCTAssertGreaterThanOrEqual(seconds, 18)
+        keep("After the change")
+        finishAndSave()
+    }
+
+    private func interruptAndResume() throws {
+        let before = seconds
+        XCUIApplication(bundleIdentifier: try XCTUnwrap(Bundle.main.bundleIdentifier)).activate()
+        sleep(2)
+        let session = AVAudioSession.sharedInstance()
+        try session.setCategory(.playback)
+        try session.setActive(true)
+        sleep(6)
+        try session.setActive(false, options: .notifyOthersOnDeactivation)
+        app.activate()
+        let resume = app.buttons["Resume"]
+        XCTAssertTrue(resume.waitForExistence(timeout: 10), "paused by the interruption")
+        let paused = seconds
+        XCTAssertGreaterThanOrEqual(paused, before, "nothing lost")
+        XCTAssertLessThan(paused, before + 7, "and it didn't count on while the other app had the sound")
+        keep("Paused")
+        resume.tap()
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 12), "iOS gives the microphone back")
+        sleep(8)
+        XCTAssertGreaterThanOrEqual(seconds - paused, 6, "and it goes on, from where it was")
     }
 
     /// From a page with Start, and iOS closing the app in the middle of it: saved at the next launch.
