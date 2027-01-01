@@ -2,23 +2,23 @@
 
 Every claim made about the app, checked against what's built in the repo today (commit 8c4c687 and later). Layer C in the [test plan](test-plan.md): run before every build goes to testers or the store.
 
-**Sources checked:** Nikhil's texts with the friend (Nov 28 to Dec 5), the App Store description and review notes (appstore/metadata), the TestFlight notes, the website's privacy page (amritbani.app/privacy), and the app's Help and About screens.
+**Sources checked:** what Nikhil told testers (Nov 28 to Dec 5), the App Store description and review notes (appstore/metadata), the TestFlight notes, the website's privacy page (amritbani.app/privacy), and the app's Help and About screens.
 
-## To the friend (texts)
+## Told to testers
 
 | Promise | Built? | Evidence |
 |---|---|---|
 | Each word lights up as it's recited | Yes | Phone rounds 10 and 11; UI test Follow (the lit line carries the word) |
 | Hold the phone near kirtan and it finds the shabad | Yes | UI test Find by listening (Ang 201 from a known recording); phone round 11 with a real kirtan |
-| Record your mother; her voice plays; kids can learn from it | Yes | Phone round 11 (T50 to T52, T58) |
+| Record a family member. Their voice plays, and children can learn from it | Yes | Phone round 11 (T50 to T52, T58) |
 | Learn: hear a line, say it, see which words were right | Yes | Phone round 11 (T53 to T57) |
 | Follow off turns off both the scrolling and the highlight | Yes | UI test Follow, on the Simulator and the iPhone |
 | A sound-wave type icon for Find by listening | Yes | The Home row and the search box's button both use the sound wave (#713) |
 | Accessibility, text size following iOS | Yes | Checked at the largest size; this round's fixes for the player and the theme choices at large sizes |
-| Keeps playing like Spotify, CarPlay | Yes | Background audio; the friend: "Car play works great" |
+| Keeps playing in the background and in CarPlay | Yes | Background audio. A tester has used it in a car |
 | A new build with the fixes | Build 5 sent Dec 5; build 6 carries this round | NOW.md |
 
-Still open with the friend: the translation his mother flagged (#676), waiting on a screenshot.
+Still open that day: a translation a tester asked about (#676). Closed December 6.
 
 ## App Store description
 

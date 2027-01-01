@@ -1,5 +1,7 @@
 # Promise check, December 31, 2026 (iPhone 1.2, build 8)
 
+**What came of it:** all nine findings were fixed or answered the same evening, and the privacy page was published before the app was sent. The answers are S1 to S13 in [the review](../reviews/2026-12-31-record-shabad-review.md).
+
 Layer C in the [test plan](test-plan.md). What changed since 1.1 is in [release-1.2.md](../release-1.2.md). Each sentence was read against the iPhone code on main. Nothing was run for this check: a test named here is the one that covers the line, and the two marked "phone" are in PhoneTests, run on an iPhone 18 Pro Max the same day.
 
 "Sometimes" means the line is true only some of the time. What each one needs is under Findings.
