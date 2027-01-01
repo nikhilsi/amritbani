@@ -43,7 +43,7 @@ No role word for the person anywhere. Where one is needed it's "voice", as in th
 
 | # | Decision | Why |
 |---|---|---|
-| R1 | **The timing is the trial's "pieces" path** (scripts/trials/2026-12-31-kirtan-lines), run on the phone with the model the app has, over the whole recording after Finish. Ported to Swift against a Python fixture. Kotlin is next, against the same one. | 99.4% on the marked kirtans, and it gives the words too. |
+| R1 | **The timing is the trial's "pieces" path** (scripts/trials/2026-12-31-kirtan-lines), run on the phone with the model the app has, over the whole recording after Finish. Ported to Swift and Kotlin against one Python fixture. | 99.4% on the marked kirtans, and it gives the words too. |
 | R2 | **The rows are the ones the app plays today:** line, start, end, flag, row, word starts. A line sung again is another row, and so is a line the singer goes back to the start of, since a row holds each word once. | The player, the lit line and the lit word work by time and need no new rules. |
 | R3 | **A recording belongs to a bani or to a shabad** (book and shabad number) in the one store of family recordings. Its list on the phone reads the old entries as they are. | The recordings people already made must survive the update. |
 | R4 | **Banis keep their own timing** (PaathTiming) and their Add a family voice. | It works, and recited paath runs in order. |
@@ -60,7 +60,7 @@ No role word for the person anywhere. Where one is needed it's "voice", as in th
 
 ## Checks
 
-- Both ports (Swift done, Kotlin to come) against the Python fixture, row for row, and the five test kirtans end to end on the iPhone's and Android's own model.
+- Both ports against the Python fixture, row for row, and the five test kirtans end to end on the iPhone's and Android's own model.
 - An update over 1.1 with family voices on the phone: every recording is there, plays and lights.
 - The join: a recording that starts in Find by listening has no gap, no repeat and no jump in loudness.
 - A long recording (an hour), a call in the middle, the phone locked, and the app closed right after Finish.

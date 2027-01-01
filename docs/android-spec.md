@@ -9,7 +9,7 @@
 
 ## 1. Goal
 
-One release on Google Play that does everything iPhone 1.1 does. Recording a shabad (#804, [its spec](record-shabad-spec.md)) comes in the next one. Free, no ads, no accounts, no tracking. A few users, made with love: keep the code simple and the process light.
+One release on Google Play that does everything iPhone 1.1 does. Recording a shabad (#804, [its spec](record-shabad-spec.md)) is in 1.2.0. Free, no ads, no accounts, no tracking. A few users, made with love: keep the code simple and the process light.
 
 Done when com.omspark.amritbani is live on Google Play from the OmSpark account.
 
@@ -89,7 +89,8 @@ Everything else on screen is iPhone 1.1's approved text. These differ because th
 | Where | iPhone | Android |
 |---|---|---|
 | Add a family voice, intro | ...stays on this iPhone and in its iCloud backup. | ...The recording stays on this phone. |
-| Family voices, footer | Family voices stay on this iPhone and in its iCloud backup. | Family voices stay on this phone. Share one to keep a copy. |
+| My recordings, footer (1.2.0) | Your recordings stay on this iPhone and in its iCloud backup. | Your recordings stay on this phone. Share one to keep a copy. |
+| While recording kirtan (1.2.0) | Hold your iPhone near the kirtan. | Hold your phone near the kirtan. |
 | Can't open a file | ...Try one from Voice Memos. | AmritBani can't open this recording. Try another one. |
 | Microphone refused | ...Turn it on in Settings, AmritBani, Microphone. | AmritBani needs the microphone to listen. Tap Open Settings, then Permissions, and allow the microphone. |
 | Find by listening | Hold your iPhone near the kirtan. / Try holding your iPhone closer... | The same with "phone". |
@@ -98,6 +99,15 @@ Everything else on screen is iPhone 1.1's approved text. These differ because th
 | Downloads, footer | Downloads wait for Wi-Fi. They keep going when the iPhone is locked. | Downloads wait for Wi-Fi. They keep going when the phone is locked, faster while it's charging. |
 | Recording, under Start | (nothing) | Keep AmritBani open while you record. Leaving it or locking the phone pauses the recording. |
 | Timing a family voice | Getting the lines ready. This takes about a minute, longer for a long bani. | Getting the lines ready. This takes a few minutes, longer for a long bani. |
+
+### Recording a shabad on Android (1.2.0)
+
+The iPhone's screens and words. What differs:
+- Leaving the app or locking the phone pauses a recording (P6), and the line under Start says so.
+- The sound comes from Android's least processed microphone source, made as loud as a recording started from a page.
+- A recording is named with the time it started. The iPhone's has the time it ended.
+- Phones with less than 2.5 GB of memory don't offer it. They show My recordings when there are some.
+- No Send to Nikhil (P8).
 
 ## 9. Google Play
 

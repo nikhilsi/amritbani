@@ -13,7 +13,7 @@
    - **Choose a recording** opens Files, for a recording made earlier: a voice memo saved to Files, or an audio file.
 4. **Getting the lines ready:** the phone works out when each line starts, in about a minute, the words too where it can. The first time, this needs the same one-time 128 MB download as Find by listening.
 5. **Ready:** the new voice is chosen and plays like any other: the line lights up, the words too, with the lock screen, Continue, speed and sets. It says how many lines will light. Lines it couldn't follow stay dark, and the whole recording still plays.
-*(From #804 on, the iPhone's list is My recordings, beside Favorites, with Rename too, and Settings has no row for it: [record-shabad-spec.md](record-shabad-spec.md). iPhone 1.1 and Android have the list below.)*
+*(From #804 on, the iPhone's list is My recordings, beside Favorites, with Rename too, and Settings has no row for it: [record-shabad-spec.md](record-shabad-spec.md). iPhone 1.1 and Android 1.1.0 have the list below.)*
 6. **Settings, Family voices** lists every recording with its voice and bani. Each has:
    - **Share:** sends the recording through WhatsApp, text or email, for family.
    - **Send to Nikhil:** in TestFlight builds only. It sends the recording with a short note (the bani, how many lines lit, the app version) through the same share sheet, so Nikhil can see how the timing went. Nothing is sent without the listener sending it.
@@ -49,7 +49,7 @@ On Nikhil's iPhone in phone round 11 (Dec 5): 36 seconds of Japji Sahib recorded
 
 ## The screen's words (approved Dec 1)
 
-The Settings row, the screen's title and footer, and Remove are iPhone 1.1's and Android's. On the iPhone, #804 replaces them with My recordings and [its own words](record-shabad-spec.md).
+The Settings row, the screen's title and footer, and Remove are version 1.1's. Since 1.2, #804 replaces them with My recordings and [its own words](record-shabad-spec.md).
 
 Added after the review and approved by Nikhil the same day ("yes ok"): the Settings row's second line, "Recordings your family made", and, when closing mid-recording, "Delete this recording?" with Delete and Keep recording. The microphone-denied message and "This couldn't start. Try again." are Find by listening's approved lines, reused.
 
