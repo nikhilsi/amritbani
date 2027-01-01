@@ -89,7 +89,7 @@ Debug builds only. A release build ignores every -AB argument and every extra.
 
 iPhone, as launch arguments: `-ABOpen <screen>` (the list is in ContentView.swift: settings, help, about, downloads, recordings, recording:<track>, favorites, hukamnama, line:<id>, bani:<id>, set:<key>, page:<G|D>:<n>, raag:<id> and more), `-ABPlay <seconds>`, `-ABQuery <text>`, `-ABOptions`, `-ABListen`, `-ABListenFile <16 kHz mono wav>` (heard in place of the microphone), `-ABAddVoice`, `-ABLearn`, `-ABRecord`, `-ABAddRecording <file> <line ID> <name>`, `-ABSampleRecordings`, `-ABClearRecordings`, `-ABFailFirstSave`, `-ABHukamnama <date:first-last>` (pins the day), `-ABFavorites <ids>` ("" clears them), `-ABBaseURL <url>`. Any saved setting works too, in a release build as well: `-hasSeenOnboarding YES`, `-selectedTheme dusk`, `-AppleLanguages "(pa)"`. The rest: `grep -rn '"-AB' ios/AmritBani/AmritBani`.
 
-Android, as intent extras (TestLaunch.kt): `adb -s emulator-5576 shell am start -n com.omspark.amritbani.debug/com.omspark.amritbani.MainActivity --es open bani:2 --es theme dusk`. Also language, size, onboarding, favorites, hukamnama, query, play, baseUrl, listenFile, failNextSave.
+Android, as intent extras (TestLaunch.kt): `adb -s emulator-5576 shell am start -n com.omspark.amritbani.debug/com.omspark.amritbani.MainActivity --es open bani:2 --es theme dusk`. On a new install add `--es onboarding seen`, or `open` closes the app behind the welcome. Also language, size, favorites, hukamnama, query, play, baseUrl, listenFile, failNextSave.
 
 The debug copies are their own apps, "AmritBani (test)", beside the store's: com.nikhilsi.AmritBani.debug and com.omspark.amritbani.debug.
 

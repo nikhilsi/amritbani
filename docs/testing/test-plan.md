@@ -65,13 +65,12 @@ The worst first. Smaller gaps are in the last column of the feature tables. Nikh
 6. **iOS 17 and 18.** The app says it runs there. This Mac has no Simulator for them. Everything ran on iOS 26 and 27.
 7. **The paath on a real Android phone:** locked, a call, headphones pulled out, a car.
 8. **A phone that's really full.** The tests only pretend that a save fails.
-9. **Android 1.2.0 installed over 1.1.0.** A unit test reads 1.1.0's list of recordings.
-10. **Speed on Android,** and how any recitation sounds there.
-11. **A live kirtan in a hall** (no wait). The phone tests use the Mac's speakers.
-12. **VoiceOver and TalkBack in use.** Only the audits have run.
-13. **A cheap Android phone:** the speech model's speed and memory there. Only a Pixel 8a was timed.
-14. **A double press on headphones with Add a family voice open** (iPhone). It must not close the sheet. It may move the paused paath by 15 seconds.
-15. **Android 9 to 16,** and recording or the speech features on anything but Android 17.
+9. **Speed on Android,** and how any recitation sounds there.
+10. **A live kirtan in a hall** (no wait). The phone tests use the Mac's speakers.
+11. **VoiceOver and TalkBack in use.** Only the audits have run.
+12. **A cheap Android phone:** the speech model's speed and memory there. Only a Pixel 8a was timed.
+13. **A double press on headphones with Add a family voice open** (iPhone). It must not close the sheet. It may move the paused paath by 15 seconds.
+14. **Android 9 to 16,** and recording or the speech features on anything but Android 17.
 
 ## What covers each feature
 
@@ -118,7 +117,7 @@ The worst first. Smaller gaps are in the last column of the feature tables. Nikh
 | The lit line and the lit word | `PlaybackLogicTests`, `DataDecodeTests` (each recording's line and word times). `testFollowOffStopsTheHighlight` (the line). The word by ear, December 1 | `PlaybackLogicTest`, `DataDecodeTest`. `PlayingTest` (the line), `RecordingTest.aKirtanThatWasFoundIsRecorded` (the word) | Both: Highlight each word switched off |
 | Follow off and on | `testFollowOffStopsTheHighlight`. After a line was opened: `testPlayingEndsTheHoldOnAnOpenedLine` | `PlayingTest.aTappedLinePlaysAndLightsAndFollowOffPutsTheLightOut` | Android: after a line was opened |
 | Previous and Next by line | `StepAndSetTests` | `StepAndSetTest` | Both: the buttons |
-| Lock screen, headphones, calls | By hand, November 29: locked, the lock screen, Siri or a call | `PlayingTest.theLockScreenPlaysPausesSkipsAndStepsThroughASetOnly`, `playWorksAfterAndroidEndedTheService`. By hand on emulators, December 28: Play after 11 minutes locked, and Play from headphones after Android 8 closed the app | Numbers 7 and 14 in the list above |
+| Lock screen, headphones, calls | By hand, November 29: locked, the lock screen, Siri or a call | `PlayingTest.theLockScreenPlaysPausesSkipsAndStepsThroughASetOnly`, `playWorksAfterAndroidEndedTheService`. By hand on emulators, December 28: Play after 11 minutes locked, and Play from headphones after Android 8 closed the app | Numbers 7 and 13 in the list above |
 | Speed, with the voice's own pitch | By hand, November 29 and December 1: 0.25x, 0.75x, 1.5x | | Android: all of it |
 | Continue from the saved line | `PlaybackLogicTests`. `testPlayGoesToTheSavedLineAtOnce`. After closing the app by hand, November 29 | `PlaybackLogicTest`. `PlayingTest.playGoesOnFromTheSavedPlace`, `thePageGoesToTheSavedLineAtOnce` | |
 | Another reciter, from the same line | `PlaybackLogicTests`, `BookLogicTests`. By hand, November 29 | `PlaybackLogicTest`, `BookLogicTest`. `PlayingTest.anotherVoiceCarriesOnFromTheSameLine` (a bani) | Android: in a book |
@@ -136,7 +135,7 @@ The worst first. Smaller gaps are in the last column of the feature tables. Nikh
 | Find by listening | `KirtanSearchTests`, `KirtanModelTests`. `testFindByListeningFindsAKnownKirtan`. Through the microphone: `PhoneTests.testKirtanInTheRoom` | `KirtanSearchTest`, `ResamplerTest`. `SpeechTest.aKnownKirtanIsFound`. Through the microphone: `PhoneRecordingTest.kirtanInTheRoom` | Both: the stop after two minutes |
 | The paath pauses while it listens | By hand, December 5 | | Android: all of it |
 | Record a shabad | `KirtanTimingTests`, `RecordingLevelTests`. `testRecordingAKirtanThatWasFound`, `testRecordingFromAPageWaitsForStart`. All five `PhoneTests` | `KirtanTimingTest`, `RecordingLevelTest`. `RecordingTest.aKirtanThatWasFoundIsRecorded`, `aRecordingFromAPageWaitsForStart`, `leavingTheAppPausesARecording`. `AudioTest.aRecordingThatCarriesOnHasNoJoin`. All three in `PhoneRecordingTest` | Both: Choose a recording, through the file picker |
-| Nothing loses a recording | `testARecordingSurvivesTheAppClosing`, `testASaveThatFailsKeepsTheRecording`. `PhoneTests`: another app takes the sound, the microphone changes, the app is closed. By hand, December 31: an update from 1.1, a damaged list | `FamilyVoicesTest` (1.1.0's list, a failed save, a damaged list, one cut off). `RecordingTest.aSaveThatFailsKeepsTheRecording`, `aRecordingSurvivesTheAppClosing`. `AudioTest.theRecorderPausesAndItsRecordingIsSaved`. `PhoneRecordingTest.anInterruption`. The app really killed: by hand, December 31 | Numbers 1, 3, 4, 5, 8 and 9 in the list above |
+| Nothing loses a recording | `testARecordingSurvivesTheAppClosing`, `testASaveThatFailsKeepsTheRecording`. `PhoneTests`: another app takes the sound, the microphone changes, the app is closed. By hand, December 31: an update from 1.1, a damaged list | `FamilyVoicesTest` (1.1.0's list, a failed save, a damaged list, one cut off). `RecordingTest.aSaveThatFailsKeepsTheRecording`, `aRecordingSurvivesTheAppClosing`. `AudioTest.theRecorderPausesAndItsRecordingIsSaved`. `PhoneRecordingTest.anInterruption`. By hand, December 31: the app really killed, and 1.2.0 installed over 1.1.0 with a family voice (the same files, listed, played and lit) | Numbers 1, 3, 4, 5 and 8 in the list above |
 | My recordings: play, rename, remove | `testMyRecordings` | `RecordingTest.myRecordings`, `aBanisRecordingGoesOnFromItsPlace` | Both: Share from the "..." menu |
 | Family voices | `PaathTimingTests`. Closing the sheet: `testClosingAFamilyVoiceStaysOnItsBani`. Recorded, timed, played, shared: by hand, December 5 | `PaathTimingTest`, `FamilyVoiceTimerTest`. `SpeechTest.aFamilyVoiceIsTimedAndLights`, `aRecordingInProgressIsntLostToATap`. `AudioTest.aFamilyVoiceIsKeptUnderANewNumberAndReplacesItsOwnOnly` | Both: the file picker, the Replace question |
 | Learn | `LearnScorerTests` (one runs the model on real takes). A lesson, its marks, its place, a family voice: by hand, December 5 | `LearnScorerTest`, `LearnProgressTest`, `LessonLinesTest`. `SpeechTest.aLineRecitedRightIsLearned` | Both: a wrong word said aloud, Learn from here. iPhone: from memory. Android: a voice through the microphone |
