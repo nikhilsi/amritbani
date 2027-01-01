@@ -13,7 +13,7 @@
    - **Choose a recording** opens Files, for a recording made earlier: a voice memo saved to Files, or an audio file.
 4. **Getting the lines ready:** the phone works out when each line starts, in about a minute, the words too where it can. The first time, this needs the same one-time 128 MB download as Find by listening.
 5. **Ready:** the new voice is chosen and plays like any other: the line lights up, the words too, with the lock screen, Continue, speed and sets. It says how many lines will light. Lines it couldn't follow stay dark, and the whole recording still plays.
-*(From #804 on, this list is My recordings, beside Favorites, with Rename too, and Settings has no row for it: [record-shabad-spec.md](record-shabad-spec.md).)*
+*(From #804 on, the iPhone's list is My recordings, beside Favorites, with Rename too, and Settings has no row for it: [record-shabad-spec.md](record-shabad-spec.md). iPhone 1.1 and Android have the list below.)*
 6. **Settings, Family voices** lists every recording with its voice and bani. Each has:
    - **Share:** sends the recording through WhatsApp, text or email, for family.
    - **Send to Nikhil:** in TestFlight builds only. It sends the recording with a short note (the bani, how many lines lit, the app version) through the same share sheet, so Nikhil can see how the timing went. Nothing is sent without the listener sending it.
@@ -25,12 +25,12 @@
 |---|---|---|
 | F1 | **Timing on the phone with the kirtan model** (Find by listening's), and the pipeline's own steps, ported to Swift (`PaathTiming`, checked against the Python): the calibrated pass rule, the longest run of rising starts, and the entries that time dark lines between lit ones. The lines are placed three ways, and the one that lights the most lines is kept: the windowed aligner on every line; the whole-recording aligner on the lines up to the last one the windowed pass lit; the whole-recording aligner on every line (each skipped beyond about 40 minutes, for memory). | Trial part 5: the kirtan model times recited paath about as well as Apple's recognizer, and runs on iOS 17. Apple's recognizer needs iOS 27. The three tries come from the review: lines the reciter never said wreck the whole-recording aligner, and the windowed one loses lines on long recordings. On the eight Khalis recordings, the three tries light as many lines as the pipeline's rule or more (26 minutes of Jaap Sahib: 493 against 314; with 40 unsaid lines in the middle, 416 against 218). |
 | F2 | **Aligned against every line of the bani**, all lengths. A family voice is offered at every length. Lines the reciter didn't say never light. | We can't know which tradition's length a family recites. The aligner skips lines that weren't said. |
-| F3 | **Several family voices, any number.** Each person is one voice. A second recording of the same bani by the same person replaces the first, after asking. | One voice name per person keeps the voice choice clear. Two recordings of one bani by one person would show twice under one name. |
-| F4 | **Recordings stay on the phone, in iCloud backup**, unlike downloads. Saved as AAC, mono, 64 kbps: about 30 MB an hour. Kept in Application Support/Voices, apart from the downloaded recordings, so the launch clean-up never touches them. A recording is saved the moment it's finished or chosen, before its timing; until it's timed it plays without the lit line, and its timing is tried again at the next launch. Numbers are never reused. | They can't be downloaded again, so nothing may lose one. |
+| F3 | **Several family voices, any number.** Each person is one voice. A second recording of the same bani by the same person replaces the first, after asking. | One voice name per person keeps the voice choice clear. Two recordings of one bani by one person would show twice under one name. Since #804 that can still happen after a rename. One cut off by iOS closing the app is saved at the next launch with the date added to its name. |
+| F4 | **Recordings stay on the phone, in iCloud backup**, unlike downloads. Saved as AAC, mono, 64 kbps: about 30 MB an hour. Kept in Application Support/Voices, apart from the downloaded recordings, so the launch clean-up never touches them. A recording is saved the moment it's finished or chosen, before its timing; until it's timed it plays without the lit line, and its timing is tried again at the next launch. Numbers are never reused. Since December 31 (#804) it's recorded with the same recorder as kirtan, which goes on in the same file after a call. In 1.1, Resume after a call starts the recording over, and what came before it is lost. | They can't be downloaded again, so nothing may lose one. |
 | F5 | **What can be imported:** whatever iOS's own audio engine opens: m4a (Voice Memos), mp3, wav, aac, caf. WhatsApp's voice notes are Ogg Opus files, which iOS can't open without an outside library, so they aren't offered. A recording played into Voice Memos, or sent as an audio file, works. | The app stays free of outside packages. |
 | F6 | **Send to Nikhil shows only in TestFlight builds.** | It's for the beta. The App Store version has Share. |
 | F7 | **Playback is the catalog's:** a family recording is one more track in the one list the voice choice, sets and Continue read; timing and file come from Voices instead of the bundle and R2; downloads skip it. Its numbers start at 900001, after every catalog number, so it never becomes another bani's default voice. | One player, one set of rules. The code map found five seams, and these use them. |
-| F8 | **Learn uses family voices** once Learn is built: a lesson can play the line in a family voice. | Nikhil, Dec 1: "listen and learn in grandma's voice and then practice. love that." |
+| F8 | **Learn uses family voices:** a lesson can play the line in a family voice. | Nikhil, Dec 1: "listen and learn in grandma's voice and then practice. love that." |
 
 ## Checked so far
 
@@ -48,6 +48,8 @@ The first version played back as the voice "Test" with the line and word lit.
 On Nikhil's iPhone in phone round 11 (Dec 5): 36 seconds of Japji Sahib recorded from a laptop's speaker, timed in 1.7 s with 9 lines lit, played back with the lines lit, and sent with Share and Send to Nikhil.
 
 ## The screen's words (approved Dec 1)
+
+The Settings row, the screen's title and footer, and Remove are iPhone 1.1's and Android's. On the iPhone, #804 replaces them with My recordings and [its own words](record-shabad-spec.md).
 
 Added after the review and approved by Nikhil the same day ("yes ok"): the Settings row's second line, "Recordings your family made", and, when closing mid-recording, "Delete this recording?" with Delete and Keep recording. The microphone-denied message and "This couldn't start. Try again." are Find by listening's approved lines, reused.
 
@@ -69,9 +71,9 @@ Added after the review and approved by Nikhil the same day ("yes ok"): the Setti
 - Remove: "Remove {name}'s recording of {bani}? It's deleted from this iPhone."
 - Screen footer: "Family voices stay on this iPhone and in its iCloud backup."
 - Help entry, **Family voices**: "In a bani, tap the voice name and choose Add a family voice. Record someone in your family, or choose a recording you have. AmritBani lights up each line as they recite."
-- The Send to Nikhil note: "AmritBani family voice: {bani}, {name}, {minutes} min. {n} of {total} lines lit. App {version}, iOS {version}."
+- The Send to Nikhil note, which starts "AmritBani recording:" since #804 and adds the share of it that's lit: "AmritBani family voice: {bani}, {name}, {minutes} min. {n} of {total} lines lit. App {version}, iOS {version}."
 
-The microphone permission line says the app records paath (approved for Find by listening, then shortened to cover Learn on Dec 1: "AmritBani uses the microphone to find a shabad from kirtan, record paath, and hear you recite in Learn.").
+The microphone permission line says the app records paath (approved for Find by listening, then shortened to cover Learn on Dec 1; #804 adds kirtan to it on the iPhone; 1.1 and Android have: "AmritBani uses the microphone to find a shabad from kirtan, record paath, and hear you recite in Learn.").
 
 ## Since settled
 

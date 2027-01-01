@@ -14,7 +14,8 @@ What's active and what governs the next steps. What shipped is in [CHANGELOG.md]
 
 Two features a friend asked for on December 31, 2026. Both go in one release, on iPhone and Android:
 
-- **Record on any shabad, live kirtan included (#804), first.** The one open question was lighting the lines, since kirtan repeats them. The trial says yes: 99% of the time on the right line in clean recordings and 81 to 84% in a computer-made noisy hall, with the word lit too ([results](scripts/trials/2026-12-31-kirtan-lines/README.md)). Nikhil approved the lighting, every screen and the words the same day. Spec: [docs/record-shabad-spec.md](docs/record-shabad-spec.md). The iPhone version is built on main: 98 logic tests, 28 walk-throughs on iPhone and iPad, the sweeps, and an independent review with its findings fixed ([answers](docs/reviews/2026-12-31-record-shabad-review.md)). Next: one new line for his OK ("This couldn't be saved. Try again."), a try on his iPhone for what a Simulator can't show (a real kirtan, a call, headphones), then Android.
+- **Record on any shabad, live kirtan included (#804), first.** The one open question was lighting the lines, since kirtan repeats them. The trial says yes: 99% of the time on the right line in clean recordings and 81 to 84% in a computer-made noisy hall, with the word lit too ([results](scripts/trials/2026-12-31-kirtan-lines/README.md)). Nikhil approved the lighting, every screen and the words the same day. Spec: [docs/record-shabad-spec.md](docs/record-shabad-spec.md). The iPhone version is built on main: 106 logic tests, 28 walk-throughs on iPhone and iPad, the sweeps, tests on a real iPhone with kirtan in the room, and independent reviews with their findings fixed ([answers](docs/reviews/2026-12-31-record-shabad-review.md)). Next: one new line for his OK ("This couldn't be saved. Try again."), headphones in and out by hand, then Android.
+- **A bug in the released iPhone 1.1, fixed on main:** in Add a family voice, Resume after a call starts the recording over, and what was recorded before the call is lost (found on a real iPhone, December 31). 1.1 also deletes a family recording whose save fails, on a full phone. Open: whether the fix goes out on its own or with the recordings. Nikhil's call.
 - **A family member's voice for the whole Sri Guru Granth Sahib Ji (#803), after that.** Starts with a short listening test.
 
 Waiting for a release:
@@ -23,7 +24,7 @@ Waiting for a release:
 
 ## Settled, so it isn't asked again
 
-- Two family voice edge cases stay as they are in both apps (Nikhil, December 30): a recording the app can hardly follow lights a few lines at the wrong time, and on the iPhone a recording is lost if the app is force-closed or crashes in the middle.
+- Two family voice edge cases stay as they are in both apps (Nikhil, December 30): a recording the app can hardly follow lights a few lines at the wrong time, and on the iPhone a recording is lost if the app is force-closed or crashes in the middle. The second one is fixed on main since December 31 (#804): it's saved at the next launch.
 - No button for the nearest tradition length: the length picker is on the same screen (December 30).
 - The translation a tester asked about in November was closed on December 6. The translations come from BaniDB under named translators.
 
@@ -69,6 +70,7 @@ The logic tests, the walk-throughs and sweeps on AB iPhone 17 and AB iPad 13 (an
 - `python3 -I scripts/word_timings.py` after any change to line timings, then build_app_data.py. The validator fails a recording with lit lines and no word times.
 - `python3 scripts/validate_app_data.py` after every data build.
 - `python3 -I scripts/check_library.py` after any change to scripts/data/library.json: the Dasam Granth start pages and the groups against BaniDB's text (about a minute).
-- `cd ios/AmritBaniTests && swift test`: the app's logic, the bundled data, the timing and search ports against Python, and Learn's scorer (94 tests).
+- `cd ios/AmritBaniTests && swift test`: the app's logic, the bundled data, the timing and search ports against Python, a recording's loudness, and Learn's scorer (106 tests).
 - `python3 scripts/check_theme_contrast.py`: text, highlight, pause-mark and button colors in all four themes.
-- `cd ios/AmritBani && xcodebuild test -project AmritBani.xcodeproj -scheme AmritBani -destination 'id=<Simulator or iPhone>'`: the UI walk-throughs and sweeps (about 50 minutes on a Simulator; the phone runs the walk-throughs only). See docs/testing/test-plan.md for reading the results.
+- `cd ios/AmritBani && xcodebuild test -project AmritBani.xcodeproj -scheme AmritBani -destination 'id=<Simulator or iPhone>'`: the UI walk-throughs and sweeps (about 50 minutes on a Simulator). On a phone add `-only-testing:AmritBaniUITests/WalkThroughTests`. See docs/testing/test-plan.md for reading the results.
+- `scripts/phone-recording-tests.sh`: recording on a real iPhone, with kirtan from the Mac's speakers. Ask Nikhil first.

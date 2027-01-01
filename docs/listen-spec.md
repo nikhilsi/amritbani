@@ -18,7 +18,7 @@
 
 ## How it works
 
-- The microphone feeds a rolling 30 seconds of audio, at 16 kHz.
+- The microphone feeds a rolling 30 seconds of audio, at 16 kHz. Since #804 the iPhone keeps the same 30 seconds at full quality too, for a recording that carries on from here ([R5](record-shabad-spec.md)).
 - Every 5 seconds, the last 30 seconds go through the Core ML model on the phone. Its letter pieces are joined into Gurmukhi words.
 - The words become sound keys, the pipeline's spelling-blind form. Its converters (Gurmukhi to Hindi letters to Roman to sound key) are ported to Swift. Learn's spec already plans the same port.
 - The search is ported to Swift:
@@ -45,7 +45,7 @@
 |---|---|---|
 | S1 | **The listener taps the shabad.** The app never opens one on its own, even when it's likely. Decided by Nikhil, Dec 1: "yes, always tap." | The search can be sure and wrong when the kirtan includes lines from outside the two books. The paper's iPhone app shows candidates for the same reason. |
 | S2 | **Both books are searched.** Bhai Gurdas Ji's vaaran and Bhai Nand Lal Ji's bani are left for later. | They would cut the sure-but-wrong case, but they're new data for the app. |
-| S3 | **The microphone permission line covers Listen and recording paath (#667):** "AmritBani uses the microphone to find the shabad from kirtan near you, and to record paath when you choose. The sound stays on your iPhone." | One line for both uses. It replaces the kirtan-only line approved Dec 1. The speech recognition line isn't needed. Later on Dec 1 Nikhil approved a shorter line that covers Learn too, the one the app has: "AmritBani uses the microphone to find a shabad from kirtan, record paath, and hear you recite in Learn." |
+| S3 | **The microphone permission line covers Listen and recording paath (#667):** "AmritBani uses the microphone to find the shabad from kirtan near you, and to record paath when you choose. The sound stays on your iPhone." | One line for both uses. It replaces the kirtan-only line approved Dec 1. The speech recognition line isn't needed. Later on Dec 1 Nikhil approved a shorter line that covers Learn too, the one 1.1 and Android have (#804 adds recording kirtan): "AmritBani uses the microphone to find a shabad from kirtan, record paath, and hear you recite in Learn." |
 | S4 | **The screen's words** (the download prompt, Listening, Likely, the not-found message) get drafted for Nikhil's OK before they're built. Approved by Nikhil, Dec 1, all of them: the title "Find by listening" (he asked for something more specific than "Listen"), "This couldn't start. Try again." for a failure, and the Help entry, which since Dec 5 starts "Tap Find by listening on the home screen while kirtan is playing near you." (approved by Nikhil). S3's microphone line is approved too. | writing-rules rule 28. |
 
 ## Since settled

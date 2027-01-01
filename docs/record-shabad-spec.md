@@ -43,13 +43,15 @@ No role word for the person anywhere. Where one is needed it's "voice", as in th
 
 | # | Decision | Why |
 |---|---|---|
-| R1 | **The timing is the trial's "pieces" path** (scripts/trials/2026-12-31-kirtan-lines), run on the phone with the model the app has, over the whole recording after Finish. Ported to Swift and Kotlin against one Python fixture. | 99.4% on the marked kirtans, and it gives the words too. |
+| R1 | **The timing is the trial's "pieces" path** (scripts/trials/2026-12-31-kirtan-lines), run on the phone with the model the app has, over the whole recording after Finish. Ported to Swift against a Python fixture. Kotlin is next, against the same one. | 99.4% on the marked kirtans, and it gives the words too. |
 | R2 | **The rows are the ones the app plays today:** line, start, end, flag, row, word starts. A line sung again is another row, and so is a line the singer goes back to the start of, since a row holds each word once. | The player, the lit line and the lit word work by time and need no new rules. |
 | R3 | **A recording belongs to a bani or to a shabad** (book and shabad number) in the one store of family recordings. Its list on the phone reads the old entries as they are. | The recordings people already made must survive the update. |
 | R4 | **Banis keep their own timing** (PaathTiming) and their Add a family voice. | It works, and recited paath runs in order. |
-| R5 | **One recorder that can start with sound already heard.** The microphone keeps the last 30 seconds at full quality next to the 16 kHz copy the model hears. Record writes them first and goes on from the same microphone, with no gap. | Starting a second recorder would lose the join. |
+| R5 | **One recorder that can start with sound already heard.** The microphone keeps the last 30 seconds at full quality next to the 16 kHz copy the model hears. Record writes them first and goes on from the same microphone, with no gap. Since the phone tests of December 31, every recording is made with it, from a page and in Add a family voice too. | Starting a second recorder would lose the join. And iOS's own recorder starts its file over when it's resumed after a call: what came before is gone. |
 | R6 | **A recording is named in lists by the line it was recorded from,** the one heard or held, not the shabad's first line, which is often a heading. | It's the line the person knows. |
 | R7 | **Same file as today:** AAC, mono, 64 kbps, in iCloud backup, saved before its timing. While it's being made it's written so that it can be read if iOS closes the app, and saved at the next launch. A timing that was cut off is tried again at the next launch. | F4 in the family voice spec. |
+| R8 | **A recording from Find by listening is made as loud as one started from a page.** One boost, from what was heard before the tap, kept for the whole recording. It's turned down only when something much louder comes, and comes back at 4 dB a second. | Find by listening's microphone is in measurement mode, which adds no volume. On an iPhone 18 Pro Max the recording was 24 dB softer. The model keeps hearing the sound as it is. |
+| R9 | **A call pauses the recording, and Resume keeps asking for the microphone for up to 10 seconds,** with a spinner by the clock. Nothing resumes by itself. | iOS refused the microphone for about 5 seconds after another app had the sound. |
 
 ## To work on while building
 
@@ -58,8 +60,9 @@ No role word for the person anywhere. Where one is needed it's "voice", as in th
 
 ## Checks
 
-- Both ports against the Python fixture, row for row, and the five test kirtans end to end on the iPhone's and Android's own model.
+- Both ports (Swift done, Kotlin to come) against the Python fixture, row for row, and the five test kirtans end to end on the iPhone's and Android's own model.
 - An update over 1.1 with family voices on the phone: every recording is there, plays and lights.
 - The join: a recording that starts in Find by listening has no gap, no repeat and no jump in loudness.
 - A long recording (an hour), a call in the middle, the phone locked, and the app closed right after Finish.
+- On Nikhil's iPhone 18 Pro Max, December 31 (`scripts/phone-recording-tests.sh`, a kirtan from the Mac's speakers): found and recorded through the microphone, lit on the same line as the studio recording 93 to 97% of the time while it was sung, at a page recording's loudness (-28 dB); it goes on with another app in front and under Siri's answer; another app taking the sound, as a call does, pauses it, and Resume goes on in the same file, both ways of recording; closed in the middle, it's there at the next launch. Still to check by hand: headphones in and out, and the phone locked.
 - The walk-throughs, sweeps, promise check and review of every release ([test plan](testing/test-plan.md)).

@@ -8,7 +8,7 @@ Each layer catches a different kind of problem.
 
 | Code | Layer | What it catches | Runs |
 |---|---|---|---|
-| L | Logic tests (`cd ios/AmritBaniTests && swift test`, 98 today) | Wrong rules: timing, search, scoring, playlists, places | Every change |
+| L | Logic tests (`cd ios/AmritBaniTests && swift test`, 106 today) | Wrong rules: timing, search, scoring, playlists, places | Every change |
 | D | Data checks (`scripts/validate_app_data.py`, pipeline tests, contrast check) | Missing or broken text, timings, word times, colors | Every data build |
 | U | UI tests (`AmritBaniUITests/WalkThroughTests`, 28 walk-throughs) | A feature that doesn't work when a person uses it | Every change to a screen; all of them, on an iPhone and an iPad Simulator, before a build goes out. On Nikhil's iPhone when he asks for it |
 | S | Sweeps (`AmritBaniUITests/SweepTests`) | Cut-off text, missing labels, small tap areas and poor contrast, in any theme, language or text size, on iPhone and iPad | Before a build goes out |
@@ -23,7 +23,7 @@ Each layer catches a different kind of problem.
 
 | Feature | Today | Plan |
 |---|---|---|
-| Home: the header, Continue, Hukamnama, the Find by listening row, the sets, All banis, the two books | P (rounds 4 to 7) | U: each row opens its screen. S |
+| Home: the header, Continue, Hukamnama, the Find by listening row, My recordings once there is one, the sets, All banis, the two books | P (rounds 4 to 7) | U: each row opens its screen. S |
 | Sets: Morning, Evening, Night, For hard times, For peace; Play all moves bani to bani | L (playlists), P (round 2) | U: a set's screen opens and plays |
 | All banis, in the library file's groups | P (round 4) | U: opens, a bani opens from it |
 | Sri Guru Granth Sahib Ji by raag then ang; Go to an ang | P (rounds 3, 4) | U: raag to ang to the page |
@@ -31,7 +31,7 @@ Each layer catches a different kind of problem.
 | Today's Hukamnama: fetched, kept, shown offline with its date | P (round 9) | U: opens; offline shows the last one |
 | Search by first letters, Roman letters or English; results open at the line; Back keeps the search, the house clears it | L (SearchLogic), P (rounds 4 to 6) | U: "ssnh" finds Ang 1 and opens it (Simulator; no typing on the iPhone yet) |
 | The search choices box above the bottom search field | R, screenshots | U: the box shows when search opens. S: themes, large text, sideways, iPad |
-| Favorites: touch and hold a line to save; the heart opens Favorites | P (round 4) | U |
+| Favorites: touch and hold a line to save; the heart opens Favorites, with My recordings beside them (#804) | P (round 4) | U |
 | Share a line as a picture card | P (round 4) | U: the share sheet opens |
 
 ## Reading
@@ -70,7 +70,7 @@ Each layer catches a different kind of problem.
 | Find by listening: the one-time model download, listening, the top three, Likely, tap opens at the line | L (search and model match Python), Mac trials, P (round 11) | U: fed a known kirtan file (`-ABListenFile`), Ang 201 shows as Likely. P for the real microphone |
 | The paath pauses while listening; the person taps Play after | R, P (round 11) | U |
 | Family voices: add by recording or choosing a file, the timing, playing as a voice | L (PaathTiming matches Python), Simulator timing, P (round 11) | U: add from a file (`-ABTimeVoice`), it plays with lines lit, Remove asks first. P for recording |
-| Record a shabad (#804): from Find by listening with what was already heard, from a page with Start or a file, the name filled in and selected, the lines and words of kirtan with its repeats | L (KirtanTiming matches Python), the trial, U: a known kirtan is found, recorded, paused, named, played with a line lit, and its card is on the ang; from a page it waits for Start; one cut off by the app closing is there at the next launch; a save that fails keeps it | P for a real kirtan: the sound, a call in the middle, headphones |
+| Record a shabad (#804): from Find by listening with what was already heard, from a page with Start or a file, the name filled in and selected, the lines and words of kirtan with its repeats | L (KirtanTiming matches Python), the trial, U: a known kirtan is found, recorded, paused, named, played with a line lit, and its card is on the ang; from a page it waits for Start; one cut off by the app closing is there at the next launch; a save that fails keeps it | PhoneTests: kirtan through the microphone, an interruption, the microphone changing. P for headphones, the phone locked, and a live kirtan |
 | My recordings, beside Favorites and from Home: play, Rename, Share, Send to Nikhil (test builds), Remove | U: opened from Home, renamed, played, removed; empty after | S |
 | Learn: the button's states, a lesson, marks, tips, from memory, progress, a family voice | L (LearnScorer), Mac trial, P (round 11) | U: a lesson opens on line 1 and Next line moves on. P for a learner's voice |
 
@@ -85,7 +85,7 @@ Each layer catches a different kind of problem.
 
 ## The UI tests
 
-Run them all: `cd ios/AmritBani && xcodebuild test -project AmritBani.xcodeproj -scheme AmritBani -destination 'id=<Simulator or iPhone>'`. Read results with `xcrun xcresulttool get test-results summary --path <bundle>`, and the screenshots with `export attachments`.
+Run them all: `cd ios/AmritBani && xcodebuild test -project AmritBani.xcodeproj -scheme AmritBani -destination 'id=<Simulator or iPhone>'`. On a phone add `-only-testing:AmritBaniUITests/WalkThroughTests`: the sweeps are for Simulators, and PhoneTests has its own script. Read results with `xcrun xcresulttool get test-results summary --path <bundle>`, and the screenshots with `export attachments`.
 
 **Walk-throughs (WalkThroughTests):**
 
@@ -98,6 +98,7 @@ Run them all: `cd ios/AmritBani && xcodebuild test -project AmritBani.xcodeproj 
 
 7. The 1.1 fixes (Dec 28): Play starts from the ang on screen; playing ends the hold on a line opened from Favorites; coming back to a page doesn't jump to the opened line; the Hukamnama's lines have the touch and hold menu, and Home's row has no Roman letters in Punjabi; the Downloads line moves and Stop ends it (this one uses the internet); Pause then Play with Follow off keeps the place; back on a page after playing another ang, Play starts from the page. the Downloads row says how many recordings didn't download, after three tries of each, and still says so after a relaunch; Play after a set or a book ends starts it over; Next on headphones leaves an open family recording alone; a tapped line leaves the Sehaj Paath's place. Each was run on code without its fix too, and fails there, except the two on Downloads.
 8. Also for 1.1: a bani chosen after its set ended plays itself; closing Add a family voice stays on its bani; Go to an ang takes only real angs; Play goes to the saved line at once; a search with very many results says it stops at 200 lines (the last two Dec 30).
+9. Recording a shabad (#804, Dec 31): a kirtan that was found is recorded, paused, named and played with a line lit, and its card is on the ang; from a page it waits for Start; one cut off by the app closing is there at the next launch; a save that fails keeps the recording; My recordings opens from Home, renames, plays and removes.
 
 **Sweeps (SweepTests):** twenty screens and sheets (Onboarding, Home, Japji Sahib, Ang 618, a long-named bani, Options, Learn, Add a family voice, Find by listening, Settings, Downloads, My recordings (with and without any), a recording, an ang with one, Record this shabad, Favorites, Hukamnama, Help, About). `testSweep` runs each in English, Punjabi and Hindi at three text sizes (default, XXXL, AX-XL), with a screenshot and Apple's audit for cut-off text, labels and tap areas. At AX-XL it looks again after one swipe up, since the first screenful hides the rows lower down. `testThemes` runs each in all four themes for contrast. To share the work, give each Simulator its own languages with TEST_RUNNER_SWEEP_LANGUAGES (for example `pa,hi`). Run both on an iPhone and an iPad Simulator, then look at the screenshots at the two largest sizes: on Dec 5 the eye found broken Downloads rows the audit didn't flag.
 
@@ -112,12 +113,15 @@ Run them all: `cd ios/AmritBani && xcodebuild test -project AmritBani.xcodeproj 
 - Apple's contrast audit misreads text on iOS 26's see-through glass. When it flags contrast, the test measures the text's own pixels in the screenshot (the two largest color groups in each text's frame, and the faintest text in a row), and the pixels decide. What they overrule is listed in the "Contrast the screenshot overruled" attachment.
 - Text flagged as cut off fails, unless a person has already looked at that exact flag and found the text whole: those are in AmritBaniUITests/SweepReviewed.swift and listed again in "Sweep, looked at before". Most are Punjabi and Hindi words whose vowel marks reach past the line the audit measures. Looking at each one on Dec 5 found the Family voices title really cut off in Punjabi and Hindi; screen titles now shrink to fit. A new flag needs a look at its screenshot before it goes on the list.
 
-**Device run:** the same tests on Nikhil's iPhone (an iPhone 15 Pro). Dec 6: 4 passed, 2 skipped as planned (Find by listening reads a file on the Mac; typing is blocked by Apple's device bug). The phone must be unlocked with its screen on, or the run times out "enabling automation mode". On the phone the full audit lost the element on contrast flags, so the audit now runs contrast in its own pass, with the same pixel check as the sweeps. The search test on Home skips when today's Hukamnama hasn't loaded, since it comes from the internet.
+**Recording on a phone (PhoneTests):** `scripts/phone-recording-tests.sh <phone> <folder>` plays a kirtan from the Mac's speakers, runs these on the iPhone lying beside it, and copies the recordings back to compare. Five tests: kirtan in the room, with another app in front for a while; another app taking the sound, as a call does, for both ways of recording; the microphone changing, as with EarPods; and the app closed in the middle. Ask Nikhil first. On December 31 they found two things no Simulator shows: recordings from Find by listening far too soft, and a recording started over after a call. Run them when anything that records changes.
+
+**Device run:** the same tests on Nikhil's iPhone (an iPhone 18 Pro Max since December 31; the results below are from an iPhone 15 Pro). Dec 6: 4 passed, 2 skipped as planned (Find by listening reads a file on the Mac; typing is blocked by Apple's device bug). The phone must be unlocked with its screen on, or the run times out "enabling automation mode". On the phone the full audit lost the element on contrast flags, so the audit now runs contrast in its own pass, with the same pixel check as the sweeps. The search test on Home skips when today's Hukamnama hasn't loaded, since it comes from the internet.
 
 ## What still needs a person
 
 - A double press on headphones while a family recording is open: it must not close the sheet. It may skip the paused paath by 15 seconds.
-- The microphone hearing kirtan or paath across a room.
+- A live kirtan in a hall, and headphones in and out while recording. PhoneTests covers a kirtan from speakers.
+- A recording going on with the phone locked.
 - How the recitations sound, at every speed.
 - The lock screen, Control Center, headphones and the car.
 - Whether it feels right.

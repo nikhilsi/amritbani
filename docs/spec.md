@@ -51,7 +51,8 @@ Also on the home screen:
 - **A Continue banner** for whatever was playing last.
 - **Search.** Three ways, all offline from an index the pipeline builds: the first letter of each word (the usual way in Gurbani apps), Roman letters, and English words. Since Dec 5 the three choices sit in one rounded box next to the search field, with a sound-wave button for Find by listening.
 - **Find by listening** (5), a row of its own under the Hukamnama since Dec 5 (#711).
-- **Favorites.**
+- **My recordings** (on main, [#804](record-shabad-spec.md)), under Find by listening once there is one.
+- **Favorites,** with My recordings beside them (#804).
 
 ### 3.2 The reading screen
 
@@ -324,7 +325,7 @@ The reviewer's cautions on the trial check are taken as design inputs. A start o
 ## 5. How it's built
 
 - **Platform:** iPhone first, iOS 17 or later, SwiftUI with `@Observable` and UserDefaults, as GitaVani. iPad works as a larger iPhone. Android is native too, in Kotlin and Compose, since Dec 28 ([its spec](android-spec.md)). Native rather than React Native was researched and decided on Nov 28 ([decision record](decisions/2026-11-28-native-vs-react-native.md)).
-- **No external packages.** Apple's frameworks only: SwiftUI, Foundation, AVFoundation, MediaPlayer and UIKit, as GitaVani, plus Core ML for Find by listening's model, and CoreText, CryptoKit, Network and UniformTypeIdentifiers. The Sant Lipi font ships as a resource, not a package.
+- **No external packages.** Apple's frameworks only: SwiftUI, Foundation, AVFoundation, MediaPlayer and UIKit, as GitaVani, plus Core ML for Find by listening's model, AudioToolbox for saving recordings, and CoreText, CryptoKit, Network and UniformTypeIdentifiers. The Sant Lipi font ships as a resource, not a package.
 - **Starting point:** a new Xcode project that copies GitaVani's theme system, settings, onboarding, help and about screens, then adapts them. The player, the following reader, the share card and the timing pipeline are new (section 1). The code is copied rather than shared. Each app stays simple on its own.
 - **Player:**
   - One `PlaybackService` holds the playlist: the tracks for a request (a line range, a bani, a set or a book) and the current index. It is plain Swift, so tests can run it without AVFoundation.

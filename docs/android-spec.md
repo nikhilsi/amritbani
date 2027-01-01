@@ -9,7 +9,7 @@
 
 ## 1. Goal
 
-One release on Google Play that does everything the iPhone app on main does, 1.1 fixes included. Free, no ads, no accounts, no tracking. A few users, made with love: keep the code simple and the process light.
+One release on Google Play that does everything iPhone 1.1 does. Recording a shabad (#804, [its spec](record-shabad-spec.md)) comes in the next one. Free, no ads, no accounts, no tracking. A few users, made with love: keep the code simple and the process light.
 
 Done when com.omspark.amritbani is live on Google Play from the OmSpark account.
 
@@ -84,7 +84,7 @@ Picks, all nine approved by Nikhil on December 30, 2026:
 
 ## 8. New words, approved by Nikhil (December 30, 2026)
 
-Everything else on screen is the iPhone's approved text. These differ because the iPhone's name Apple things. "phone" or "tablet" fills the device's place. Every row has its Punjabi and Hindi in strings-android.json.
+Everything else on screen is iPhone 1.1's approved text. These differ because the iPhone's name Apple things. "phone" or "tablet" fills the device's place. Every row has its Punjabi and Hindi in strings-android.json.
 
 | Where | iPhone | Android |
 |---|---|---|
