@@ -7,11 +7,13 @@ import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.media.MediaMuxer
 import android.net.Uri
+import android.util.Log
 import java.io.Closeable
 import java.io.File
 import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.util.UUID
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.ceil
@@ -19,6 +21,10 @@ import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.min
 import kotlin.math.sin
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 
 /**
  * A recording as mono samples at [rate], read a piece at a time, from any audio file Android can decode. Both channels
@@ -243,6 +249,20 @@ object AudioFiles {
         }
     }
 
+    /** A chosen recording as a new file of the app's own, or null when Android can't open it. What it came from is untouched. */
+    suspend fun bringIn(context: Context, source: Uri, progress: (Double) -> Unit = {}): File? = withContext(Dispatchers.Default) {
+        val target = File(context.cacheDir, "chosen-${UUID.randomUUID()}.m4a")
+        try {
+            importAudio(context, source, target, progress) { ensureActive() }
+            target
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w("AmritBani", "The recording couldn't be opened", e)
+            null
+        }
+    }
+
     /**
      * A chosen recording as AAC, mono, 64 kbps in an m4a: about 30 MB an hour, and a tap on a line lands exactly.
      * [checkCancelled] throws when the work should stop. Throws when Android can't decode it.
@@ -250,66 +270,99 @@ object AudioFiles {
     fun importAudio(context: Context, source: Uri, target: File, progress: (Double) -> Unit = {}, checkCancelled: () -> Unit = {}) {
         val extractor = MediaExtractor().apply { setDataSource(context, source, null) }
         AudioReader(extractor, RATE).use { reader ->
-            val format = MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, RATE, 1).apply {
-                setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.CodecProfileLevel.AACObjectLC)
-                setInteger(MediaFormat.KEY_BIT_RATE, BITS)
-                setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 1 shl 16)
-            }
-            val encoder = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC)
             val muxer = MediaMuxer(target.path, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
+            var track = -1
             var finished = false
             try {
-                encoder.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
-                encoder.start()
-                val info = MediaCodec.BufferInfo()
-                var track = -1
-                var sent = 0L                                   // samples given to the encoder
-                var piece: FloatArray? = reader.read()
-                var at = 0
-                var ended = false
-                while (true) {
-                    checkCancelled()
-                    if (!ended) {
-                        val i = encoder.dequeueInputBuffer(10_000)
-                        if (i >= 0) {
-                            val into = encoder.getInputBuffer(i)!!.order(ByteOrder.nativeOrder())
-                            val time = sent * 1_000_000 / RATE
-                            var n = 0
-                            while (into.remaining() >= 2) {
-                                val now = piece ?: break
-                                if (at == now.size) {
-                                    piece = reader.read()
-                                    at = 0
-                                    continue
-                                }
-                                into.putShort((now[at++] * 32767).toInt().coerceIn(-32768, 32767).toShort())
-                                n += 1
-                            }
-                            sent += n
-                            ended = piece == null
-                            encoder.queueInputBuffer(i, 0, n * 2, time, if (ended) MediaCodec.BUFFER_FLAG_END_OF_STREAM else 0)
-                            if (reader.duration > 0) progress(min(1.0, sent.toDouble() / RATE / reader.duration))
-                        }
-                    }
-                    val o = encoder.dequeueOutputBuffer(info, if (ended) 10_000 else 0)
-                    if (o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
-                        track = muxer.addTrack(encoder.outputFormat)
+                AacEncoder { packet, info ->
+                    if (track < 0) {
+                        track = muxer.addTrack(format)
                         muxer.start()
                     }
-                    if (o < 0) continue
-                    if (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG == 0 && info.size > 0) muxer.writeSampleData(track, encoder.getOutputBuffer(o)!!, info)
-                    encoder.releaseOutputBuffer(o, false)
-                    if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) break
+                    muxer.writeSampleData(track, packet, info)
+                }.use { encoder ->
+                    while (true) {
+                        checkCancelled()
+                        encoder.write(reader.read() ?: break)
+                        if (reader.duration > 0) progress(min(1.0, encoder.sent.toDouble() / RATE / reader.duration))
+                    }
+                    if (encoder.sent == 0L) throw IOException("No sound in the file")
+                    encoder.finish()
                 }
-                if (sent == 0L) throw IOException("No sound in the file")
                 muxer.stop()
                 finished = true
             } finally {
-                runCatching { encoder.stop() }
-                encoder.release()
                 runCatching { muxer.release() }
                 if (!finished) target.delete()
             }
         }
+    }
+}
+
+/** Mono samples at [AudioFiles.RATE] in, AAC at 64 kbps out, a packet at a time. */
+class AacEncoder(private val onPacket: AacEncoder.(ByteBuffer, MediaCodec.BufferInfo) -> Unit) : Closeable {
+    private val codec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC)
+    private val info = MediaCodec.BufferInfo()
+    /** Samples given to it so far. */
+    var sent = 0L; private set
+    /** What a file needs to know about the packets. It's known once the first one comes. */
+    val format: MediaFormat get() = codec.outputFormat
+
+    init {
+        val format = MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, AudioFiles.RATE, 1).apply {
+            setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.CodecProfileLevel.AACObjectLC)
+            setInteger(MediaFormat.KEY_BIT_RATE, AudioFiles.BITS)
+            setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 1 shl 16)
+        }
+        try {
+            codec.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+            codec.start()
+        } catch (e: Exception) {
+            codec.release()
+            throw e
+        }
+    }
+
+    fun write(samples: FloatArray) {
+        var at = 0
+        while (at < samples.size) {
+            at += give(samples, at) ?: 0
+            drain(0)
+        }
+    }
+
+    /** Hands over the packets still inside. Nothing can be written after it. */
+    fun finish() {
+        while (give(FloatArray(0), 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM) == null) drain(0)
+        while (!drain(10_000)) { /* the last ones are on their way */ }
+    }
+
+    /** Gives the encoder as many samples as it takes at once, and says how many. Null when it has no room just now. */
+    private fun give(samples: FloatArray, from: Int, flags: Int = 0): Int? {
+        val i = codec.dequeueInputBuffer(10_000)
+        if (i < 0) return null
+        val into = codec.getInputBuffer(i)!!.order(ByteOrder.nativeOrder())
+        val n = min(into.remaining() / 2, samples.size - from)
+        for (k in from until from + n) into.putShort((samples[k] * 32767).toInt().coerceIn(-32768, 32767).toShort())
+        codec.queueInputBuffer(i, 0, n * 2, sent * 1_000_000 / AudioFiles.RATE, flags)
+        sent += n
+        return n
+    }
+
+    /** Hands over the packets that are ready. True after the very last one. */
+    private fun drain(waitUs: Long): Boolean {
+        while (true) {
+            val o = codec.dequeueOutputBuffer(info, waitUs)
+            if (o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) continue
+            if (o < 0) return false
+            if (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG == 0 && info.size > 0) onPacket(codec.getOutputBuffer(o)!!, info)
+            codec.releaseOutputBuffer(o, false)
+            if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) return true
+        }
+    }
+
+    override fun close() {
+        runCatching { codec.stop() }
+        codec.release()
     }
 }

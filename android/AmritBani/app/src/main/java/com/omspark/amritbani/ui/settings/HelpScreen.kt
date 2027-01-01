@@ -15,6 +15,7 @@ import androidx.compose.material.icons.outlined.FormatColorText
 import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.MailOutline
+import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.PauseCircle
 import androidx.compose.material.icons.outlined.People
@@ -56,6 +57,7 @@ fun HelpScreen() {
                 Entry(Icons.Outlined.GraphicEq, tr("Find by listening"), tr("Tap Find by listening on the home screen while kirtan is playing near you. After a few seconds AmritBani shows the shabads it may be. Tap the one being sung to open it. The first time, it downloads 128 MB over Wi-Fi.").replace("128 MB", modelSize()))
                 Entry(Icons.Outlined.School, tr("Learn"), tr("Tap Learn near Play. Listen to a line, recite it, and see which words were right. Then say it once more from memory. Learn remembers where you stopped. To start anywhere, hold a line and choose Learn from here."))
                 Entry(Icons.Outlined.RecordVoiceOver, tr("Family voices"), tr("In a bani, tap the voice name and choose Add a family voice. Record someone in your family, or choose a recording you have. AmritBani lights up each line as they recite."))
+                Entry(Icons.Outlined.Mic, tr("My recordings"), tr("When Find by listening finds the shabad, tap Record. Or touch and hold a line on any page and tap Record this shabad. Your recordings are behind the heart at the top."))
             }
             Entry(Icons.Outlined.FormatColorText, tr("Highlight each word"), tr("While the paath plays, the word being recited is highlighted inside its line. You can turn this off in Settings."))
             Entry(Icons.Outlined.WbTwilight, tr("Sets"), tr("Morning plays Japji Sahib, Jaap Sahib, Tav-Prasad Savaiye, Chaupai Sahib and Anand Sahib one after another. Evening is Rehras Sahib. Night is Kirtan Sohila. For hard times has Dukh Bhanjani Sahib. For peace has Sukhmani Sahib."))

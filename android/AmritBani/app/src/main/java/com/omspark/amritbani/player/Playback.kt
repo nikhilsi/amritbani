@@ -85,6 +85,8 @@ class Playback(private val app: AmritBaniApp) {
     var playingLineId by mutableStateOf<Int?>(null); private set
     /** A whole book is playing: its key is "book.G" or "book.D". */
     val isBook: Boolean get() = setKey?.startsWith("book.") == true
+    /** A recording of a shabad is playing (#804). It isn't what Continue goes on with, and it keeps no place. */
+    val isShabadRecording: Boolean get() = now?.let { it.baniId == 0 && FamilyVoices.isFamily(it.track.track) } == true
     /** The book is playing as the Sehaj Paath: its place is also kept apart. */
     var isSehaj by mutableStateOf(false); private set
     /** The book page that last started or resumed the playing. */
@@ -259,7 +261,7 @@ class Playback(private val app: AmritBaniApp) {
         sessionPlayer.refresh()
     }
 
-    /** A family voice loaded before its timing was done has its timings now: its lines light without loading it again. */
+    /** A recording of the listener's own, loaded before its timing was done, has its timings now: its lines light without loading it again. */
     fun takeTimings(tracks: List<AudioTrack>, timings: (Int) -> List<TimingEntry>) {
         items.forEachIndexed { i, item ->
             if (item.entries.isNotEmpty() || !FamilyVoices.isFamily(item.track.track)) return@forEachIndexed
@@ -404,7 +406,7 @@ class Playback(private val app: AmritBaniApp) {
     /** Save the place now (also called when the app goes to the background). */
     fun saveNow() {
         val now = now ?: return
-        if (finished) return
+        if (finished || isShabadRecording) return
         // Before a book recording's first line, keep its first line, so the place always says where in the book it is.
         val entry = currentEntry?.let(entries::getOrNull) ?: if (isBook) entries.firstOrNull() else null
         val place = Place(track = now.track.track, seconds = time, lineId = entry?.lineId, row = entry?.row)
@@ -534,7 +536,7 @@ class Playback(private val app: AmritBaniApp) {
     }
 
     private fun reachedEnd() {
-        now?.let { if (!isBook) places.clearBani(it.baniId) }
+        now?.let { if (!isBook && !isShabadRecording) places.clearBani(it.baniId) }
         finished = true
         exo.pause()
         isPlaying = false

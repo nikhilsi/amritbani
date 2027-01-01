@@ -85,6 +85,7 @@ class AmritBaniApp : Application() {
     /** The voice or length changed: what's loaded takes it, from the same line. */
     fun refreshPlaying() {
         val now = playback.now ?: return
+        if (playback.isShabadRecording) return          // it's the same whatever voice or length a bani has
         val key = playback.setKey
         if (key != null) {
             data.library.sets.firstOrNull { it.key == key }?.let { playback.replacePlaylist(recordings.playlist(it)) }

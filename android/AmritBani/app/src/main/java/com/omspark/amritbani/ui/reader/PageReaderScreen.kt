@@ -56,6 +56,8 @@ import com.omspark.amritbani.ui.LocalApp
 import com.omspark.amritbani.ui.LocalLibrary
 import com.omspark.amritbani.ui.Type
 import com.omspark.amritbani.ui.loaded
+import com.omspark.amritbani.ui.recordings.RecordShabadSheet
+import com.omspark.amritbani.ui.recordings.RecordingCard
 import com.omspark.amritbani.ui.tr
 import java.util.UUID
 import kotlin.math.abs
@@ -110,6 +112,8 @@ fun PageReaderScreen(source: String, start: Int, focusLine: Int?) {
 
     val me = rememberSaveable { UUID.randomUUID().toString() }
     var options by remember { mutableStateOf(false) }
+    /** Recording a shabad (#804), from the line held. */
+    var recordingFrom by remember { mutableStateOf<Int?>(null) }
     var lineNote by remember { mutableStateOf<String?>(null) }
     /** The page last shown, 0 at first: coming back from another screen leaves the page where it was. */
     var shownPage by rememberSaveable { mutableIntStateOf(0) }
@@ -350,6 +354,11 @@ fun PageReaderScreen(source: String, start: Int, focusLine: Int?) {
                 }
                 items(items, key = { it.line.id }) { item ->
                     val id = item.line.id
+                    val shabad = item.line.s
+                    // A shabad's recordings, above its first line on this page. In the line's own row, so the rows still count the lines.
+                    if (shabad != null && (item.id == 0 || item.shabadBreak)) {
+                        for (r in app.family.ofShabad(source, shabad)) RecordingCard(r, Modifier.padding(top = (settings.fontSize * 0.9f).dp))
+                    }
                     val mark = when {
                         settings.followAlong && isLoaded && playback.litLineId == id -> LineMark.LIT
                         settings.followAlong && isLoaded && playback.litLineId == null && playback.playingLineId == id -> LineMark.MARKED
@@ -357,7 +366,8 @@ fun PageReaderScreen(source: String, start: Int, focusLine: Int?) {
                         else -> LineMark.NONE
                     }
                     val place = tr(if (isGranth) "Sri Guru Granth Sahib Ji, Ang %@" else "Dasam Granth, page %@", page?.page ?: number)
-                    GurbaniLine(item, LineActions(place, if (book != null) ({ playFrom(item) }) else null), mark = mark, litWord = { playback.litWord })
+                    val onRecord = if (app.hasSpeech && shabad != null) ({ recordingFrom = id }) else null
+                    GurbaniLine(item, LineActions(place, if (book != null) ({ playFrom(item) }) else null, onRecord = onRecord), mark = mark, litWord = { playback.litWord })
                 }
                 item("turn") {
                     Row(Modifier.fillMaxWidth().padding(top = 36.dp)) {
@@ -377,4 +387,5 @@ fun PageReaderScreen(source: String, start: Int, focusLine: Int?) {
     }
 
     if (options) ReadingOptionsSheet(ReadingOptions(items.map { it.line }, book?.voiceId, voices, { settings.choose(it, bookKey) })) { options = false }
+    recordingFrom?.let { line -> RecordShabadSheet(line) { recordingFrom = null } }
 }

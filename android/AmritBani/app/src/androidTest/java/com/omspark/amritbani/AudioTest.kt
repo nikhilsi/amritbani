@@ -1,10 +1,15 @@
 package com.omspark.amritbani
 
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.net.Uri
 import com.omspark.amritbani.speech.AudioFiles
 import com.omspark.amritbani.speech.AudioReader
 import com.omspark.amritbani.speech.FamilyRecorder
 import com.omspark.amritbani.speech.FamilyVoices
+import com.omspark.amritbani.speech.Microphone
+import com.omspark.amritbani.speech.RecordingLevel
+import com.omspark.amritbani.speech.RecordingWriter
 import java.io.File
 import java.io.IOException
 import java.nio.ByteBuffer
@@ -64,6 +69,107 @@ class AudioTest : WalkThrough() {
         val target = File(folder, "out.m4a")
         assertThrows(IOException::class.java) { AudioFiles.importAudio(app, Uri.fromFile(text), target) }
         assertTrue(!target.exists())
+    }
+
+    /** Chosen while the phone is full, perhaps: what it came from is never touched, and nothing half made is left. */
+    @Test fun aChosenFileThatCantBeOpenedLeavesNothing() {
+        val text = File(folder, "note.mp3").apply { writeText("not a recording") }
+        val before = app.cacheDir.list()!!.toSet()
+        assertNull(runBlocking { AudioFiles.bringIn(app, Uri.fromFile(text)) })
+        assertEquals(before, app.cacheDir.list()!!.toSet())
+        assertEquals("not a recording", text.readText())
+    }
+
+    private fun tone(seconds: Double, loud: Double = 0.02): FloatArray =
+        FloatArray((seconds * AudioFiles.RATE).toInt()) { (sin(2 * PI * 440 * it / AudioFiles.RATE) * loud).toFloat() }
+
+    /**
+     * What Find by listening had heard and what comes after it are one sound: no gap, no repeat and no jump where they
+     * meet. It can be read before it's closed, as after Android closes the app.
+     */
+    @Test fun aRecordingThatCarriesOnHasNoJoin() {
+        val file = File(folder, "carried-on.aac")
+        val sound = tone(8.0)
+        val heard = sound.copyOf(5 * AudioFiles.RATE)
+        val writer = RecordingWriter(file, RecordingLevel(heard, AudioFiles.RATE))
+        writer.write(heard)
+        for (at in heard.size until sound.size step AudioFiles.RATE / 10) writer.write(sound.copyOfRange(at, at + AudioFiles.RATE / 10))
+        assertEquals(8.0, writer.seconds, 0.01)
+        Thread.sleep(3000)
+        val cutOff = File(folder, "carried-on-cut-off.m4a")
+        assertTrue("most of it is in the file already", AudioFiles.toM4a(file.copyTo(File(folder, "copy.aac")), cutOff) > 7)
+        writer.close()
+        assertTrue(!writer.hasFailed)
+        val m4a = File(folder, "carried-on.m4a")
+        assertEquals(8.0, AudioFiles.toM4a(file, m4a), 0.15)
+        val got = AudioReader(m4a, AudioFiles.RATE).use { it.all() }
+        // A tone with a gap, a repeat or a jump in it isn't as loud in every 20 milliseconds.
+        val levels = (10 until 380).map { rms(got, it * 0.02, it * 0.02 + 0.02, AudioFiles.RATE) }
+        assertTrue("${levels.min()} to ${levels.max()}", levels.max() / levels.min() < 1.1)
+        assertEquals("raised to a page recording's level", 0.21 / sqrt(2.0), levels.average(), 0.02)
+    }
+
+    /**
+     * Find by listening's microphone goes on into a recording, and after a pause the same file goes on. Once with the
+     * phone's own microphone, and once with a file in its place, as the walk-throughs have it.
+     */
+    @Test fun theMicrophoneGoesOnIntoARecording() = goesOn()
+
+    @Test fun aTestSoundGoesOnIntoARecording() {
+        val samples = tone(30.0, loud = 0.1)
+        val sound = File(folder, "sound.pcm")
+        sound.writeBytes(ByteBuffer.allocate(samples.size * 2).order(ByteOrder.LITTLE_ENDIAN).apply { samples.forEach { putShort((it * 32767).toInt().toShort()) } }.array())
+        TestLaunch.listenFile = sound.path
+        try { goesOn() } finally { TestLaunch.listenFile = null }
+    }
+
+    private fun goesOn() {
+        assumeTrue("recording is offered only here", app.hasSpeech)
+        val microphone = Microphone(app) {}
+        microphone.start()
+        Thread.sleep(3000)
+        assertEquals("the model's copy", 3.0, microphone.heard.snapshot().size / 16_000.0, 0.7)
+        val recorder = FamilyRecorder(app)
+        runBlocking(Dispatchers.Main) { recorder.take(microphone, app.family.begin("Kirtan", FamilyVoices.OfShabad("G", 1, 1))) }
+        val heard = onMain { recorder.elapsed }
+        assertEquals("what was heard is in it at once", 3.0, heard, 0.7)
+        Thread.sleep(2000)
+        onMain { recorder.pause() }
+        val paused = onMain { recorder.elapsed }
+        assertEquals(heard + 2, paused, 0.7)
+        Thread.sleep(1500)
+        assertEquals("nothing while it's paused", paused, onMain { recorder.elapsed }, 0.0)
+        onMain { recorder.resume() }
+        waitFor("it goes on") { recorder.phase == FamilyRecorder.Phase.RECORDING && !recorder.isResuming }
+        Thread.sleep(1500)
+        onMain { recorder.finish() }
+        val saved = runBlocking(Dispatchers.Main) { app.family.saveUnfinished(replace = true) }!!
+        assertEquals("the same file all through", recorder.elapsed, saved.duration, 0.2)
+        assertTrue(saved.duration > paused + 1)
+        onMain { app.family.remove(saved.track) }
+    }
+
+    /** A call, or another app, takes the sound: the recording waits, paused, and Resume goes on in the same file. */
+    @Test fun anotherAppTakingTheSoundPausesIt() {
+        assumeTrue("recording is offered only here", app.hasSpeech)
+        val recorder = FamilyRecorder(app)
+        begin(recorder, "Mataji")
+        Thread.sleep(1500)
+        val manager = app.getSystemService(AudioManager::class.java)
+        val call = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT).build()
+        manager.requestAudioFocus(call)
+        waitFor("it's paused") { recorder.phase == FamilyRecorder.Phase.PAUSED }
+        val paused = onMain { recorder.elapsed }
+        Thread.sleep(1000)
+        manager.abandonAudioFocusRequest(call)
+        Thread.sleep(1000)
+        assertEquals("it doesn't go on by itself", FamilyRecorder.Phase.PAUSED, onMain { recorder.phase })
+        onMain { recorder.resume() }
+        waitFor("it goes on") { recorder.phase == FamilyRecorder.Phase.RECORDING }
+        Thread.sleep(1500)
+        onMain { recorder.finish() }
+        assertTrue(onMain { recorder.elapsed } > paused + 1)
+        onMain { app.family.discardUnfinished() }
     }
 
     private fun begin(recorder: FamilyRecorder, name: String) =

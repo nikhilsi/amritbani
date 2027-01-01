@@ -86,6 +86,23 @@
         }
       }
     },
+    "Hold your %@ near the kirtan.": {
+      "comment": "While recording kirtan. The iPhone's text with the device's name.",
+      "localizations": {
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपना %@ कीर्तन के पास रखें।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਆਪਣਾ %@ ਕੀਰਤਨ ਦੇ ਨੇੜੇ ਰੱਖੋ।"
+          }
+        }
+      }
+    },
     "No shabad stood out. Try holding your %@ closer to the sound, then listen again.": {
       "comment": "Find by listening, when nothing was found. The iPhone's text with the device's name.",
       "localizations": {
@@ -222,19 +239,19 @@
         }
       }
     },
-    "Family voices stay on this %@. Share one to keep a copy.": {
-      "comment": "Under the Family voices list.",
+    "Your recordings stay on this %@. Share one to keep a copy.": {
+      "comment": "Under My recordings. Android's backup leaves recordings out.",
       "localizations": {
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "परिवार की आवाज़ें इस %@ पर रहती हैं। कॉपी रखने के लिए रिकॉर्डिंग साझा करें।"
+            "value": "आपकी रिकॉर्डिंग इस %@ पर रहती हैं। कॉपी रखने के लिए रिकॉर्डिंग साझा करें।"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਪਰਿਵਾਰ ਦੀਆਂ ਆਵਾਜ਼ਾਂ ਇਸ %@ ਉੱਤੇ ਰਹਿੰਦੀਆਂ ਹਨ। ਕਾਪੀ ਰੱਖਣ ਲਈ ਰਿਕਾਰਡਿੰਗ ਸਾਂਝੀ ਕਰੋ।"
+            "value": "ਤੁਹਾਡੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਇਸ %@ ਉੱਤੇ ਰਹਿੰਦੀਆਂ ਹਨ। ਕਾਪੀ ਰੱਖਣ ਲਈ ਰਿਕਾਰਡਿੰਗ ਸਾਂਝੀ ਕਰੋ।"
           }
         }
       }
@@ -256,19 +273,19 @@
         }
       }
     },
-    "AmritBani does not collect anything about you. Your settings, your place in each bani and your family voices stay on your %@. The app uses the internet for three things only: recordings, today's Hukamnama, and the one-time download for Find by listening.": {
+    "AmritBani does not collect anything about you. Your settings, your place in each bani and your recordings stay on your %@. The app uses the internet for three things only: the reciters' recordings, today's Hukamnama, and the one-time download for Find by listening.": {
       "comment": "The iPhone's text with the device's name.",
       "localizations": {
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अमृत बाणी ऐप आपके बारे में कुछ भी इकट्ठा नहीं करता। आपकी सेटिंग्स, हर बाणी में आपकी जगह और आपके परिवार की आवाज़ें आपके %1$@ में ही रहती हैं। ऐप इंटरनेट सिर्फ़ तीन कामों के लिए इस्तेमाल करता है: रिकॉर्डिंग, आज का हुकमनामा, और “सुनकर खोजें” के लिए एक बार का डाउनलोड।"
+            "value": "अमृत बाणी ऐप आपके बारे में कुछ भी इकट्ठा नहीं करता। आपकी सेटिंग्स, हर बाणी में आपकी जगह और आपकी रिकॉर्डिंग आपके %1$@ में ही रहती हैं। ऐप इंटरनेट सिर्फ़ तीन कामों के लिए इस्तेमाल करता है: पाठ की रिकॉर्डिंग, आज का हुकमनामा, और “सुनकर खोजें” के लिए एक बार का डाउनलोड।"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਐਪ ਤੁਹਾਡੇ ਬਾਰੇ ਕੁਝ ਵੀ ਇਕੱਠਾ ਨਹੀਂ ਕਰਦੀ। ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ, ਹਰ ਬਾਣੀ ਵਿੱਚ ਤੁਹਾਡੀ ਥਾਂ ਅਤੇ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਦੀਆਂ ਆਵਾਜ਼ਾਂ ਤੁਹਾਡੇ %1$@ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ। ਐਪ ਇੰਟਰਨੈੱਟ ਸਿਰਫ਼ ਤਿੰਨ ਕੰਮਾਂ ਲਈ ਵਰਤਦੀ ਹੈ: ਰਿਕਾਰਡਿੰਗਾਂ, ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ, ਅਤੇ “ਸੁਣ ਕੇ ਲੱਭੋ” ਲਈ ਇੱਕ ਵਾਰ ਦਾ ਡਾਊਨਲੋਡ।"
+            "value": "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਐਪ ਤੁਹਾਡੇ ਬਾਰੇ ਕੁਝ ਵੀ ਇਕੱਠਾ ਨਹੀਂ ਕਰਦੀ। ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ, ਹਰ ਬਾਣੀ ਵਿੱਚ ਤੁਹਾਡੀ ਥਾਂ ਅਤੇ ਤੁਹਾਡੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਤੁਹਾਡੇ %1$@ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ। ਐਪ ਇੰਟਰਨੈੱਟ ਸਿਰਫ਼ ਤਿੰਨ ਕੰਮਾਂ ਲਈ ਵਰਤਦੀ ਹੈ: ਪਾਠ ਦੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ, ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ, ਅਤੇ “ਸੁਣ ਕੇ ਲੱਭੋ” ਲਈ ਇੱਕ ਵਾਰ ਦਾ ਡਾਊਨਲੋਡ।"
           }
         }
       }
@@ -320,40 +337,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ਚਾਰ ਥੀਮ ਹਨ: ਸੱਤਵ (ਹਲਕੇ ਰੰਗ), ਕਾਗਜ਼ (ਨਿੱਘੇ ਰੰਗ), ਸੰਝ (ਗੂੜ੍ਹੇ ਰੰਗ) ਅਤੇ ਕੰਵਲ (ਕੇਸਰੀ)। ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਜਾਂ ਗਰਾਰੀ ਵਾਲੇ ਬਟਨ ਨਾਲ ਬਦਲੋ। ਐਪ ਤੁਹਾਡੇ %1$@ ਦੇ ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ ਵੀ ਮੰਨਦੀ ਹੈ।"
-          }
-        }
-      }
-    },
-    "Recordings your family made": {
-      "comment": "Settings, the Family voices row. The iPhone's until #804; Android still has the row.",
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आपके परिवार की रिकॉर्डिंग"
-          }
-        },
-        "pa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਦੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ"
-          }
-        }
-      }
-    },
-    "Remove %@'s recording of %@? It's deleted from this %@.": {
-      "comment": "Family voices, before a recording is removed. The iPhone's until #804; Android still has the screen.",
-      "localizations": {
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "क्या %1$@ की %2$@ की रिकॉर्डिंग हटानी है? यह इस %3$@ से मिट जाती है।"
-          }
-        },
-        "pa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ਕੀ %1$@ ਦੀ %2$@ ਦੀ ਰਿਕਾਰਡਿੰਗ ਹਟਾਉਣੀ ਹੈ? ਇਹ ਇਸ %3$@ ਤੋਂ ਮਿਟ ਜਾਂਦੀ ਹੈ।"
           }
         }
       }

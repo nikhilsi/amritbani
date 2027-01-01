@@ -15,7 +15,7 @@ class Recordings(private val app: AmritBaniApp) {
     private val settings get() = app.settings
     private fun text(key: String, vararg args: Any) = app.strings.text(key, *args)
 
-    /** Every recording a bani can play: the catalog's, then the family voices'. */
+    /** Every recording a bani can play: the catalog's, then the family voices'. A shabad's aren't among them. */
     val tracks: List<AudioTrack> get() = data.audio.tracks + app.family.tracks
 
     fun timing(track: Int): List<TimingEntry> = if (FamilyVoices.isFamily(track)) app.family.timing(track) else data.timing(track)
@@ -69,6 +69,15 @@ class Recordings(private val app: AmritBaniApp) {
     }
 
     fun name(raag: Raag): String = if (app.strings.isPunjabi && !raag.g.isNullOrEmpty()) ReaderLogic.displayGurmukhi(raag.g) else raag.e?.let { text(it) } ?: ""
+
+    /** What a recording made here is of: the bani's name, or the shabad's line it was recorded from. It may read a page. */
+    fun title(r: FamilyVoices.Recording): String {
+        val shabad = r.shabad ?: return name(r.bani)
+        return data.line(shabad.line)?.let { ReaderLogic.keepingDandasAttached(shortText(it)) } ?: text("Shabad")
+    }
+
+    /** Where it is, for a list: "Ang 201". Null for a bani's. */
+    fun place(r: FamilyVoices.Recording): String? = r.shabad?.let { pageTitle(it.line) }
 
     /** The letters a list row shows under the Gurmukhi: Roman in English, Hindi letters in Hindi, none in Punjabi. */
     fun lettersUnder(line: Line): String? = (if (app.strings.isPunjabi) "" else if (app.strings.isHindi) line.h else line.r).ifEmpty { null }

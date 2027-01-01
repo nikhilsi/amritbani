@@ -128,6 +128,9 @@ data class Line(
 
 data class Visraam(val position: Int, val kind: String)
 
+/** A shabad: its book ("G" or "D"), BaniDB's number for it, and its lines in order. */
+data class Shabad(val source: String, val number: Int, val lines: List<Line>)
+
 /** [[3, "v"], ...]. BaniDB sends some positions as text ("0"): both are read. */
 object VisraamSerializer : KSerializer<List<Visraam>> {
     override val descriptor: SerialDescriptor = ListSerializer(ListSerializer(kotlinx.serialization.serializer<String>())).descriptor

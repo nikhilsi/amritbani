@@ -200,4 +200,24 @@ class DataDecodeTest {
         assertEquals("read again", 62, reads)
         assertNull("not in the book", service.page("G", 1431))
     }
+
+    /** A shabad's lines are next to each other in both books, and one that runs over its page is found whole from any line. */
+    @Test fun aShabadIsWholeAcrossItsPages() {
+        for ((source, last) in ReaderLogic.pageCount) {
+            val lines = (1..last).flatMap { p -> data.page(source, p)!!.lines.map { p to it } }.filter { (_, line) -> line.g.isNotEmpty() && line.s != null }
+            val shabads = lines.groupBy { (_, line) -> line.s!! }
+            assertEquals("$source: one stretch each", shabads.size, lines.zipWithNext().count { (a, b) -> a.second.s != b.second.s } + 1)
+            val runOver = shabads.filterValues { it.first().first != it.last().first }
+            assertTrue("$source: ${runOver.size} run over", runOver.size > 300)
+            for ((number, all) in runOver) {
+                val ids = all.map { it.second.id }
+                for (id in listOf(ids.first(), ids.last())) {
+                    val shabad = data.shabad(id)!!
+                    assertEquals(source to number, shabad.source to shabad.number)
+                    assertEquals(ids, shabad.lines.map { it.id })
+                }
+            }
+        }
+        assertNull("a line only a bani has", data.shabad(DataService.BANI_ONLY_BASE + 1))
+    }
 }

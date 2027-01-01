@@ -36,8 +36,7 @@ class KirtanListener(private val app: AmritBaniApp) {
     val likely: KirtanSearch.Result? get() = results.firstOrNull()?.takeIf { KirtanSearch.lead(results) > KirtanSearch.LIKELY_LEAD }
 
     private var job: Job? = null
-    private val ring = AudioRing()
-    private val microphone = Microphone(app, ring, ::stop)
+    private var microphone = Microphone(app, ::stop)
     private val focus = SoundFocus(app, ::stop)                 // a call ends the listen
 
     /** Starts listening. The model must be on the phone, and the microphone allowed. */
@@ -71,6 +70,19 @@ class KirtanListener(private val app: AmritBaniApp) {
         if (phase == Phase.PREPARING || phase == Phase.LISTENING) phase = Phase.FINISHED
     }
 
+    /**
+     * Record was tapped (#804): the listening ends, and the microphone goes to the recording, still on, with the last 30
+     * seconds it heard. Null when the listening had already ended, and the microphone with it. The sound is still this
+     * listen's until the recorder takes it, so nothing else starts playing in between.
+     */
+    fun handOver(): Microphone? {
+        val live = microphone.takeIf { phase == Phase.LISTENING }
+        if (live != null) microphone = Microphone(app, ::stop)
+        job?.cancel()
+        phase = Phase.FINISHED
+        return live
+    }
+
     private fun quiet() {
         microphone.stop()
         focus.giveBack()
@@ -93,7 +105,7 @@ class KirtanListener(private val app: AmritBaniApp) {
                 elapsed = (SystemClock.elapsedRealtime() - began) / 1000.0
                 if (elapsed < FIRST_LOOK) continue
                 val found = withContext(Dispatchers.Default) {
-                    val words = model.words(ring.snapshot()).map { it.text }
+                    val words = model.words(microphone.heard.snapshot()).map { it.text }
                     if (BuildConfig.DEBUG) Log.i("AmritBani", "look at ${elapsed.toInt()} s: ${words.take(12).joinToString(" ")}")
                     search.find(KirtanSearch.heardKeys(words))
                 }

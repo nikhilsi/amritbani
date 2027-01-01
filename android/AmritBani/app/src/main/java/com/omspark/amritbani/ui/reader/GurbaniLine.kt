@@ -13,6 +13,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.HeartBroken
 import androidx.compose.material.icons.outlined.PlayArrow
+import androidx.compose.material.icons.outlined.RadioButtonChecked
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.DropdownMenu
@@ -77,8 +78,8 @@ enum class LineMark {
     MARKED,
 }
 
-/** What a tap and touch-and-hold on a line do. Null where there's nothing to play or to learn. */
-class LineActions(val place: String, val onPlay: (() -> Unit)? = null, val onLearn: (() -> Unit)? = null)
+/** What a tap and touch-and-hold on a line do. Null where there's nothing to play, to learn or to record. */
+class LineActions(val place: String, val onPlay: (() -> Unit)? = null, val onLearn: (() -> Unit)? = null, val onRecord: (() -> Unit)? = null)
 
 /**
  * One line of Gurbani: the Gurmukhi first, in Sant Lipi, then the letters and translation chosen in Settings. Headings
@@ -112,6 +113,7 @@ fun GurbaniLine(item: ReaderItem, actions: LineActions, modifier: Modifier = Mod
     val spoken = listOf(line.r, translation ?: "").filter { it.isNotEmpty() }.joinToString(". ")
     val playLabel = tr("Play from this line")
     val learnLabel = tr("Learn from here")
+    val recordLabel = tr("Record this shabad")
     val favoriteLabel = tr(if (settings.isFavorite(line.id)) "Remove from Favorites" else "Add to Favorites")
     val shareLabel = tr("Share")
     fun share() = ShareCard.share(context, app, line, actions.place, library, theme)
@@ -140,6 +142,7 @@ fun GurbaniLine(item: ReaderItem, actions: LineActions, modifier: Modifier = Mod
                     actions.onPlay?.let { play -> onClick(playLabel) { play(); true } }
                     customActions = listOfNotNull(
                         actions.onLearn?.let { learn -> CustomAccessibilityAction(learnLabel) { learn(); true } },
+                        actions.onRecord?.let { record -> CustomAccessibilityAction(recordLabel) { record(); true } },
                         CustomAccessibilityAction(favoriteLabel) { settings.toggleFavorite(line.id); true },
                         CustomAccessibilityAction(shareLabel) { share(); true },
                     )
@@ -172,6 +175,7 @@ fun GurbaniLine(item: ReaderItem, actions: LineActions, modifier: Modifier = Mod
                 leadingIcon = { Icon(icon, null, tint = theme.accentColor) })
             actions.onPlay?.let { entry(playLabel, Icons.Outlined.PlayArrow, it) }
             actions.onLearn?.let { entry(learnLabel, Icons.Outlined.School, it) }
+            actions.onRecord?.let { entry(recordLabel, Icons.Outlined.RadioButtonChecked, it) }
             entry(favoriteLabel, if (settings.isFavorite(line.id)) Icons.Outlined.HeartBroken else Icons.Outlined.FavoriteBorder) { settings.toggleFavorite(line.id) }
             entry(shareLabel, Icons.Outlined.Share, ::share)
         }

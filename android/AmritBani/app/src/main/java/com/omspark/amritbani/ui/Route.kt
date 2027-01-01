@@ -11,8 +11,11 @@ sealed interface Route {
     @Serializable data object About : Route
     @Serializable data object CharacterCheck : Route
     @Serializable data object Downloads : Route
-    @Serializable data object FamilyVoices : Route
     @Serializable data object Favorites : Route
+    /** My recordings, on the Favorites screen (#804). */
+    @Serializable data object MyRecordings : Route
+    /** A recording of a shabad, on a screen of its own, playing as it opens or not. */
+    @Serializable data class Recording(val track: Int, val play: Boolean) : Route
     @Serializable data object Hukamnama : Route
     /** A set of banis, by its key. */
     @Serializable data class Set(val key: String) : Route

@@ -8,7 +8,6 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import com.omspark.amritbani.speech.AudioReader
 import com.omspark.amritbani.speech.FamilyVoices
-import com.omspark.amritbani.speech.KirtanModelStore
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -16,7 +15,6 @@ import kotlin.math.abs
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
-import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test
 
@@ -27,14 +25,7 @@ import org.junit.Test
 class SpeechTest : WalkThrough() {
     private val files = app.getExternalFilesDir(null)!!
 
-    @Before fun theModelIsHere() {
-        assumeTrue("a phone with enough memory", app.hasSpeech)
-        if (onMain { app.model.state } == KirtanModelStore.State.Ready) return
-        open()
-        tag("home.findByListening").performClick()
-        text("Download").performClick()
-        waitFor("the model downloads", 300) { app.model.state == KirtanModelStore.State.Ready }
-    }
+    @Before fun theModelIsHere() = needTheModel()
 
     /** A recording of the catalog, on the phone. */
     private fun recording(bani: Int, voice: Int): Pair<com.omspark.amritbani.data.AudioTrack, File> {
@@ -45,9 +36,7 @@ class SpeechTest : WalkThrough() {
     }
 
     @Test fun aKnownKirtanIsFound() {
-        val kirtan = File(files, "test/kirtan.pcm")
-        assumeTrue("scripts/android-test.sh copies it", kirtan.exists())
-        open(null, "listenFile" to kirtan.path)
+        open(null, "listenFile" to kirtan().path)
         tag("home.findByListening").performClick()
         compose.waitUntil(110_000) { compose.onAllNodes(hasTestTag("listen.result.likely")).fetchSemanticsNodes().isNotEmpty() }
         text("Ang 201").assertExists()

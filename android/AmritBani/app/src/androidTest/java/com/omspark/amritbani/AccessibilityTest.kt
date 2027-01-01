@@ -1,9 +1,12 @@
 package com.omspark.amritbani
 
 import android.os.Build
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.accessibility.disableAccessibilityChecks
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
-import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.tryPerformAccessibilityChecks
 import org.junit.Assert.assertEquals
 import org.junit.Assume.assumeTrue
@@ -24,7 +27,11 @@ class AccessibilityTest : WalkThrough() {
             ready()
             compose.waitForIdle()
             compose.enableAccessibilityChecks()
-            runCatching { compose.onRoot().tryPerformAccessibilityChecks() }.onFailure { found += "$name: ${it.message?.take(700)}" }
+            // A sheet is a window of its own, over the screen's.
+            val windows = compose.onAllNodes(isRoot())
+            for (i in windows.fetchSemanticsNodes().indices) {
+                runCatching { windows[i].tryPerformAccessibilityChecks() }.onFailure { found += "$name: ${it.message?.take(700)}" }
+            }
             compose.disableAccessibilityChecks()
         }
         look("home") { text("Morning") }
@@ -40,6 +47,20 @@ class AccessibilityTest : WalkThrough() {
         look("downloads", "downloads") { text("Daily banis") }
         look("help", "help") { text("Following along") }
         look("about", "about") { text("About") }
+        // Recording a shabad (#804).
+        removeRecordings()
+        look("recordings, empty", "recordings") { text("No recordings yet") }
+        val named = addSamples()
+        look("home with recordings") { tag("home.recordings") }
+        look("recordings", "recordings") { text("Mataji") }
+        look("a recording", "recording:$named") { text("Bhai Sarabjit Singh") }
+        look("ang with a recording", "page:G:819:34821") { line("taatee vaau"); compose.onNode(hasTestTag("reader")).performScrollToNode(hasTestTag("recording.card")) }
+        if (app.hasSpeech) look("record a shabad", "page:G:819:34821") {
+            hold("taatee vaau")
+            text("Record this shabad").performClick()
+            text("Start")
+        }
+        removeRecordings()
         assertEquals(found.joinToString("\n\n"), 0, found.size)
     }
 

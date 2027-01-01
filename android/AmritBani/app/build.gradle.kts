@@ -77,6 +77,8 @@ android {
 
     testOptions {
         unitTests.all { it.maxHeapSize = "2g" }
+        // Android's log does nothing in them, instead of failing.
+        unitTests.isReturnDefaultValues = true
     }
 }
 

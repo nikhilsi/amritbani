@@ -51,7 +51,7 @@ fun AboutScreen() {
             PageDivider()
             TextSection(tr("Font"), tr("Gurbani is set in Sant Lipi. Shabad OS made this font for Gurbani and shares it under the SIL Open Font License."))
             PageDivider()
-            TextSection(tr("Privacy"), tr("AmritBani does not collect anything about you. Your settings, your place in each bani and your family voices stay on your %@. The app uses the internet for three things only: recordings, today's Hukamnama, and the one-time download for Find by listening.", deviceName()))
+            TextSection(tr("Privacy"), tr("AmritBani does not collect anything about you. Your settings, your place in each bani and your recordings stay on your %@. The app uses the internet for three things only: the reciters' recordings, today's Hukamnama, and the one-time download for Find by listening.", deviceName()))
             LinkRow(tr("Privacy policy"), "https://amritbani.app/privacy")
             PageDivider()
             LinkRow(tr("Write to us: support@amritbani.app"), "mailto:support@amritbani.app")

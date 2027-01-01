@@ -27,6 +27,7 @@ import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.PlayCircle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -359,7 +360,15 @@ private fun HomeRows(state: LazyListState, onListen: (() -> Unit)?) {
                 if (today != null) HukamnamaRow(today)
             }
         }
-        if (onListen != null) item { CardSection { ListenRow(onListen) } }
+        // My recordings shows once there's one. The list is beside Favorites too, behind the heart.
+        val recordings = app.family.recordings.size
+        if (onListen != null || recordings > 0) item {
+            CardSection {
+                if (onListen != null) ListenRow(onListen)
+                if (onListen != null && recordings > 0) CardDivider()
+                if (recordings > 0) RecordingsRow(recordings)
+            }
+        }
         item {
             CardSection {
                 library.sets.forEachIndexed { i, set ->
@@ -411,6 +420,16 @@ private fun ListenRow(onListen: () -> Unit) {
             Text(tr("Find by listening"), color = theme.primaryTextColor, style = Type.headline)
             Text(tr("Hold your %@ near kirtan", deviceName()), color = theme.secondaryTextColor, style = Type.footnote)
         }
+    }
+}
+
+@Composable
+private fun RecordingsRow(count: Int) {
+    val theme = LocalAppTheme.current
+    val navigator = LocalNavigator.current
+    CardRow({ navigator.open(Route.MyRecordings) }, Modifier.testTag("home.recordings")) {
+        Icon(Icons.Outlined.Mic, null, Modifier.padding(end = 12.dp).size(28.dp), tint = theme.accentColor)
+        NameAndDetail(count.toString()) { Text(tr("My recordings"), color = theme.primaryTextColor, style = Type.headline) }
     }
 }
 

@@ -54,8 +54,7 @@ class LearnLesson(private val app: AmritBaniApp, private val bani: Int, val line
     private val progress = app.learnProgress
     @Volatile private var model: KirtanModel? = null
     private var player: ExoPlayer? = null
-    private val ring = AudioRing()
-    private val microphone = Microphone(app, ring) { interrupted() }
+    private val microphone = Microphone(app) { interrupted() }
     private val focus = SoundFocus(app) { interrupted() }
     private var notChecked: Set<Int> = emptySet()
     /** Not checked for each line, worked out once from the voice's own recitation. */
@@ -207,7 +206,7 @@ class LearnLesson(private val app: AmritBaniApp, private val bani: Int, val line
         val model = model ?: return
         stopTake?.cancel()
         microphone.stop()
-        val samples = ring.snapshot()
+        val samples = microphone.heard.snapshot()
         phase = Phase.SCORING
         val unchecked = notChecked
         val fromMemory = memory

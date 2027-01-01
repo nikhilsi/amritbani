@@ -5,7 +5,7 @@
          mobile data. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- Find by listening, Learn and family voices. What it hears stays on the phone. -->
+    <!-- Find by listening, recording a shabad, Learn and family voices. What it hears stays on the phone. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <!-- The paath keeps playing with the phone locked. Media notifications need no permission of their own. -->

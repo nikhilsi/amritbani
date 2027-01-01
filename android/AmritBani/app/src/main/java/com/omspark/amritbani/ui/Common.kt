@@ -230,12 +230,15 @@ fun <T> LazyListScope.cardItems(list: List<T>, key: ((T) -> Any)? = null, row: @
 @Composable
 fun CardDivider() = HorizontalDivider(Modifier.padding(start = 16.dp), color = LocalAppTheme.current.secondaryTextColor.copy(alpha = 0.18f))
 
-/** One row of a card, at least 48 dp high. With [onClick] it opens something; [chevron] shows that it opens a screen. */
+/**
+ * One row of a card, at least 48 dp high. With [onClick] it opens something; [chevron] shows that it opens a screen.
+ * [clickLabel]: what a tap does, for the screen reader, where the row's words don't say.
+ */
 @Composable
-fun CardRow(onClick: (() -> Unit)? = null, modifier: Modifier = Modifier, chevron: Boolean = onClick != null, content: @Composable RowScope.() -> Unit) {
+fun CardRow(onClick: (() -> Unit)? = null, modifier: Modifier = Modifier, chevron: Boolean = onClick != null, clickLabel: String? = null, content: @Composable RowScope.() -> Unit) {
     val theme = LocalAppTheme.current
     Row(
-        modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
+        modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClickLabel = clickLabel, role = Role.Button, onClick = onClick) else Modifier)
             .heightIn(min = 48.dp).padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

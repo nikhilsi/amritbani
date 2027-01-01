@@ -45,6 +45,22 @@ class DataService(private val open: (String) -> InputStream) {
         return page(place.source, place.page)?.lines?.firstOrNull { it.id == id }
     }
 
+    /**
+     * The shabad a book line is in: from its page, and from the pages beside it when it runs over. A shabad's lines are
+     * next to each other in both books.
+     */
+    fun shabad(line: Int): Shabad? {
+        val place = index.locate(line) ?: return null
+        fun lines(page: Int): List<Line> = page(place.source, page)?.lines.orEmpty()
+        val here = lines(place.page)
+        val number = here.firstOrNull { it.id == line }?.s ?: return null
+        var first = place.page
+        while (first > 1 && lines(first - 1).lastOrNull()?.s == number) first -= 1
+        var last = place.page
+        while (lines(last + 1).firstOrNull()?.s == number) last += 1
+        return Shabad(place.source, number, (first..last).flatMap(::lines).filter { it.s == number && it.g.isNotEmpty() })
+    }
+
     /** A recording's line timings, in time order. Empty when the file is missing. */
     fun timing(track: Int): List<TimingEntry> {
         timings[track]?.let { return it }

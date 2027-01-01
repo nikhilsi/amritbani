@@ -50,6 +50,7 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         AmritBaniApp.of(this).hukamnama.refresh()
+        AmritBaniApp.of(this).family.load()         // the list of recordings, if it couldn't be read at launch
     }
 
     override fun onStop() {

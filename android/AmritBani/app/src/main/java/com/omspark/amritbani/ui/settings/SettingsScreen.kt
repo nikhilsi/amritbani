@@ -64,7 +64,7 @@ import kotlin.math.roundToInt
 
 /**
  * Settings, as iOS's SettingsView: the app's language, the theme and text size, what shows under each line, the
- * translation, the tradition length, and the way to Downloads, Family voices, About and Help.
+ * translation, the tradition length, and the way to Downloads, About and Help.
  */
 @Composable
 fun SettingsScreen() {
@@ -100,11 +100,6 @@ fun SettingsScreen() {
             CardSection {
                 ScreenRow(tr("Downloads"), tr("Keep reciters and whole books on this %@", deviceName()), Route.Downloads)
                 CardDivider()
-                // Shown once there's one: they're added from a bani's voice choice.
-                if (app.family.recordings.isNotEmpty()) {
-                    ScreenRow(tr("Family voices"), tr("Recordings your family made"), Route.FamilyVoices)
-                    CardDivider()
-                }
                 ScreenRow(tr("About AmritBani"), tr("Credits, sources and privacy"), Route.About)
                 CardDivider()
                 ScreenRow(tr("Help"), tr("How each part of the app works"), Route.Help)

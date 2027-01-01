@@ -1,5 +1,6 @@
 package com.omspark.amritbani.ui
 
+import android.util.Log
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -13,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,6 +27,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.omspark.amritbani.data.Library
+import com.omspark.amritbani.speech.KirtanModelStore
 import com.omspark.amritbani.theme.LocalAppTheme
 import com.omspark.amritbani.ui.library.BaniListScreen
 import com.omspark.amritbani.ui.library.CompositionScreen
@@ -32,16 +35,17 @@ import com.omspark.amritbani.ui.library.DasamScreen
 import com.omspark.amritbani.ui.library.FavoritesScreen
 import com.omspark.amritbani.ui.library.HomeScreen
 import com.omspark.amritbani.ui.library.HukamnamaScreen
+import com.omspark.amritbani.ui.library.Kept
 import com.omspark.amritbani.ui.library.RaagListScreen
 import com.omspark.amritbani.ui.library.RaagScreen
 import com.omspark.amritbani.ui.library.SetScreen
 import com.omspark.amritbani.ui.reader.BaniReaderScreen
 import com.omspark.amritbani.ui.reader.PageReaderScreen
 import com.omspark.amritbani.ui.reader.SetPlayerScreen
+import com.omspark.amritbani.ui.recordings.RecordingScreen
 import com.omspark.amritbani.ui.settings.AboutScreen
 import com.omspark.amritbani.ui.settings.CharacterCheckScreen
 import com.omspark.amritbani.ui.settings.DownloadsScreen
-import com.omspark.amritbani.ui.settings.FamilyVoicesScreen
 import com.omspark.amritbani.ui.settings.HelpScreen
 import com.omspark.amritbani.ui.settings.SettingsScreen
 import kotlinx.coroutines.launch
@@ -90,15 +94,15 @@ fun AppRoot(startAt: Route? = null) {
 
     // The voice or length changed while something is loaded, from any screen.
     LaunchedEffect(app.settings.traditionLength, app.settings.preferredVoices) { if (library != null) app.refreshPlaying() }
-    // A recording Android cut off by closing the app, then any voice whose timing was cut off or waited for the model.
+    // A recording Android cut off by closing the app is saved, then any whose timing was cut off is timed, now and when the
+    // model arrives.
     LaunchedEffect(library != null) {
-        if (library != null && app.hasSpeech) app.scope.launch {
-            runCatching { app.family.saveUnfinished(replace = false) }
-            app.familyTiming.timePending()
-        }
+        if (library == null || !app.hasSpeech) return@LaunchedEffect
+        app.scope.launch { runCatching { app.family.saveCutOff() }.onFailure { Log.w("AmritBani", "A cut-off recording waits for the next launch", it) } }.join()
+        snapshotFlow { app.model.state == KirtanModelStore.State.Ready }.collect { if (it) app.scope.launch { app.familyTiming.timePending() } }
     }
-    // A family voice's timing finished: the player takes it, if that recording is loaded.
-    LaunchedEffect(app.family.recordings) { app.playback.takeTimings(app.family.tracks, app.recordings::timing) }
+    // A recording's timing finished: the player takes it, if that recording is loaded.
+    LaunchedEffect(app.family.recordings) { app.playback.takeTimings(app.family.recordings.map(app.family::track), app.recordings::timing) }
 }
 
 @Composable
@@ -112,8 +116,9 @@ private fun Screens(controller: NavHostController, homeResets: Int) {
         composable<Route.About> { AboutScreen() }
         composable<Route.CharacterCheck> { CharacterCheckScreen() }
         composable<Route.Downloads> { DownloadsScreen() }
-        composable<Route.FamilyVoices> { FamilyVoicesScreen() }
-        composable<Route.Favorites> { FavoritesScreen() }
+        composable<Route.Favorites> { FavoritesScreen(Kept.FAVORITES) }
+        composable<Route.MyRecordings> { FavoritesScreen(Kept.RECORDINGS) }
+        composable<Route.Recording> { entry -> entry.toRoute<Route.Recording>().let { RecordingScreen(it.track, it.play) } }
         composable<Route.Hukamnama> { HukamnamaScreen() }
         composable<Route.Set> { entry -> library.sets.firstOrNull { it.key == entry.toRoute<Route.Set>().key }?.let { SetScreen(it) } }
         composable<Route.SetPlayer> { entry ->

@@ -17,6 +17,8 @@ object TestLaunch {
     var baseUrl: String? = null
     /** A file of 16 kHz mono 16-bit sound to hear in place of the microphone. */
     var listenFile: String? = null
+    /** The next recording saved finds no room, as on a full phone, once. */
+    var failNextSave = false
 
     fun apply(app: AmritBaniApp, intent: Intent) {
         fun extra(key: String): String? = intent.getStringExtra(key)
@@ -37,6 +39,7 @@ object TestLaunch {
         play = extra("play")?.toDoubleOrNull()
         baseUrl = extra("baseUrl")
         listenFile = extra("listenFile")
+        failNextSave = extra("failNextSave") != null
     }
 
     /** "settings", "bani:2", "set:morning", "set-player:morning", "raag:3", "page:G:81", "line:3240" and so on. */
@@ -49,8 +52,9 @@ object TestLaunch {
             "about" -> Route.About
             "character-check" -> Route.CharacterCheck
             "downloads" -> Route.Downloads
-            "family-voices" -> Route.FamilyVoices
             "favorites" -> Route.Favorites
+            "recordings" -> Route.MyRecordings
+            "recording" -> Route.Recording(n, play = false)
             "hukamnama" -> Route.Hukamnama
             "all-banis" -> Route.AllBanis
             "raags" -> Route.Raags
