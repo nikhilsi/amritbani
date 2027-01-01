@@ -39,6 +39,8 @@ final class FamilyRecorder {
     @ObservationIgnored private weak var playback: PlaybackService?
     /// Whether this recorder set the audio session, so stopping only undoes what it did.
     @ObservationIgnored private var sessionOn = false
+    /// How the microphone was turned on: as it is for Find by listening, or levelled by iOS.
+    @ObservationIgnored private var mode = AVAudioSession.Mode.default
     @ObservationIgnored private let awake = UUID()
     /// Start was tapped and the microphone isn't on yet: a second tap does nothing.
     @ObservationIgnored private var isStarting = false
@@ -59,7 +61,8 @@ final class FamilyRecorder {
         do {
             let session = AVAudioSession.sharedInstance()
             sessionOn = true
-            try session.setCategory(.record, mode: .default)
+            mode = .default
+            try session.setCategory(.record, mode: mode)
             try session.setActive(true)
             try microphone.start()
             try microphone.record(to: file, raised: false)
@@ -77,6 +80,7 @@ final class FamilyRecorder {
         self.playback = playback
         playback.keepPlace()
         sessionOn = true                                    // the listener turned it on, and this puts it back
+        mode = .measurement
         do {
             try microphone.record(to: file, raised: true)
             run(microphone)
@@ -198,7 +202,7 @@ final class FamilyRecorder {
             let end = ContinuousClock.now + .seconds(10)            // by the clock: it can't start minutes later by itself
             while ContinuousClock.now < end {
                 guard let self, !Task.isCancelled, let recorder = self.recorder else { return }
-                if (try? AVAudioSession.sharedInstance().setActive(true)) != nil, recorder.resume() {
+                if self.turnOn(), recorder.resume() {
                     self.phase = .recording
                     break
                 }
@@ -206,6 +210,13 @@ final class FamilyRecorder {
             }
             if !Task.isCancelled { self?.stopResuming() }
         }
+    }
+
+    /// The audio session set for recording again: Learn or Find by listening in a second iPad window leaves it set for
+    /// playing.
+    private func turnOn() -> Bool {
+        let session = AVAudioSession.sharedInstance()
+        return (try? session.setCategory(.record, mode: mode)) != nil && (try? session.setActive(true)) != nil
     }
 
     private func stopResuming() {

@@ -7127,7 +7127,7 @@
         }
       }
     },
-    "AmritBani does not collect anything about you. Your settings, your place in each bani and your recordings stay on your phone. The app uses the internet for three things only: recordings, today's Hukamnama, and the one-time download for Find by listening." : {
+    "AmritBani does not collect anything about you. Your settings, your place in each bani and your recordings stay on your phone. The app uses the internet for three things only: the reciters' recordings, today's Hukamnama, and the one-time download for Find by listening." : {
       "localizations" : {
         "en" : {
           "variations" : {
@@ -7135,13 +7135,13 @@
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "AmritBani does not collect anything about you. Your settings, your place in each bani and your recordings stay on your iPad. The app uses the internet for three things only: recordings, today's Hukamnama, and the one-time download for Find by listening."
+                  "value" : "AmritBani does not collect anything about you. Your settings, your place in each bani and your recordings stay on your iPad. The app uses the internet for three things only: the reciters' recordings, today's Hukamnama, and the one-time download for Find by listening."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "AmritBani does not collect anything about you. Your settings, your place in each bani and your recordings stay on your phone. The app uses the internet for three things only: recordings, today's Hukamnama, and the one-time download for Find by listening."
+                  "value" : "AmritBani does not collect anything about you. Your settings, your place in each bani and your recordings stay on your phone. The app uses the internet for three things only: the reciters' recordings, today's Hukamnama, and the one-time download for Find by listening."
                 }
               }
             }
@@ -7153,13 +7153,13 @@
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "अमृत बाणी ऐप आपके बारे में कुछ भी इकट्ठा नहीं करता। आपकी सेटिंग्स, हर बाणी में आपकी जगह और आपकी रिकॉर्डिंग आपके आईपैड में ही रहती हैं। ऐप इंटरनेट सिर्फ़ तीन कामों के लिए इस्तेमाल करता है: रिकॉर्डिंग, आज का हुकमनामा, और “सुनकर खोजें” के लिए एक बार का डाउनलोड।"
+                  "value" : "अमृत बाणी ऐप आपके बारे में कुछ भी इकट्ठा नहीं करता। आपकी सेटिंग्स, हर बाणी में आपकी जगह और आपकी रिकॉर्डिंग आपके आईपैड में ही रहती हैं। ऐप इंटरनेट सिर्फ़ तीन कामों के लिए इस्तेमाल करता है: पाठ की रिकॉर्डिंग, आज का हुकमनामा, और “सुनकर खोजें” के लिए एक बार का डाउनलोड।"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "अमृत बाणी ऐप आपके बारे में कुछ भी इकट्ठा नहीं करता। आपकी सेटिंग्स, हर बाणी में आपकी जगह और आपकी रिकॉर्डिंग आपके फ़ोन में ही रहती हैं। ऐप इंटरनेट सिर्फ़ तीन कामों के लिए इस्तेमाल करता है: रिकॉर्डिंग, आज का हुकमनामा, और “सुनकर खोजें” के लिए एक बार का डाउनलोड।"
+                  "value" : "अमृत बाणी ऐप आपके बारे में कुछ भी इकट्ठा नहीं करता। आपकी सेटिंग्स, हर बाणी में आपकी जगह और आपकी रिकॉर्डिंग आपके फ़ोन में ही रहती हैं। ऐप इंटरनेट सिर्फ़ तीन कामों के लिए इस्तेमाल करता है: पाठ की रिकॉर्डिंग, आज का हुकमनामा, और “सुनकर खोजें” के लिए एक बार का डाउनलोड।"
                 }
               }
             }
@@ -7171,13 +7171,13 @@
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਐਪ ਤੁਹਾਡੇ ਬਾਰੇ ਕੁਝ ਵੀ ਇਕੱਠਾ ਨਹੀਂ ਕਰਦੀ। ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ, ਹਰ ਬਾਣੀ ਵਿੱਚ ਤੁਹਾਡੀ ਥਾਂ ਅਤੇ ਤੁਹਾਡੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਤੁਹਾਡੇ ਆਈਪੈਡ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ। ਐਪ ਇੰਟਰਨੈੱਟ ਸਿਰਫ਼ ਤਿੰਨ ਕੰਮਾਂ ਲਈ ਵਰਤਦੀ ਹੈ: ਰਿਕਾਰਡਿੰਗਾਂ, ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ, ਅਤੇ “ਸੁਣ ਕੇ ਲੱਭੋ” ਲਈ ਇੱਕ ਵਾਰ ਦਾ ਡਾਊਨਲੋਡ।"
+                  "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਐਪ ਤੁਹਾਡੇ ਬਾਰੇ ਕੁਝ ਵੀ ਇਕੱਠਾ ਨਹੀਂ ਕਰਦੀ। ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ, ਹਰ ਬਾਣੀ ਵਿੱਚ ਤੁਹਾਡੀ ਥਾਂ ਅਤੇ ਤੁਹਾਡੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਤੁਹਾਡੇ ਆਈਪੈਡ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ। ਐਪ ਇੰਟਰਨੈੱਟ ਸਿਰਫ਼ ਤਿੰਨ ਕੰਮਾਂ ਲਈ ਵਰਤਦੀ ਹੈ: ਪਾਠ ਦੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ, ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ, ਅਤੇ “ਸੁਣ ਕੇ ਲੱਭੋ” ਲਈ ਇੱਕ ਵਾਰ ਦਾ ਡਾਊਨਲੋਡ।"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਐਪ ਤੁਹਾਡੇ ਬਾਰੇ ਕੁਝ ਵੀ ਇਕੱਠਾ ਨਹੀਂ ਕਰਦੀ। ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ, ਹਰ ਬਾਣੀ ਵਿੱਚ ਤੁਹਾਡੀ ਥਾਂ ਅਤੇ ਤੁਹਾਡੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ। ਐਪ ਇੰਟਰਨੈੱਟ ਸਿਰਫ਼ ਤਿੰਨ ਕੰਮਾਂ ਲਈ ਵਰਤਦੀ ਹੈ: ਰਿਕਾਰਡਿੰਗਾਂ, ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ, ਅਤੇ “ਸੁਣ ਕੇ ਲੱਭੋ” ਲਈ ਇੱਕ ਵਾਰ ਦਾ ਡਾਊਨਲੋਡ।"
+                  "value" : "ਅੰਮ੍ਰਿਤ ਬਾਣੀ ਐਪ ਤੁਹਾਡੇ ਬਾਰੇ ਕੁਝ ਵੀ ਇਕੱਠਾ ਨਹੀਂ ਕਰਦੀ। ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ, ਹਰ ਬਾਣੀ ਵਿੱਚ ਤੁਹਾਡੀ ਥਾਂ ਅਤੇ ਤੁਹਾਡੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ। ਐਪ ਇੰਟਰਨੈੱਟ ਸਿਰਫ਼ ਤਿੰਨ ਕੰਮਾਂ ਲਈ ਵਰਤਦੀ ਹੈ: ਪਾਠ ਦੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ, ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ, ਅਤੇ “ਸੁਣ ਕੇ ਲੱਭੋ” ਲਈ ਇੱਕ ਵਾਰ ਦਾ ਡਾਊਨਲੋਡ।"
                 }
               }
             }

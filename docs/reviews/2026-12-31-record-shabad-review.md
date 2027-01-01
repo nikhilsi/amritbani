@@ -57,3 +57,25 @@ An Opus agent read the recorder change and ran it on the Mac with a stand-in mic
 | R8 | Start within about 5 seconds of a call says "This couldn't start. Try again." | Left. The words say what to do. |
 | R9 | Older: Learn used one audio engine for every take, which LiveMicrophone avoids because EarPods can make it close the app. | Fixed. A new one for each take. |
 | R10 | Older: a second iPad window opened during a recording could save the part so far and delete the file still being written. | Fixed. Cut-off recordings are looked for once, at launch. |
+
+## Fourth review: the release, 1.2
+
+An Opus agent read the code since 1.1, the fixes made after the third review, and every sentence of the store texts, Help, About and the privacy page ([promise check](../testing/promise-check-2026-12-31.md)). Nothing that must be fixed in the code.
+
+| # | Finding | Answer |
+|---|---|---|
+| S1 | The privacy page must be out before the app, and left out the iCloud backup. | Fixed and published December 31. |
+| S2 | What's New: a recording starts with what was heard only while the app is listening. | Fixed, in all the texts. |
+| S3 | "The line being sung lights up": a few lines can stay dark. | Fixed: most lines. |
+| S4 | About: "your recordings stay on your phone", then "uses the internet for recordings". | Fixed in three languages: the reciters' recordings. |
+| S5 | What's New didn't say where family voices went. | Fixed. |
+| S6 | The review notes claimed recording with the phone locked, which nobody has tried. | Fixed: with another app open, which the phone test covers. |
+| S7 | The reviewer could meet the 128 MB download after Save. | Added to the notes. |
+| S8 | iPad with two windows: after Learn or Find by listening in the other one, Resume couldn't work. | Fixed. The session is set for recording again. |
+| S9 | iPad: closing the window in the middle of a recording could delete it without asking. | Fixed. It's finished there and saved at the next launch. |
+| S10 | "Send to Nikhil" shows to Apple's reviewer too. | Left. 1.1 was approved with it. |
+| S11 | Help says "any page", and a bani's screen doesn't have Record this shabad. | Left, as Nikhil approved it. |
+| S12 | The speech model is four files and 129 MB, not one of 128. | Left, the same since 1.0. |
+| S13 | `-ABChar` worked outside debug builds, on a screen nothing opens. | Fixed. |
+
+An update was tried too: a family voice made in 1.1 on a Simulator, then 1.2 installed over it. The recording is in My recordings, and its sound and timing files are the same.

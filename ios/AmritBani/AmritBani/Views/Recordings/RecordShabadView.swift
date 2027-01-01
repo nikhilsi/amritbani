@@ -96,7 +96,7 @@ struct RecordShabadView: View {
         .onDisappear {
             playback.hold(false, by: holder)
             work?.cancel()
-            recorder.cancel()
+            recorder.finish()       // an iPad window closed in the middle: what's there is saved at the next launch
         }
         .onChange(of: recorder.phase) { if case .finished(let url) = recorder.phase { saveRecorded(url) } }
         .fileImporter(isPresented: $choosing, allowedContentTypes: [.audio]) { if case .success(let url) = $0 { bringIn(url) } }
@@ -383,6 +383,7 @@ struct RecordShabadView: View {
             family.rename(track: track, to: name)
             onSaved(track)
         case .needsModel(let track): onSaved(track)
+        case .recording: recorder.cancel()                  // Delete, or nothing started
         default: break
         }
         dismiss()

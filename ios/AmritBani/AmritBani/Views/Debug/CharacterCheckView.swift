@@ -52,11 +52,13 @@ struct CharacterCheckView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task {
             entries = dataService.charset().sorted { $0.count < $1.count }
+            #if DEBUG
             // Test aid: launch with "-ABChar U+0A51" to show only that character.
             let args = ProcessInfo.processInfo.arguments
             if let i = args.firstIndex(of: "-ABChar"), i + 1 < args.count {
                 entries = entries.filter { $0.cp == args[i + 1] }
             }
+            #endif
         }
     }
 
