@@ -21,6 +21,7 @@ Listen
 
 Find, record and learn
 - Find a shabad from kirtan. Hold your phone near it and tap the shabad it shows.
+- Record live kirtan or a shabad recited at home. Most lines light up when you play it back.
 - Search by the first letter of each word, in Roman letters or in English.
 - Record anyone reciting a bani: yourself, a parent, a grandparent. Their voice plays in the app like the other reciters, and children can learn the bani from it.
 - Learn a line at a time: hear it, say it, and see which words you got right.

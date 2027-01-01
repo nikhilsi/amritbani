@@ -1,1 +1,7 @@
-The first release for Android.
+You can now record kirtan.
+
+- Find by listening has a Record button. Tap it next to the shabad being sung.
+- On any ang, touch and hold a line and tap Record this shabad.
+- Most lines light up as they're sung when you play it back.
+- My recordings is behind the heart at the top. Your family voices are there too. They used to be in Settings.
+- The end of a long search says when it has stopped at 200 lines.
