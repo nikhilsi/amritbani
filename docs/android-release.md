@@ -7,7 +7,7 @@
 
 Recording a shabad (#804), and the microphone let go at once when the app is left. Checked: [the review](reviews/2026-12-31-android-record-shabad-review.md), [the promise check](testing/promise-check-android-2026-12-31.md), 155 logic tests, every walk-through on Android 17 and 8, three tests on a Pixel 8a, a look at the sweeps (Hindi at text size 2.0, English, a tablet in Punjabi), and the shrunk release build used by hand on the emulator. No new permission and no new form: recording still pauses when the app is left.
 
-In Play Console the store listing (one new line, all the pictures) is saved and the release is a draft with its notes. What's left is the bundle, which Claude's browser can't upload (over 10 MB), then sending both for review together.
+Sent to Google for review on December 31, 2026, at 10:15 PM PT: the release, the new line in the description and all the pictures, together. It goes live by itself when approved. Nikhil uploaded the bundle, since Claude's browser can't send more than 10 MB. The store listing counts only after Save on its review step: check that Publishing overview lists every change before sending.
 
 ## What only Nikhil can do or decide
 
